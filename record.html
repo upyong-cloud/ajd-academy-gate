@@ -143,6 +143,7 @@
     timerId: 0,
     sessionId: '', seq: 0, bkCount: 0, lastBkAt: 0,
     lastHintAt: 0, lastManualHintAt: 0, hintBusy: false, hintTimer: 0,
+    hintSeq: 0, hintReqId: 0, sending: false,
     wakeLock: null, wakeLockOn: false, visBound: false,
     audioCtx: null, analyser: null, data: null, rafId: 0,
     prevContext: '', hintHistory: [],
@@ -213,7 +214,7 @@
   }
   function paintButtons(){
     var st = S.state;
-    $('btnStart').disabled = !(st === 'idle' || st === 'done');
+    $('btnStart').disabled = !((st === 'idle' || st === 'done') && !S.sending);
     $('btnStart').textContent = (st === 'done') ? '🎙️ 새로 녹음 시작' : '🎙️ 녹음 시작';
     $('btnPause').disabled = !(st === 'rec' || st === 'pause');
     $('btnPause').textContent = (st === 'pause') ? '▶ 재개' : '⏸ 일시정지';
@@ -437,12 +438,14 @@
     }catch(e){ S.hintRec = null; }
   }
   function beginRecording(){
-    if(S.state === 'rec') return;
+    if(S.state === 'rec' || S.state === 'starting') return;
     if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
       msg('이 브라우저는 마이크 녹음을 지원하지 않습니다. Chrome·Edge 최신 버전을 사용해 주세요.', 'err');
       return;
     }
     msg('', '');
+    S.state = 'starting';   // v26.19-02: 권한 창 대기 중 더블클릭으로 스트림·레코더가 두 벌 열리지 않게
+    paintButtons();
     setPill('준비 중…', '');
     navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
@@ -478,6 +481,8 @@
       postToOpener({ type: 'AJD_LIVE_REC_STATE', state: 'recording' });
       tick();
     }).catch(function(e){
+      try{ if(S.stream){ S.stream.getTracks().forEach(function(t){ t.stop(); }); } }catch(e3){ }
+      S.stream = null;
       S.state = 'idle';
       setPill('대기', '');
       var nm = (e && e.name) || '';
@@ -522,6 +527,8 @@
     stopMeter();
     releaseWakeLock();
     if(S.timerId){ clearInterval(S.timerId); S.timerId = 0; }
+    if(S.hintTimer){ clearTimeout(S.hintTimer); S.hintTimer = 0; }
+    S.hintBusy = false;
   }
   function stopAndSend(){
     if(S.state !== 'rec' && S.state !== 'pause') return;
@@ -578,8 +585,11 @@
       return;
     }
     msg('사관학교로 전송하는 중… (' + fmtBytes(blob.size) + ')', 'info2');
+    S.sending = true; paintButtons();
     blobToBase64(blob, function(b64){
+      S.sending = false;
       if(!b64){
+        paintButtons();
         msg('녹음을 전송 형식으로 바꾸지 못했습니다. [📥 로컬 파일 다운로드 백업]으로 저장해 주세요.', 'err');
         $('btnDl').classList.add('hot');
         return;
@@ -591,6 +601,7 @@
         base64: b64,
         sizeBytes: blob.size
       });
+      paintButtons();
       if(ok){
         msg('✅ 사관학교로 전송했습니다 (' + fmtBytes(blob.size) + '). 본 화면에서 AI 코칭 분석이 시작됩니다 — 이 창은 닫아도 됩니다. (로컬 백업은 아래 버튼으로 언제든 저장할 수 있어요)', 'ok');
       } else {
@@ -634,8 +645,9 @@
   function takeHintBlob(cb){
     var hr = S.hintRec;
     if(!hr || hr.state === 'inactive'){
-      var b0 = new Blob(S.hintChunks, { type: S.mime });
-      cb(b0.size ? b0 : null);
+      // v26.19-02: 힌트 레코더가 죽어 있으면(트랙 종료·생성 실패) 이전 조각을 재활용하지 않고 다시 띄운 뒤 다음 기회에 보낸다
+      if(S.state === 'rec'){ startHintRecorder(makeOpt()); }
+      cb(null);
       return;
     }
     try{
@@ -666,18 +678,31 @@
       return;
     }
     if(manual) S.lastManualHintAt = now;
+    var myId = ++S.hintSeq;
+    S.hintReqId = myId;
     S.hintBusy = true;
     S.lastHintAt = now;
     setHintBusy(true);
     hintStatus('💡 최근 구간을 듣고 지금 쓸 힌트를 만들고 있어요…');
+    clearTimeout(S.hintTimer);
+    S.hintTimer = setTimeout(function(){   // v26.19-02: 조각 준비(stop 이벤트)까지 덮는 전체 상한 — 45초
+      if(S.hintBusy && S.hintReqId === myId){
+        S.hintBusy = false; setHintBusy(false);
+        hintStatus('힌트 응답이 아직 오지 않았어요. 잠시 뒤 다시 시도해 주세요.');
+      }
+    }, 45000);
     takeHintBlob(function(blob){
+      if(S.hintReqId !== myId) return;
       if(!blob){
+        clearTimeout(S.hintTimer);
         S.hintBusy = false; setHintBusy(false);
         hintStatus('들을 오디오가 아직 없어요. 조금 더 녹음한 뒤 눌러 주세요.');
         return;
       }
       blobToBase64(blob, function(b64){
+        if(S.hintReqId !== myId) return;
         if(!b64){
+          clearTimeout(S.hintTimer);
           S.hintBusy = false; setHintBusy(false);
           hintStatus('오디오를 전송 형식으로 바꾸지 못했어요.');
           return;
@@ -688,20 +713,15 @@
           base64: b64,
           mimeType: blob.type || S.mime,
           elapsedSec: elapsed,
+          reqId: myId,
           prevContext: S.prevContext
         });
         if(!ok){
+          clearTimeout(S.hintTimer);
           S.hintBusy = false; setHintBusy(false);
           hintStatus('사관학교 앱 연결이 끊겼어요. 앱에서 [🎙️ 녹음 창 열기]로 다시 열어 주세요.');
           return;
         }
-        clearTimeout(S.hintTimer);
-        S.hintTimer = setTimeout(function(){
-          if(S.hintBusy){
-            S.hintBusy = false; setHintBusy(false);
-            hintStatus('힌트 응답이 없어요. 잠시 뒤 다시 시도해 주세요.');
-          }
-        }, 30000);
       });
     });
   }
@@ -727,17 +747,25 @@
     $('hintLog').style.display = '';
   }
   function onHintRes(d){
-    S.hintBusy = false; setHintBusy(false);
-    clearTimeout(S.hintTimer);
+    var stale = !!(d && d.reqId != null && S.hintReqId && String(d.reqId) !== String(S.hintReqId));   // v26.19-02: 늦게 온 이전 요청 응답은 잠금을 풀지 않는다
+    if(!stale){
+      S.hintBusy = false; setHintBusy(false);
+      clearTimeout(S.hintTimer);
+    }
     if(d && d.ok){
       renderHint(d);
       var sum = String(d.summary || '').trim();
       var ment = String(d.nextMent || '').trim();
       var stg = String(d.stage || '').trim();
       S.prevContext = ('[' + fmtSec(d.elapsedSec || 0) + ']' + (stg ? (' ' + stg) : '') + ' ' + sum + (ment ? (' / 추천: ' + ment) : '')).slice(0, 1000);
-      var remain = Math.max(0, Math.ceil(HINT_EVERY_SEC - (Date.now() - S.lastHintAt) / 1000));
-      hintStatus('힌트 도착 · 다음 자동 힌트까지 ' + remain + '초');
-    } else {
+      if(stale){ hintStatus('이전 요청의 힌트가 도착해 화면에 반영했습니다'); return; }
+      if(S.state === 'rec'){
+        var remain = Math.max(0, Math.ceil(HINT_EVERY_SEC - (Date.now() - S.lastHintAt) / 1000));
+        hintStatus('힌트 도착 · 다음 자동 힌트까지 ' + remain + '초');
+      } else {
+        hintStatus('힌트 도착');
+      }
+    } else if(!stale){
       hintStatus('힌트를 만들지 못했어요: ' + ((d && d.error) || '알 수 없는 오류'));
     }
   }
@@ -773,8 +801,17 @@
     var p = sid ? dbClearSession(sid) : dbClearAll();
     p.then(function(){ S.recover = null; $('recoverBox').classList.add('hide'); msg('백업을 삭제했습니다.', 'info2'); });
   });
-  window.addEventListener('beforeunload', function(){
-    try{ if(S.state === 'rec' || S.state === 'pause'){ /* 10초마다 백업된 조각은 IndexedDB에 남는다 */ } }catch(e){ }
+  window.addEventListener('beforeunload', function(e){
+    // v26.19-02: 녹음 중·마무리 중·전송 중에는 실수로 창을 닫지 않게 확인창을 띄운다
+    var busy = (S.state === 'rec' || S.state === 'pause' || S.state === 'stopping' || S.sending);
+    if(!busy) return;
+    var m = S.sending
+      ? '녹음을 사관학교로 전송하는 중입니다. 지금 닫으면 자동 전송이 끊깁니다. 정말 닫을까요?'
+      : '녹음이 진행 중입니다. 지금 닫으면 녹음이 중단됩니다(10초마다 저장된 백업 조각은 남습니다). 정말 닫을까요?';
+    try{ e.preventDefault(); e.returnValue = m; return m; }catch(err){ return m; }
+  });
+  window.addEventListener('pagehide', function(){
+    try{ postToOpener({ type: 'AJD_LIVE_REC_CLOSED' }); }catch(e){ }
   });
 
   /* ── 초기화 ── */
