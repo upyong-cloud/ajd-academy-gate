@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>아정당 상담사관학교 — 실시간 녹음(베타)</title>
+<style>
+  :root{
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e2e8f0;
+    --brand:#1e40af; --brand-2:#2563eb; --good:#15803d; --warn:#b45309; --bad:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:#f5f7fb; color:var(--ink); font-size:14px; line-height:1.5;
+    -webkit-font-smoothing:antialiased; word-break:keep-all;
+  }
+  .wrap{max-width:540px; margin:0 auto; padding:14px 14px 26px}
+  .top{display:flex; align-items:center; gap:8px; margin-bottom:10px}
+  .top h1{margin:0; font-size:17px; letter-spacing:-.3px; flex:1}
+  .pill{font-size:11.5px; font-weight:800; border-radius:999px; padding:4px 10px; background:#e2e8f0; color:#334155}
+  .pill.rec{background:#fee2e2; color:#b91c1c}
+  .pill.pause{background:#fef3c7; color:#92400e}
+  .pill.done{background:#dcfce7; color:#166534}
+  .timerbox{background:#0f172a; color:#fff; border-radius:16px; padding:14px 16px 12px; margin-bottom:10px}
+  .timer{font-size:38px; font-weight:900; letter-spacing:1px; font-variant-numeric:tabular-nums; text-align:center; line-height:1.1}
+  .sub{font-size:11.5px; color:#94a3b8; text-align:center; margin-top:2px}
+  .meter{height:10px; border-radius:99px; background:rgba(255,255,255,.14); overflow:hidden; margin-top:10px}
+  .meter i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#22c55e,#eab308,#ef4444); transition:width .06s linear}
+  .btnrow{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+  .btn{border:0; border-radius:11px; padding:11px 14px; font-size:13.5px; font-weight:800; cursor:pointer; font-family:inherit; transition:transform .08s ease, filter .12s ease}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btn.primary{background:var(--brand); color:#fff; flex:1 1 100%}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.rec{background:#dc2626}
+  .btn.ghost{background:#fff; border:1px solid var(--line); color:var(--ink-2); flex:1 1 0}
+  .btn.hint{background:linear-gradient(135deg,#1d4ed8,#2563eb); color:#fff; flex:1 1 100%}
+  .btn.dl{background:#fff; border:1px solid #cbd5e1; color:#0f172a; flex:1 1 100%}
+  .btn.dl.hot{border-color:#f59e0b; background:#fffbeb; box-shadow:0 0 0 2px rgba(245,158,11,.25)}
+  .card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 13px; margin-bottom:10px; box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .card.hide{display:none}
+  .hintstatus{font-size:12.5px; color:var(--muted); font-weight:700; margin-bottom:8px}
+  .hsum{font-size:14.5px; font-weight:900; color:#1e3a8a; line-height:1.5}
+  .hmiss{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+  .hmiss span{background:#fef2f2; border:1px solid #fca5a5; color:#b91c1c; border-radius:999px; padding:3px 9px; font-size:11.5px; font-weight:800}
+  .hment{margin-top:10px; background:#f8fafc; border-left:4px solid #2563eb; border-radius:8px; padding:9px 11px; font-size:15px; font-weight:900; color:#0f172a; line-height:1.55; white-space:pre-wrap}
+  .hmeta{font-size:11px; color:#94a3b8; margin-top:6px}
+  .hlog{margin-top:8px; border-top:1px dashed var(--line); padding-top:7px}
+  .hlog div{font-size:11.5px; color:var(--muted); margin:2px 0}
+  .info{display:flex; flex-direction:column; gap:4px; font-size:11.5px; color:var(--muted)}
+  .info b{color:var(--ink-2)}
+  .msg{border-radius:11px; padding:9px 11px; font-size:12.5px; font-weight:700; margin-bottom:10px; line-height:1.55}
+  .msg.hide{display:none}
+  .msg.ok{background:#f0fdf4; border:1px solid #bbf7d0; color:#166534}
+  .msg.err{background:#fef2f2; border:1px solid #fecaca; color:#b91c1c}
+  .msg.info2{background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af}
+  .recbox{border:1px dashed #cbd5e1; border-radius:12px; padding:10px 12px; font-size:12.5px; color:#334155; margin-bottom:10px}
+  .recbox.hide{display:none}
+  .recbox .rb-b{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .recbox button{border:1px solid #cbd5e1; background:#fff; border-radius:9px; padding:7px 11px; font-size:12px; font-weight:800; cursor:pointer; font-family:inherit}
+  .foot{font-size:11px; color:#94a3b8; text-align:center; line-height:1.6; margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>🎙️ 실시간 녹음(베타)</h1>
+    <span class="pill" id="statePill">대기</span>
+  </div>
+
+  <div class="timerbox">
+    <div class="timer" id="timer">00:00</div>
+    <div class="sub" id="timerSub">마이크 앞 대화만 듣고 50초마다 코칭 힌트를 보냅니다</div>
+    <div class="meter"><i id="meterBar"></i></div>
+  </div>
+
+  <div class="msg hide" id="msgBox"></div>
+
+  <div class="btnrow">
+    <button class="btn primary" id="btnStart">🎙️ 녹음 시작</button>
+    <button class="btn ghost" id="btnPause" disabled>⏸ 일시정지</button>
+    <button class="btn ghost rec" id="btnStop" disabled>⏹️ 종료</button>
+  </div>
+  <div class="btnrow">
+    <button class="btn hint" id="btnHint" disabled>💡 지금 코칭 힌트 받기</button>
+  </div>
+  <div class="btnrow">
+    <button class="btn dl" id="btnDl">📥 로컬 파일 다운로드 백업</button>
+  </div>
+
+  <div class="card" id="hintCard">
+    <div class="hintstatus" id="hintStatus">녹음을 시작하면 50초마다 자동으로, 또는 [💡 지금 코칭 힌트 받기]로 바로 힌트를 받습니다.</div>
+    <div class="hsum" id="hintSummary"></div>
+    <div class="hmiss" id="hintMissing"></div>
+    <div class="hment" id="hintMent" style="display:none"></div>
+    <div class="hmeta" id="hintMeta"></div>
+    <div class="hlog" id="hintLog" style="display:none"></div>
+  </div>
+
+  <div class="recbox hide" id="recoverBox">
+    <b>💾 이전 녹음 백업이 남아 있습니다</b>
+    <div id="recoverInfo" style="margin-top:4px"></div>
+    <div class="rb-b">
+      <button id="btnRecoverDl">📥 복구 파일 다운로드</button>
+      <button id="btnRecoverDel">🗑 백업 삭제</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="info">
+      <div>연결 상태: <b id="connStatus">확인 중…</b></div>
+      <div>자동 백업(IndexedDB): <b id="bkStatus">아직 없음</b></div>
+      <div>화면 꺼짐 방지: <b id="wlStatus">대기</b></div>
+      <div>녹음 형식: <b id="fmtStatus">확인 중…</b></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    이 창은 사관학교 앱의 [🎙️ 녹음 창 열기]로 여는 것이 원래 사용법입니다.<br>
+    마이크 권한을 허용해야 하며, 녹음은 이 브라우저(IndexedDB)에 10초마다 자동 백업됩니다.<br>
+    녹음 파일은 [⏹️ 종료]를 누르면 사관학교로 바로 전송되고, 실패하면 로컬 다운로드로 백업할 수 있습니다.
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var HINT_EVERY_SEC = 50;         // 45~60초 범위의 준실시간 힌트 주기
+  var BK_TIMESLICE_MS = 10000;     // 10초마다 조각 → IndexedDB 자동 백업
+  var MAX_BYTES = 25 * 1024 * 1024;
+  var DB_NAME = 'ajd_live_rec_db', DB_STORE = 'chunks', LS_SID = 'ajd_live_rec_sid';
+  var S = {
+    stream: null, mainRec: null, hintRec: null,
+    chunks: [], hintChunks: [],
+    mime: 'audio/webm', ext: 'webm',
+    state: 'idle', startedAt: 0, elapsedBase: 0, finalElapsed: 0,
+    timerId: 0,
+    sessionId: '', seq: 0, bkCount: 0, lastBkAt: 0,
+    lastHintAt: 0, lastManualHintAt: 0, hintBusy: false, hintTimer: 0,
+    wakeLock: null, wakeLockOn: false, visBound: false,
+    audioCtx: null, analyser: null, data: null, rafId: 0,
+    prevContext: '', hintHistory: [],
+    db: null, lastBlob: null, lastFileName: ''
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtSec(sec){
+    var s = Math.max(0, Math.floor(Number(sec) || 0));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    return h > 0 ? (pad2(h) + ':' + pad2(m) + ':' + pad2(r)) : (pad2(m) + ':' + pad2(r));
+  }
+  function fmtBytes(n){
+    n = Number(n) || 0;
+    if(n > 1048576) return (n / 1048576).toFixed(1) + 'MB';
+    if(n > 1024) return Math.round(n / 1024) + 'KB';
+    return n + 'B';
+  }
+  function msg(t, kind){
+    var b = $('msgBox');
+    if(!t){ b.className = 'msg hide'; b.textContent = ''; return; }
+    b.className = 'msg ' + (kind || 'info2');
+    b.textContent = t;
+  }
+  function setPill(txt, cls){
+    var p = $('statePill');
+    p.textContent = txt;
+    p.className = 'pill' + (cls ? (' ' + cls) : '');
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+  }
+  function hasOpener(){
+    try{ return !!(window.opener && !window.opener.closed); }catch(e){ return false; }
+  }
+  function isTrustedOrigin(o){
+    var s = String(o || '');
+    return /^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/i.test(s)
+      || s === 'https://script.google.com'
+      || /^https:\/\/([a-z0-9-]+\.)*ajd\.co\.kr$/i.test(s);
+  }
+  function postToOpener(m){
+    if(!hasOpener()) return false;
+    try{ window.opener.postMessage(m, '*'); return true; }catch(e){ return false; }
+  }
+
+  /* ── 상태 표시 ── */
+  function paintConn(){
+    $('connStatus').textContent = hasOpener()
+      ? '사관학교 앱과 연결됨 (힌트·자동 전송 가능)'
+      : '연결 안 됨 — 사관학교 앱의 [🎙️ 녹음 창 열기]로 열어야 힌트·자동 전송이 됩니다';
+  }
+  function paintBackup(){
+    if(!S.bkCount){ $('bkStatus').textContent = '아직 없음'; return; }
+    var t = new Date(S.lastBkAt || Date.now());
+    $('bkStatus').textContent = S.bkCount + '조각 저장됨 (마지막 ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) + ':' + pad2(t.getSeconds()) + ' · ' + fmtBytes(totalSize(S.chunks)) + ')';
+  }
+  function totalSize(arr){
+    var n = 0; for(var i = 0; i < (arr || []).length; i++) n += (arr[i] && arr[i].size) || 0; return n;
+  }
+  function paintWl(txt){ $('wlStatus').textContent = txt; }
+  function hintStatus(txt){ $('hintStatus').textContent = txt; }
+  function setHintBusy(b){
+    var h = $('btnHint');
+    h.disabled = b || S.state !== 'rec';
+    h.textContent = b ? '💡 힌트 만드는 중…' : '💡 지금 코칭 힌트 받기';
+  }
+  function paintButtons(){
+    var st = S.state;
+    $('btnStart').disabled = !(st === 'idle' || st === 'done');
+    $('btnStart').textContent = (st === 'done') ? '🎙️ 새로 녹음 시작' : '🎙️ 녹음 시작';
+    $('btnPause').disabled = !(st === 'rec' || st === 'pause');
+    $('btnPause').textContent = (st === 'pause') ? '▶ 재개' : '⏸ 일시정지';
+    $('btnStop').disabled = !(st === 'rec' || st === 'pause');
+    $('btnHint').disabled = (st !== 'rec') || S.hintBusy;
+    $('btnHint').textContent = S.hintBusy ? '💡 힌트 만드는 중…' : '💡 지금 코칭 힌트 받기';
+    $('btnDl').classList.remove('hot');
+  }
+
+  /* ── IndexedDB 자동 백업 ── */
+  function dbOpen(){
+    return new Promise(function(resolve, reject){
+      if(S.db) return resolve(S.db);
+      if(!window.indexedDB) return reject(new Error('IndexedDB 미지원'));
+      var req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = function(){
+        var db = req.result;
+        if(!db.objectStoreNames.contains(DB_STORE)){
+          var os = db.createObjectStore(DB_STORE, { keyPath: 'id', autoIncrement: true });
+          os.createIndex('session', 'session', { unique: false });
+        }
+      };
+      req.onsuccess = function(){ S.db = req.result; resolve(S.db); };
+      req.onerror = function(){ reject(req.error || new Error('IndexedDB 열기 실패')); };
+    });
+  }
+  function dbAddChunk(session, seq, blob, at){
+    dbOpen().then(function(db){
+      try{
+        var tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).add({ session: session, seq: seq, at: at, blob: blob, mime: S.mime, ext: S.ext });
+        tx.onerror = function(){ /* 저장 실패해도 녹음은 계속 */ };
+      }catch(e){ }
+    }).catch(function(){ });
+  }
+  function dbAll(){
+    return dbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        try{
+          var tx = db.transaction(DB_STORE, 'readonly');
+          var rq = tx.objectStore(DB_STORE).getAll();
+          rq.onsuccess = function(){ resolve(rq.result || []); };
+          rq.onerror = function(){ reject(rq.error); };
+        }catch(e){ reject(e); }
+      });
+    });
+  }
+  function dbClearSession(session){
+    return dbOpen().then(function(db){
+      return new Promise(function(resolve){
+        try{
+          var tx = db.transaction(DB_STORE, 'readwrite');
+          var os = tx.objectStore(DB_STORE);
+          var rq = os.index('session').openCursor(IDBKeyRange.only(session));
+          rq.onsuccess = function(){
+            var cur = rq.result;
+            if(cur){ cur.delete(); cur.continue(); }
+          };
+          tx.oncomplete = function(){ resolve(true); };
+          tx.onerror = function(){ resolve(false); };
+        }catch(e){ resolve(false); }
+      });
+    });
+  }
+  function dbClearAll(){
+    return dbOpen().then(function(db){
+      return new Promise(function(resolve){
+        try{
+          var tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).clear();
+          tx.oncomplete = function(){ resolve(true); };
+          tx.onerror = function(){ resolve(false); };
+        }catch(e){ resolve(false); }
+      });
+    });
+  }
+  function checkRecover(){
+    dbAll().then(function(all){
+      if(!all || !all.length){ $('recoverBox').classList.add('hide'); return; }
+      all.sort(function(a, b){ return (a.seq || 0) - (b.seq || 0); });
+      var lastSid = all[all.length - 1].session;
+      var mine = all.filter(function(c){ return c.session === lastSid && c.blob; });
+      if(!mine.length){ $('recoverBox').classList.add('hide'); return; }
+      var mime = mine[0].mime || 'audio/webm';
+      var ext = mine[0].ext || (/mp4/.test(mime) ? 'm4a' : 'webm');
+      var firstAt = mine[0].at || 0;
+      var lastAt = mine[mine.length - 1].at || 0;
+      var blob = new Blob(mine.map(function(c){ return c.blob; }), { type: mime });
+      S.recover = { blob: blob, ext: ext, session: lastSid };
+      var d = new Date(lastAt || Date.now());
+      $('recoverInfo').textContent = '조각 ' + mine.length + '개 · ' + fmtBytes(blob.size)
+        + ' · 마지막 저장 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds())
+        + ' (녹음이 중간에 끊겼다면 여기서 복구하세요)';
+      $('recoverBox').classList.remove('hide');
+    }).catch(function(){ });
+  }
+
+  /* ── 마이크 권한 + 녹음 포맷 ── */
+  function pickMime(){
+    var list = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+    if(window.MediaRecorder && MediaRecorder.isTypeSupported){
+      for(var i = 0; i < list.length; i++){
+        try{ if(MediaRecorder.isTypeSupported(list[i])) return list[i]; }catch(e){ }
+      }
+    }
+    return '';
+  }
+  function showFormat(){
+    var m = pickMime();
+    $('fmtStatus').textContent = m ? (m + ' · 32kbps 저용량') : '브라우저 기본 형식';
+  }
+
+  /* ── 볼륨 레벨 미터 ── */
+  function setupMeter(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      S.audioCtx = new AC();
+      var src = S.audioCtx.createMediaStreamSource(S.stream);
+      S.analyser = S.audioCtx.createAnalyser();
+      S.analyser.fftSize = 256;
+      src.connect(S.analyser);
+      S.data = new Uint8Array(S.analyser.frequencyBinCount);
+      drawMeter();
+    }catch(e){ /* 미터 없이 녹음 계속 */ }
+  }
+  function drawMeter(){
+    if(!S.analyser){ return; }
+    try{
+      S.analyser.getByteTimeDomainData(S.data);
+      var sum = 0;
+      for(var i = 0; i < S.data.length; i++){ var v = (S.data[i] - 128) / 128; sum += v * v; }
+      var rms = Math.sqrt(sum / S.data.length);
+      var pct = Math.min(100, Math.round(rms * 320));
+      $('meterBar').style.width = pct + '%';
+    }catch(e){ }
+    S.rafId = requestAnimationFrame(drawMeter);
+  }
+  function stopMeter(){
+    try{ if(S.rafId) cancelAnimationFrame(S.rafId); }catch(e){ }
+    S.rafId = 0;
+    try{ if(S.audioCtx && S.audioCtx.close) S.audioCtx.close(); }catch(e2){ }
+    S.audioCtx = null; S.analyser = null;
+    $('meterBar').style.width = '0%';
+  }
+
+  /* ── WakeLock: 화면 꺼짐 방지 ── */
+  function onVis(){
+    if(document.visibilityState === 'visible' && S.state === 'rec' && !S.wakeLockOn) requestWakeLock();
+  }
+  function requestWakeLock(){
+    try{
+      if(!('wakeLock' in navigator) || !navigator.wakeLock){
+        paintWl('지원 안 함(브라우저 기본 동작 사용)');
+        return;
+      }
+      navigator.wakeLock.request('screen').then(function(lock){
+        S.wakeLock = lock; S.wakeLockOn = true;
+        paintWl('켜짐 — 녹음 중 화면 꺼짐 방지');
+        if(!S.visBound){ S.visBound = true; document.addEventListener('visibilitychange', onVis); }
+        try{ lock.addEventListener('release', function(){ S.wakeLockOn = false; paintWl('해제됨(녹음 중이면 자동 재요청)'); }); }catch(e){ }
+      }).catch(function(e){
+        paintWl('사용 불가: ' + ((e && e.message) || '권한 거부'));
+      });
+    }catch(e2){ paintWl('사용 불가'); }
+  }
+  function releaseWakeLock(){
+    try{ if(S.wakeLock && !S.wakeLock.released) S.wakeLock.release(); }catch(e){ }
+    S.wakeLock = null; S.wakeLockOn = false;
+    paintWl('해제됨');
+  }
+
+  /* ── 타이머 ── */
+  function elapsedSec(){
+    if(S.state === 'rec') return (Date.now() - S.startedAt) / 1000;
+    if(S.state === 'pause') return S.elapsedBase;
+    return S.finalElapsed || 0;
+  }
+  function tick(){
+    var el = elapsedSec();
+    $('timer').textContent = fmtSec(el);
+    if(S.state === 'rec'){
+      var remain = Math.max(0, Math.ceil(HINT_EVERY_SEC - (Date.now() - S.lastHintAt) / 1000));
+      if(!S.hintBusy && remain > 0){ hintStatus('다음 자동 코칭 힌트까지 ' + remain + '초 · [💡 지금 코칭 힌트 받기]로 바로 받을 수 있어요'); }
+      if(remain <= 0 && !S.hintBusy){ requestHint(false); }
+    }
+  }
+
+  /* ── 녹음 시작/일시정지/재개/종료 ── */
+  function makeOpt(){
+    var m = pickMime();
+    S.mime = m || 'audio/webm';
+    S.ext = /mp4/.test(S.mime) ? 'm4a' : (/ogg/.test(S.mime) ? 'ogg' : 'webm');
+    var opt = { audioBitsPerSecond: 32000 };
+    if(m) opt.mimeType = m;
+    return opt;
+  }
+  function startMainRecorder(opt){
+    var rec = new MediaRecorder(S.stream, opt);
+    S.mainRec = rec;
+    rec.ondataavailable = function(e){
+      if(e && e.data && e.data.size){
+        S.chunks.push(e.data);
+        S.seq++;
+        S.bkCount++;
+        S.lastBkAt = Date.now();
+        dbAddChunk(S.sessionId, S.seq, e.data, S.lastBkAt);
+        paintBackup();
+      }
+    };
+    rec.start(BK_TIMESLICE_MS);
+  }
+  function startHintRecorder(opt){
+    try{
+      if(!window.MediaRecorder) return;
+      var hr = new MediaRecorder(S.stream, opt);
+      S.hintRec = hr;
+      S.hintChunks = [];
+      hr.ondataavailable = function(e){ if(e && e.data && e.data.size) S.hintChunks.push(e.data); };
+      hr.start();
+    }catch(e){ S.hintRec = null; }
+  }
+  function beginRecording(){
+    if(S.state === 'rec') return;
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      msg('이 브라우저는 마이크 녹음을 지원하지 않습니다. Chrome·Edge 최신 버전을 사용해 주세요.', 'err');
+      return;
+    }
+    msg('', '');
+    setPill('준비 중…', '');
+    navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
+      video: false
+    }).then(function(stream){
+      S.stream = stream;
+      var opt = makeOpt();
+      $('fmtStatus').textContent = S.mime + ' · 32kbps 저소음 캡처(에코·잡음 제거 · 자동 게인)';
+      S.sessionId = 'lr' + Date.now();
+      try{ localStorage.setItem(LS_SID, S.sessionId); }catch(e){ }
+      try{ dbClearAll().then(function(){ /* 새 세션 시작 — 이전 백업 정리 */ }); }catch(e2){ }
+      S.chunks = []; S.hintChunks = []; S.seq = 0; S.bkCount = 0; S.lastBkAt = 0;
+      S.prevContext = ''; S.hintHistory = [];
+      S.lastBlob = null; S.lastFileName = '';
+      $('hintSummary').textContent = ''; $('hintMissing').innerHTML = ''; $('hintMent').style.display = 'none';
+      $('hintMeta').textContent = ''; $('hintLog').style.display = 'none'; $('hintLog').innerHTML = '';
+      startMainRecorder(opt);
+      startHintRecorder(opt);
+      setupMeter();
+      S.startedAt = Date.now(); S.elapsedBase = 0; S.finalElapsed = 0;
+      S.state = 'rec';
+      S.lastHintAt = Date.now();
+      S.hintBusy = false;
+      if(S.timerId) clearInterval(S.timerId);
+      S.timerId = setInterval(tick, 500);
+      setPill('● 녹음 중', 'rec');
+      $('timerSub').textContent = '녹음 중 · 50초마다 자동 코칭 힌트';
+      requestWakeLock();
+      paintButtons();
+      paintConn();
+      hintStatus('녹음이 시작됐습니다. 50초 뒤 첫 자동 힌트가 옵니다(또는 [💡 지금 코칭 힌트 받기]).');
+      postToOpener({ type: 'AJD_LIVE_REC_STATE', state: 'recording' });
+      tick();
+    }).catch(function(e){
+      S.state = 'idle';
+      setPill('대기', '');
+      var nm = (e && e.name) || '';
+      var mm = (nm === 'NotAllowedError') ? '마이크 권한이 거부되었습니다. 주소창 왼쪽 자물쇠 → 마이크 → 허용으로 바꾼 뒤 다시 [🎙️ 녹음 시작]을 눌러 주세요.'
+        : (nm === 'NotFoundError') ? '마이크 장치를 찾지 못했습니다. 노트북 마이크가 연결되어 있는지 확인해 주세요.'
+        : ('마이크를 열지 못했습니다: ' + ((e && e.message) || e));
+      msg(mm, 'err');
+      paintButtons();
+    });
+  }
+  function pauseRecording(){
+    if(S.state !== 'rec') return;
+    S.elapsedBase = elapsedSec();
+    try{ S.mainRec.pause(); }catch(e){ }
+    try{ if(S.hintRec && S.hintRec.state !== 'inactive'){ S.hintRec.onstop = null; S.hintRec.stop(); } }catch(e2){ }
+    S.hintRec = null;
+    S.state = 'pause';
+    if(S.hintBusy){ S.hintBusy = false; clearTimeout(S.hintTimer); }
+    setPill('⏸ 일시정지', 'pause');
+    $('timerSub').textContent = '일시정지 중 — [▶ 재개]를 누르면 이어서 녹음합니다';
+    hintStatus('일시정지 중입니다. 재개하면 다시 50초 주기로 힌트가 옵니다.');
+    paintButtons();
+    postToOpener({ type: 'AJD_LIVE_REC_STATE', state: 'paused' });
+  }
+  function resumeRecording(){
+    if(S.state !== 'pause') return;
+    try{ S.mainRec.resume(); }catch(e){ }
+    startHintRecorder(makeOpt());
+    S.startedAt = Date.now() - S.elapsedBase * 1000;
+    S.lastHintAt = Date.now();
+    S.state = 'rec';
+    setPill('● 녹음 중', 'rec');
+    $('timerSub').textContent = '녹음 중 · 50초마다 자동 코칭 힌트';
+    requestWakeLock();
+    paintButtons();
+    postToOpener({ type: 'AJD_LIVE_REC_STATE', state: 'recording' });
+  }
+  function teardownMics(){
+    try{ if(S.mainRec && S.mainRec.state !== 'inactive'){ S.mainRec.onstop = null; S.mainRec.stop(); } }catch(e){ }
+    try{ if(S.hintRec && S.hintRec.state !== 'inactive'){ S.hintRec.onstop = null; S.hintRec.stop(); } }catch(e2){ }
+    try{ if(S.stream) S.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e3){ }
+    stopMeter();
+    releaseWakeLock();
+    if(S.timerId){ clearInterval(S.timerId); S.timerId = 0; }
+  }
+  function stopAndSend(){
+    if(S.state !== 'rec' && S.state !== 'pause') return;
+    S.finalElapsed = elapsedSec();
+    S.state = 'stopping';
+    paintButtons();
+    setPill('마무리 중…', '');
+    var mr = S.mainRec;
+    var done = function(){
+      teardownMics();
+      finishAndSend();
+    };
+    if(mr && mr.state !== 'inactive'){
+      mr.onstop = done;
+      try{ mr.stop(); }catch(e){ done(); }
+    } else {
+      done();
+    }
+  }
+  function makeFileName(ext){
+    var d = new Date();
+    var s = d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds());
+    return '실시간녹음_' + s + '.' + (ext || S.ext || 'webm');
+  }
+  function blobToBase64(blob, cb){
+    try{
+      var rd = new FileReader();
+      rd.onload = function(){ cb(String(rd.result || '').split(',')[1] || ''); };
+      rd.onerror = function(){ cb(''); };
+      rd.readAsDataURL(blob);
+    }catch(e){ cb(''); }
+  }
+  function finishAndSend(){
+    var blob = new Blob(S.chunks, { type: S.mime });
+    var name = makeFileName(S.ext);
+    S.lastBlob = blob; S.lastFileName = name;
+    $('timerSub').textContent = '녹음 종료 · 총 ' + fmtSec(S.finalElapsed) + ' · ' + fmtBytes(blob.size);
+    S.state = 'done';
+    setPill('종료', 'done');
+    paintButtons();
+    if(!blob.size){
+      msg('녹음된 소리가 없습니다. 마이크 권한과 입력 장치를 확인해 주세요.', 'err');
+      $('btnDl').classList.add('hot');
+      return;
+    }
+    if(!hasOpener()){
+      msg('사관학교 앱에 연결되어 있지 않아 자동 전송을 하지 못했습니다. [📥 로컬 파일 다운로드 백업]으로 저장한 뒤 사관학교의 [상담 올리기]에서 올려 주세요.', 'err');
+      $('btnDl').classList.add('hot');
+      return;
+    }
+    if(blob.size > MAX_BYTES){
+      msg('⚠️ 25MB를 넘는 녹음입니다. [📥 로컬 파일 다운로드 백업]으로 저장한 뒤 사관학교의 대용량 업로드함에 올려 주세요.', 'err');
+      $('btnDl').classList.add('hot');
+      return;
+    }
+    msg('사관학교로 전송하는 중… (' + fmtBytes(blob.size) + ')', 'info2');
+    blobToBase64(blob, function(b64){
+      if(!b64){
+        msg('녹음을 전송 형식으로 바꾸지 못했습니다. [📥 로컬 파일 다운로드 백업]으로 저장해 주세요.', 'err');
+        $('btnDl').classList.add('hot');
+        return;
+      }
+      var ok = postToOpener({
+        type: 'AJD_RECORD_COMPLETE',
+        fileName: name,
+        mimeType: blob.type || S.mime,
+        base64: b64,
+        sizeBytes: blob.size
+      });
+      if(ok){
+        msg('✅ 사관학교로 전송했습니다 (' + fmtBytes(blob.size) + '). 본 화면에서 AI 코칭 분석이 시작됩니다 — 이 창은 닫아도 됩니다. (로컬 백업은 아래 버튼으로 언제든 저장할 수 있어요)', 'ok');
+      } else {
+        msg('전송에 실패했습니다. [📥 로컬 파일 다운로드 백업]으로 저장해 주세요.', 'err');
+        $('btnDl').classList.add('hot');
+      }
+    });
+  }
+  function downloadBlob(blob, name){
+    try{
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(url); }catch(e){ } }, 4000);
+      msg('📥 로컬 백업 파일을 저장했습니다: ' + name, 'ok');
+    }catch(e){
+      msg('로컬 다운로드에 실패했습니다: ' + ((e && e.message) || e), 'err');
+    }
+  }
+  function downloadLocal(){
+    if(S.state === 'rec' || S.state === 'pause'){
+      var b = new Blob(S.chunks, { type: S.mime });
+      if(!b.size){ msg('아직 저장할 녹음 조각이 없습니다.', 'err'); return; }
+      downloadBlob(b, makeFileName(S.ext));
+      return;
+    }
+    if(S.lastBlob && S.lastBlob.size){
+      downloadBlob(S.lastBlob, S.lastFileName || makeFileName(S.ext));
+      return;
+    }
+    if(S.recover && S.recover.blob && S.recover.blob.size){
+      downloadBlob(S.recover.blob, makeFileName(S.recover.ext));
+      return;
+    }
+    msg('저장할 녹음이 아직 없습니다.', 'info2');
+  }
+
+  /* ── 힌트 요청/표시 ── */
+  function takeHintBlob(cb){
+    var hr = S.hintRec;
+    if(!hr || hr.state === 'inactive'){
+      var b0 = new Blob(S.hintChunks, { type: S.mime });
+      cb(b0.size ? b0 : null);
+      return;
+    }
+    try{
+      hr.onstop = function(){
+        var blob = new Blob(S.hintChunks, { type: hr.mimeType || S.mime });
+        if(S.state === 'rec'){ startHintRecorder(makeOpt()); }
+        cb(blob.size ? blob : null);
+      };
+      hr.stop();
+    }catch(e){
+      var b1 = new Blob(S.hintChunks, { type: S.mime });
+      cb(b1.size ? b1 : null);
+    }
+  }
+  function requestHint(manual){
+    if(S.state !== 'rec'){
+      hintStatus(manual ? '녹음 중일 때만 힌트를 받을 수 있어요. [🎙️ 녹음 시작]을 먼저 눌러 주세요.' : '');
+      return;
+    }
+    if(S.hintBusy){ return; }
+    if(!hasOpener()){
+      hintStatus('사관학교 앱의 [🎙️ 녹음 창 열기]로 연 경우에만 실시간 힌트를 받을 수 있어요. 녹음·로컬 다운로드는 그대로 됩니다.');
+      return;
+    }
+    var now = Date.now();
+    if(manual && now - S.lastManualHintAt < 6000){
+      hintStatus('방금 힌트를 받았어요. 잠시(5초) 뒤 다시 눌러 주세요.');
+      return;
+    }
+    if(manual) S.lastManualHintAt = now;
+    S.hintBusy = true;
+    S.lastHintAt = now;
+    setHintBusy(true);
+    hintStatus('💡 최근 구간을 듣고 지금 쓸 힌트를 만들고 있어요…');
+    takeHintBlob(function(blob){
+      if(!blob){
+        S.hintBusy = false; setHintBusy(false);
+        hintStatus('들을 오디오가 아직 없어요. 조금 더 녹음한 뒤 눌러 주세요.');
+        return;
+      }
+      blobToBase64(blob, function(b64){
+        if(!b64){
+          S.hintBusy = false; setHintBusy(false);
+          hintStatus('오디오를 전송 형식으로 바꾸지 못했어요.');
+          return;
+        }
+        var elapsed = Math.round(elapsedSec());
+        var ok = postToOpener({
+          type: 'AJD_LIVE_HINT_REQ',
+          base64: b64,
+          mimeType: blob.type || S.mime,
+          elapsedSec: elapsed,
+          prevContext: S.prevContext
+        });
+        if(!ok){
+          S.hintBusy = false; setHintBusy(false);
+          hintStatus('사관학교 앱 연결이 끊겼어요. 앱에서 [🎙️ 녹음 창 열기]로 다시 열어 주세요.');
+          return;
+        }
+        clearTimeout(S.hintTimer);
+        S.hintTimer = setTimeout(function(){
+          if(S.hintBusy){
+            S.hintBusy = false; setHintBusy(false);
+            hintStatus('힌트 응답이 없어요. 잠시 뒤 다시 시도해 주세요.');
+          }
+        }, 30000);
+      });
+    });
+  }
+  function renderHint(d){
+    var sum = String(d.summary || '').trim();
+    var ment = String(d.nextMent || '').trim();
+    var miss = (d.missing && d.missing.length) ? d.missing : [];
+    if(!sum && !ment && !miss.length) return;
+    $('hintSummary').textContent = '🎯 ' + (sum || '지금 상황을 정리했습니다');
+    $('hintMissing').innerHTML = miss.length
+      ? miss.map(function(t){ return '<span>#' + esc(t) + '</span>'; }).join('')
+      : '<span style="background:#f0fdf4;border-color:#86efac;color:#166534">빠진 포인트 없음 — 흐름 유지</span>';
+    $('hintMent').textContent = ment ? ('💬 ' + ment) : '';
+    $('hintMent').style.display = ment ? '' : 'none';
+    $('hintMeta').textContent = fmtSec(d.elapsedSec || 0) + ' 지점' + (d.model ? (' · ' + d.model) : '');
+    var line = fmtSec(d.elapsedSec || 0) + ' · ' + (sum || ment).slice(0, 80);
+    S.hintHistory.unshift(line);
+    if(S.hintHistory.length > 5) S.hintHistory.pop();
+    $('hintLog').innerHTML = S.hintHistory.map(function(x){ return '<div>' + esc(x) + '</div>'; }).join('');
+    $('hintLog').style.display = '';
+  }
+  function onHintRes(d){
+    S.hintBusy = false; setHintBusy(false);
+    clearTimeout(S.hintTimer);
+    if(d && d.ok){
+      renderHint(d);
+      var sum = String(d.summary || '').trim();
+      var ment = String(d.nextMent || '').trim();
+      S.prevContext = ('[' + fmtSec(d.elapsedSec || 0) + '] ' + sum + (ment ? (' / 추천: ' + ment) : '')).slice(0, 1000);
+      var remain = Math.max(0, Math.ceil(HINT_EVERY_SEC - (Date.now() - S.lastHintAt) / 1000));
+      hintStatus('힌트 도착 · 다음 자동 힌트까지 ' + remain + '초');
+    } else {
+      hintStatus('힌트를 만들지 못했어요: ' + ((d && d.error) || '알 수 없는 오류'));
+    }
+  }
+
+  /* ── 사관학교 앱 메시지 ── */
+  window.addEventListener('message', function(e){
+    if(!isTrustedOrigin(e.origin)) return;
+    var d = (e && e.data) || {};
+    if(d.type === 'AJD_LIVE_HINT_RES'){ onHintRes(d); }
+    else if(d.type === 'AJD_RECORD_ACK'){
+      if(d.status === 'received'){ msg('📤 사관학교가 녹음을 받았습니다. 분석을 시작합니다…', 'info2'); }
+      else if(d.status === 'done'){ msg('✅ 사관학교 AI 코칭 분석이 끝났습니다. 본 화면(사관학교 앱)에서 리포트를 확인해 주세요.', 'ok'); setPill('완료', 'done'); }
+      else if(d.status === 'too_big'){ msg('⚠️ ' + (d.message || '25MB 초과 — 로컬 파일로 저장해 주세요.'), 'err'); $('btnDl').classList.add('hot'); }
+      else if(d.status === 'error'){ msg('⚠️ 사관학교 분석 오류: ' + (d.message || '알 수 없는 오류') + ' — [📥 로컬 파일 다운로드 백업]으로 저장해 둘 수 있어요.', 'err'); $('btnDl').classList.add('hot'); }
+    }
+  });
+
+  /* ── 버튼 ── */
+  $('btnStart').addEventListener('click', beginRecording);
+  $('btnPause').addEventListener('click', function(){
+    if(S.state === 'rec') pauseRecording();
+    else if(S.state === 'pause') resumeRecording();
+  });
+  $('btnStop').addEventListener('click', stopAndSend);
+  $('btnHint').addEventListener('click', function(){ requestHint(true); });
+  $('btnDl').addEventListener('click', downloadLocal);
+  $('btnRecoverDl').addEventListener('click', function(){
+    if(!S.recover || !S.recover.blob){ return; }
+    downloadBlob(S.recover.blob, makeFileName(S.recover.ext));
+  });
+  $('btnRecoverDel').addEventListener('click', function(){
+    var sid = S.recover && S.recover.session;
+    var p = sid ? dbClearSession(sid) : dbClearAll();
+    p.then(function(){ S.recover = null; $('recoverBox').classList.add('hide'); msg('백업을 삭제했습니다.', 'info2'); });
+  });
+  window.addEventListener('beforeunload', function(){
+    try{ if(S.state === 'rec' || S.state === 'pause'){ /* 10초마다 백업된 조각은 IndexedDB에 남는다 */ } }catch(e){ }
+  });
+
+  /* ── 초기화 ── */
+  function init(){
+    showFormat();
+    paintButtons();
+    paintConn();
+    postToOpener({ type: 'AJD_LIVE_REC_READY' });
+    checkRecover();
+    if(hasOpener()){
+      msg('사관학교 앱과 연결됐습니다. [🎙️ 녹음 시작]을 누르고 마이크 권한을 허용해 주세요.', 'info2');
+    } else {
+      msg('사관학교 앱과 연결되어 있지 않습니다. 앱의 [🎙️ 녹음 창 열기]로 여는 것이 원래 사용법이에요. 지금도 녹음과 로컬 다운로드는 됩니다.', 'info2');
+    }
+    try{
+      navigator.permissions && navigator.permissions.query && navigator.permissions.query({ name: 'microphone' }).then(function(p){
+        if(p && p.state === 'denied') msg('마이크 권한이 차단되어 있습니다. 주소창 왼쪽 자물쇠 → 마이크 → 허용으로 바꿔 주세요.', 'err');
+      }).catch(function(){ });
+    }catch(e){ }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
