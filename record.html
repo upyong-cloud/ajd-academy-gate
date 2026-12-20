@@ -43,6 +43,8 @@
   .card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 13px; margin-bottom:10px; box-shadow:0 1px 2px rgba(15,23,42,.04)}
   .card.hide{display:none}
   .hintstatus{font-size:12.5px; color:var(--muted); font-weight:700; margin-bottom:8px}
+  .hstage{display:inline-block; margin-bottom:8px; background:#1e3a8a; color:#fff; border-radius:999px; padding:4px 11px; font-size:12.5px; font-weight:900; letter-spacing:-.1px}
+  .hstage.hide{display:none}
   .hsum{font-size:14.5px; font-weight:900; color:#1e3a8a; line-height:1.5}
   .hmiss{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
   .hmiss span{background:#fef2f2; border:1px solid #fca5a5; color:#b91c1c; border-radius:999px; padding:3px 9px; font-size:11.5px; font-weight:800}
@@ -93,6 +95,7 @@
 
   <div class="card" id="hintCard">
     <div class="hintstatus" id="hintStatus">녹음을 시작하면 50초마다 자동으로, 또는 [💡 지금 코칭 힌트 받기]로 바로 힌트를 받습니다.</div>
+    <div class="hstage hide" id="hintStage"></div>
     <div class="hsum" id="hintSummary"></div>
     <div class="hmiss" id="hintMissing"></div>
     <div class="hment" id="hintMent" style="display:none"></div>
@@ -455,6 +458,7 @@
       S.prevContext = ''; S.hintHistory = [];
       S.lastBlob = null; S.lastFileName = '';
       $('hintSummary').textContent = ''; $('hintMissing').innerHTML = ''; $('hintMent').style.display = 'none';
+      $('hintStage').textContent = ''; $('hintStage').classList.add('hide');
       $('hintMeta').textContent = ''; $('hintLog').style.display = 'none'; $('hintLog').innerHTML = '';
       startMainRecorder(opt);
       startHintRecorder(opt);
@@ -706,6 +710,9 @@
     var ment = String(d.nextMent || '').trim();
     var miss = (d.missing && d.missing.length) ? d.missing : [];
     if(!sum && !ment && !miss.length) return;
+    var stage = String(d.stage || '').trim();
+    $('hintStage').textContent = stage ? ('📍 지금 단계 · ' + stage) : '';
+    $('hintStage').classList.toggle('hide', !stage);
     $('hintSummary').textContent = '🎯 ' + (sum || '지금 상황을 정리했습니다');
     $('hintMissing').innerHTML = miss.length
       ? miss.map(function(t){ return '<span>#' + esc(t) + '</span>'; }).join('')
@@ -713,7 +720,7 @@
     $('hintMent').textContent = ment ? ('💬 ' + ment) : '';
     $('hintMent').style.display = ment ? '' : 'none';
     $('hintMeta').textContent = fmtSec(d.elapsedSec || 0) + ' 지점' + (d.model ? (' · ' + d.model) : '');
-    var line = fmtSec(d.elapsedSec || 0) + ' · ' + (sum || ment).slice(0, 80);
+    var line = fmtSec(d.elapsedSec || 0) + (stage ? (' · ' + stage) : '') + ' · ' + (sum || ment).slice(0, 80);
     S.hintHistory.unshift(line);
     if(S.hintHistory.length > 5) S.hintHistory.pop();
     $('hintLog').innerHTML = S.hintHistory.map(function(x){ return '<div>' + esc(x) + '</div>'; }).join('');
@@ -726,7 +733,8 @@
       renderHint(d);
       var sum = String(d.summary || '').trim();
       var ment = String(d.nextMent || '').trim();
-      S.prevContext = ('[' + fmtSec(d.elapsedSec || 0) + '] ' + sum + (ment ? (' / 추천: ' + ment) : '')).slice(0, 1000);
+      var stg = String(d.stage || '').trim();
+      S.prevContext = ('[' + fmtSec(d.elapsedSec || 0) + ']' + (stg ? (' ' + stg) : '') + ' ' + sum + (ment ? (' / 추천: ' + ment) : '')).slice(0, 1000);
       var remain = Math.max(0, Math.ceil(HINT_EVERY_SEC - (Date.now() - S.lastHintAt) / 1000));
       hintStatus('힌트 도착 · 다음 자동 힌트까지 ' + remain + '초');
     } else {
