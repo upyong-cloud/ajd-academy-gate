@@ -9601,8 +9601,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        인증은 그 창 안의 Google 조직 계정 세션(google.script.run)이 담당하고,
        이 화면은 화이트리스트 함수 이름과 인자만 넘긴다. API 키·시트·계정 데이터는 내려오지 않는다. */
   var CW_GAS_URL = 'https://script.google.com/a/macros/ajd.co.kr/s/AKfycbzPGf5307wac70SqwdBv2zm0ifup22vurZtRIvzt4BDtbywJv16Q5D4zfCQ4-hoCAc/exec';
-  var CW_BRIDGE_ORIGIN_RE = /^https:\/\/([a-z0-9-]+\.)?script\.googleusercontent\.com$|^https:\/\/script\.google\.com$/;
-  var CW_BRG = { src: null, origin: '', pending: {}, seq: 0, frame: null, win: null, connected: false, timer: null };
+  var CW_BRIDGE_ORIGIN_RE = /^https:\/\/([a-z0-9-]+-)?script\.googleusercontent\.com$|^https:\/\/([a-z0-9-]+\.)?script\.googleusercontent\.com$|^https:\/\/script\.google\.com$/;
+  var CW_BRG = { src: null, origin: '', pending: {}, seq: 0, frame: null, win: null, connected: false, timer: null, probeTimer: null };
+
+  function cwBrgWalkPost(win, msg, depth) {
+    if (!win || depth > 4) return;
+    try { win.postMessage(msg, '*'); } catch (e) {}
+    try {
+      var len = win.length || 0;
+      for (var i = 0; i < len && i < 8; i++) cwBrgWalkPost(win[i], msg, depth + 1);
+    } catch (e) {}
+  }
+  function cwBrgProbe(win) {
+    if (!win || CW_BRG.connected) return;
+    var pid = 'probe_' + (++CW_BRG.seq) + '_' + Date.now();
+    cwBrgWalkPost(win, { cw: 'call', id: pid, fn: 'getSession', args: [true] }, 0);
+  }
+  function cwBrgAcceptSession(ev, s) {
+    CW_BRG.src = ev.source; CW_BRG.origin = ev.origin; CW_BRG.connected = true;
+    if (CW_BRG.probeTimer) { clearInterval(CW_BRG.probeTimer); CW_BRG.probeTimer = null; }
+    s = s || { status: 'error' };
+    CW_S = s; CW_CFG = (s && s.config) || CW_CFG;
+    cwApplyConfig();
+    if (s && s.status === 'approved') cwEnterApp();
+    else cwShowGate(s, (s && s.message) ? s.message : '');
+  }
 
   function cwBrgPost(msg, targetOrigin) {
     if (!CW_BRG.src) return false;
@@ -9625,17 +9648,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var m = ev.data;
     if (!m || typeof m !== 'object' || !m.cw) return;
     if (!CW_BRIDGE_ORIGIN_RE.test(String(ev.origin || ''))) return; // GAS 연결 창에서 온 메시지만 신뢰
-    if (m.cw === 'ready') {
-      CW_BRG.src = ev.source; CW_BRG.origin = ev.origin; CW_BRG.connected = true;
-      var s = m.session || { status: 'error' };
-      CW_S = s; CW_CFG = (s && s.config) || CW_CFG;
-      cwApplyConfig();
-      if (s && s.status === 'approved') cwEnterApp();
-      else cwShowGate(s, (s && s.message) ? s.message : '');
-      return;
-    }
+    if (m.cw === 'ready') { cwBrgAcceptSession(ev, m.session); return; }
     if (m.cw === 'bye') { cwBrgDisconnected(); return; }
     if (m.cw === 'res') {
+      if (String(m.id || '').indexOf('probe_') === 0) {
+        if (!CW_BRG.connected && m.ok && m.v) cwBrgAcceptSession(ev, m.v);
+        return;
+      }
       var p = CW_BRG.pending[m.id];
       if (!p) return;
       delete CW_BRG.pending[m.id];
@@ -9713,6 +9732,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     CW_BRG.win = w;
     if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = '열린 보안 연결 창에서 사내 Google 계정으로 로그인해 주세요. 연결되면 자동으로 입장합니다.'; }
     if (CW_BRG.timer) clearInterval(CW_BRG.timer);
+    if (CW_BRG.probeTimer) clearInterval(CW_BRG.probeTimer);
+    var probeTries = 0;
+    CW_BRG.probeTimer = setInterval(function () {
+      probeTries++;
+      if (CW_BRG.connected || probeTries > 60) { clearInterval(CW_BRG.probeTimer); CW_BRG.probeTimer = null; return; }
+      try { if (!w || w.closed) { clearInterval(CW_BRG.probeTimer); CW_BRG.probeTimer = null; return; } } catch (e) {}
+      cwBrgProbe(w);
+    }, 600);
     CW_BRG.timer = setInterval(function () {
       try {
         if (w.closed) { clearInterval(CW_BRG.timer); CW_BRG.timer = null; if (CW_BRG.win === w) CW_BRG.win = null; if (CW_BRG.connected) cwBrgDisconnected(); }
@@ -9736,6 +9763,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         f.id = 'cwBridgeFrame'; f.style.display = 'none'; f.setAttribute('aria-hidden', 'true');
         f.src = CW_GAS_URL + '?bridge=1';
         document.body.appendChild(f); CW_BRG.frame = f;
+        setTimeout(function () { try { cwBrgProbe(f.contentWindow); } catch (e) {} }, 800);
+        setTimeout(function () { try { cwBrgProbe(f.contentWindow); } catch (e) {} }, 1800);
+        setTimeout(function () { try { cwBrgProbe(f.contentWindow); } catch (e) {} }, 3000);
       } catch (e) {}
       setTimeout(function () { if (!CW_BRG.connected) cwShowGate({ status: 'need_login' }, ''); }, 4500);
       return;
