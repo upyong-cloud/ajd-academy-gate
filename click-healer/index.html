@@ -2115,6 +2115,93 @@
 
     /* 관리자 레벨 드롭다운 */
     .cw-lvsel { border: 1px solid #c3d8f7; background: #ffffff; color: #0b2545; border-radius: 8px; padding: 4px 6px; font-family: inherit; font-size: 11px; font-weight: 800; }
+
+    /* ===== v25: 📦 보유 재고 (폰클2 연동 · 화이트 카드 UI · 비딩/가격 없음) ===== */
+    .cw-stock-root { display: none; margin: 0 0 12px; }
+    #mainContainer.cw-stock-mode .header-row,
+    #mainContainer.cw-stock-mode .control-panel,
+    #mainContainer.cw-stock-mode .grid,
+    #mainContainer.cw-stock-mode .cw-v13-steps,
+    #mainContainer.cw-stock-mode #btnAutoDetect { display: none !important; }
+    #mainContainer.cw-stock-mode .mode-selector-bar { margin-bottom: 12px; }
+    #mainContainer.cw-stock-mode .cw-stock-root { display: block; }
+    body.cw-stock-mode .cw-rail { display: flex; }
+    .mode-tab-btn.active-stock { background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%); border-color: #0f766e; color: #ffffff; }
+    .cw-tab-stock { font-weight: 900; }
+
+    .cw-stock-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .cw-stock-title { margin: 0; font-size: 19px; font-weight: 900; color: #0b2545; letter-spacing: -0.6px; }
+    .cw-stock-badge { font-size: 11px; font-weight: 900; color: #ffffff; background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%); border-radius: 999px; padding: 3px 9px; vertical-align: middle; margin-left: 4px; letter-spacing: 0; }
+    .cw-stock-sub { margin: 3px 0 0; font-size: 11.6px; font-weight: 700; color: #5b7591; }
+    .cw-stock-ver { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 5px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 999px; padding: 3px 11px; font-size: 11.4px; font-weight: 800; color: #0f766e; }
+    .cw-stock-verdot { width: 7px; height: 7px; border-radius: 50%; background: #14b8a6; box-shadow: 0 0 0 3px rgba(20, 184, 166, .18); }
+    .cw-stock-verauto { color: #4b6b73; font-weight: 700; font-size: 10.8px; }
+    .cw-stock-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .cw-stock-refresh { border: 1.5px solid #0f766e; background: #ffffff; color: #0f766e; font-weight: 900; font-size: 12.6px; border-radius: 11px; padding: 9px 14px; cursor: pointer; font-family: inherit; white-space: nowrap; transition: background .15s ease, color .15s ease; }
+    .cw-stock-refresh:hover { background: #0f766e; color: #ffffff; }
+    .cw-stock-refresh:disabled { cursor: wait; }
+    .cw-stock-refresh.is-busy { background: #0f766e; color: #ffffff; opacity: .9; }
+    .cw-stock-refreshmsg { font-size: 10.8px; font-weight: 800; color: #5b7591; text-align: right; max-width: 300px; line-height: 1.45; }
+    .cw-stock-refreshmsg.is-ok { color: #0b6b45; }
+    .cw-stock-refreshmsg.is-err { color: #b42318; }
+    .cw-stock-refreshmsg.is-busy { color: #0f766e; }
+
+    .cw-stock-branches { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .cw-stock-branch { border: 1.5px solid #cfe0f2; background: #ffffff; color: #3d5872; font-weight: 900; font-size: 13px; border-radius: 11px; padding: 9px 15px; cursor: pointer; font-family: inherit; }
+    .cw-stock-branch:hover { border-color: #14b8a6; color: #0b2545; }
+    .cw-stock-branch.is-on { background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%); color: #ffffff; border-color: #0f766e; }
+
+    .cw-stock-toolbar { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin-bottom: 7px; }
+    .cw-stock-searchwrap { position: relative; flex: 1 1 280px; display: flex; align-items: center; }
+    .cw-stock-search { width: 100%; border: 1.5px solid #cfe0f2; border-radius: 11px; padding: 10px 34px 10px 13px; font-family: inherit; font-size: 13px; font-weight: 800; color: #0b2545; background: #ffffff; outline: none; }
+    .cw-stock-search:focus { border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20, 184, 166, .14); }
+    .cw-stock-clear { position: absolute; right: 6px; border: 0; background: transparent; color: #64748b; font-size: 14px; font-weight: 900; cursor: pointer; padding: 5px 8px; display: none; }
+    .cw-stock-sel { border: 1.5px solid #cfe0f2; border-radius: 11px; padding: 9px 11px; font-family: inherit; font-size: 12.6px; font-weight: 800; color: #0b2545; background: #ffffff; }
+    .cw-stock-hotkeys { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+    .cw-stock-hk { border: 1px solid #d7e4f2; background: #f8fbff; color: #35526c; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 6px 11px; cursor: pointer; font-family: inherit; }
+    .cw-stock-hk i { font-style: normal; font-weight: 900; color: #0f766e; margin-left: 2px; }
+    .cw-stock-hk:hover { border-color: #14b8a6; }
+    .cw-stock-hk.is-on { background: #0f766e; color: #ffffff; border-color: #0f766e; }
+    .cw-stock-hk.is-on i { color: #ccfbf1; }
+    .cw-stock-status { font-size: 12px; font-weight: 800; border-radius: 9px; padding: 8px 11px; margin-bottom: 8px; background: #f5f9ff; border: 1px solid #dbe7f5; color: #3d5872; }
+    .cw-stock-status.is-ok { background: #f0fbf7; border-color: #a7ebd8; color: #0b6b5a; }
+    .cw-stock-status.is-err { background: #fdeeee; border-color: #f3c2c2; color: #b42318; }
+    .cw-stock-cards { display: block; }
+    .cw-stock-storehead { display: flex; align-items: center; gap: 7px; margin: 14px 2px 6px; padding: 7px 11px; background: #eef8f7; border: 1px solid #bfe9e3; border-radius: 11px; }
+    .cw-stock-storehead b { font-size: 14.5px; font-weight: 900; color: #0b2a36; letter-spacing: -.3px; }
+    .cw-stock-storemeta { margin-left: auto; font-size: 11.4px; font-weight: 800; color: #3c6b70; }
+    .cw-stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 9px; }
+    .cw-stock-card { background: #ffffff; border: 1px solid #dbe7f3; border-radius: 14px; padding: 10px 11px 9px; box-shadow: 0 2px 8px rgba(15, 60, 90, .06); }
+    .cw-stock-cardhead { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 6px; }
+    .cw-stock-carrier { flex: 0 0 auto; font-size: 11px; font-weight: 900; color: #ffffff; border-radius: 7px; padding: 3px 7px; margin-top: 1px; letter-spacing: -.2px; }
+    .cw-c-kt { background: #e60012; }
+    .cw-c-skt { background: #ea002c; }
+    .cw-c-lgu { background: #e6007e; }
+    .cw-c-etc { background: #64748b; }
+    .cw-stock-names { min-width: 0; flex: 1 1 auto; }
+    .cw-stock-name { font-size: 14.4px; font-weight: 900; color: #0b2545; letter-spacing: -.3px; line-height: 1.25; }
+    .cw-stock-vol { display: inline-block; font-size: 10.6px; font-weight: 900; color: #0b3d91; background: #eaf2ff; border: 1px solid #cbdcf7; border-radius: 999px; padding: 1px 7px; vertical-align: middle; margin-left: 3px; }
+    .cw-stock-code { font-size: 11px; font-weight: 800; color: #5b7591; margin-top: 2px; word-break: break-all; }
+    .cw-stock-storetag { flex: 0 0 auto; font-size: 10.8px; font-weight: 900; color: #0f766e; background: #e8faf6; border: 1px solid #b6eadf; border-radius: 8px; padding: 3px 6px; white-space: nowrap; margin-top: 1px; }
+    .cw-stock-total { flex: 0 0 auto; font-size: 19px; font-weight: 900; color: #0b2545; letter-spacing: -0.6px; line-height: 1.15; white-space: nowrap; }
+    .cw-stock-total i { font-style: normal; font-size: 11px; font-weight: 800; color: #5b7591; margin-left: 1px; }
+    .cw-stock-colors { display: flex; flex-direction: column; gap: 5px; border-top: 1px dashed #e2ebf5; padding-top: 6px; }
+    .cw-stock-colorrow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; }
+    .cw-stock-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 900; color: #1e293b; background: #f7fafd; border: 1px solid #e0e9f3; border-radius: 999px; padding: 3px 9px 3px 5px; white-space: nowrap; }
+    .cw-stock-chip b { font-weight: 900; color: #0b2545; }
+    .cw-stock-swatch { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(15, 23, 42, .18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4); display: inline-block; }
+    .cw-stock-ags { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .cw-stock-ags em { font-style: normal; font-size: 10.4px; font-weight: 900; color: #64748b; }
+    .cw-stock-agchip { font-size: 11px; font-weight: 800; color: #334e68; background: #ffffff; border: 1px solid #d5e2f0; border-radius: 7px; padding: 2px 6px; white-space: nowrap; }
+    .cw-stock-agchip b { font-weight: 900; color: #0b2545; margin-left: 1px; }
+    .cw-stock-agchip.is-unk { color: #7c5a12; background: #fff9ec; border-color: #f1dcaa; }
+    .cw-stock-empty { text-align: center; padding: 30px 12px; font-size: 13px; font-weight: 800; color: #5b7591; background: #f8fbff; border: 1px dashed #cfe0f2; border-radius: 13px; }
+    .cw-stock-foot { margin-top: 10px; font-size: 10.8px; font-weight: 700; color: #6b8199; line-height: 1.5; }
+    @media (max-width: 720px) {
+      .cw-stock-grid { grid-template-columns: 1fr; }
+      .cw-stock-actions { align-items: stretch; width: 100%; }
+      .cw-stock-refreshmsg { text-align: left; max-width: none; }
+    }
   </style>
 </head>
 <body class="cw-loading">
@@ -6834,6 +6921,453 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
 })();
 </script>
+  <!-- ===== v25: 📦 보유 재고 (폰클2 전체매장재고 · 승인 직원 전용) — 비딩 카드 X · 지점 탭 완전 분리 ===== -->
+<div class="cw-stock-root" id="cwStockRoot" aria-label="보유 재고">
+  <div class="cw-stock-head">
+    <div class="cw-stock-titlewrap">
+      <h2 class="cw-stock-title">📦 보유 재고 <span class="cw-stock-badge">폰클2 연동 · 승인 직원 전용</span></h2>
+      <div class="cw-stock-ver" id="cwStockVer" aria-live="polite">
+        <span class="cw-stock-verdot"></span>
+        <b>📦 재고 기준 <span id="cwStockVerTime">불러오는 중…</span></b>
+        <span class="cw-stock-verauto" id="cwStockNext">1시간마다 자동 최신화</span>
+      </div>
+      <p class="cw-stock-sub" id="cwStockMeta">전체매장재고(단말기·보유) · 거래처(상부점)별 수량</p>
+    </div>
+    <div class="cw-stock-actions">
+      <button type="button" class="cw-stock-refresh" id="cwStockRefreshBtn" onclick="cwStockRefresh()">🔄 최신 재고 업데이트</button>
+      <div class="cw-stock-refreshmsg" id="cwStockRefreshMsg" aria-live="polite">버튼을 누르면 최신 재고를 다시 받아옵니다 (약 0.5~2초)</div>
+    </div>
+  </div>
+
+  <div class="cw-stock-branches" id="cwStockBranches" role="tablist" aria-label="지점 선택">
+    <button type="button" class="cw-stock-branch" data-branch="천호점" onclick="cwStockSetBranch('천호점')">천호점</button>
+    <button type="button" class="cw-stock-branch" data-branch="강남점" onclick="cwStockSetBranch('강남점')">강남점</button>
+    <button type="button" class="cw-stock-branch" data-branch="기타" onclick="cwStockSetBranch('기타')">전매장(타지점)</button>
+  </div>
+
+  <div class="cw-stock-toolbar">
+    <div class="cw-stock-searchwrap">
+      <input id="cwStockSearch" class="cw-stock-search" type="search" autocomplete="off"
+             placeholder="🔍 코드·기종 검색 — 예: kt 942 / skt 971 / u+ aip18p / 울트라 티타늄"
+             oninput="cwStockSearchInput()" />
+      <button type="button" class="cw-stock-clear" id="cwStockClear" onclick="cwStockClearSearch()" aria-label="검색 지우기">✕</button>
+    </div>
+    <select id="cwStockStoreSel" class="cw-stock-sel" style="display:none" onchange="cwStockSetStore(this.value)" aria-label="타지점 매장 선택"></select>
+  </div>
+  <div class="cw-stock-hotkeys" id="cwStockHotkeys" role="group" aria-label="단말기 핫키"></div>
+  <div class="cw-stock-status" id="cwStockStatus">불러오는 중…</div>
+  <div class="cw-stock-cards" id="cwStockCards"></div>
+  <div class="cw-stock-foot" id="cwStockFoot"></div>
+</div>
+
+<script>
+/*
+ * v25 📦 보유 재고 — 승인 직원 전용 (서버 getStockData()/refreshStockData() 가 승인 여부를 강제 검증)
+ *  · 재고 데이터는 서버(getStockData / refreshStockData)가 내려준다. (Drive 최신 스냅샷)
+ *  · 이 화면에는 매장 재고·거래처 데이터를 하드코딩하지 않는다.
+ *  · 비딩/가격/금액 없음 · 지점 탭(천호점/강남점/전매장(타지역)) 완전 분리 · 합산 없음.
+ *  · 검색: 공백 구분 토큰 AND 매칭 (통신사·모델코드·기종명·색상·상부점·매장).
+ */
+(function () {
+  var ST = window.CW_STOCK = window.CW_STOCK || {
+    data: null, loaded: false, loading: false, refreshing: false,
+    branch: '', store: '', q: '', hk: '', lastRefreshSec: 0, refreshedAt: ''
+  };
+  var CARRIER_LABEL = { 'KT': 'KT', 'SK텔레콤': 'SKT', 'LG유플러스': 'U+' };
+  var CARRIER_CLASS = { 'KT': 'cw-c-kt', 'SK텔레콤': 'cw-c-skt', 'LG유플러스': 'cw-c-lgu' };
+  var CARRIER_ALIAS = {
+    'KT': 'kt kt텔레콤 ',
+    'SK텔레콤': 'sk skt sk텔레콤 sktelecom ',
+    'LG유플러스': 'lg lgu u+ u플러스 유플러스 lg유플러스'
+  };
+  // 통신사 토큰은 통신사 자체에만 매칭한다 (예: 'kt 942'의 kt가 상부점 'KT M&S'에 걸리지 않게)
+  var CARRIER_TOKENS = { 'kt': 'KT', 'skt': 'SK텔레콤', 'sk': 'SK텔레콤', 'lg': 'LG유플러스', 'lgu': 'LG유플러스', 'u+': 'LG유플러스', 'u플러스': 'LG유플러스', '유플러스': 'LG유플러스' };
+  var COLOR_HEX = {
+    '블랙': '#1c1d22', '그라파이트': '#3c4046', '화이트': '#f2f2ee', '실버': '#c7cbd1', '크림': '#f0e2c4',
+    '라벤더': '#c7b3e3', '코발트 바이올렛': '#5a54d6', '스카이 블루': '#78bfe8', '버건디': '#7a1f31',
+    '딥 블루': '#254078', '라이트 블루': '#a6d2ec', '그레이': '#8a8f98', '라이트 그린': '#a6d3a0',
+    '핑크': '#efb3c6', '바이올렛 쉐도우': '#5c4a8a', '오렌지': '#f08a3c', '옐로우': '#f2d34e',
+    '민트': '#9fe0cf', '네이비': '#1f2a4a', '브라운': '#6e5544', '레드': '#c0392b', '블루': '#2f6fd0',
+    '스카이': '#8ccbee', '실버 블루': '#9fb6cb', '아이스 블루': '#bfe2f2', '골드': '#d4b46a',
+    '화이트 실버': '#e7e6e1', '실버 그레이': '#aab0b8', '그린': '#4caf6b', '퍼플': '#7b5ac9',
+    '스타 라이트': '#b890ff', '미스트 블루': '#9bb8d3', '페일 골드': '#e2d3a8', '스카이 블루 ': '#78bfe8'
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function carrierLabel(c) { return CARRIER_LABEL[c] || c || ''; }
+  function carrierClass(c) { return CARRIER_CLASS[c] || 'cw-c-etc'; }
+  function colorHex(c) { return COLOR_HEX[String(c || '').trim()] || '#cbd5e1'; }
+
+  function volumeOf(model, name) {
+    var s = String(name || '') + ' ' + String(model || '');
+    var m = s.match(/(\d+)\s*(TB|T|GB|G)(?![A-Za-z])/i);
+    if (!m) return '';
+    var u = m[2].toUpperCase();
+    if (u === 'T' || u === 'TB') return m[1] + 'TB';
+    return m[1] + 'GB';
+  }
+
+  function seriesOf(it) {
+    var nm = String(it.name || '').trim();
+    if (nm) return nm.replace(/\s*\d+\s*(TB|GB|T|G)\s*$/i, '').trim();
+    var base = String(it.model || '').trim();
+    base = base.replace(/(_|-)(256G|512G|1T|128G|256|512|1024G)(-NEW)?$/i, '');
+    base = base.replace(/-NEW$/i, '');
+    return base;
+  }
+
+  function parseDT(s) {
+    if (!s) return null;
+    var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    if (!m) return null;
+    try { return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]), 0); } catch (e) { return null; }
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtHM(d) { return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+
+  function nextAutoText() {
+    var d = ST.data;
+    if (!d) return '1시간마다 자동 최신화';
+    var now = parseDT(d.serverTime) || new Date();
+    var base = parseDT(d.configuredAt) || parseDT(d.version) || parseDT(d.fileUpdatedAt);
+    var nxt = base ? new Date(base.getTime() + 3600 * 1000) : null;
+    if (!nxt || nxt.getTime() <= now.getTime()) {
+      nxt = new Date(now.getTime());
+      nxt.setMinutes(0, 0, 0); nxt.setHours(nxt.getHours() + 1);
+    }
+    return '1시간마다 자동 최신화 · 다음 자동 갱신 ≈ ' + fmtHM(nxt);
+  }
+
+  /* ---------- 상태 ---------- */
+  function setStatus(txt, cls) {
+    var el = $('cwStockStatus');
+    if (!el) return;
+    el.textContent = txt || '';
+    el.className = 'cw-stock-status' + (cls ? ' ' + cls : '');
+  }
+  function setRefreshMsg(txt, cls) {
+    var el = $('cwStockRefreshMsg');
+    if (!el) return;
+    el.textContent = txt || '';
+    el.className = 'cw-stock-refreshmsg' + (cls ? ' ' + cls : '');
+  }
+
+  /* ---------- 데이터 스코프 ---------- */
+  // 현재 탭(천호점/강남점/기타)의 재고 레코드 [ {store, carrier, model, name, color, n, agencies} ]
+  function buildRecords() {
+    var d = ST.data;
+    if (!d || !d.items) return [];
+    var out = [];
+    var br = ST.branch;
+    for (var i = 0; i < d.items.length; i++) {
+      var it = d.items[i];
+      var bs = it.byStore || {};
+      if (br === '천호점' || br === '강남점') {
+        var v = bs[br];
+        if (!v || !v.n) continue;
+        out.push({ store: br, carrier: it.carrier, model: it.model, name: it.name || '', color: it.color, n: v.n, agencies: v.agencies || {} });
+      } else {
+        for (var s in bs) {
+          if (!bs.hasOwnProperty(s)) continue;
+          if (s === '천호점' || s === '강남점') continue;
+          if (ST.store && s !== ST.store) continue;
+          var v2 = bs[s];
+          if (!v2 || !v2.n) continue;
+          out.push({ store: s, carrier: it.carrier, model: it.model, name: it.name || '', color: it.color, n: v2.n, agencies: v2.agencies || {} });
+        }
+      }
+    }
+    return out;
+  }
+
+  function haystack(r) {
+    var h = [r.carrier, CARRIER_ALIAS[r.carrier] || '', r.model, r.name, r.color, r.store];
+    for (var a in r.agencies) if (r.agencies.hasOwnProperty(a)) h.push(a);
+    return h.join(' ').toLowerCase();
+  }
+  function tokens() {
+    return String(ST.q || '').toLowerCase().split(/\s+/).filter(function (t) { return !!t; });
+  }
+  function matchQuery(r, tks) {
+    if (!tks.length) return true;
+    var h = haystack(r);
+    for (var i = 0; i < tks.length; i++) {
+      var t = tks[i];
+      var ck = CARRIER_TOKENS[t];
+      if (ck) { if (r.carrier !== ck) return false; continue; }
+      if (h.indexOf(t) === -1) return false;
+    }
+    return true;
+  }
+
+  /* ---------- 핫키 (실제 보유 분포 상위 시리즈) ---------- */
+  function computeHotkeys(records) {
+    var cnt = {};
+    for (var i = 0; i < records.length; i++) {
+      var k = seriesOf(records[i]);
+      cnt[k] = (cnt[k] || 0) + records[i].n;
+    }
+    var arr = Object.keys(cnt).map(function (k) { return { k: k, n: cnt[k] }; });
+    arr.sort(function (a, b) { return b.n - a.n; });
+    return arr.slice(0, 7);
+  }
+  function renderHotkeys(records) {
+    var host = $('cwStockHotkeys');
+    if (!host) return;
+    var hk = computeHotkeys(records);
+    if (ST.hk && !hk.some(function (x) { return x.k === ST.hk; })) ST.hk = '';
+    var html = '<button type="button" class="cw-stock-hk' + (ST.hk === '' ? ' is-on' : '') + '" onclick="cwStockSetHk(\'\')">전체</button>';
+    hk.forEach(function (x) {
+      html += '<button type="button" class="cw-stock-hk' + (ST.hk === x.k ? ' is-on' : '') + '" onclick="cwStockSetHk(\'' + esc(x.k).replace(/'/g, '&#39;') + '\')">' + esc(x.k) + ' <i>' + x.n + '</i></button>';
+    });
+    host.innerHTML = html;
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render() {
+    var d = ST.data;
+    if (!d) return;
+    // 기준 시각 · 다음 자동 갱신
+    var vt = $('cwStockVerTime'); if (vt) vt.textContent = (d.configuredAt || d.version || '-') + (d.fileUpdatedAt && d.fileUpdatedAt !== d.configuredAt ? (' · 파일 ' + d.fileUpdatedAt) : '');
+    var nx = $('cwStockNext'); if (nx) nx.textContent = nextAutoText();
+    var mt = $('cwStockMeta');
+    if (mt) mt.textContent = '전체매장재고(단말기·보유) · 거래처(상부점)별 수량' + (ST.lastRefreshSec ? (' · 마지막 수동 갱신 ' + ST.refreshedAt + ' (' + ST.lastRefreshSec + '초)') : '');
+
+    // 지점 탭 상태
+    var bts = document.querySelectorAll('#cwStockBranches .cw-stock-branch');
+    for (var bi = 0; bi < bts.length; bi++) {
+      var on = bts[bi].getAttribute('data-branch') === ST.branch;
+      bts[bi].className = 'cw-stock-branch' + (on ? ' is-on' : '');
+      bts[bi].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    // 타지점 매장 선택
+    var sel = $('cwStockStoreSel');
+    if (sel) {
+      if (ST.branch === '기타') {
+        var stores = [];
+        (d.stores || []).forEach(function (s) { if (s !== '천호점' && s !== '강남점') stores.push(s); });
+        var cur = ST.store;
+        if (cur && stores.indexOf(cur) === -1) { ST.store = ''; cur = ''; }
+        var opts = '<option value="">전체 타지점(매장별 보기)</option>';
+        stores.forEach(function (s) { opts += '<option value="' + esc(s) + '"' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; });
+        sel.innerHTML = opts; sel.style.display = '';
+      } else { sel.style.display = 'none'; ST.store = ''; }
+    }
+
+    var all = buildRecords();
+    renderHotkeys(all);
+    var tks = tokens();
+    var filtered = all.filter(function (r) {
+      if (ST.hk && seriesOf(r) !== ST.hk) return false;
+      return matchQuery(r, tks);
+    });
+
+    // 상태 문구 (합산 표시 없이 — 선택 매장 기준만)
+    var models = {}; var totalN = 0;
+    filtered.forEach(function (r) { models[r.model] = 1; totalN += r.n; });
+    var nModels = Object.keys(models).length;
+    if (ST.branch === '천호점' || ST.branch === '강남점') {
+      setStatus('🏬 ' + ST.branch + ' · ' + nModels + '개 기종 · ' + totalN + '대' + (tks.length || ST.hk ? ' (검색 결과)' : ''), 'is-ok');
+    } else if (ST.store) {
+      setStatus('🏬 ' + ST.store + ' · ' + nModels + '개 기종 · ' + totalN + '대' + (tks.length || ST.hk ? ' (검색 결과)' : ''), 'is-ok');
+    } else {
+      var st = {}; filtered.forEach(function (r) { st[r.store] = 1; });
+      setStatus('🏬 전매장(타지역) · ' + Object.keys(st).length + '곳 매장별 보기' + (tks.length || ST.hk ? ' · 검색 결과 ' + filtered.length + '건' : ''), 'is-ok');
+    }
+
+    var host = $('cwStockCards');
+    if (!host) return;
+    if (!filtered.length) {
+      host.innerHTML = '<div class="cw-stock-empty">' + (tks.length || ST.hk ? '🔍 검색 결과가 없습니다. — 다른 코드/색상/상부점으로 검색하거나 [전체]를 눌러 주세요.' : '표시할 재고가 없습니다.') + '</div>';
+      return;
+    }
+
+    // 그룹: (타지점 전체 보기 → 매장별 섹션) → (통신사+모델) 카드 → 색상 행
+    var util = {};
+    function fobj(o, k) { return o[k] || (o[k] = {}); }
+    for (var i = 0; i < filtered.length; i++) {
+      var r = filtered[i];
+      var skey = (ST.branch === '기타' && !ST.store) ? r.store : '_one';
+      var cardKey = r.carrier + '|' + r.model + '|' + r.name;
+      util[skey] = util[skey] || {};
+      var c = fobj(util[skey], cardKey);
+      c.carrier = r.carrier; c.model = r.model; c.name = r.name; c.store = r.store;
+      c.colors = c.colors || {};
+      var col = fobj(c.colors, r.color);
+      col.n = (col.n || 0) + r.n;
+      for (var ag in r.agencies) {
+        if (!r.agencies.hasOwnProperty(ag)) continue;
+        col.ag = col.ag || {};
+        col.ag[ag] = (col.ag[ag] || 0) + r.agencies[ag];
+      }
+    }
+
+    function storeOrder(a, b) { return String(a).localeCompare(String(b), 'ko'); }
+    var skeys = Object.keys(util);
+    if (skeys[0] !== '_one') skeys.sort(storeOrder);
+
+    var html = '';
+    skeys.forEach(function (sk) {
+      if (sk !== '_one') {
+        var sN = 0, sMods = {};
+        for (var k in util[sk]) { if (!util[sk].hasOwnProperty(k)) continue; sMods[util[sk][k].model] = 1; for (var cc in util[sk][k].colors) sN += util[sk][k].colors[cc].n; }
+        html += '<div class="cw-stock-storehead"><span class="cw-stock-storeic">🏬</span><b>' + esc(sk) + '</b><span class="cw-stock-storemeta">' + Object.keys(sMods).length + '개 기종 · ' + sN + '대</span></div>';
+      }
+      var ckeys = Object.keys(util[sk]).sort(function (a, b) {
+        var A = util[sk][a], B = util[sk][b];
+        return (A.carrier + A.model).localeCompare(B.carrier + B.model);
+      });
+      html += '<div class="cw-stock-grid">';
+      ckeys.forEach(function (ck) {
+        var c = util[sk][ck];
+        var cnames = Object.keys(c.colors).sort(function (a, b) { return c.colors[b].n - c.colors[a].n; });
+        var cTotal = 0; cnames.forEach(function (n) { cTotal += c.colors[n].n; });
+        var vol = volumeOf(c.model, c.name);
+        var title = c.name ? esc(c.name) : esc(c.model);
+        html += '<div class="cw-stock-card" data-model="' + esc(c.model) + '">' +
+          '<div class="cw-stock-cardhead">' +
+            '<span class="cw-stock-carrier ' + carrierClass(c.carrier) + '">' + esc(carrierLabel(c.carrier)) + '</span>' +
+            '<div class="cw-stock-names">' +
+              '<div class="cw-stock-name"><b>' + title + '</b>' + (vol ? ' <span class="cw-stock-vol">' + esc(vol) + '</span>' : '') + '</div>' +
+              '<div class="cw-stock-code">' + esc(c.model) + (c.name ? (' · ' + esc(c.name)) : '') + '</div>' +
+            '</div>' +
+            '<span class="cw-stock-storetag">📍 ' + esc(c.store) + '</span>' +
+            '<span class="cw-stock-total">' + cTotal + '<i>대</i></span>' +
+          '</div>' +
+          '<div class="cw-stock-colors">';
+        cnames.forEach(function (cn) {
+          var cv = c.colors[cn];
+          var ags = Object.keys(cv.ag).sort(function (a, b) {
+            if (a === '(기타)') return 1; if (b === '(기타)') return -1;
+            return cv.ag[b] - cv.ag[a];
+          });
+          var agHtml = '';
+          ags.forEach(function (ag) {
+            var label = (ag === '(기타)') ? '상부점 확인불가' : ag;
+            agHtml += '<span class="cw-stock-agchip' + (ag === '(기타)' ? ' is-unk' : '') + '">' + esc(label) + ' <b>' + cv.ag[ag] + '</b></span>';
+          });
+          html += '<div class="cw-stock-colorrow">' +
+            '<span class="cw-stock-chip"><i class="cw-stock-swatch" style="background:' + colorHex(cn) + '"></i>' + esc(cn) + ' <b>' + cv.n + '대</b></span>' +
+            '<span class="cw-stock-ags"><em>상부점</em>' + agHtml + '</span>' +
+          '</div>';
+        });
+        html += '</div></div>';
+      });
+      html += '</div>';
+    });
+    host.innerHTML = html;
+
+    var ft = $('cwStockFoot');
+    if (ft) ft.innerHTML = '📌 폰클2 전체매장재고(단말기·보유) 기준 · 색상 옆 <b>상부점</b>은 거래처(공급처)입니다. ' +
+      '일부 타지점 재고는 거래처 필터에 없어 <b>상부점 확인불가</b>로 표시됩니다. 금액·비딩 정보는 표시하지 않습니다.';
+  }
+
+  /* ---------- 진입 / 로드 ---------- */
+  function defaultBranch() {
+    var b = (window.CW_S && window.CW_S.branch) || '';
+    if (/천호/.test(b)) return '천호점';
+    if (/강남/.test(b)) return '강남점';
+    return '기타';
+  }
+  function applyData(res) {
+    if (!res || res.ok === false) throw new Error((res && res.error) || '보유재고를 불러오지 못했습니다.');
+    ST.data = res.data || res;
+    ST.loaded = true;
+    if (!ST.branch) ST.branch = defaultBranch();
+  }
+
+  window.cwStockEnter = function () {
+    if (!ST.branch) ST.branch = defaultBranch();
+    if (ST.loaded) { render(); return; }
+    if (ST.loading) return;
+    ST.loading = true;
+    setStatus('불러오는 중…', '');
+    var p = (window.CWAPI && typeof window.CWAPI.stock === 'function')
+      ? window.CWAPI.stock()
+      : ((typeof window.cwCallFn === 'function') ? window.cwCallFn('getStockData', []) : Promise.reject(new Error('서버 연결이 없습니다.')));
+    p.then(function (res) { applyData(res); ST.loading = false; render(); })
+     .catch(function (err) { ST.loading = false; setStatus('⚠️ ' + ((err && err.message) || String(err)), 'is-err'); });
+  };
+
+  window.cwStockReset = function () {
+    ST.data = null; ST.loaded = false; ST.loading = false;
+    var h = $('cwStockCards'); if (h) h.innerHTML = '';
+    setStatus('권한이 확인되면 불러옵니다.', '');
+  };
+
+  window.cwStockSetBranch = function (b) {
+    if (b !== '천호점' && b !== '강남점' && b !== '기타') return;
+    ST.branch = b; ST.hk = ''; ST.store = ''; ST.q = '';
+    var q = $('cwStockSearch'); if (q) q.value = '';
+    if (ST.loaded) render();
+    if (!ST.loaded) window.cwStockEnter();
+  };
+  window.cwStockSetStore = function (s) { ST.store = s || ''; if (ST.loaded) render(); };
+  window.cwStockSetHk = function (k) { ST.hk = k || ''; if (ST.loaded) render(); };
+  window.cwStockSearchInput = function () {
+    var q = $('cwStockSearch'); ST.q = q ? q.value : '';
+    var c = $('cwStockClear'); if (c) c.style.display = ST.q ? '' : 'none';
+    if (ST.loaded) render();
+  };
+  window.cwStockClearSearch = function () {
+    ST.q = ''; var q = $('cwStockSearch'); if (q) { q.value = ''; try { q.focus(); } catch (e) {} }
+    var c = $('cwStockClear'); if (c) c.style.display = 'none';
+    if (ST.loaded) render();
+  };
+
+  // 🔄 최신 재고 업데이트 — 경과 시간 표시 + 서버 refreshStockData() (캐시 우회 Drive 최신본 재조회)
+  var refTimer = null, refStart = 0;
+  window.cwStockRefresh = function () {
+    if (ST.refreshing) return;
+    ST.refreshing = true; refStart = Date.now();
+    var btn = $('cwStockRefreshBtn');
+    if (btn) { btn.disabled = true; btn.className = 'cw-stock-refresh is-busy'; btn.textContent = '🔄 동기화 중… 0.0초'; }
+    setRefreshMsg('⏳ 동기화 중… 0.0초 (예상 0.5~2초) · 최신 재고를 받아오는 중…', 'is-busy');
+    if (refTimer) clearInterval(refTimer);
+    refTimer = setInterval(function () {
+      var sec = ((Date.now() - refStart) / 1000).toFixed(1);
+      if (btn) btn.textContent = '🔄 동기화 중… ' + sec + '초';
+      setRefreshMsg('⏳ 동기화 중… ' + sec + '초 (예상 0.5~2초) · 최신 재고를 받아오는 중…', 'is-busy');
+    }, 100);
+
+    function done(ok, res, err) {
+      clearInterval(refTimer); refTimer = null;
+      ST.refreshing = false;
+      var sec = ((Date.now() - refStart) / 1000).toFixed(1);
+      if (btn) { btn.disabled = false; btn.className = 'cw-stock-refresh'; btn.textContent = '🔄 최신 재고 업데이트'; }
+      if (ok) {
+        try { applyData(res); } catch (e) { ok = false; err = e; }
+      }
+      if (ok) {
+        ST.lastRefreshSec = sec;
+        var t = new Date();
+        ST.refreshedAt = pad2(t.getHours()) + ':' + pad2(t.getMinutes()) + ':' + pad2(t.getSeconds());
+        render();
+        var note = (res && res.data && res.data.liveSync && res.data.liveSync.reason) ? ' · 실시간 현물 동기화는 캡차로 차단 → 최신 Drive 스냅샷 기준' : '';
+        setRefreshMsg('✅ 완료 · ' + sec + '초 · 갱신 시각 ' + ST.refreshedAt + note, 'is-ok');
+      } else {
+        setRefreshMsg('⚠️ 갱신 실패 · ' + sec + '초 · ' + ((err && err.message) || String(err || '오류')), 'is-err');
+      }
+    }
+
+    var p = (window.CWAPI && typeof window.CWAPI.stockRefresh === 'function')
+      ? window.CWAPI.stockRefresh()
+      : ((typeof window.cwCallFn === 'function') ? window.cwCallFn('refreshStockData', []) : Promise.reject(new Error('서버 연결이 없습니다.')));
+    p.then(function (res) { done(true, res, null); }).catch(function (err) { done(false, null, err); });
+  };
+
+  window.cwStockState = function () {
+    return { branch: ST.branch, store: ST.store, q: ST.q, hk: ST.hk, loaded: ST.loaded, refreshing: ST.refreshing,
+      lastRefreshSec: ST.lastRefreshSec, refreshedAt: ST.refreshedAt,
+      version: ST.data ? (ST.data.configuredAt || ST.data.version || '') : '' };
+  };
+})();
+</script>
   </div>
 
   <!-- 🔑 ImgBB API 키 풀 설정 모달 (여러 키 입력 시 요청마다 자동 분산 · 실패 시 스페어 즉시 전환) -->
@@ -9163,7 +9697,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     bidding: function (refresh) { return cwCallFn('getBiddingData', [!!refresh]); },
     biddingSave: function (p) { return cwCallFn('saveBiddingPolicy', [p]); },
     biddingDelete: function (row) { return cwCallFn('deleteBiddingPolicy', [row]); },
-    mcc: function () { return cwCallFn('getMccData', []); }
+    mcc: function () { return cwCallFn('getMccData', []); },
+    stock: function () { return cwCallFn('getStockData', []); },
+    stockRefresh: function () { return cwCallFn('refreshStockData', []); }
   };
 
   function cwBridgeLogin() {
@@ -10347,11 +10883,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   var LEVEL_INFO = {
-    1: { name: 'Lv.1', desc: '무선·유선 복붙 변환', tabs: ['wireless', 'wired'] },
-    2: { name: 'Lv.2', desc: '무선·유선 복붙 변환', tabs: ['wireless', 'wired'] },
-    3: { name: 'Lv.3', desc: '+ 🏠 렌탈 견적서', tabs: ['wireless', 'wired', 'rental'] },
-    4: { name: 'Lv.4', desc: '+ ⚔️ 셀프가입 비딩', tabs: ['wireless', 'wired', 'rental', 'bidding'] },
-    5: { name: 'Lv.5', desc: '+ 📡 알뜰(MCC)', tabs: ['wireless', 'wired', 'rental', 'bidding', 'mcc'] }
+    1: { name: 'Lv.1', desc: '무선·유선 복붙 변환 · 📦 보유 재고', tabs: ['wireless', 'wired', 'stock'] },
+    2: { name: 'Lv.2', desc: '무선·유선 복붙 변환 · 📦 보유 재고', tabs: ['wireless', 'wired', 'stock'] },
+    3: { name: 'Lv.3', desc: '+ 🏠 렌탈 견적서 · 📦 보유 재고', tabs: ['wireless', 'wired', 'rental', 'stock'] },
+    4: { name: 'Lv.4', desc: '+ ⚔️ 셀프가입 비딩 · 📦 보유 재고', tabs: ['wireless', 'wired', 'rental', 'bidding', 'stock'] },
+    5: { name: 'Lv.5', desc: '+ 📡 알뜰(MCC) · 📦 보유 재고', tabs: ['wireless', 'wired', 'rental', 'bidding', 'mcc', 'stock'] }
   };
   window.cwV13LevelInfo = function (lv) { lv = Number(lv) || 1; return LEVEL_INFO[lv] || LEVEL_INFO[1]; };
   window.cwV13State = function () { return { tab: CW_V13.tab, level: CW_V13.level, copied: !!CW_V13.copied }; };
@@ -10374,6 +10910,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       m.onclick = function () { window.cwV13ShowTab('mcc'); };
       tabs.appendChild(m);
     }
+    if (!$('tabStock')) {
+      var s = document.createElement('button');
+      s.type = 'button'; s.id = 'tabStock'; s.className = 'mode-tab-btn cw-tab-stock';
+      s.textContent = '📦 보유 재고'; s.style.display = 'none';
+      s.onclick = function () { window.cwV13ShowTab('stock'); };
+      tabs.appendChild(s);
+    }
   }
 
   window.cwV13Apply = function () {
@@ -10388,7 +10931,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       chip.title = '권한 레벨 Lv.' + lv + (info.desc ? (' — ' + info.desc) : '');
       chip.className = 'cw-levelchip cw-lv-' + lv;
     }
-    var map = { wireless: 'tabWireless', wired: 'tabWired', rental: 'tabRental', bidding: 'tabBidding', mcc: 'tabMcc' };
+    var map = { wireless: 'tabWireless', wired: 'tabWired', rental: 'tabRental', bidding: 'tabBidding', mcc: 'tabMcc', stock: 'tabStock' };
     for (var k in map) {
       var el = $(map[k]);
       if (!el) continue;
@@ -10401,27 +10944,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // Lv.4 미만이면 비딩 패널 DOM 데이터도 비운다(백엔드 차단과 이중 방어)
     try { if (allowed.indexOf('bidding') === -1 && window.cwBdReset) window.cwBdReset(); } catch (e1) {}
     try { if (allowed.indexOf('mcc') === -1 && window.cwMccReset) window.cwMccReset(); } catch (e2) {}
+    try { if (allowed.indexOf('stock') === -1 && window.cwStockReset) window.cwStockReset(); } catch (e2b) {}
     try { window.cwV13SyncSteps(); } catch (e3) {}
     try { window.cwV13FoldSync(); } catch (e4) {}
   };
 
   /* ---------- 2) 탭 전환 ---------- */
   function setTabClasses(active) {
-    var cls = { wireless: 'active-wireless', wired: 'active-wired', rental: 'active-rental', bidding: 'active-bidding', mcc: 'active-mcc' };
-    var ids = { wireless: 'tabWireless', wired: 'tabWired', rental: 'tabRental', bidding: 'tabBidding', mcc: 'tabMcc' };
+    var cls = { wireless: 'active-wireless', wired: 'active-wired', rental: 'active-rental', bidding: 'active-bidding', mcc: 'active-mcc', stock: 'active-stock' };
+    var ids = { wireless: 'tabWireless', wired: 'tabWired', rental: 'tabRental', bidding: 'tabBidding', mcc: 'tabMcc', stock: 'tabStock' };
     for (var k in ids) {
       var el = $(ids[k]);
       if (!el) continue;
-      el.className = 'mode-tab-btn' + (k === 'bidding' ? ' cw-tab-bidding' : (k === 'mcc' ? ' cw-tab-mcc' : '')) + (active === k ? (' ' + cls[k]) : '');
+      var extra = k === 'bidding' ? ' cw-tab-bidding' : (k === 'mcc' ? ' cw-tab-mcc' : (k === 'stock' ? ' cw-tab-stock' : ''));
+      el.className = 'mode-tab-btn' + extra + (active === k ? (' ' + cls[k]) : '');
     }
   }
   function setCustomMode(on) {
     var mc = $('mainContainer');
     if (!mc) return;
-    mc.classList.remove('cw-bidding-mode', 'cw-mcc-mode');
-    document.body.classList.remove('cw-bidding-mode', 'cw-mcc-mode');
+    mc.classList.remove('cw-bidding-mode', 'cw-mcc-mode', 'cw-stock-mode');
+    document.body.classList.remove('cw-bidding-mode', 'cw-mcc-mode', 'cw-stock-mode');
     if (on === 'bidding') { mc.classList.add('cw-bidding-mode'); document.body.classList.add('cw-bidding-mode'); }
     if (on === 'mcc') { mc.classList.add('cw-mcc-mode'); document.body.classList.add('cw-mcc-mode'); }
+    if (on === 'stock') { mc.classList.add('cw-stock-mode'); document.body.classList.add('cw-stock-mode'); }
   }
   window.cwV13SetCustomMode = setCustomMode;
 
@@ -10429,7 +10975,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ensureExtraTabs();
     // 레벨 권한이 없는 탭은 전환 자체를 막는다(백엔드 차단과 이중 방어)
     var _lvInfo = LEVEL_INFO[CW_V13.level] || { tabs: ['wireless', 'wired'] };
-    if ((name === 'rental' || name === 'bidding' || name === 'mcc') && _lvInfo.tabs.indexOf(name) === -1) name = 'wireless';
+    if ((name === 'rental' || name === 'bidding' || name === 'mcc' || name === 'stock') && _lvInfo.tabs.indexOf(name) === -1) name = 'wireless';
     var badge = $('topModeBadge');
     if (name === 'rental') {
       setCustomMode(null);
@@ -10440,17 +10986,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       window.cwV13SyncSteps();
       return;
     }
-    if (name === 'bidding' || name === 'mcc') {
+    if (name === 'bidding' || name === 'mcc' || name === 'stock') {
       try { window.cwRentalExit(); } catch (e1) {}
       var mc = $('mainContainer');
       if (mc) mc.classList.remove('wired-theme');
       setCustomMode(name);
       setTabClasses(name);
       CW_V13.tab = name;
-      if (badge) badge.textContent = name === 'bidding' ? '⚔️ 셀프가입 비딩 모드' : '📡 알뜰(MCC) 정책 모드';
+      if (badge) badge.textContent = name === 'bidding' ? '⚔️ 셀프가입 비딩 모드' : (name === 'mcc' ? '📡 알뜰(MCC) 정책 모드' : '📦 보유 재고 모드');
       try {
         if (name === 'bidding' && typeof window.cwBiddingEnter === 'function') window.cwBiddingEnter();
         if (name === 'mcc' && typeof window.cwMccEnter === 'function') window.cwMccEnter();
+        if (name === 'stock' && typeof window.cwStockEnter === 'function') window.cwStockEnter();
       } catch (e2) {}
       window.cwV13SyncSteps();
       return;
