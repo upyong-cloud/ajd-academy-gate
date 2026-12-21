@@ -2174,10 +2174,26 @@
     .cw-stock-card { background: #ffffff; border: 1px solid #dbe7f3; border-radius: 14px; padding: 10px 11px 9px; box-shadow: 0 2px 8px rgba(15, 60, 90, .06); }
     .cw-stock-cardhead { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 6px; }
     .cw-stock-carrier { flex: 0 0 auto; font-size: 11px; font-weight: 900; color: #ffffff; border-radius: 7px; padding: 3px 7px; margin-top: 1px; letter-spacing: -.2px; }
-    .cw-c-kt { background: #e60012; }
-    .cw-c-skt { background: #ea002c; }
-    .cw-c-lgu { background: #e6007e; }
+    /* v25-2: 통신사 컬러 통일 — KT 빨강 · SKT 파랑 · LG(U+) 보라 */
+    .cw-c-kt { background: #dc2626; }
+    .cw-c-skt { background: #2563eb; }
+    .cw-c-lgu { background: #7c3aed; }
     .cw-c-etc { background: #64748b; }
+    .cw-stock-carrier.cw-c-kt { box-shadow: 0 0 0 2px #fecaca; }
+    .cw-stock-carrier.cw-c-skt { box-shadow: 0 0 0 2px #bfdbfe; }
+    .cw-stock-carrier.cw-c-lgu { box-shadow: 0 0 0 2px #ddd6fe; }
+    /* 카드 상단 띠·연한 배경·수량 포인트까지 같은 통신사 색으로 구분 */
+    .cw-stock-card.cw-card-kt { border-top: 3px solid #dc2626; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 42%); }
+    .cw-stock-card.cw-card-skt { border-top: 3px solid #2563eb; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%); }
+    .cw-stock-card.cw-card-lgu { border-top: 3px solid #7c3aed; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 42%); }
+    .cw-stock-card.cw-card-etc { border-top: 3px solid #64748b; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 42%); }
+    .cw-stock-card.cw-card-kt .cw-stock-total { color: #dc2626; }
+    .cw-stock-card.cw-card-skt .cw-stock-total { color: #2563eb; }
+    .cw-stock-card.cw-card-lgu .cw-stock-total { color: #7c3aed; }
+    .cw-stock-hk-iphone { border-color: #c4b5fd; color: #5b21b6; background: #f5f3ff; }
+    .cw-stock-hk-iphone:hover { border-color: #7c3aed; }
+    .cw-stock-hk-iphone.is-on { background: #7c3aed; color: #ffffff; border-color: #7c3aed; }
+    .cw-stock-hk-iphone.is-on i { color: #ede9fe; }
     .cw-stock-names { min-width: 0; flex: 1 1 auto; }
     .cw-stock-name { font-size: 14.4px; font-weight: 900; color: #0b2545; letter-spacing: -.3px; line-height: 1.25; }
     .cw-stock-vol { display: inline-block; font-size: 10.6px; font-weight: 900; color: #0b3d91; background: #eaf2ff; border: 1px solid #cbdcf7; border-radius: 999px; padding: 1px 7px; vertical-align: middle; margin-left: 3px; }
@@ -2233,7 +2249,7 @@
           <span class="cw-brandsub">아정당 딸깍 힐러 · 유·무선 문자견적</span>
         </span>
         <span class="cw-version" id="cwVersion">v13</span>
-        <span class="cw-levelchip" id="cwLevelChip" title="권한 레벨 — Lv.1·2 무선·유선 / Lv.3 +렌탈 / Lv.4 +비딩 / Lv.5 +알뜰">Lv.5</span>
+        <span class="cw-levelchip" id="cwLevelChip" title="권한 레벨 — Lv.1·2 무선·유선·보유재고 / Lv.3·4 +렌탈 / Lv.5 +셀프가입 비딩·알뜰·전체 지점 재고">Lv.5</span>
       </div>
       <div class="cw-user">
         <span class="cw-chip" id="cwMyUsage" style="display:none">이번 달 0건</span>
@@ -5326,7 +5342,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   if (!document.getElementById('cwGuideBodyRental')) {
     var tabs = document.createElement('div');
     tabs.className = 'cw-tabs cw-guide-tabs';
-    tabs.innerHTML = '<button type="button" class="cw-tab active" id="cwGuideTabMain" onclick="cwGuideTab(\'main\')">📱 무선 · 🌐 유선</button><button type="button" class="cw-tab" id="cwGuideTabRental" onclick="cwGuideTab(\'rental\')">🏠 렌탈 견적서</button>';
+    tabs.innerHTML = '<button type="button" class="cw-tab active" id="cwGuideTabMain" onclick="cwGuideTab(\'main\')">📱 무선 · 🌐 유선 · ⚔️📡📦 새 탭</button><button type="button" class="cw-tab" id="cwGuideTabRental" onclick="cwGuideTab(\'rental\')">🏠 렌탈 견적서</button>';
     box.insertBefore(tabs, body);
     var rent = document.createElement('div');
     rent.className = 'cw-guide-body';
@@ -5377,7 +5393,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 })();
 
 </script>
-  <!-- ===== v13g: ⚔️ 셀프가입 비딩 (Lv.4+) — 온라인 실시간 시세 vs 우리 매장 오프 조건 ===== -->
+  <!-- ===== v13g: ⚔️ 셀프가입 비딩 (Lv.5 전용 탭) — 온라인 실시간 시세 vs 우리 매장 오프 조건 ===== -->
 <div class="cw-bidding-root" id="cwBiddingRoot" aria-label="셀프가입 비딩">
   <div class="cw-bd-head">
     <div class="cw-bd-titlewrap">
@@ -5467,7 +5483,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 <script>
 /*
- * v13g ⚔️ 셀프가입 비딩 — Lv.4+ 전용 (서버 getBiddingData 가 레벨을 강제 검증)
+ * v13g ⚔️ 셀프가입 비딩 — Lv.5 전용 탭(서버 getBiddingData 가 레벨을 강제 검증)
  *  · 온라인 시세·오프 정책·비교 기준·대응 방식·출처는 모두 서버 응답(getBiddingData)으로만 받는다.
  *  · 승패  : 차액(오프 − 온라인)이 −박빙기준 이하 → 오프 유리 / +박빙기준 이상 → 온 유리 / 그 사이 → 박빙
  */
@@ -6942,17 +6958,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   <div class="cw-stock-branches" id="cwStockBranches" role="tablist" aria-label="지점 선택">
     <button type="button" class="cw-stock-branch" data-branch="천호점" onclick="cwStockSetBranch('천호점')">천호점</button>
     <button type="button" class="cw-stock-branch" data-branch="강남점" onclick="cwStockSetBranch('강남점')">강남점</button>
-    <button type="button" class="cw-stock-branch" data-branch="기타" onclick="cwStockSetBranch('기타')">전매장(타지점)</button>
+    <button type="button" class="cw-stock-branch" data-branch="기타" onclick="cwStockSetBranch('기타')">수도권 타지점</button>
   </div>
 
   <div class="cw-stock-toolbar">
     <div class="cw-stock-searchwrap">
       <input id="cwStockSearch" class="cw-stock-search" type="search" autocomplete="off"
-             placeholder="🔍 코드·기종 검색 — 예: kt 942 / skt 971 / u+ aip18p / 울트라 티타늄"
+             placeholder="🔍 코드·기종 검색 — 예: kt 942 / aip(3사 아이폰) / 아이폰 18 / 울트라 티타늄"
              oninput="cwStockSearchInput()" />
       <button type="button" class="cw-stock-clear" id="cwStockClear" onclick="cwStockClearSearch()" aria-label="검색 지우기">✕</button>
     </div>
-    <select id="cwStockStoreSel" class="cw-stock-sel" style="display:none" onchange="cwStockSetStore(this.value)" aria-label="타지점 매장 선택"></select>
+    <select id="cwStockStoreSel" class="cw-stock-sel" style="display:none" onchange="cwStockSetStore(this.value)" aria-label="수도권 타지점 매장 선택"></select>
   </div>
   <div class="cw-stock-hotkeys" id="cwStockHotkeys" role="group" aria-label="단말기 핫키"></div>
   <div class="cw-stock-status" id="cwStockStatus">불러오는 중…</div>
@@ -6965,8 +6981,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
  * v25 📦 보유 재고 — 승인 직원 전용 (서버 getStockData()/refreshStockData() 가 승인 여부를 강제 검증)
  *  · 재고 데이터는 서버(getStockData / refreshStockData)가 내려준다. (Drive 최신 스냅샷)
  *  · 이 화면에는 매장 재고·거래처 데이터를 하드코딩하지 않는다.
- *  · 비딩/가격/금액 없음 · 지점 탭(천호점/강남점/전매장(타지역)) 완전 분리 · 합산 없음.
+ *  · 비딩/가격/금액 없음 · 지점 탭(천호점/강남점/수도권 타지점) 완전 분리 · 합산 없음.
+ *  · 수도권 타지점만 표시(서울·경기·인천) — 부산·경남 등 지방 지점은 탭·매장 선택에서 제외.
  *  · 검색: 공백 구분 토큰 AND 매칭 (통신사·모델코드·기종명·색상·상부점·매장).
+ *    아이폰 모델코드 별칭: aip·iip·uip·아이폰 → 통신사 구분 없이 3사 아이폰(AIP·IP·UIP) 전체 매칭.
+ *  · 조회 범위: Lv.5(총관리자·지점장)는 천호점·강남점·수도권 타지점 전체 / Lv.1~4 직원은 본인 소속 지점만.
  */
 (function () {
   var ST = window.CW_STOCK = window.CW_STOCK || {
@@ -6982,6 +7001,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
   // 통신사 토큰은 통신사 자체에만 매칭한다 (예: 'kt 942'의 kt가 상부점 'KT M&S'에 걸리지 않게)
   var CARRIER_TOKENS = { 'kt': 'KT', 'skt': 'SK텔레콤', 'sk': 'SK텔레콤', 'lg': 'LG유플러스', 'lgu': 'LG유플러스', 'u+': 'LG유플러스', 'u플러스': 'LG유플러스', '유플러스': 'LG유플러스' };
+  // 통신사별 아이폰 모델코드 앞글자가 다르다(KT AIP… / SKT IP·IPP·IPPM·IPA·IPD… / LG UIP…).
+  //   검색 토큰 aip·iip·uip·아이폰 → 통신사 구분 없이 3사 아이폰 전체와 매칭. (kt aip 처럼 통신사 토큰을 쓰면 해당 통신사만)
+  var IPHONE_TOKENS = { 'aip': 1, 'iip': 1, 'uip': 1, '아이폰': 1 };
+  // 수도권(서울·경기·인천) 타지점만 노출 — 비수도권(부산·경남 등)과 홈서비스(시험 항목)는 제외
+  var METRO_STORES = ['검단점', '부평점', '사당점', '상수점', '수원점', '신대방삼거리점', '신도림테크노점', '안산점', '약수점', '의정부점', '화곡점'];
   var COLOR_HEX = {
     '블랙': '#1c1d22', '그라파이트': '#3c4046', '화이트': '#f2f2ee', '실버': '#c7cbd1', '크림': '#f0e2c4',
     '라벤더': '#c7b3e3', '코발트 바이올렛': '#5a54d6', '스카이 블루': '#78bfe8', '버건디': '#7a1f31',
@@ -7001,7 +7025,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function carrierLabel(c) { return CARRIER_LABEL[c] || c || ''; }
   function carrierClass(c) { return CARRIER_CLASS[c] || 'cw-c-etc'; }
+  function cardCarrierClass(c) { return carrierClass(c).replace('cw-c-', 'cw-card-'); }
   function colorHex(c) { return COLOR_HEX[String(c || '').trim()] || '#cbd5e1'; }
+  function isMetroStore(s) { return METRO_STORES.indexOf(String(s || '').trim()) !== -1; }
+  // 아이폰 여부 — 기종명에 '아이폰'이 있거나 모델코드가 AIP/UIP/IIP 또는 SKT계열 IP(P/A/D/숫자)로 시작
+  function isIphoneRecord(r) {
+    if (String(r.name || '').indexOf('아이폰') !== -1) return true;
+    var m = String(r.model || '').trim().toUpperCase();
+    return /^(AIP|UIP|IIP|IP(?:P|A|D|[0-9]))/.test(m);
+  }
+  // 접근 범위 — Lv.5(총관리자·지점장)만 전체 탭, Lv.1~4 는 본인 소속 지점만
+  function accessInfo() {
+    var s = window.CW_S || {};
+    var lv = Number(s.level) || 0;
+    var br = String(s.branch || '').trim();
+    if (lv >= 5) return { all: true, tabs: ['천호점', '강남점', '기타'], lockStore: '' };
+    if (/천호/.test(br)) return { all: false, tabs: ['천호점'], lockStore: '' };
+    if (/강남/.test(br)) return { all: false, tabs: ['강남점'], lockStore: '' };
+    if (isMetroStore(br)) return { all: false, tabs: ['기타'], lockStore: br };
+    return { all: false, tabs: [], lockStore: '' };
+  }
 
   function volumeOf(model, name) {
     var s = String(name || '') + ' ' + String(model || '');
@@ -7064,6 +7107,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!d || !d.items) return [];
     var out = [];
     var br = ST.branch;
+    var acc = accessInfo();
     for (var i = 0; i < d.items.length; i++) {
       var it = d.items[i];
       var bs = it.byStore || {};
@@ -7071,10 +7115,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var v = bs[br];
         if (!v || !v.n) continue;
         out.push({ store: br, carrier: it.carrier, model: it.model, name: it.name || '', color: it.color, n: v.n, agencies: v.agencies || {} });
-      } else {
+      } else if (br === '기타') {
         for (var s in bs) {
           if (!bs.hasOwnProperty(s)) continue;
           if (s === '천호점' || s === '강남점') continue;
+          if (!isMetroStore(s)) continue; // 수도권 타지점만
+          if (acc.lockStore && s !== acc.lockStore) continue;
           if (ST.store && s !== ST.store) continue;
           var v2 = bs[s];
           if (!v2 || !v2.n) continue;
@@ -7100,9 +7146,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var t = tks[i];
       var ck = CARRIER_TOKENS[t];
       if (ck) { if (r.carrier !== ck) return false; continue; }
+      if (IPHONE_TOKENS[t]) { if (!isIphoneRecord(r)) return false; continue; }
       if (h.indexOf(t) === -1) return false;
     }
     return true;
+  }
+  // 핫키 매칭 — 아이폰 핫키('📱 아이폰' 및 '아이폰 …' 시리즈)는 통신사 구분 없이 3사 아이폰 전체를 잡는다
+  function matchHotkey(r, hk) {
+    if (!hk) return true;
+    if (hk === '아이폰') return isIphoneRecord(r);
+    if (seriesOf(r) === hk) return true;
+    if (String(hk).indexOf('아이폰') === 0 && isIphoneRecord(r)) {
+      var nm = String(r.name || '').trim();
+      if (nm && nm.replace(/\s*\d+\s*(TB|GB|T|G)\s*$/i, '').trim() === hk) return true;
+    }
+    return false;
   }
 
   /* ---------- 핫키 (실제 보유 분포 상위 시리즈) ---------- */
@@ -7120,8 +7178,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var host = $('cwStockHotkeys');
     if (!host) return;
     var hk = computeHotkeys(records);
-    if (ST.hk && !hk.some(function (x) { return x.k === ST.hk; })) ST.hk = '';
+    var iphoneN = 0;
+    for (var ii = 0; ii < records.length; ii++) { if (isIphoneRecord(records[ii])) iphoneN += records[ii].n; }
+    if (ST.hk && ST.hk !== '아이폰' && !hk.some(function (x) { return x.k === ST.hk; })) ST.hk = '';
     var html = '<button type="button" class="cw-stock-hk' + (ST.hk === '' ? ' is-on' : '') + '" onclick="cwStockSetHk(\'\')">전체</button>';
+    if (iphoneN > 0) {
+      html += '<button type="button" class="cw-stock-hk cw-stock-hk-iphone' + (ST.hk === '아이폰' ? ' is-on' : '') + '" onclick="cwStockSetHk(\'아이폰\')">📱 아이폰 <i>' + iphoneN + '</i></button>';
+    }
     hk.forEach(function (x) {
       html += '<button type="button" class="cw-stock-hk' + (ST.hk === x.k ? ' is-on' : '') + '" onclick="cwStockSetHk(\'' + esc(x.k).replace(/'/g, '&#39;') + '\')">' + esc(x.k) + ' <i>' + x.n + '</i></button>';
     });
@@ -7136,34 +7199,48 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var vt = $('cwStockVerTime'); if (vt) vt.textContent = (d.configuredAt || d.version || '-') + (d.fileUpdatedAt && d.fileUpdatedAt !== d.configuredAt ? (' · 파일 ' + d.fileUpdatedAt) : '');
     var nx = $('cwStockNext'); if (nx) nx.textContent = nextAutoText();
     var mt = $('cwStockMeta');
-    if (mt) mt.textContent = '전체매장재고(단말기·보유) · 거래처(상부점)별 수량' + (ST.lastRefreshSec ? (' · 마지막 수동 갱신 ' + ST.refreshedAt + ' (' + ST.lastRefreshSec + '초)') : '');
+    if (mt) mt.textContent = '전체매장재고(단말기·보유) · 거래처(상부점)별 수량 · 수도권 타지점 기준' + (ST.lastRefreshSec ? (' · 마지막 수동 갱신 ' + ST.refreshedAt + ' (' + ST.lastRefreshSec + '초)') : '');
 
-    // 지점 탭 상태
+    // 접근 범위 — Lv.5(총관리자·지점장)만 전체 탭 / Lv.1~4 는 본인 소속 지점만
+    var acc = accessInfo();
+    if (acc.tabs.indexOf(ST.branch) === -1) { ST.branch = acc.tabs.length ? acc.tabs[0] : ''; ST.store = ''; ST.hk = ''; }
+    if (acc.lockStore) ST.store = acc.lockStore;
+
+    // 지점 탭 상태 (권한 없는 탭은 숨김)
     var bts = document.querySelectorAll('#cwStockBranches .cw-stock-branch');
     for (var bi = 0; bi < bts.length; bi++) {
-      var on = bts[bi].getAttribute('data-branch') === ST.branch;
+      var bval = bts[bi].getAttribute('data-branch');
+      var vis = acc.tabs.indexOf(bval) !== -1;
+      bts[bi].style.display = vis ? '' : 'none';
+      var on = vis && bval === ST.branch;
       bts[bi].className = 'cw-stock-branch' + (on ? ' is-on' : '');
       bts[bi].setAttribute('aria-selected', on ? 'true' : 'false');
     }
-    // 타지점 매장 선택
+    if (!ST.branch) {
+      setStatus('🔒 소속 지점(' + ((window.CW_S && window.CW_S.branch) || '미지정') + ') 보유 재고만 조회할 수 있습니다 — 등록된 지점 재고가 없습니다.', 'is-err');
+      var host0 = $('cwStockCards'); if (host0) host0.innerHTML = '<div class="cw-stock-empty">🔒 소속 지점의 보유 재고만 볼 수 있습니다.</div>';
+      var sel0 = $('cwStockStoreSel'); if (sel0) sel0.style.display = 'none';
+      return;
+    }
+    // 타지점 매장 선택 (수도권 타지점만)
     var sel = $('cwStockStoreSel');
     if (sel) {
-      if (ST.branch === '기타') {
+      if (ST.branch === '기타' && !acc.lockStore) {
         var stores = [];
-        (d.stores || []).forEach(function (s) { if (s !== '천호점' && s !== '강남점') stores.push(s); });
+        (d.stores || []).forEach(function (s) { if (s !== '천호점' && s !== '강남점' && isMetroStore(s)) stores.push(s); });
         var cur = ST.store;
         if (cur && stores.indexOf(cur) === -1) { ST.store = ''; cur = ''; }
-        var opts = '<option value="">전체 타지점(매장별 보기)</option>';
+        var opts = '<option value="">전체 수도권 타지점(매장별 보기)</option>';
         stores.forEach(function (s) { opts += '<option value="' + esc(s) + '"' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; });
         sel.innerHTML = opts; sel.style.display = '';
-      } else { sel.style.display = 'none'; ST.store = ''; }
+      } else { sel.style.display = 'none'; if (!acc.lockStore) ST.store = ''; }
     }
 
     var all = buildRecords();
     renderHotkeys(all);
     var tks = tokens();
     var filtered = all.filter(function (r) {
-      if (ST.hk && seriesOf(r) !== ST.hk) return false;
+      if (ST.hk && !matchHotkey(r, ST.hk)) return false;
       return matchQuery(r, tks);
     });
 
@@ -7177,7 +7254,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       setStatus('🏬 ' + ST.store + ' · ' + nModels + '개 기종 · ' + totalN + '대' + (tks.length || ST.hk ? ' (검색 결과)' : ''), 'is-ok');
     } else {
       var st = {}; filtered.forEach(function (r) { st[r.store] = 1; });
-      setStatus('🏬 전매장(타지역) · ' + Object.keys(st).length + '곳 매장별 보기' + (tks.length || ST.hk ? ' · 검색 결과 ' + filtered.length + '건' : ''), 'is-ok');
+      setStatus('🏬 수도권 타지점 · ' + Object.keys(st).length + '곳 매장별 보기' + (tks.length || ST.hk ? ' · 검색 결과 ' + filtered.length + '건' : ''), 'is-ok');
     }
 
     var host = $('cwStockCards');
@@ -7229,7 +7306,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var cTotal = 0; cnames.forEach(function (n) { cTotal += c.colors[n].n; });
         var vol = volumeOf(c.model, c.name);
         var title = c.name ? esc(c.name) : esc(c.model);
-        html += '<div class="cw-stock-card" data-model="' + esc(c.model) + '">' +
+        html += '<div class="cw-stock-card ' + cardCarrierClass(c.carrier) + '" data-model="' + esc(c.model) + '" data-carrier="' + esc(c.carrier) + '">' +
           '<div class="cw-stock-cardhead">' +
             '<span class="cw-stock-carrier ' + carrierClass(c.carrier) + '">' + esc(carrierLabel(c.carrier)) + '</span>' +
             '<div class="cw-stock-names">' +
@@ -7264,11 +7341,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     var ft = $('cwStockFoot');
     if (ft) ft.innerHTML = '📌 폰클2 전체매장재고(단말기·보유) 기준 · 색상 옆 <b>상부점</b>은 거래처(공급처)입니다. ' +
+      '<b>수도권 타지점</b>(서울·경기·인천)만 표시하며 지방 지점은 제외합니다. ' +
       '일부 타지점 재고는 거래처 필터에 없어 <b>상부점 확인불가</b>로 표시됩니다. 금액·비딩 정보는 표시하지 않습니다.';
   }
 
   /* ---------- 진입 / 로드 ---------- */
   function defaultBranch() {
+    var acc = accessInfo();
+    if (!acc.all) return acc.tabs.length ? acc.tabs[0] : '';
     var b = (window.CW_S && window.CW_S.branch) || '';
     if (/천호/.test(b)) return '천호점';
     if (/강남/.test(b)) return '강남점';
@@ -7302,12 +7382,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   window.cwStockSetBranch = function (b) {
     if (b !== '천호점' && b !== '강남점' && b !== '기타') return;
+    if (accessInfo().tabs.indexOf(b) === -1) return;
     ST.branch = b; ST.hk = ''; ST.store = ''; ST.q = '';
     var q = $('cwStockSearch'); if (q) q.value = '';
     if (ST.loaded) render();
     if (!ST.loaded) window.cwStockEnter();
   };
-  window.cwStockSetStore = function (s) { ST.store = s || ''; if (ST.loaded) render(); };
+  window.cwStockSetStore = function (s) {
+    var acc = accessInfo();
+    ST.store = acc.lockStore ? acc.lockStore : (s || '');
+    if (ST.loaded) render();
+  };
+  // 레벨·소속 지점이 바뀌면(cwV13Apply) 탭 노출을 다시 계산한다
+  window.cwStockApplyAccess = function () {
+    if (!ST.loaded) return;
+    render();
+  };
   window.cwStockSetHk = function (k) { ST.hk = k || ''; if (ST.loaded) render(); };
   window.cwStockSearchInput = function () {
     var q = $('cwStockSearch'); ST.q = q ? q.value : '';
@@ -10763,7 +10853,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<button type="button" class="cw-btn sm" onclick="cwAdminTab(\'users\')">새로고침</button>' +
       '</div>' +
       '<table class="cw-table"><thead><tr><th>이름 / 이메일</th><th>지점</th><th>상태</th><th>레벨</th><th class="cw-hide-sm">신청일</th><th class="cw-hide-sm">승인자</th><th>처리</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div class="cw-note">레벨 — Lv.1·2: 무선·유선 복붙 변환 / Lv.3: +🏠 렌탈 / Lv.4: +⚔️ 셀프가입 비딩 / Lv.5: +📡 알뜰(MCC). 바꾸면 즉시 반영됩니다.</div>';
+      '<div class="cw-note">레벨 — Lv.1·2: 무선·유선 복붙 변환 / Lv.3·4: +🏠 렌탈 / Lv.5: +⚔️ 셀프가입 비딩 · 📡 알뜰(MCC) · 전체 지점 재고. 📦 보유 재고는 승인된 전 직원(Lv.1+)이 본인 소속 지점만 봅니다. 바꾸면 즉시 반영됩니다.</div>';
   }
 
   // v13: 레벨 드롭다운(Lv.1 / Lv.3 / Lv.4 / Lv.5)
@@ -10772,7 +10862,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var opts = [1, 3, 4, 5];
     if (opts.indexOf(lv) === -1) opts.push(lv);
     opts.sort(function (a, b) { return a - b; });
-    var label = { 1: 'Lv.1 · 복붙변환', 2: 'Lv.2 · 복붙변환', 3: 'Lv.3 · +렌탈', 4: 'Lv.4 · +비딩', 5: 'Lv.5 · +알뜰' };
+    var label = { 1: 'Lv.1 · 복붙변환', 2: 'Lv.2 · 복붙변환', 3: 'Lv.3 · +렌탈', 4: 'Lv.4 · +렌탈', 5: 'Lv.5 · +비딩·알뜰' };
     var html = '<select class="cw-lvsel" data-cwlevel="' + cwEsc(u.email) + '" onchange="cwAdminSetLevel(this.getAttribute(\'data-cwlevel\'), this.value)">';
     for (var i = 0; i < opts.length; i++) {
       html += '<option value="' + opts[i] + '"' + (opts[i] === lv ? ' selected' : '') + '>' + (label[opts[i]] || ('Lv.' + opts[i])) + '</option>';
@@ -10912,12 +11002,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function lsGet(k, fb) { try { var v = localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
+  // v25-2: ⚔️ 셀프가입 비딩 · 📡 알뜰(MCC) 탭은 Lv.5(총관리자) 전용으로 통일 — Lv.4 이하에서는 두 탭을 숨긴다
   var LEVEL_INFO = {
-    1: { name: 'Lv.1', desc: '무선·유선 복붙 변환 · 📦 보유 재고', tabs: ['wireless', 'wired', 'stock'] },
-    2: { name: 'Lv.2', desc: '무선·유선 복붙 변환 · 📦 보유 재고', tabs: ['wireless', 'wired', 'stock'] },
-    3: { name: 'Lv.3', desc: '+ 🏠 렌탈 견적서 · 📦 보유 재고', tabs: ['wireless', 'wired', 'rental', 'stock'] },
-    4: { name: 'Lv.4', desc: '+ ⚔️ 셀프가입 비딩 · 📦 보유 재고', tabs: ['wireless', 'wired', 'rental', 'bidding', 'stock'] },
-    5: { name: 'Lv.5', desc: '+ 📡 알뜰(MCC) · 📦 보유 재고', tabs: ['wireless', 'wired', 'rental', 'bidding', 'mcc', 'stock'] }
+    1: { name: 'Lv.1', desc: '무선·유선 복붙 변환 · 📦 보유 재고(본인 지점)', tabs: ['wireless', 'wired', 'stock'] },
+    2: { name: 'Lv.2', desc: '무선·유선 복붙 변환 · 📦 보유 재고(본인 지점)', tabs: ['wireless', 'wired', 'stock'] },
+    3: { name: 'Lv.3', desc: '+ 🏠 렌탈 견적서 · 📦 보유 재고(본인 지점)', tabs: ['wireless', 'wired', 'rental', 'stock'] },
+    4: { name: 'Lv.4', desc: '+ 🏠 렌탈 견적서 · 📦 보유 재고(본인 지점)', tabs: ['wireless', 'wired', 'rental', 'stock'] },
+    5: { name: 'Lv.5', desc: '+ ⚔️ 셀프가입 비딩 · 📡 알뜰(MCC) · 📦 보유 재고(전체 지점)', tabs: ['wireless', 'wired', 'rental', 'bidding', 'mcc', 'stock'] }
   };
   window.cwV13LevelInfo = function (lv) { lv = Number(lv) || 1; return LEVEL_INFO[lv] || LEVEL_INFO[1]; };
   window.cwV13State = function () { return { tab: CW_V13.tab, level: CW_V13.level, copied: !!CW_V13.copied }; };
@@ -10971,10 +11062,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (CW_V13.tab !== 'wireless' && CW_V13.tab !== 'wired' && allowed.indexOf(CW_V13.tab) === -1) {
       try { window.cwV13ShowTab('wireless'); } catch (e) {}
     }
-    // Lv.4 미만이면 비딩 패널 DOM 데이터도 비운다(백엔드 차단과 이중 방어)
+    // 권한이 없는 탭이면 비딩/알뜰/재고 패널 DOM 데이터도 비운다(백엔드 차단과 이중 방어)
     try { if (allowed.indexOf('bidding') === -1 && window.cwBdReset) window.cwBdReset(); } catch (e1) {}
     try { if (allowed.indexOf('mcc') === -1 && window.cwMccReset) window.cwMccReset(); } catch (e2) {}
     try { if (allowed.indexOf('stock') === -1 && window.cwStockReset) window.cwStockReset(); } catch (e2b) {}
+    try { if (allowed.indexOf('stock') !== -1 && typeof window.cwStockApplyAccess === 'function') window.cwStockApplyAccess(); } catch (e2c) {}
     try { window.cwV13SyncSteps(); } catch (e3) {}
     try { window.cwV13FoldSync(); } catch (e4) {}
   };
@@ -11391,7 +11483,42 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           </section>
 
           <section class="cw-guide-sec">
-            <h4>4. 자주 나는 오류 &amp; 해결법</h4>
+            <h4>4. ⚔️ 셀프가입 비딩 (Lv.5 전용)</h4>
+            <ul>
+              <li>상단 <b>⚔️ 셀프가입 비딩</b> 탭을 누릅니다. (<b>Lv.5 총관리자</b>만 보입니다)</li>
+              <li>온라인 셀프가입 최저가와 우리 매장 오프라인 조건(출고가·공시지원금·최고리베이트·당일스팟)을 단말별로 나란히 비교합니다.</li>
+              <li><b>검색·필터</b>: 기종 검색창에 <b>아이폰 18</b>·<b>S26</b>·<b>폴드8</b>처럼 입력하고, 통신사(SKT·KT·LG U+)·가입유형(번호이동·기기변경) 버튼으로 좁힙니다.</li>
+              <li><b>보기 방식</b>: <b>🗂️ 단말별 비교</b>와 <b>🃏 조건별 카드</b>를 번갈아 봅니다. <b>📞 전화/SNS</b>·<b>🏬 현장 대응</b>을 누르면 기준 마진이 바뀝니다.</li>
+              <li><b>새로고침</b>: <b>🔄 온라인 실시간 새로고침</b>을 누르면 온라인 시세를 다시 불러옵니다.</li>
+              <li><b>데이터 출처</b>: 온라인 기준은 아정당 온라인 셀프가입 실시간 시세(고가 요금제·일정 기간 유지·부가서비스 없음 조건), 오프라인 기준은 수도권 오프라인 정책 공지(몇 월 며칠 몇 차 정책 + 당일 스팟 실시간 반영, 화면 상단에 기준 차수 표시)입니다.</li>
+            </ul>
+          </section>
+
+          <section class="cw-guide-sec">
+            <h4>5. 📡 알뜰(MCC) (Lv.5 전용)</h4>
+            <ul>
+              <li>상단 <b>📡 알뜰(MCC)</b> 탭을 누릅니다. (<b>Lv.5 총관리자</b>만 보입니다)</li>
+              <li>상단에서 <b>알뜰폰</b> · <b>알뜰모바일 (MCC)</b> · <b>선불폰 (고고모바일)</b> 중 하나를 고릅니다.</li>
+              <li><b>검색·필터</b>: 내국인·외국인, 신규·번호이동, 통신사 칩으로 좁히고 <b>🔍 요금제 검색</b>(예: <b>100GB</b>, <b>M 프리미엄</b>)으로 찾습니다.</li>
+              <li>마음에 드는 카드의 <b>📋 고객 안내 문구 복사</b>를 누르면 카톡·문자에 바로 붙여넣을 수 있습니다.</li>
+              <li><b>데이터 출처</b>: 사내 오프라인 운영기획팀 <b>알뜰폰 통합 정책표</b>(MCC · 고고모바일 통합)입니다. <b>갱신</b>: 1시간마다 자동 최신화(화면 상단에 기준 시각 표시).</li>
+            </ul>
+          </section>
+
+          <section class="cw-guide-sec">
+            <h4>6. 📦 보유 재고 (승인 직원 전원)</h4>
+            <ul>
+              <li>상단 <b>📦 보유 재고</b> 탭을 누릅니다. (<b>승인된 전 직원</b>이 볼 수 있습니다)</li>
+              <li><b>조회 범위</b>: 일반 직원은 <b>본인 소속 지점</b>만, 지점장(Lv.5)은 <b>천호점 · 강남점 · 수도권 타지점</b> 전체를 볼 수 있습니다.</li>
+              <li><b>검색</b>: 검색창에 통신사·모델코드·기종명·색상·상부점을 공백으로 구분해 입력합니다. 예: <b>kt 942</b>, <b>aip</b>, <b>아이폰 18</b>. <b>aip</b>·<b>iip</b>·<b>uip</b>·<b>아이폰</b>을 넣으면 통신사 구분 없이 <b>3사 아이폰</b>이 모두 나오고, <b>kt aip</b>처럼 통신사를 함께 쓰면 그 통신사만 표시됩니다.</li>
+              <li><b>핫키</b>: <b>전체</b> · <b>📱 아이폰</b> · 주요 기종 버튼을 한 번 누르면 바로 그 계열만 볼 수 있습니다.</li>
+              <li><b>🔄 최신 재고 업데이트</b>: 누르면 최신 스냅샷을 즉시 다시 받아옵니다(약 0.5~2초).</li>
+              <li><b>데이터 출처</b>: 폰클2(<b>mx.poncle.co.kr</b>) <b>전체매장재고(단말기·보유)</b> — 모델·색상·상부점(거래처)별 현물 수량입니다. <b>갱신</b>: 영업시간(09:30~21:00) 1시간마다 자동 최신화 + <b>🔄 최신 재고 업데이트</b> 버튼으로 즉시 재조회.</li>
+            </ul>
+          </section>
+
+          <section class="cw-guide-sec">
+            <h4>7. 자주 나는 오류 &amp; 해결법</h4>
             <ul class="cw-guide-faq">
               <li><b>① 2번 보드가 1번을 덮어써요</b> → 붙여넣기 전에 <b>2번 보드 칸을 먼저 클릭</b>하세요.</li>
               <li><b>② 유선인데 무선으로 잡혀요</b> → 상단 <b>🌐 유선 견적</b> 탭을 직접 선택하세요.</li>
