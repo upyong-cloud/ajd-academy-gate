@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="./icon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>아정당 딸깍 힐러 · 유·무선 문자견적 자동변환기</title>
@@ -1827,6 +1828,9 @@
     .cw-bd-group.cw-bd-ghaswin { border-color: #6fc79a; box-shadow: 0 4px 14px rgba(22, 163, 74, .12); }
     .cw-bd-grouphead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
     .cw-bd-grouptitle { font-size: 14.5px; font-weight: 900; color: #0b2545; letter-spacing: -0.4px; }
+    .cw-bd-codebadge { display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: #eef4ff; border: 1px solid #b9d0f5; color: #1d4f8f; font-size: 10.5px; font-weight: 800; letter-spacing: .2px; vertical-align: middle; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .cw-bd-codebadge.sm { font-size: 9.5px; padding: 0 5px; margin-left: 4px; }
+    .cw-bd-model .cw-bd-codebadge { margin-left: 5px; }
     .cw-bd-groupsum { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .cw-bd-gcount { font-size: 10.8px; font-weight: 900; color: #48627d; background: #f4f9ff; border: 1px solid #dbe7f5; border-radius: 999px; padding: 2px 8px; }
     .cw-bd-groupsum .cw-bd-badge { font-size: 10.4px; padding: 2px 8px; }
@@ -2243,7 +2247,7 @@
     <div class="top-accent"></div>
     <div class="cw-appbar">
       <div class="cw-brand">
-        <img class="cw-logoimg" id="cwLogoImg" alt="딸깍 힐러" onerror="this.style.display='none'" />
+        <img class="cw-logoimg" id="cwLogoImg" src="./icon.png" alt="딸깍 힐러" onerror="this.style.display='none'" />
         <span class="cw-brandtext">
           <span class="cw-brandname">아정당 딸깍 힐러</span>
           <span class="cw-brandsub">아정당 딸깍 힐러 · 유·무선 문자견적</span>
@@ -5425,7 +5429,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   <div class="cw-bd-formula" id="cwBdFormula"></div>
   <div class="cw-bd-filters">
     <div class="cw-bd-frow cw-bd-frow-top">
-      <input type="text" id="cwBdSearch" class="cw-bd-search" placeholder="🔍 기종 검색 (예: 아이폰 18, S26, 폴드8)" oninput="cwBdRender()" />
+      <input type="text" id="cwBdSearch" class="cw-bd-search" placeholder="🔍 기종·모델코드 검색 (예: 942, aip, S26, 아이폰 18)" oninput="cwBdRender()" />
       <select id="cwBdModel" class="cw-bd-sel cw-bd-modelsel" onchange="cwBdSetModel(this.value)" aria-label="모델명 선택">
         <option value="">전체 모델</option>
       </select>
@@ -5702,6 +5706,101 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return x.replace(/PROMAX/g, '프로맥스').replace(/PRO/g, '프로').replace(/ULTRA/g, '울트라')
       .replace(/FOLD/g, '폴드').replace(/FLIP/g, '플립').replace(/PLUS/g, '플러스');
   }
+  // v25-3: 기종별 모델코드 — 폰클2 재고 데이터의 실제 모델코드와 유통망 표준 모델명을 교차 확인
+  //   아이폰은 통신사·가입유형별 코드가 달라 대표코드 + 3사 코드(aliases)를 함께 검색 대상에 넣는다.
+  var MODEL_CODES = [
+    { k: '아이폰18프로', code: 'AIP18P', full: 'KT AIP18P / SK IPP18 / LG UIP18PR', al: 'AIP18P IPP18 UIP18PR IP18P UIP18P' },
+    { k: '아이폰18프로맥스', code: 'AIP18PM', full: 'KT AIP18PM / SK IPPM18 / LG UIP18PM', al: 'AIP18PM IPPM18 UIP18PM IP18PM' },
+    { k: '아이폰17', code: 'AIP17', full: 'KT AIP17 / SK IP17 / LG UIP17 (NEW 포함)', al: 'AIP17 IP17 UIP17 AIP17NEW' },
+    { k: '아이폰17프로', code: 'AIP17P', full: 'KT AIP17P / SK IPP17 / LG UIP17PR', al: 'AIP17P IPP17 UIP17PR IP17P' },
+    { k: '아이폰17프로맥스', code: 'AIP17PM', full: 'KT AIP17PM / SK IPPM17 / LG UIP17PM', al: 'AIP17PM IPPM17 UIP17PM IP17PM' },
+    { k: '아이폰17에어', code: 'AIPA', full: 'KT AIPA / SK IPA', al: 'AIPA IPA' },
+    { k: '아이폰17E', code: 'IP17E', full: 'SK IP17E', al: 'IP17E AIP17E' },
+    { k: '아이폰듀오', code: 'AIP18D', full: 'KT AIP18D / SK IPD / LG UIPD', al: 'AIP18D IPD UIPD AIPD' },
+    { k: '아이폰16프로', code: 'IPP16', full: 'SK IPP16 / KT AIP16P', al: 'IPP16 AIP16P IP16P' },
+    { k: '아이폰16프로맥스', code: 'IPPM16', full: 'SK IPPM16 / KT AIP16PM', al: 'IPPM16 AIP16PM IP16PM' },
+    { k: '갤럭시S26', code: 'S942', full: 'SM-S942N', al: 'S942 SM-S942N 942 SM942' },
+    { k: '갤럭시S26+', code: 'S947', full: 'SM-S947N', al: 'S947 SM-S947N 947 SM947', kk: ['갤럭시S26+NEW'] },
+    { k: '갤럭시S26울트라', code: 'S948', full: 'SM-S948N', al: 'S948 SM-S948N 948 SM948' },
+    { k: '갤럭시S26FE', code: 'S741', full: 'SM-S741N', al: 'S741 SM-S741N 741 SM741' },
+    { k: '갤럭시S25', code: 'S931', full: 'SM-S931N', al: 'S931 SM-S931N 931 SM931' },
+    { k: '갤럭시S25+', code: 'S936', full: 'SM-S936N', al: 'S936 SM-S936N 936 SM936' },
+    { k: '갤럭시S25울트라', code: 'S938', full: 'SM-S938N', al: 'S938 SM-S938N 938 SM938' },
+    { k: '갤럭시S25엣지', code: 'S937', full: 'SM-S937N', al: 'S937 SM-S937N 937 SM937' },
+    { k: '갤럭시S25FE', code: 'S731', full: 'SM-S731N', al: 'S731 SM-S731N 731 SM731' },
+    { k: '갤럭시Z폴드8', code: 'F971', full: 'SM-F971N', al: 'F971 SM-F971N 971' },
+    { k: '갤럭시Z폴드8울트라', code: 'F976', full: 'SM-F976N', al: 'F976 SM-F976N 976' },
+    { k: '갤럭시Z플립8', code: 'F776', full: 'SM-F776N', al: 'F776 SM-F776N 776' },
+    { k: '갤럭시Z플립7', code: 'F766', full: 'SM-F766N', al: 'F766 SM-F766N 766' },
+    { k: '갤럭시A17', code: 'A175', full: 'SM-A175N', al: 'A175 SM-A175N 175' },
+    { k: '갤럭시A18', code: 'A185', full: 'SM-A185N', al: 'A185 SM-A185N 185' },
+    { k: '갤럭시A37', code: 'A376', full: 'SM-A376N', al: 'A376 SM-A376N 376' },
+    { k: '갤럭시A55', code: 'A566', full: 'SM-A566N', al: 'A566 SM-A566N 566' },
+    { k: '갤럭시퀀텀7', code: 'A576', full: 'SM-A576S', al: 'A576 SM-A576S 576' },
+    { k: '점프4', code: 'M366', full: 'SM-M366K', al: 'M366 SM-M366K 366' },
+    { k: '점프5', code: 'A276', full: 'SM-A276K', al: 'A276 SM-A276K 276' },
+    { k: '갤럭시와이드9', code: 'M176', full: 'SM-M176S', al: 'M176 SM-M176S 176' },
+    { k: '갤럭시와이드8', code: 'M166', full: 'SM-M166S', al: 'M166 SM-M166S 166' },
+    { k: '버디5', code: 'A176', full: 'SM-A176L', al: 'A176 SM-A176L 176' },
+    { k: '버디4', code: 'A166', full: 'SM-A166L', al: 'A166 SM-A166L 166' },
+    { k: 'U+키즈폰WITH무너2', code: 'A175N-M2', full: 'SM-A175N-M2', al: 'A175N-M2 SM-A175N-M2' }
+  ];
+  var BID_IPHONE_TOKENS = { 'AIP': 1, 'IIP': 1, 'UIP': 1, 'IP': 1, 'IPHONE': 1, '아이폰': 1 };
+  function modelCodeOf(model) {
+    var mk = matchModel(model);
+    for (var i = 0; i < MODEL_CODES.length; i++) {
+      var m = MODEL_CODES[i];
+      if (mk === m.k) return m;
+      if (m.kk) for (var j = 0; j < m.kk.length; j++) if (mk === m.kk[j]) return m;
+    }
+    return null;
+  }
+  function isIphoneModel(model) {
+    var s = String(model || '');
+    return s.indexOf('아이폰') !== -1 || s.toUpperCase().indexOf('IPHONE') !== -1;
+  }
+  function bidSearchHay(model) {
+    var parts = [String(model || ''), matchModel(model)];
+    var mc = modelCodeOf(model);
+    if (mc) parts.push(mc.code, mc.full || '', mc.al || '');
+    return parts.join(' ').toUpperCase().replace(/[\s\-_]/g, '');
+  }
+  function bidSearchWords(model) {
+    var parts = [String(model || ''), matchModel(model)];
+    var mc = modelCodeOf(model);
+    if (mc) parts.push(mc.code, mc.full || '', mc.al || '');
+    return parts.join(' ').toUpperCase().replace(/[\/,]/g, ' ');
+  }
+  function bidMatchesQuery(model, q) {
+    var toks = String(q || '').toUpperCase().split(/\s+/);
+    var any = false;
+    for (var ti = 0; ti < toks.length; ti++) if (toks[ti]) any = true;
+    if (!any) return true;
+    var hay = bidSearchHay(model);
+    var words = '';
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i].replace(/[\s\-_]/g, '');
+      if (!t) continue;
+      if (BID_IPHONE_TOKENS[t]) { if (!isIphoneModel(model)) return false; continue; }
+      if (/[A-Z]/.test(t) && /[0-9]/.test(t)) {
+        if (!words) words = bidSearchWords(model);
+        var escT = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        var re = new RegExp('(^|[^A-Z0-9])' + escT + '([^A-Z0-9]|$)');
+        if (!re.test(words)) return false;
+        continue;
+      }
+      if (hay.indexOf(t) === -1) return false;
+    }
+    return true;
+  }
+  function codeBadgeHtml(model, small) {
+    var mc = modelCodeOf(model);
+    if (!mc) return '';
+    return ' <span class="cw-bd-codebadge' + (small ? ' sm' : '') + '" title="모델코드 ' + escAttr(mc.full || mc.code) + '" data-code="' + escAttr(mc.code) + '">' + esc(mc.code) + '</span>';
+  }
+  window.cwBdModelCode = modelCodeOf;
+  window.cwBdMatchesQuery = bidMatchesQuery;
+
   function matchStorageFromModel(s) {
     var m = String(s || '').match(/(^|\s)(\d+(?:GB|G|TB|T))(?=\s|$)/i);
     return m ? normStorage(m[2]) : '';
@@ -5933,7 +6032,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (sel) {
       var h = '<option value="">전체 모델 (' + models.length + '종)</option>';
       for (var j = 0; j < alpha.length; j++) {
-        h += '<option value="' + esc(alpha[j].key) + '"' + (alpha[j].key === BD.model ? ' selected' : '') + '>' + esc(alpha[j].name) + ' (' + alpha[j].count + '건)</option>';
+        var mcode = modelCodeOf(alpha[j].name);
+        h += '<option value="' + esc(alpha[j].key) + '"' + (alpha[j].key === BD.model ? ' selected' : '') + '>' + esc(alpha[j].name) + (mcode ? ' [' + esc(mcode.code) + ']' : '') + ' (' + alpha[j].count + '건)</option>';
       }
       sel.innerHTML = h;
       sel.value = BD.model;
@@ -6122,7 +6222,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     populateModels(modelIndexOf(rows));
 
     // ---- filters ----
-    var q = ($('cwBdSearch') && $('cwBdSearch').value || '').trim().toUpperCase();
+    var q = ($('cwBdSearch') && $('cwBdSearch').value || '').trim();
     var fm = BD.model || '';
     var fc = $('cwBdCarrier') ? $('cwBdCarrier').value : '';
     var fj = $('cwBdJoin') ? $('cwBdJoin').value : '';
@@ -6133,7 +6233,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var model = x.online ? x.online.model : x.policy.model;
       var carrier = x.online ? normCarrier(x.online.carrier) : normCarrier(x.policy.carrier);
       var joinType = x.online ? x.online.joinType : x.policy.joinType;
-      if (q && String(model).toUpperCase().indexOf(q) === -1) continue;
+      if (q && !bidMatchesQuery(model, q)) continue;
       if (fm && normModel(model) !== fm && matchModel(model) !== matchModel(fm)) continue;
       if (fc && carrier !== fc) continue;
       if (fj && joinType !== fj) continue;
@@ -6171,7 +6271,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     for (var k = 0; k < view.length; k++) {
       var v = view[k];
       var cardRound = policyRoundText(v.policy, basis);
-      var title = esc(v.model) + (v.online && v.online.storage ? ' <span class="cw-bd-storage">' + esc(v.online.storage) + '</span>' : (v.policy && v.policy.storage ? ' <span class="cw-bd-storage">' + esc(v.policy.storage) + '</span>' : ''));
+      var title = esc(v.model) + codeBadgeHtml(v.model, true) + (v.online && v.online.storage ? ' <span class="cw-bd-storage">' + esc(v.online.storage) + '</span>' : (v.policy && v.policy.storage ? ' <span class="cw-bd-storage">' + esc(v.policy.storage) + '</span>' : ''));
       html += '<div class="cw-bd-card' + (v.battle ? (' cw-bd-' + v.battle.cls) : ' cw-bd-none') + '" data-model="' + esc(v.model) + '" data-carrier="' + esc(v.carrier) + '" data-join="' + esc(v.joinType) + '">';
       html += '<div class="cw-bd-cardhead"><div class="cw-bd-model">' + title + '</div>' +
         '<div class="cw-bd-tags"><span class="cw-bd-tag cw-bd-tag-' + esc(v.carrier) + '">' + esc(carrierDisplay(v.carrier)) + '</span><span class="cw-bd-tag cw-bd-tag-cond">' + esc(easyConditionShort(v.carrier, v.joinType)) + '</span>' +
@@ -6240,7 +6340,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (gb) { if (gb.cls === 'win') wins++; else if (gb.cls === 'tie') ties++; else loses++; }
         }
         gh += '<section class="cw-bd-group' + (wins ? ' cw-bd-ghaswin' : '') + '" data-model-key="' + esc(g.key) + '" data-model="' + esc(g.name) + '" data-row-count="' + g.rows.length + '">';
-        gh += '<div class="cw-bd-grouphead"><div class="cw-bd-grouptitle"><b>' + esc(g.name) + '</b>';
+        gh += '<div class="cw-bd-grouphead"><div class="cw-bd-grouptitle"><b>' + esc(g.name) + '</b>' + codeBadgeHtml(g.name);
         for (var si = 0; si < g.storages.length; si++) gh += ' <span class="cw-bd-storage">' + esc(g.storages[si]) + '</span>';
         gh += '</div><div class="cw-bd-groupsum"><span class="cw-bd-gcount">' + g.rows.length + '개 조건</span>';
         if (wins) gh += ' <span class="cw-bd-badge cw-bd-badge-win">오프 유리 ' + wins + '</span>';
@@ -6273,7 +6373,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       for (var m = 0; m < items.length; m++) {
         var it2 = items[m];
         var ts2 = onlineTotalSupport(it2);
-        th += '<tr><td><b>' + esc(it2.model) + '</b></td><td>' + esc(it2.storage) + '</td><td>' + esc(it2.carrier) + '</td><td>' + esc(it2.joinType) + '</td><td class="num">' + won(it2.listPrice) + '</td><td class="num">' + esc(priceText(it2.principal)) + '</td><td class="num">' + (ts2 === null ? '—' : won(ts2)) + '</td></tr>';
+        th += '<tr><td><b>' + esc(it2.model) + '</b>' + codeBadgeHtml(it2.model, true) + '</td><td>' + esc(it2.storage) + '</td><td>' + esc(it2.carrier) + '</td><td>' + esc(it2.joinType) + '</td><td class="num">' + won(it2.listPrice) + '</td><td class="num">' + esc(priceText(it2.principal)) + '</td><td class="num">' + (ts2 === null ? '—' : won(ts2)) + '</td></tr>';
       }
       th += '</tbody></table>';
       ot.innerHTML = items.length ? th : '<div class="cw-bd-empty">온라인 시세가 비어 있습니다.</div>';
@@ -9587,7 +9687,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <div class="cw-gate-hero">
         <img class="cw-gate-cover" id="cwGateCover" alt="아정당 딸깍 힐러 표지" onerror="this.style.display='none'" />
         <div class="cw-gate-hero-txt">
-          <img class="cw-gate-icon" id="cwGateIcon" alt="딸깍 아이콘" onerror="this.style.display='none'" />
+          <img class="cw-gate-icon" id="cwGateIcon" src="./icon.png" alt="딸깍 아이콘" onerror="this.style.display='none'" />
           <h2 id="cwGateTitle">아정당 딸깍 힐러</h2>
           <p class="cw-gate-sub">아정당 딸깍 힐러 · 오프라인 전용<br>유·무선 문자견적 자동변환기</p>
         </div>
@@ -9907,12 +10007,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function cwApplyBrandImages() {
     var c = CW_CFG || {};
-    cwSetImg('cwLogoImg', c.appIconUrl);
-    cwSetImg('cwGateIcon', c.appIconUrl);
+    cwSetImg('cwLogoImg', c.appIconUrl || './icon.png');
+    cwSetImg('cwGateIcon', c.appIconUrl || './icon.png');
     cwSetImg('cwRailCover', c.heroCoverUrl);
     cwSetImg('cwGateCover', c.heroCoverUrl);
     var logo = document.getElementById('cwLogoImg');
-    if (logo && c.appIconUrl) logo.onclick = function () { cwZoomUrl(c.appIconUrl, '딸깍 힐러 아이콘'); };
+    if (logo) logo.onclick = function () { if (c.appIconUrl) cwZoomUrl(c.appIconUrl, '딸깍 힐러 아이콘'); };
     var poster = document.getElementById('cwRailPoster');
     if (poster) {
       if (c.heroCoverUrl) {
