@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아정당 VIP 감사 편지</title>
+<style>
+  /*
+    따뜻한 아이보리 편지지 · 담당자 원형 인장 · 자필 감사 편지 · 모바일 / 인터넷 구분 탭.
+    주소 파라미터: ?id={계약번호}&m={담당자}&type={mobile|internet}
+  */
+  :root {
+    --bg: #efe9de;
+    --paper: #fffdf8;
+    --paper-soft: #f7f2e8;
+    --line: rgba(30, 36, 48, 0.1);
+    --gold: #9c7840;
+    --gold-bg: rgba(156, 120, 64, 0.11);
+    --ink: #1e2430;
+    --ink-dim: #55544e;
+    --ink-mute: #7c7a72;
+    --navy: #1d2b45;
+    --blue-soft: #edf4fc;
+    --blue-ink: #1a4b91;
+    --green-soft: #eaf5ef;
+    --green-ink: #1e6240;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 14px 14px calc(44px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* 모바일 / 인터넷 구분 탭 */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 5px;
+    border-radius: 14px;
+    background: rgba(30, 36, 48, 0.08);
+  }
+  .mode-tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-dim);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .mode-tab.active {
+    background: var(--paper);
+    color: var(--navy);
+    box-shadow: 0 3px 10px rgba(30, 36, 48, 0.12);
+  }
+
+  /* 3초 VIP 혜택 안내 팝업 */
+  .popup-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(18, 22, 30, 0.62);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .popup-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .popup-card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--paper);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transform: translateY(14px) scale(0.97);
+    transition: transform 0.25s ease;
+  }
+  .popup-backdrop.show .popup-card { transform: translateY(0) scale(1); }
+  .popup-img-wrap {
+    position: relative;
+    background: var(--blue-soft);
+  }
+  .popup-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .popup-diet-hero {
+    padding: 34px 22px 26px;
+    background: linear-gradient(145deg, #1d3b32 0%, #245746 58%, #2e6e58 100%);
+    color: #f6fbf8;
+    text-align: center;
+  }
+  .popup-diet-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #193b2f;
+    background: #d9f3e4;
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .popup-diet-big {
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .popup-diet-sub {
+    font-size: 13.5px;
+    color: rgba(246, 251, 248, 0.86);
+    margin: 10px 0 0;
+    line-height: 1.45;
+  }
+  .popup-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(20, 26, 38, 0.52);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  .popup-body {
+    padding: 18px 18px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .popup-kicker {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue-ink);
+    margin: 0;
+  }
+  .popup-kicker.diet { color: var(--green-ink); }
+  .popup-title {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 19px;
+    line-height: 1.38;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+    word-break: keep-all;
+  }
+  .popup-sub {
+    font-size: 12.5px;
+    color: var(--ink-dim);
+    margin: 0;
+  }
+  .popup-bar-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(29, 43, 69, 0.1);
+    overflow: hidden;
+  }
+  .popup-bar {
+    height: 100%;
+    width: 100%;
+    background: var(--navy);
+    transform-origin: left center;
+    transform: scaleX(1);
+  }
+  .popup-bar.diet { background: var(--green-ink); }
+  .popup-backdrop.show .popup-bar { animation: shrink3s 3s linear forwards; }
+  @keyframes shrink3s {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+
+  /* 감사 편지 메인 카드 */
+  .letter-sheet {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 18px 20px;
+    box-shadow: 0 12px 30px rgba(60, 46, 24, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .manager-row { display: flex; align-items: center; gap: 14px; }
+  .avatar {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 22%;
+    border: 2.5px solid #dfd3bd;
+    box-shadow: 0 4px 12px rgba(40, 30, 15, 0.12);
+    flex: 0 0 auto;
+    background: #dcdcdc;
+  }
+  .greeting-eyebrow {
+    font-size: 12.5px;
+    color: var(--gold);
+    font-weight: 700;
+    margin: 0 0 3px;
+  }
+  .greeting-title {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+    word-break: keep-all;
+  }
+  .letter-photo-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(156, 120, 64, 0.22);
+    background: #e6dfd2;
+    box-shadow: 0 6px 16px rgba(55, 42, 20, 0.09);
+  }
+  .letter-photo { display: block; width: 100%; height: auto; }
+  .serial-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(30, 36, 48, 0.15);
+    font-size: 12.5px;
+    color: var(--ink-dim);
+  }
+  .serial-row strong {
+    font-family: "JetBrains Mono", monospace;
+    color: var(--ink);
+    font-size: 12px;
+  }
+
+  /* 혜택 배너 카드 */
+  .benefit-card {
+    background: var(--paper);
+    border: 1px solid rgba(26, 75, 145, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(26, 75, 145, 0.07);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+  }
+  .benefit-card.diet {
+    border-color: rgba(30, 98, 64, 0.22);
+    box-shadow: 0 6px 20px rgba(30, 98, 64, 0.07);
+  }
+  .benefit-thumb {
+    width: 78px;
+    height: 78px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex: 0 0 auto;
+    background: var(--blue-soft);
+  }
+  .benefit-diet-icon {
+    width: 78px;
+    height: 78px;
+    border-radius: 12px;
+    flex: 0 0 auto;
+    background: linear-gradient(145deg, #1d3b32 0%, #2e6e58 100%);
+    color: #eafaf1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 15px;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .benefit-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .benefit-kicker { font-size: 12px; font-weight: 700; color: var(--blue-ink); }
+  .benefit-kicker.diet { color: var(--green-ink); }
+  .benefit-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .benefit-sub { font-size: 12px; color: var(--ink-dim); }
+
+  /* 섹션 */
+  .section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 16px;
+    box-shadow: 0 6px 20px rgba(60, 46, 24, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sec-title { font-size: 16.5px; font-weight: 700; margin: 0; color: var(--ink); }
+  .sec-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    background: var(--gold-bg);
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .sec-desc {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-dim);
+    word-break: keep-all;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper-soft);
+    color: var(--ink);
+    border-radius: 12px;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    width: 100%;
+    transition: transform 0.08s ease, background 0.15s ease;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn-primary {
+    background: var(--navy);
+    color: #fffdf8;
+    border-color: transparent;
+    font-weight: 700;
+  }
+  .btn-daangn {
+    background: #fff3eb;
+    border-color: #f3c8ad;
+    color: #9f3e08;
+    font-weight: 700;
+  }
+  .btn-google {
+    background: #eef4fc;
+    border-color: #c5d9f6;
+    color: #1a4b91;
+    font-weight: 700;
+  }
+
+  .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+
+  .vip-callout {
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.01em;
+    padding: 4px 0 0;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .tile {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper-soft);
+    color: var(--ink);
+    border-radius: 13px;
+    padding: 13px 12px;
+    min-height: 62px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .tile:active { transform: scale(0.975); }
+  .tile .t-name { font-size: 14.5px; font-weight: 700; }
+  .tile .t-sub { font-size: 12px; color: var(--ink-dim); }
+  .tile.highlight {
+    border-color: rgba(156, 120, 64, 0.35);
+    background: #fcf6ea;
+  }
+  .tile.active {
+    border-color: var(--navy);
+    background: rgba(29, 43, 69, 0.09);
+  }
+  .tile.active .t-name { color: var(--navy); }
+
+  .zero-pii {
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin: 0;
+    text-align: center;
+    line-height: 1.45;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 14px);
+    background: var(--navy);
+    color: #fffdf8;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 8px 22px rgba(20, 26, 38, 0.35);
+    white-space: nowrap;
+    max-width: calc(100% - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* 상담 요청 접수 완료 모달 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(18, 22, 30, 0.62);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .modal-backdrop.show { opacity: 1; pointer-events: auto; }
+  .modal-card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--paper);
+    border-radius: 22px;
+    padding: 24px 20px 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform: translateY(12px) scale(0.97);
+    transition: transform 0.2s ease;
+  }
+  .modal-backdrop.show .modal-card { transform: translateY(0) scale(1); }
+  .modal-check {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    margin: 0 auto;
+    background: var(--green-soft);
+    color: var(--green-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .modal-title {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+    color: var(--ink);
+  }
+  .modal-sub {
+    margin: 0;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-dim);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .modal-list {
+    margin: 4px 0 0;
+    padding: 12px 14px;
+    background: var(--paper-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .modal-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .modal-row dt { color: var(--ink-mute); font-weight: 600; flex: 0 0 auto; margin: 0; }
+  .modal-row dd { margin: 0; color: var(--ink); font-weight: 700; text-align: right; word-break: keep-all; }
+
+  [hidden] { display: none; }
+  .popup-img[hidden], .benefit-thumb[hidden], .benefit-diet-icon[hidden] { display: none; }
+</style>
+</head>
+<body>
+
+<!-- 3초 VIP 혜택 안내 팝업 (모바일 / 인터넷 내용 전환) -->
+<div class="popup-backdrop" id="vipPopup" role="dialog" aria-modal="true" aria-label="고객님의 혜택 안내">
+  <div class="popup-card">
+    <div class="popup-img-wrap">
+      <button type="button" class="popup-close" id="popupClose" aria-label="닫기">&times;</button>
+      <img class="popup-img" id="popupMobileImg" src="case_film_vip.png" alt="케이스·필름 무상 교체 혜택">
+      <div class="popup-diet-hero" id="popupInternetHero" hidden>
+        <span class="popup-diet-pill">온가족 통신비 컨설팅</span>
+        <p class="popup-diet-big">통신비 다이어트에<br>도전하다</p>
+        <p class="popup-diet-sub">휴대폰 · 인터넷 · 가족 결합까지<br>새는 통신비 한 번에 점검해 드립니다</p>
+      </div>
+    </div>
+    <div class="popup-body">
+      <p class="popup-kicker" id="popupKicker">고객님의 혜택입니다</p>
+      <h2 class="popup-title" id="popupTitle">케이스·필름 전국 아정당 지점에서 무상 교체 대상입니다</h2>
+      <p class="popup-sub">잠시 후 감사 편지로 이어집니다</p>
+    </div>
+    <div class="popup-bar-track"><div class="popup-bar" id="popupBar"></div></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 구분 탭: 모바일 / 인터넷 -->
+  <div class="mode-tabs" role="tablist" aria-label="가입 상품 구분">
+    <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="mobile">모바일 고객</button>
+    <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="internet">인터넷 고객</button>
+  </div>
+
+  <!-- 1. 감사 편지 메인 -->
+  <section class="letter-sheet" aria-label="고객 감사 편지">
+    <div class="manager-row">
+      <img class="avatar" id="avatarImg" src="face.jpg" alt="담당자">
+      <div>
+        <p class="greeting-eyebrow" id="eyebrowText">아정당 VIP 감사 편지</p>
+        <h1 class="greeting-title" id="greetingTitle">안녕하세요, 고객님의 든든한 파트너입니다.</h1>
+      </div>
+    </div>
+
+    <div class="letter-photo-wrap">
+      <img class="letter-photo" id="letterImg" src="handwritten_letter.png" alt="자필 감사 편지">
+    </div>
+
+    <div class="serial-row">
+      <span id="serialLabel">담당</span>
+      <strong id="serialText">AJO20261222-M01</strong>
+    </div>
+  </section>
+
+  <!-- 2. 구분별 전용 혜택 배너 (탭하면 3초 팝업 다시 보기) -->
+  <button type="button" class="benefit-card" id="reopenPopup">
+    <img class="benefit-thumb" id="bannerMobileImg" src="case_film_vip.png" alt="케이스·필름 무상 교체">
+    <div class="benefit-diet-icon" id="bannerInternetIcon" hidden>통신비<br>다이어트</div>
+    <div class="benefit-text">
+      <span class="benefit-kicker" id="bannerKicker">고객님의 혜택입니다</span>
+      <span class="benefit-title" id="bannerTitle">케이스·필름 전국 아정당 지점 무상 교체 대상</span>
+      <span class="benefit-sub" id="bannerSub">탭하면 혜택 안내 화면을 다시 볼 수 있어요</span>
+    </div>
+  </button>
+
+  <!-- 3. 응원하기 (지점 페이지 연결) -->
+  <section class="section" id="cheerSection">
+    <div class="sec-head">
+      <h2 class="sec-title" id="cheerTitle">응원하기</h2>
+      <span class="sec-badge" id="cheerBadge">천호점</span>
+    </div>
+    <p class="sec-desc" id="cheerDesc">오늘 상담이 편하셨다면 짧은 응원 한 줄이 큰 힘이 됩니다. 누르시면 지점 페이지로 바로 열립니다.</p>
+    <div class="row2">
+      <a class="btn btn-daangn" id="btnDaangn" href="#" target="_blank" rel="noopener noreferrer">당근 동네소식</a>
+      <a class="btn btn-google" id="btnGoogle" href="#" target="_blank" rel="noopener noreferrer">구글 리뷰 쓰기</a>
+    </div>
+  </section>
+
+  <!-- 4. 단골고객 추가사은금 대상 · 추가 상담 -->
+  <section class="section">
+    <div class="vip-callout" id="vipCallout">- 단골고객 추가사은금 대상 -</div>
+    <div class="sec-head">
+      <h2 class="sec-title" id="offerTitle">추가 혜택·상담 안내받기</h2>
+      <span class="sec-badge" id="pickedBadge">선택 0건</span>
+    </div>
+    <p class="sec-desc" id="offerDesc">관심 항목만 선택하고 아래 버튼을 눌러 주세요. 별도 정보 입력 없이 담당자가 바로 확인해 안내드립니다.</p>
+
+    <div class="grid" id="offerGrid"></div>
+
+    <button type="button" class="btn btn-primary" id="requestBtn">담당자에게 상담 요청하기</button>
+    <p class="zero-pii">개인정보 입력 없이 원클릭으로 접수되며, 담당자가 안전하게 확인 후 안내드립니다.</p>
+  </section>
+
+</main>
+
+<!-- 상담 요청 접수 완료 모달 -->
+<div class="modal-backdrop" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-check" aria-hidden="true">&#10003;</div>
+    <h2 class="modal-title" id="modalTitle">상담 요청 접수 완료</h2>
+    <p class="modal-sub">아래 내용으로 담당자에게 상담 요청이 접수되었습니다.</p>
+    <dl class="modal-list" id="modalList"></dl>
+    <button type="button" class="btn btn-primary" id="modalClose">확인</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const STORE_LINKS = {
+    "천호점": {
+      daangnUrl: "https://www.daangn.com/kr/local-profile/se4k4h6cq4ow/?referrer=share",
+      googleUrl: "https://search.google.com/local/writereview?placeid=ChIJUzD7bhClfDURWT3S0bUFTIo"
+    },
+    "강남점": { daangnUrl: "", googleUrl: "" }
+  };
+
+  const STAFF = {
+    "신상용": { name: "신상용", role: "점장", branch: "천호점" },
+    "허재호": { name: "허재호", role: "매니저", branch: "강남점" },
+    "함유비": { name: "함유비", role: "매니저", branch: "천호점" },
+    "김동욱": { name: "김동욱", role: "매니저", branch: "천호점" },
+    "이호기": { name: "이호기", role: "매니저", branch: "천호점" }
+  };
+  const DEFAULT_STAFF = "신상용";
+
+  const MODES = {
+    mobile: {
+      serial: "AJO20261222-M01",
+      popupKicker: "고객님의 혜택입니다",
+      popupTitle: "케이스·필름 전국 아정당 지점에서 무상 교체 대상입니다",
+      bannerKicker: "고객님의 혜택입니다",
+      bannerTitle: "케이스·필름 전국 아정당 지점 무상 교체 대상",
+      bannerSub: "탭하면 혜택 안내 화면을 다시 볼 수 있어요",
+      callout: "- 단골고객 추가사은금 대상 -",
+      offerTitle: "추가 혜택·상담 안내받기",
+      offerDesc: "관심 항목만 선택하고 아래 버튼을 눌러 주세요. 별도 정보 입력 없이 담당자가 바로 확인해 안내드립니다.",
+      items: [
+        { name: "인터넷", sub: "신규·결합 추가 혜택", hi: true },
+        { name: "지인 핸드폰", sub: "가족·지인 소개 혜택", hi: true },
+        { name: "정수기", sub: "단골 추가사은금" },
+        { name: "비데", sub: "단골 추가사은금" },
+        { name: "냉장고", sub: "대형가전 렌탈" },
+        { name: "세탁기", sub: "대형가전 렌탈" },
+        { name: "공기청정기", sub: "사계절 인기" },
+        { name: "음식물처리기", sub: "문의 급상승" }
+      ]
+    },
+    internet: {
+      serial: "AJO20261222-I01",
+      popupKicker: "온가족 통신비 컨설팅 대상",
+      popupTitle: "통신비 다이어트에 도전하다",
+      bannerKicker: "온가족 통신비 컨설팅",
+      bannerTitle: "통신비 다이어트에 도전하다 · 가족 결합 무료 점검",
+      bannerSub: "탭하면 컨설팅 안내 화면을 다시 볼 수 있어요",
+      callout: "- 온가족 통신비 컨설팅 대상 -",
+      offerTitle: "우리 집 통신비 점검·추가 혜택",
+      offerDesc: "점검받고 싶은 항목만 눌러 주세요. 별도 정보 입력 없이 담당 매니저가 결합·요금제까지 함께 봐 드립니다.",
+      items: [
+        { name: "온가족 휴대폰 결합", sub: "새는 요금 한 번에 진단", hi: true },
+        { name: "지인 인터넷·폰", sub: "가족·지인 소개 혜택", hi: true },
+        { name: "정수기", sub: "단골 추가사은금" },
+        { name: "비데", sub: "단골 추가사은금" },
+        { name: "냉장고", sub: "대형가전 렌탈" },
+        { name: "세탁기", sub: "대형가전 렌탈" },
+        { name: "공기청정기", sub: "사계절 인기" },
+        { name: "음식물처리기", sub: "문의 급상승" }
+      ]
+    }
+  };
+
+  /* 주소 파라미터: ?id={계약번호}&m={담당자}&type={mobile|internet} */
+  const query = new URLSearchParams(window.location.search);
+  const contract = String(query.get("id") || "").trim();
+  const askedName = String(query.get("m") || "").trim();
+  const staffName = Object.prototype.hasOwnProperty.call(STAFF, askedName) ? askedName : DEFAULT_STAFF;
+  const staff = STAFF[staffName];
+  const staffBranch = STORE_LINKS[staff.branch] || { daangnUrl: "", googleUrl: "" };
+  const initialType = String(query.get("type") || "").toLowerCase() === "internet" ? "internet" : "mobile";
+
+  let currentMode = initialType;
+  const PREFIX = "v5_evt_";
+  const OUTBOX_KEY = "vip_evt_outbox_v1";
+
+  const pickedBadge = document.getElementById("pickedBadge");
+  const offerGrid = document.getElementById("offerGrid");
+  const toastEl = document.getElementById("toast");
+  const popup = document.getElementById("vipPopup");
+  const popupBar = document.getElementById("popupBar");
+  const requestModal = document.getElementById("requestModal");
+  const modalList = document.getElementById("modalList");
+  let toastTimer = null;
+  let popupTimer = null;
+
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s).replace(/[&<>"]/g, (c) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]
+    ));
+  }
+
+  /* ---- 외부 웹훅 훅: 나중에 주소를 넣으면 클릭·상담신청이 그대로 전송된다 ---- */
+  window.VIP_EVENT_ENDPOINT = "";
+
+  function sendVipEvent(eventName, detail) {
+    const payload = {
+      event: eventName || "",
+      detail: detail || "",
+      contract: contract,
+      staff: staff.name,
+      role: staff.role,
+      branch: staff.branch,
+      type: currentMode,
+      at: new Date().toISOString()
+    };
+    try {
+      const q = JSON.parse(window.localStorage.getItem(OUTBOX_KEY) || "[]");
+      q.push(payload);
+      window.localStorage.setItem(OUTBOX_KEY, JSON.stringify(q.slice(-100)));
+    } catch (e) {}
+    try {
+      const ep = String(window.VIP_EVENT_ENDPOINT || "");
+      if (ep && window.navigator.sendBeacon) {
+        window.navigator.sendBeacon(ep, new Blob([JSON.stringify(payload)], { type: "application/json" }));
+      }
+    } catch (e) {}
+    try {
+      window.dispatchEvent(new CustomEvent("vip:event", { detail: payload }));
+    } catch (e) {}
+    return payload;
+  }
+  window.sendVipEvent = sendVipEvent;
+
+  function currentSerial() {
+    return contract ? contract : MODES[currentMode].serial;
+  }
+
+  function openPopup() {
+    clearTimeout(popupTimer);
+    popup.classList.remove("show");
+    void popupBar.offsetWidth;
+    popup.classList.add("show");
+    popupTimer = setTimeout(() => popup.classList.remove("show"), 3100);
+  }
+  function closePopup() {
+    clearTimeout(popupTimer);
+    popup.classList.remove("show");
+  }
+  document.getElementById("popupClose").addEventListener("click", closePopup);
+  popup.addEventListener("click", (e) => { if (e.target === popup) closePopup(); });
+  document.getElementById("reopenPopup").addEventListener("click", openPopup);
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1700);
+  }
+
+  function nowLabel() {
+    const d = new Date();
+    return [d.getHours(), d.getMinutes(), d.getSeconds()]
+      .map((n) => String(n).padStart(2, "0")).join(":");
+  }
+
+  function record(category, label) {
+    const ts = Date.now();
+    const entry = { mode: currentMode, category: category, label: label, time: nowLabel(), ts: ts, serial: currentSerial(), staff: staff.name };
+    const key = PREFIX + ts + "_" + Math.floor(Math.random() * 1000000);
+    try { window.localStorage.setItem(key, JSON.stringify(entry)); } catch (e) {}
+    renderSelection();
+    showToast("선택됨: " + label);
+  }
+
+  function getEntries() {
+    const out = [];
+    try {
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const k = window.localStorage.key(i);
+        if (k && k.startsWith(PREFIX)) {
+          try {
+            const v = JSON.parse(window.localStorage.getItem(k));
+            if (v && v.label) out.push(v);
+          } catch (e) {}
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function selectedItems() {
+    const serial = currentSerial();
+    const set = new Set();
+    getEntries().forEach((e) => {
+      if (e.mode === currentMode && e.category === "상담" && e.serial === serial) set.add(e.label);
+    });
+    return MODES[currentMode].items.map((it) => it.name).filter((n) => set.has(n));
+  }
+
+  function renderSelection() {
+    const items = selectedItems();
+    const itemSet = new Set(items);
+    pickedBadge.textContent = "선택 " + itemSet.size + "건";
+    offerGrid.querySelectorAll(".tile").forEach((btn) => {
+      btn.classList.toggle("active", itemSet.has(btn.dataset.item));
+    });
+  }
+
+  function applyStaff() {
+    const roleLabel = staff.name + " " + staff.role;
+    document.getElementById("avatarImg").alt = roleLabel;
+    document.getElementById("letterImg").alt = staff.name + " 자필 감사 편지";
+    document.getElementById("greetingTitle").textContent = "안녕하세요, 고객님의 든든한 파트너 \u201C" + staff.name + "\u201D입니다.";
+    document.getElementById("serialLabel").textContent = "담당 " + roleLabel;
+    document.getElementById("cheerTitle").textContent = roleLabel + " 응원하기";
+    document.getElementById("cheerBadge").textContent = staff.branch;
+    document.getElementById("cheerDesc").textContent = "오늘 상담이 편하셨다면 짧은 응원 한 줄이 큰 힘이 됩니다. 누르시면 " + staff.branch + " 페이지로 바로 열립니다.";
+    document.getElementById("requestBtn").textContent = roleLabel + "에게 상담 요청하기";
+
+    const btnDaangn = document.getElementById("btnDaangn");
+    const btnGoogle = document.getElementById("btnGoogle");
+    if (staffBranch.daangnUrl) {
+      btnDaangn.href = staffBranch.daangnUrl;
+    } else {
+      btnDaangn.hidden = true;
+    }
+    if (staffBranch.googleUrl) {
+      btnGoogle.href = staffBranch.googleUrl;
+    } else {
+      btnGoogle.hidden = true;
+    }
+    if (staffBranch.daangnUrl === "" && staffBranch.googleUrl === "") {
+      document.getElementById("cheerSection").hidden = true;
+    }
+    document.title = "아정당 " + staff.branch + " " + roleLabel + " VIP 감사 편지";
+  }
+
+  function applyMode(mode, showPopup) {
+    currentMode = mode;
+    const m = MODES[mode];
+    const isNet = mode === "internet";
+
+    document.querySelectorAll(".mode-tab").forEach((t) => {
+      const active = t.dataset.mode === mode;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    document.getElementById("eyebrowText").textContent = "아정당 " + staff.branch + " " + (isNet ? "인터넷" : "모바일") + " VIP 감사 편지";
+    document.getElementById("serialText").textContent = currentSerial();
+
+    document.getElementById("popupMobileImg").hidden = isNet;
+    document.getElementById("popupInternetHero").hidden = isNet === false;
+    document.getElementById("popupKicker").textContent = m.popupKicker;
+    document.getElementById("popupKicker").classList.toggle("diet", isNet);
+    document.getElementById("popupTitle").textContent = m.popupTitle;
+    popupBar.classList.toggle("diet", isNet);
+
+    const bCard = document.getElementById("reopenPopup");
+    bCard.classList.toggle("diet", isNet);
+    document.getElementById("bannerMobileImg").hidden = isNet;
+    document.getElementById("bannerInternetIcon").hidden = isNet === false;
+    document.getElementById("bannerKicker").textContent = m.bannerKicker;
+    document.getElementById("bannerKicker").classList.toggle("diet", isNet);
+    document.getElementById("bannerTitle").textContent = m.bannerTitle;
+    document.getElementById("bannerSub").textContent = m.bannerSub;
+
+    document.getElementById("vipCallout").textContent = m.callout;
+    document.getElementById("offerTitle").textContent = m.offerTitle;
+    document.getElementById("offerDesc").textContent = m.offerDesc;
+
+    offerGrid.innerHTML = m.items.map((it) =>
+      "<button type=\"button\" class=\"tile" + (it.hi ? " highlight" : "") + "\" data-item=\"" + esc(it.name) + "\">" +
+      "<span class=\"t-name\">" + esc(it.name) + "</span><span class=\"t-sub\">" + esc(it.sub) + "</span></button>"
+    ).join("");
+    offerGrid.querySelectorAll(".tile").forEach((btn) => {
+      btn.addEventListener("click", () => record("상담", btn.dataset.item));
+    });
+
+    renderSelection();
+    if (showPopup) openPopup();
+  }
+
+  function closeModal() {
+    requestModal.classList.remove("show");
+  }
+
+  function openRequestModal(items) {
+    const rows = [
+      ["담당자", staff.name + " " + staff.role + " · " + staff.branch]
+    ];
+    if (contract) rows.push(["계약번호", contract]);
+    rows.push(["고객 구분", currentMode === "internet" ? "인터넷 고객" : "모바일 고객"]);
+    rows.push(["선택 항목", items.length ? items.join(" / ") : "선택 없음"]);
+    rows.push(["접수 시각", nowLabel()]);
+    modalList.innerHTML = rows.map((r) =>
+      "<div class=\"modal-row\"><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"
+    ).join("");
+    requestModal.classList.add("show");
+  }
+
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  requestModal.addEventListener("click", (e) => { if (e.target === requestModal) closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); closePopup(); } });
+
+  document.querySelectorAll(".mode-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      if (tab.dataset.mode !== currentMode) applyMode(tab.dataset.mode, true);
+    });
+  });
+
+  document.getElementById("btnDaangn").addEventListener("click", () => {
+    record("응원", staff.branch + " 당근 동네소식 이동");
+    sendVipEvent("응원_당근", staff.branch + " 당근 동네소식 클릭");
+  });
+  document.getElementById("btnGoogle").addEventListener("click", () => {
+    record("응원", staff.branch + " 구글 리뷰 쓰기 이동");
+    sendVipEvent("응원_구글", staff.branch + " 구글 리뷰 쓰기 클릭");
+  });
+
+  document.getElementById("requestBtn").addEventListener("click", () => {
+    const items = selectedItems();
+    openRequestModal(items);
+    sendVipEvent("상담신청", items.length ? items.join(" / ") : "항목 선택 없음");
+  });
+
+  applyStaff();
+  applyMode(initialType, false);
+  requestAnimationFrame(() => openPopup());
+  sendVipEvent("열람", staff.name + " VIP 감사 편지 열람");
+})();
+</script>
+</body>
+</html>
