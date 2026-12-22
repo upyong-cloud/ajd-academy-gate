@@ -1563,7 +1563,7 @@
 
     /* ======================================================================================
        v13 (2026-12-20) — 화이트·네이비/스카이 테마 정돈 · 1·2·3 스텝 · 세부 옵션 접힘
-                           · ⚔️ 셀프가입 비딩 · 📡 알뜰(MCC)(Lv.5 전용 탭) · 📦 보유 재고 · 레벨 배지
+                           · ⚔️ 셀프가입 비딩(Lv.5) · 📡 알뜰(MCC)(Lv.4) · 📦 보유 재고(Lv.3 이상) · 레벨 배지
        ====================================================================================== */
     body {
       background:
@@ -2253,7 +2253,7 @@
           <span class="cw-brandsub">아정당 딸깍 힐러 · 유·무선 문자견적</span>
         </span>
         <span class="cw-version" id="cwVersion">v13</span>
-        <span class="cw-levelchip" id="cwLevelChip" title="권한 레벨 — Lv.1·2 무선·유선·보유재고 / Lv.3·4 +렌탈 / Lv.5 +셀프가입 비딩·알뜰·전체 지점 재고">Lv.5</span>
+        <span class="cw-levelchip" id="cwLevelChip" title="권한 레벨 — Lv.1 무선·유선 / Lv.2 +렌탈 / Lv.3 +보유 재고 / Lv.4 +알뜰(MCC) / Lv.5 +온·오프 비딩(셀프가입 비딩)·전체 지점 재고">Lv.5</span>
       </div>
       <div class="cw-user">
         <span class="cw-chip" id="cwMyUsage" style="display:none">이번 달 0건</span>
@@ -6477,11 +6477,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
 })();
 </script>
-  <!-- ===== v13g: 📡 알뜰(MCC) (Lv.5 전용) — 아정당 셀프가입 스타일 심플 카드 · 1시간 자동 최신화 ===== -->
+  <!-- ===== v13g: 📡 알뜰(MCC) (Lv.4 전용) — 아정당 셀프가입 스타일 심플 카드 · 1시간 자동 최신화 ===== -->
 <div class="cw-mcc-root" id="cwMccRoot" aria-label="알뜰(MCC)">
   <div class="cw-mcc-head">
     <div class="cw-mcc-titlewrap">
-      <h2 class="cw-mcc-title">📡 알뜰(MCC) <span class="cw-mcc-lv">Lv.5 전용 · 수익화 모듈</span></h2>
+      <h2 class="cw-mcc-title">📡 알뜰(MCC) <span class="cw-mcc-lv">Lv.4 전용 · 수익화 모듈</span></h2>
       <div class="cw-mcc-ver" id="cwMccVer" aria-live="polite">
         <span class="cw-mcc-verdot"></span>
         <b>📡 기준 <span id="cwMccVerTime">불러오는 중…</span></b>
@@ -6551,7 +6551,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 <script>
 /*
- * v13g 📡 알뜰(MCC) — Lv.5 전용 (서버 getMccData 가 레벨을 강제 검증, Lv.5 미만은 데이터 자체를 받지 못함)
+ * v13g 📡 알뜰(MCC) — Lv.4 전용 (서버 getMccData 가 레벨을 강제 검증, Lv.4 미만은 데이터 자체를 받지 못함)
  * 데이터: 서버(getMccData)가 내려주는 알뜰 정책 데이터 (1시간마다 자동 최신화)
  * 실수령 = 표기 리베이트(신규/번호이동) − 미이행 차감 합계 − (유심 선납 선택 시 차감)
  */
@@ -7037,11 +7037,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
 })();
 </script>
-  <!-- ===== v25: 📦 보유 재고 (폰클2 전체매장재고 · 승인 직원 전용) — 비딩 카드 X · 지점 탭 완전 분리 ===== -->
+  <!-- ===== v25: 📦 보유 재고 (폰클2 전체매장재고 · Lv.3 이상 전용) — 비딩 카드 X · 지점 탭 완전 분리 ===== -->
 <div class="cw-stock-root" id="cwStockRoot" aria-label="보유 재고">
   <div class="cw-stock-head">
     <div class="cw-stock-titlewrap">
-      <h2 class="cw-stock-title">📦 보유 재고 <span class="cw-stock-badge">폰클2 연동 · 승인 직원 전용</span></h2>
+      <h2 class="cw-stock-title">📦 보유 재고 <span class="cw-stock-badge">폰클2 연동 · Lv.3 이상 전용</span></h2>
       <div class="cw-stock-ver" id="cwStockVer" aria-live="polite">
         <span class="cw-stock-verdot"></span>
         <b>📦 재고 기준 <span id="cwStockVerTime">불러오는 중…</span></b>
@@ -7078,14 +7078,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 <script>
 /*
- * v25 📦 보유 재고 — 승인 직원 전용 (서버 getStockData()/refreshStockData() 가 승인 여부를 강제 검증)
+ * v25 📦 보유 재고 — Lv.3 이상 전용 (서버 getStockData()/refreshStockData() 가 레벨을 강제 검증)
  *  · 재고 데이터는 서버(getStockData / refreshStockData)가 내려준다. (Drive 최신 스냅샷)
  *  · 이 화면에는 매장 재고·거래처 데이터를 하드코딩하지 않는다.
  *  · 비딩/가격/금액 없음 · 지점 탭(천호점/강남점/수도권 타지점) 완전 분리 · 합산 없음.
  *  · 수도권 타지점만 표시(서울·경기·인천) — 부산·경남 등 지방 지점은 탭·매장 선택에서 제외.
  *  · 검색: 공백 구분 토큰 AND 매칭 (통신사·모델코드·기종명·색상·상부점·매장).
  *    아이폰 모델코드 별칭: aip·iip·uip·아이폰 → 통신사 구분 없이 3사 아이폰(AIP·IP·UIP) 전체 매칭.
- *  · 조회 범위: Lv.5(총관리자·지점장)는 천호점·강남점·수도권 타지점 전체 / Lv.1~4 직원은 본인 소속 지점만.
+ *  · 조회 범위: Lv.5(총관리자·지점장)는 천호점·강남점·수도권 타지점 전체 / Lv.3~4 직원은 본인 소속 지점만.
  */
 (function () {
   var ST = window.CW_STOCK = window.CW_STOCK || {
@@ -7134,7 +7134,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var m = String(r.model || '').trim().toUpperCase();
     return /^(AIP|UIP|IIP|IP(?:P|A|D|[0-9]))/.test(m);
   }
-  // 접근 범위 — Lv.5(총관리자·지점장)만 전체 탭, Lv.1~4 는 본인 소속 지점만
+  // 접근 범위 — Lv.5(총관리자·지점장)만 전체 탭, Lv.3~4 는 본인 소속 지점만
   function accessInfo() {
     var s = window.CW_S || {};
     var lv = Number(s.level) || 0;
@@ -7301,7 +7301,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var mt = $('cwStockMeta');
     if (mt) mt.textContent = '전체매장재고(단말기·보유) · 거래처(상부점)별 수량 · 수도권 타지점 기준' + (ST.lastRefreshSec ? (' · 마지막 수동 갱신 ' + ST.refreshedAt + ' (' + ST.lastRefreshSec + '초)') : '');
 
-    // 접근 범위 — Lv.5(총관리자·지점장)만 전체 탭 / Lv.1~4 는 본인 소속 지점만
+    // 접근 범위 — Lv.5(총관리자·지점장)만 전체 탭 / Lv.3~4 는 본인 소속 지점만
     var acc = accessInfo();
     if (acc.tabs.indexOf(ST.branch) === -1) { ST.branch = acc.tabs.length ? acc.tabs[0] : ''; ST.store = ''; ST.hk = ''; }
     if (acc.lockStore) ST.store = acc.lockStore;
@@ -10953,16 +10953,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<button type="button" class="cw-btn sm" onclick="cwAdminTab(\'users\')">새로고침</button>' +
       '</div>' +
       '<table class="cw-table"><thead><tr><th>이름 / 이메일</th><th>지점</th><th>상태</th><th>레벨</th><th class="cw-hide-sm">신청일</th><th class="cw-hide-sm">승인자</th><th>처리</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div class="cw-note">레벨 — Lv.1·2: 무선·유선 복붙 변환 / Lv.3·4: +🏠 렌탈 / Lv.5: +⚔️ 셀프가입 비딩 · 📡 알뜰(MCC) · 전체 지점 재고. 📦 보유 재고는 승인된 전 직원(Lv.1+)이 본인 소속 지점만 봅니다. 바꾸면 즉시 반영됩니다.</div>';
+      '<div class="cw-note">레벨 — Lv.1: 📱 무선 · 🌐 유선 / Lv.2: + 🏠 렌탈 / Lv.3: + 📦 보유 재고(본인 지점) / Lv.4: + 📡 알뜰(MCC) / Lv.5: + ⚔️ 셀프가입 비딩(온·오프) · 전체 지점 재고. 바꾸면 즉시 반영됩니다.</div>';
   }
 
-  // v13: 레벨 드롭다운(Lv.1 / Lv.3 / Lv.4 / Lv.5)
+  // v13: 레벨 드롭다운(Lv.1 / Lv.2 / Lv.3 / Lv.4 / Lv.5)
   function cwAdminLevelSelect(u) {
     var lv = Number(u.level) || 1;
-    var opts = [1, 3, 4, 5];
+    var opts = [1, 2, 3, 4, 5];
     if (opts.indexOf(lv) === -1) opts.push(lv);
     opts.sort(function (a, b) { return a - b; });
-    var label = { 1: 'Lv.1 · 복붙변환', 2: 'Lv.2 · 복붙변환', 3: 'Lv.3 · +렌탈', 4: 'Lv.4 · +렌탈', 5: 'Lv.5 · +비딩·알뜰' };
+    var label = { 1: 'Lv.1 · 📱 무선 · 🌐 유선', 2: 'Lv.2 · + 🏠 렌탈', 3: 'Lv.3 · + 📦 보유 재고', 4: 'Lv.4 · + 📡 알뜰(MCC)', 5: 'Lv.5 · + ⚔️ 셀프가입 비딩' };
     var html = '<select class="cw-lvsel" data-cwlevel="' + cwEsc(u.email) + '" onchange="cwAdminSetLevel(this.getAttribute(\'data-cwlevel\'), this.value)">';
     for (var i = 0; i < opts.length; i++) {
       html += '<option value="' + opts[i] + '"' + (opts[i] === lv ? ' selected' : '') + '>' + (label[opts[i]] || ('Lv.' + opts[i])) + '</option>';
@@ -11102,13 +11102,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function lsGet(k, fb) { try { var v = localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  // v25-2: ⚔️ 셀프가입 비딩 · 📡 알뜰(MCC) 탭은 Lv.5(총관리자) 전용으로 통일 — Lv.4 이하에서는 두 탭을 숨긴다
+  // 2026-12-22 확정 레벨 기준 — Lv.1 무선·유선 / Lv.2 +렌탈 / Lv.3 +보유 재고 / Lv.4 +알뜰(MCC) / Lv.5 +온·오프 비딩(셀프가입 비딩)
+  //   · 📦 보유 재고는 Lv.3 이상(Lv.3~4 본인 지점 / Lv.5 전체 지점) · 📡 알뜰(MCC)은 Lv.4 이상 · ⚔️ 셀프가입 비딩은 Lv.5
   var LEVEL_INFO = {
-    1: { name: 'Lv.1', desc: '무선·유선 복붙 변환 · 📦 보유 재고(본인 지점)', tabs: ['wireless', 'wired', 'stock'] },
-    2: { name: 'Lv.2', desc: '무선·유선 복붙 변환 · 📦 보유 재고(본인 지점)', tabs: ['wireless', 'wired', 'stock'] },
-    3: { name: 'Lv.3', desc: '+ 🏠 렌탈 견적서 · 📦 보유 재고(본인 지점)', tabs: ['wireless', 'wired', 'rental', 'stock'] },
-    4: { name: 'Lv.4', desc: '+ 🏠 렌탈 견적서 · 📦 보유 재고(본인 지점)', tabs: ['wireless', 'wired', 'rental', 'stock'] },
-    5: { name: 'Lv.5', desc: '+ ⚔️ 셀프가입 비딩 · 📡 알뜰(MCC) · 📦 보유 재고(전체 지점)', tabs: ['wireless', 'wired', 'rental', 'bidding', 'mcc', 'stock'] }
+    1: { name: 'Lv.1', desc: '📱 무선 · 🌐 유선', tabs: ['wireless', 'wired'] },
+    2: { name: 'Lv.2', desc: '📱 무선 · 🌐 유선 · 🏠 렌탈', tabs: ['wireless', 'wired', 'rental'] },
+    3: { name: 'Lv.3', desc: '📱 무선 · 🌐 유선 · 🏠 렌탈 · 📦 보유 재고(본인 지점)', tabs: ['wireless', 'wired', 'rental', 'stock'] },
+    4: { name: 'Lv.4', desc: '📱 무선 · 🌐 유선 · 🏠 렌탈 · 📦 보유 재고(본인 지점) · 📡 알뜰(MCC)', tabs: ['wireless', 'wired', 'rental', 'stock', 'mcc'] },
+    5: { name: 'Lv.5', desc: '📱 무선 · 🌐 유선 · 🏠 렌탈 · 📦 보유 재고(전체 지점) · 📡 알뜰(MCC) · ⚔️ 셀프가입 비딩', tabs: ['wireless', 'wired', 'rental', 'stock', 'mcc', 'bidding'] }
   };
   window.cwV13LevelInfo = function (lv) { lv = Number(lv) || 1; return LEVEL_INFO[lv] || LEVEL_INFO[1]; };
   window.cwV13State = function () { return { tab: CW_V13.tab, level: CW_V13.level, copied: !!CW_V13.copied }; };
@@ -11559,6 +11560,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             <ul>
               <li>반드시 <b>사내 구글 계정</b>으로 로그인해 접속합니다.</li>
               <li>처음 들어오면 지점·이름을 넣고 <b>승인 신청</b> → 지점장 승인 후 <b>F5</b>로 새로고침하면 변환기가 열립니다.</li>
+              <li><b>권한 레벨</b>: Lv.1 무선·유선 → Lv.2 +🏠 렌탈 → Lv.3 +📦 보유 재고(본인 지점) → Lv.4 +📡 알뜰(MCC) → Lv.5 +⚔️ 셀프가입 비딩 · 전체 지점 재고.</li>
             </ul>
           </section>
 
@@ -11585,7 +11587,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           <section class="cw-guide-sec">
             <h4>4. ⚔️ 셀프가입 비딩 (Lv.5 전용)</h4>
             <ul>
-              <li>상단 <b>⚔️ 셀프가입 비딩</b> 탭을 누릅니다. (<b>Lv.5 총관리자</b>만 보입니다)</li>
+              <li>상단 <b>⚔️ 셀프가입 비딩</b> 탭을 누릅니다. (<b>Lv.5</b> 이상에게만 보입니다)</li>
               <li>온라인 셀프가입 최저가와 우리 매장 오프라인 조건(출고가·공시지원금·최고리베이트·당일스팟)을 단말별로 나란히 비교합니다.</li>
               <li><b>검색·필터</b>: 기종 검색창에 <b>아이폰 18</b>·<b>S26</b>·<b>폴드8</b>처럼 입력하고, 통신사(SKT·KT·LG U+)·가입유형(번호이동·기기변경) 버튼으로 좁힙니다.</li>
               <li><b>보기 방식</b>: <b>🗂️ 단말별 비교</b>와 <b>🃏 조건별 카드</b>를 번갈아 봅니다. <b>📞 전화/SNS</b>·<b>🏬 현장 대응</b>을 누르면 기준 마진이 바뀝니다.</li>
@@ -11595,9 +11597,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           </section>
 
           <section class="cw-guide-sec">
-            <h4>5. 📡 알뜰(MCC) (Lv.5 전용)</h4>
+            <h4>5. 📡 알뜰(MCC) (Lv.4 전용)</h4>
             <ul>
-              <li>상단 <b>📡 알뜰(MCC)</b> 탭을 누릅니다. (<b>Lv.5 총관리자</b>만 보입니다)</li>
+              <li>상단 <b>📡 알뜰(MCC)</b> 탭을 누릅니다. (<b>Lv.4</b> 이상에게만 보입니다)</li>
               <li>상단에서 <b>알뜰폰</b> · <b>알뜰모바일 (MCC)</b> · <b>선불폰 (고고모바일)</b> 중 하나를 고릅니다.</li>
               <li><b>검색·필터</b>: 내국인·외국인, 신규·번호이동, 통신사 칩으로 좁히고 <b>🔍 요금제 검색</b>(예: <b>100GB</b>, <b>M 프리미엄</b>)으로 찾습니다.</li>
               <li>마음에 드는 카드의 <b>📋 고객 안내 문구 복사</b>를 누르면 카톡·문자에 바로 붙여넣을 수 있습니다.</li>
@@ -11606,10 +11608,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           </section>
 
           <section class="cw-guide-sec">
-            <h4>6. 📦 보유 재고 (승인 직원 전원)</h4>
+            <h4>6. 📦 보유 재고 (Lv.3 이상)</h4>
             <ul>
-              <li>상단 <b>📦 보유 재고</b> 탭을 누릅니다. (<b>승인된 전 직원</b>이 볼 수 있습니다)</li>
-              <li><b>조회 범위</b>: 일반 직원은 <b>본인 소속 지점</b>만, 지점장(Lv.5)은 <b>천호점 · 강남점 · 수도권 타지점</b> 전체를 볼 수 있습니다.</li>
+              <li>상단 <b>📦 보유 재고</b> 탭을 누릅니다. (<b>Lv.3 이상</b> 직원부터 볼 수 있습니다)</li>
+              <li><b>조회 범위</b>: Lv.3~4 직원은 <b>본인 소속 지점</b>만, Lv.5는 <b>천호점 · 강남점 · 수도권 타지점</b> 전체를 볼 수 있습니다.</li>
               <li><b>검색</b>: 검색창에 통신사·모델코드·기종명·색상·상부점을 공백으로 구분해 입력합니다. 예: <b>kt 942</b>, <b>aip</b>, <b>아이폰 18</b>. <b>aip</b>·<b>iip</b>·<b>uip</b>·<b>아이폰</b>을 넣으면 통신사 구분 없이 <b>3사 아이폰</b>이 모두 나오고, <b>kt aip</b>처럼 통신사를 함께 쓰면 그 통신사만 표시됩니다.</li>
               <li><b>핫키</b>: <b>전체</b> · <b>📱 아이폰</b> · 주요 기종 버튼을 한 번 누르면 바로 그 계열만 볼 수 있습니다.</li>
               <li><b>🔄 최신 재고 업데이트</b>: 누르면 최신 스냅샷을 즉시 다시 받아옵니다(약 0.5~2초).</li>
