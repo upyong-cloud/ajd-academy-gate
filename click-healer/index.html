@@ -2222,6 +2222,99 @@
       .cw-stock-actions { align-items: stretch; width: 100%; }
       .cw-stock-refreshmsg { text-align: left; max-width: none; }
     }
+
+    /* ---------- v27: 💌 감사문자 서포터 (VIP 감사 편지 생성기) — 감사문자 K열 ON 또는 마스터 · 레벨 무관 ---------- */
+    .cw-vip-root { display: none; margin: 0 0 12px; }
+    #mainContainer.cw-vip-mode .header-row,
+    #mainContainer.cw-vip-mode .control-panel,
+    #mainContainer.cw-vip-mode .grid,
+    #mainContainer.cw-vip-mode .cw-v13-steps,
+    #mainContainer.cw-vip-mode #btnAutoDetect { display: none !important; }
+    #mainContainer.cw-vip-mode .mode-selector-bar { margin-bottom: 12px; }
+    #mainContainer.cw-vip-mode .cw-vip-root { display: block; }
+    body.cw-vip-mode .cw-rail { display: flex; }
+    .mode-tab-btn.active-vip { background: linear-gradient(135deg, #7a2e5b 0%, #c2418a 100%); border-color: #7a2e5b; color: #ffffff; box-shadow: 0 3px 12px rgba(122, 46, 91, .28); }
+    .mode-tab-btn.cw-tab-vip { border-style: dashed; }
+
+    .cw-vip-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background: #ffffff; border: 1px solid #e2e8f1; border-radius: 16px; padding: 16px 18px; box-shadow: 0 4px 16px rgba(15, 37, 69, .06); }
+    .cw-vip-titlewrap { min-width: 0; }
+    .cw-vip-title { margin: 0; font-size: 20px; font-weight: 900; color: #0f2545; letter-spacing: -.4px; line-height: 1.3; }
+    .cw-vip-badge { display: inline-block; font-size: 11px; font-weight: 800; color: #1e3a8a; background: #eaf1ff; border: 1px solid #cddcfa; border-radius: 999px; padding: 3px 9px; vertical-align: middle; margin-left: 4px; }
+    .cw-vip-sub { margin: 6px 0 0; font-size: 12.8px; color: #5b6b82; line-height: 1.5; word-break: keep-all; }
+    .cw-vip-track { display: inline-block; margin: 8px 0 0; font-size: 12.2px; font-weight: 800; color: #8a5f04; background: #fdf6e7; border: 1px solid #f0dfb9; border-radius: 999px; padding: 5px 12px; }
+    .cw-vip-state { flex: 0 0 auto; font-size: 11.8px; font-weight: 800; border-radius: 999px; padding: 6px 11px; white-space: nowrap; background: #eef2f8; color: #5b6b82; border: 1px solid #dbe3ee; }
+    .cw-vip-state.is-on { background: #e8fbf1; color: #166534; border-color: #a7ebc8; }
+    .cw-vip-state.is-off { background: #fdeeee; color: #b42318; border-color: #f3c2c2; }
+
+    .cw-vip-card { background: #ffffff; border: 1px solid #e2e8f1; border-radius: 16px; padding: 16px 18px; margin-top: 12px; box-shadow: 0 4px 14px rgba(15, 37, 69, .05); }
+    .cw-vip-cardhead { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .cw-vip-cardhead h3 { margin: 0; font-size: 15.5px; font-weight: 900; color: #0f2545; letter-spacing: -.3px; }
+    .cw-vip-stepno { flex: 0 0 auto; font-size: 11px; font-weight: 900; color: #ffffff; background: #1e3a5f; border-radius: 7px; padding: 3px 8px; letter-spacing: .2px; }
+    .cw-vip-slotnote { margin-left: auto; font-size: 11.5px; font-weight: 700; color: #7b8ea6; }
+
+    .cw-vip-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+    .cw-vip-input { flex: 1 1 260px; min-width: 220px; padding: 12px 14px; border: 1px solid #cdd8e6; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 800; color: #0f2545; background: #ffffff; outline: none; }
+    .cw-vip-input:focus { border-color: #1e3a5f; box-shadow: 0 0 0 3px rgba(30, 58, 95, .12); }
+    .cw-vip-seg { display: inline-flex; background: #eef2f8; padding: 4px; border-radius: 12px; gap: 4px; }
+    .cw-vip-seg button { appearance: none; border: 0; background: transparent; color: #5b6b82; font-family: inherit; font-size: 12.8px; font-weight: 800; padding: 9px 14px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
+    .cw-vip-seg button.is-on { background: #1e3a5f; color: #ffffff; box-shadow: 0 2px 6px rgba(30, 58, 95, .25); }
+    .cw-vip-hint { margin-top: 8px; font-size: 12px; color: #6b7c93; line-height: 1.5; word-break: keep-all; }
+
+    .cw-vip-bulk { margin-top: 12px; border-top: 1px dashed #dfe6f0; padding-top: 10px; }
+    .cw-vip-bulk > summary { cursor: pointer; font-size: 12.6px; font-weight: 800; color: #27415f; line-height: 1.5; word-break: keep-all; }
+    .cw-vip-drop { position: relative; margin-top: 10px; border: 1.5px dashed #b9c9dd; border-radius: 12px; background: #f8fbff; padding: 14px 12px; text-align: center; font-size: 12.5px; font-weight: 700; color: #5b7591; cursor: pointer; }
+    .cw-vip-drop:hover, .cw-vip-drop.is-over { border-color: #1e3a5f; background: #eaf2ff; }
+    .cw-vip-drop input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .cw-vip-bulkmsg { margin-top: 8px; font-size: 12.6px; font-weight: 800; color: #27415f; line-height: 1.5; }
+    .cw-vip-list { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 7px; max-height: 330px; overflow-y: auto; }
+    .cw-vip-item { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid #e0e8f2; border-radius: 10px; background: #ffffff; cursor: pointer; font-size: 12.4px; }
+    .cw-vip-item:hover { border-color: #9fb6d3; background: #f7fbff; }
+    .cw-vip-item.is-on { border-color: #1e3a5f; background: #eef4ff; }
+    .cw-vip-item b { font-weight: 900; color: #0f2545; letter-spacing: -.1px; word-break: break-all; }
+    .cw-vip-type { flex: 0 0 auto; font-size: 10.8px; font-weight: 900; border-radius: 999px; padding: 2px 7px; }
+    .cw-vip-type.is-mobile { background: #e8f1ff; color: #1d4ea3; }
+    .cw-vip-type.is-internet { background: #e8faf0; color: #166534; }
+    .cw-vip-itemdate { flex: 0 0 auto; font-size: 11.4px; color: #6b7c93; font-weight: 700; }
+    .cw-vip-itemamt { flex: 0 0 auto; font-size: 11.4px; color: #6b7c93; font-weight: 700; margin-left: auto; }
+    .cw-vip-minicopy { flex: 0 0 auto; border: 1px solid #cdd8e6; background: #f4f8fd; border-radius: 8px; padding: 4px 8px; font-size: 11.4px; font-weight: 800; color: #1e3a5f; cursor: pointer; font-family: inherit; }
+    .cw-vip-bulkcopy { margin-top: 10px; width: 100%; padding: 11px; border: 0; border-radius: 11px; background: #1e3a5f; color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+
+    .cw-vip-slots { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cw-vip-slot { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border: 1.5px solid #d5dfec; border-radius: 999px; background: #ffffff; cursor: pointer; font-family: inherit; color: #17263c; transition: background .12s ease, border-color .12s ease; }
+    .cw-vip-slot:hover { border-color: #1e3a5f; }
+    .cw-vip-slot.is-on { background: #1e3a5f; border-color: #1e3a5f; color: #ffffff; }
+    .cw-vip-av { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; background: #e8eef7; color: #1e3a5f; font-weight: 900; font-size: 14px; }
+    .cw-vip-slot.is-on .cw-vip-av { background: rgba(255, 255, 255, .18); color: #ffffff; }
+    .cw-vip-avimg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cw-vip-slotmeta { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; }
+    .cw-vip-slotmeta b { font-size: 13.4px; font-weight: 900; }
+    .cw-vip-slotmeta span { font-size: 11px; opacity: .72; }
+
+    .cw-vip-preview { white-space: pre-wrap; word-break: break-word; margin: 0; padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e9f3; border-radius: 12px; font-family: inherit; font-size: 13.6px; line-height: 1.7; color: #17263c; }
+    .cw-vip-urlbox { margin-top: 12px; padding: 12px 14px; border: 1px solid #d9e4f3; background: #f3f8ff; border-radius: 12px; }
+    .cw-vip-urllabel { font-size: 12px; font-weight: 800; color: #38557d; }
+    .cw-vip-urllabel b { margin-left: 6px; color: #0f2545; }
+    .cw-vip-url { margin-top: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.4px; font-weight: 700; color: #0b3d91; word-break: break-all; }
+    .cw-vip-urlsub { margin-top: 4px; font-size: 11.4px; color: #6b7c93; word-break: break-all; }
+    .cw-vip-urlbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .cw-vip-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 11px; border: 1px solid #cdd8e6; background: #ffffff; color: #1e3a5f; font-family: inherit; font-size: 12.8px; font-weight: 800; text-decoration: none; cursor: pointer; }
+    .cw-vip-btn:hover { border-color: #1e3a5f; background: #f7fbff; }
+    .cw-vip-btn.is-off { opacity: .55; }
+    .cw-vip-copy { margin-top: 12px; width: 100%; padding: 15px; border: 0; border-radius: 13px; background: linear-gradient(135deg, #132a4a 0%, #1e4e8c 100%); color: #ffffff; font-family: inherit; font-size: 15.4px; font-weight: 900; letter-spacing: -.2px; cursor: pointer; box-shadow: 0 6px 16px rgba(19, 42, 74, .25); }
+    .cw-vip-copy:active { transform: scale(.995); }
+    .cw-vip-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 14px); background: #132a4a; color: #ffffff; border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 90; max-width: calc(100vw - 32px); text-align: center; box-shadow: 0 8px 22px rgba(20, 26, 38, .35); }
+    .cw-vip-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* 관리자 패널 — 💌 감사문자 ON/OFF 토글 (레벨 드롭다운 옆) */
+    .cw-thxbtn { padding: 5px 10px; border-radius: 8px; font-family: inherit; font-size: 11.4px; font-weight: 900; border: 1px solid #cdd8e6; cursor: pointer; background: #f1f5f9; color: #64748b; white-space: nowrap; }
+    .cw-thxbtn.is-on { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .cw-thxbtn.is-off { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+    .cw-thxbtn[disabled] { cursor: default; opacity: .9; }
+    @media (max-width: 720px) {
+      .cw-vip-head { flex-direction: column; }
+      .cw-vip-list { grid-template-columns: 1fr; }
+      .cw-vip-urlbtns > * { flex: 1 1 auto; }
+    }
   </style>
 </head>
 <body class="cw-loading">
@@ -7558,6 +7651,508 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
 })();
 </script>
+  <!-- ===== v27: 💌 감사문자 서포터 (VIP 감사 편지 생성기) — 감사문자 K열 ON 또는 마스터 전용 · 레벨 Lv.1~5와 무관 ===== -->
+<div class="cw-vip-root" id="cwVipRoot" aria-label="감사문자 서포터">
+  <div class="cw-vip-head">
+    <div class="cw-vip-titlewrap">
+      <h2 class="cw-vip-title">💌 감사문자 서포터 <span class="cw-vip-badge">VIP 감사 편지 생성기 · 레벨 무관 독립 ON/OFF</span></h2>
+      <p class="cw-vip-sub">계약번호만 넣으면 고객용 감사 문자와 담당자 전용 VIP 감사 편지 링크가 1초 만에 완성됩니다.</p>
+      <p class="cw-vip-track" id="cwVipTrack">발송 → 열람 → 응원(당근·구글) → 상담신청 · 클릭률 자동 집계</p>
+    </div>
+    <div class="cw-vip-state" id="cwVipState">권한 확인 중…</div>
+  </div>
+
+  <section class="cw-vip-card">
+    <div class="cw-vip-cardhead"><span class="cw-vip-stepno">STEP 1</span><h3>계약번호 입력 &amp; 고객 구분</h3></div>
+    <div class="cw-vip-row">
+      <input id="cwVipContract" class="cw-vip-input" type="text" autocomplete="off" placeholder="계약번호 입력 — 예: AJO20261222-M01" oninput="cwVipOnContractInput()" />
+      <div class="cw-vip-seg" id="cwVipTypeSeg" role="group" aria-label="고객 구분">
+        <button type="button" data-vtype="mobile" class="is-on" onclick="cwVipSetType('mobile')">📱 모바일 고객</button>
+        <button type="button" data-vtype="internet" onclick="cwVipSetType('internet')">🌐 인터넷 고객</button>
+      </div>
+    </div>
+    <div class="cw-vip-hint" id="cwVipTypeHint">계약번호에 M이 있으면 모바일 고객, I가 있으면 인터넷 고객으로 자동 제안합니다.</div>
+
+    <details class="cw-vip-bulk" id="cwVipBulk">
+      <summary>📂 성지 매출 현황 HTML(11.html) 일괄 불러오기 — 담당 직원 계약번호·구분 자동 추출 (개인정보 0 · 브라우저에서만 처리)</summary>
+      <div class="cw-vip-drop" id="cwVipDrop" ondragover="cwVipDropOver(event)" ondragleave="cwVipDropLeave(event)" ondrop="cwVipDropFile(event)">
+        <input type="file" id="cwVipFile" accept=".html,.htm,text/html" onchange="cwVipFileChosen(this.files)" />
+        <span>파일을 여기로 끌어다 놓거나 눌러서 선택 (.html)</span>
+      </div>
+      <div class="cw-vip-bulkmsg" id="cwVipBulkMsg"></div>
+      <div class="cw-vip-list" id="cwVipBulkList"></div>
+      <button type="button" class="cw-vip-bulkcopy" id="cwVipBulkCopyBtn" style="display:none" onclick="cwVipCopyBulk()">📋 이 직원 전체 감사문자 일괄 복사</button>
+    </details>
+  </section>
+
+  <section class="cw-vip-card">
+    <div class="cw-vip-cardhead"><span class="cw-vip-stepno">STEP 2</span><h3>담당자 슬롯</h3><span class="cw-vip-slotnote" id="cwVipSlotNote"></span></div>
+    <div class="cw-vip-slots" id="cwVipSlots" role="group" aria-label="담당자 선택"></div>
+    <div class="cw-vip-hint">모든 담당자를 바로 선택·미리보기·복사할 수 있습니다. 사진·손글씨는 취합되는 대로 해당 담당자 슬롯에 반영됩니다.</div>
+  </section>
+
+  <section class="cw-vip-card">
+    <div class="cw-vip-cardhead"><span class="cw-vip-stepno">STEP 3</span><h3>완성된 감사문자 미리보기 &amp; 1초 복사</h3></div>
+    <pre class="cw-vip-preview" id="cwVipPreview"></pre>
+    <div class="cw-vip-urlbox">
+      <div class="cw-vip-urllabel">담당자 전용 VIP 감사 편지 URL <b id="cwVipUrlWho">—</b></div>
+      <div class="cw-vip-url" id="cwVipUrl"></div>
+      <div class="cw-vip-urlsub" id="cwVipUrlBase"></div>
+      <div class="cw-vip-urlbtns">
+        <button type="button" class="cw-vip-btn ghost" id="cwVipMyUrlBtn" onclick="cwVipOpenMyUrl()">🔗 내 URL 확인하기</button>
+        <a class="cw-vip-btn ghost" id="cwVipCountBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="return cwVipOpenCount(event)">📊 카운팅 · 클릭률 확인하기</a>
+      </div>
+      <div class="cw-vip-hint" id="cwVipBaseHint"></div>
+    </div>
+    <button type="button" class="cw-vip-copy" id="cwVipCopyBtn" onclick="cwVipCopyAll()">📋 링크 + 감사 문자 1초 복사</button>
+  </section>
+
+  <div class="cw-vip-toast" id="cwVipToast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+
+  var CW_VIP = window.CW_VIP = window.CW_VIP || {
+    type: 'mobile', slotId: '', userPicked: false, contract: '',
+    meta: null, metaPending: null, metaError: '',
+    bulkAll: null, bulkParsed: false, bulkFile: '', toastTimer: null
+  };
+
+  // v27: 한 줄 설정 — VIP 감사 편지 기본 URL. 앱 설정 'VIP편지_기본URL' 값이 있으면 그쪽이 우선한다.
+  //   예: var VIP_LETTER_BASE_URL = 'https://vip.ajd.co.kr/letter';
+  var VIP_LETTER_BASE_URL = '';
+
+  /* v27: VIP 감사문자 담당자 슬롯 — 사진·손글씨·실제 URL 교체는 이 배열 한 곳만 고치면 됩니다.
+     · 모든 슬롯은 지금 바로 선택·미리보기·복사 가능 (감사문자 ON 또는 마스터 · 레벨 Lv.1~5와 무관).
+     · faceUrl·letterUrl·daangnUrl·googleUrl 만 갈아 끼우면 VIP 감사 편지에 바로 반영됩니다.
+     · 공개(GitHub Pages) 빌드에서는 이름이 서버 getVipSupporterMeta 응답으로 채워집니다. */
+  var VIP_STAFF_SLOTS = [
+    { id: 'v1', name: '담당자 1', role: '점장', branch: '천호점', ready: true, faceUrl: '', letterUrl: '', daangnUrl: 'https://www.daangn.com/kr/local-profile/se4k4h6cq4ow/?referrer=share', googleUrl: 'https://search.google.com/local/writereview?placeid=ChIJUzD7bhClfDURWT3S0bUFTIo' },
+    { id: 'v2', name: '담당자 2', role: '매니저', branch: '강남점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: '', googleUrl: '' },
+    { id: 'v3', name: '담당자 3', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: '', googleUrl: '' },
+    { id: 'v4', name: '담당자 4', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: '', googleUrl: '' },
+    { id: 'v5', name: '담당자 5', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: '', googleUrl: '' }
+  ];
+  window.VIP_STAFF_SLOTS = VIP_STAFF_SLOTS;
+  window.VIP_LETTER_BASE_URL = VIP_LETTER_BASE_URL;
+
+  /* ---------- 권한 · 슬롯 병합 ---------- */
+  function allowed() {
+    var s = window.CW_S || {};
+    return !!(s.thanks || s.isAdmin);
+  }
+  function mergedSlots() {
+    var meta = CW_VIP.meta || {};
+    var byId = {};
+    (meta.staff || []).forEach(function (x) { if (x && x.id) byId[x.id] = x; });
+    return VIP_STAFF_SLOTS.map(function (b) {
+      var m = byId[b.id] || {};
+      return {
+        id: b.id,
+        name: m.name || b.name,
+        role: m.role || b.role,
+        branch: m.branch || b.branch,
+        ready: (m.ready !== undefined ? !!m.ready : !!b.ready),
+        faceUrl: m.faceUrl || b.faceUrl || '',
+        letterUrl: m.letterUrl || b.letterUrl || '',
+        daangnUrl: m.daangnUrl || b.daangnUrl || '',
+        googleUrl: m.googleUrl || b.googleUrl || ''
+      };
+    });
+  }
+  function findSlot(id) {
+    var slots = mergedSlots();
+    for (var i = 0; i < slots.length; i++) if (slots[i].id === id) return slots[i];
+    return null;
+  }
+  function currentSlot() {
+    return findSlot(CW_VIP.slotId) || mergedSlots()[0];
+  }
+  function defaultSlotId() {
+    var slots = mergedSlots();
+    var s = window.CW_S || {};
+    if (CW_VIP.meta && CW_VIP.meta.mySlotId) return CW_VIP.meta.mySlotId;
+    var mine = s.name || ((CW_VIP.meta && CW_VIP.meta.me && CW_VIP.meta.me.name) || '');
+    for (var i = 0; i < slots.length; i++) if (mine && slots[i].name === mine) return slots[i].id;
+    return slots.length ? slots[0].id : '';
+  }
+
+  /* ---------- URL · 문구 ---------- */
+  function effectiveBase() {
+    var c = (window.CW_CFG && window.CW_CFG.vipLetterBaseUrl) || '';
+    var m = (CW_VIP.meta && CW_VIP.meta.baseUrl) || '';
+    return String(m || c || VIP_LETTER_BASE_URL || '').replace(/\/+$/, '');
+  }
+  function buildUrl(slot, withContract, type, contract) {
+    var base = effectiveBase();
+    var name = String((slot ? slot.name : '') || '').replace(/[&#\s]/g, ''); // 한글 이름은 그대로 노출 (예: ?m=이름)
+    var cid = String(contract === undefined ? CW_VIP.contract : (contract || '')).trim();
+    var q = [];
+    if (withContract && cid) q.push('id=' + encodeURIComponent(cid));
+    q.push('m=' + name);
+    if (withContract && cid) q.push('type=' + (type === 'internet' ? 'internet' : 'mobile'));
+    return (base || 'https://ajd-vip.example') + '/?' + q.join('&');
+  }
+  function josa(word, withBatchim, withoutBatchim) {
+    var w = String(word || '');
+    if (!w) return withBatchim;
+    var code = w.charCodeAt(w.length - 1) - 0xAC00;
+    if (code < 0 || code > 11171) return withBatchim;
+    return (code % 28) > 0 ? withBatchim : withoutBatchim;
+  }
+  function buildMessage(slot, type, contract) {
+    var t = type === 'internet' ? 'internet' : 'mobile';
+    var name = (slot && slot.name) || '';
+    var role = (slot && slot.role) || '매니저';
+    var branch = (slot && slot.branch) || '';
+    var url = buildUrl(slot, true, t, contract === undefined ? CW_VIP.contract : contract);
+    var lines = [];
+    if (t === 'internet') {
+      lines.push('[아정당 ' + branch + '] 고객님, 인터넷 가입을 믿고 맡겨 주셔서 진심으로 감사합니다.');
+      lines.push('담당 ' + name + ' ' + role + josa(role, '이', '가') + ' 직접 작성한 감사 편지와 온가족 통신비 컨설팅 안내를 준비했습니다.');
+      lines.push('');
+      lines.push('· 온가족 통신비 컨설팅(통신비 다이어트)으로 가족 결합과 요금제를 한 번에 점검해 드립니다.');
+    } else {
+      lines.push('[아정당 ' + branch + '] 고객님, 오늘 믿고 찾아 주셔서 진심으로 감사합니다.');
+      lines.push('담당 ' + name + ' ' + role + josa(role, '이', '가') + ' 직접 작성한 감사 편지와 고객님 전용 혜택을 준비했습니다.');
+      lines.push('');
+      lines.push('· 전국 아정당 지점에서 케이스·필름 무상 교체 혜택을 받으실 수 있습니다.');
+    }
+    lines.push('');
+    lines.push('▼ 나의 VIP 감사 편지 및 혜택 확인하기');
+    lines.push(url);
+    return lines.join('\n');
+  }
+
+  /* ---------- 토스트 ---------- */
+  window.cwVipToast = function (msg) {
+    var t = $('cwVipToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if (CW_VIP.toastTimer) clearTimeout(CW_VIP.toastTimer);
+    CW_VIP.toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1900);
+  };
+
+  /* ---------- 렌더 ---------- */
+  function renderState() {
+    var st = $('cwVipState');
+    if (!st) return;
+    if (!allowed()) { st.textContent = '권한 없음 — 관리자에게 감사문자 ON 요청'; st.className = 'cw-vip-state is-off'; return; }
+    var s = window.CW_S || {};
+    st.textContent = (s.isAdmin ? '마스터 ON' : '감사문자 ON') + ' · ' + ((s.name || '') + ' ' + (s.branch || '')).trim();
+    st.className = 'cw-vip-state is-on';
+  }
+  function renderSlots() {
+    var host = $('cwVipSlots');
+    if (!host) return;
+    var slots = mergedSlots();
+    var html = '';
+    for (var i = 0; i < slots.length; i++) {
+      var s = slots[i];
+      var on = s.id === CW_VIP.slotId;
+      var initial = esc(String(s.name || '').slice(0, 1));
+      var av = s.faceUrl
+        ? '<img class="cw-vip-avimg" src="' + esc(s.faceUrl) + '" alt="' + esc(s.name) + '" />'
+        : initial;
+      html += '<button type="button" class="cw-vip-slot' + (on ? ' is-on' : '') + '" data-slot="' + esc(s.id) + '" onclick="cwVipPickSlot(this.getAttribute(\'data-slot\'))">' +
+        '<span class="cw-vip-av' + (s.faceUrl ? '' : ' cw-vip-avinit') + '">' + av + '</span>' +
+        '<span class="cw-vip-slotmeta"><b>' + esc(s.name) + ' ' + esc(s.role) + '</b>' +
+        '<span>' + esc(s.branch) + (s.ready ? '' : ' · 사진·손글씨 취합 전') + '</span></span></button>';
+    }
+    host.innerHTML = html;
+    var note = $('cwVipSlotNote');
+    if (note) note.textContent = slots.length + '명 · ' + (CW_VIP.meta ? '서버 담당자 정보 반영' : '기본 슬롯');
+  }
+  function renderBulk() {
+    var msgEl = $('cwVipBulkMsg');
+    var listEl = $('cwVipBulkList');
+    var btn = $('cwVipBulkCopyBtn');
+    if (!msgEl || !listEl) return;
+    var slot = currentSlot();
+    var name = slot ? slot.name : '';
+    if (!CW_VIP.bulkParsed) { msgEl.textContent = ''; listEl.innerHTML = ''; if (btn) btn.style.display = 'none'; return; }
+    var all = CW_VIP.bulkAll || [];
+    var items = all.filter(function (r) { return r.staff === name; });
+    var mN = 0, iN = 0;
+    items.forEach(function (r) { if (r.type === 'internet') iN++; else mN++; });
+    var total = all.length;
+    if (!items.length) {
+      msgEl.textContent = '📂 ' + (CW_VIP.bulkFile || '11.html') + ' — ' + name + ' 담당 계약을 찾지 못했습니다. (파일 내 유효 계약 ' + total + '건)';
+      listEl.innerHTML = '';
+      if (btn) btn.style.display = 'none';
+      return;
+    }
+    items.sort(function (a, b) { return String(b.dateRaw).localeCompare(String(a.dateRaw)) || String(a.id).localeCompare(String(b.id)); });
+    CW_VIP.bulkItems = items;
+    msgEl.textContent = '📂 ' + (CW_VIP.bulkFile || '11.html') + ' — ' + name + ' 담당 계약 ' + items.length + '건 (모바일 ' + mN + ' · 인터넷 ' + iN + ')';
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var r = items[i];
+      var amt = Math.round((r.amount || 0) / 10000);
+      html += '<div class="cw-vip-item' + (r.id === CW_VIP.contract ? ' is-on' : '') + '" role="button" tabindex="0" data-id="' + esc(r.id) + '" data-vtype="' + esc(r.type) + '" onclick="cwVipPickContract(this.getAttribute(\'data-id\'), this.getAttribute(\'data-vtype\'))">' +
+        '<b>' + esc(r.id) + '</b>' +
+        '<span class="cw-vip-type ' + (r.type === 'internet' ? 'is-internet' : 'is-mobile') + '">' + (r.type === 'internet' ? '인터넷' : '모바일') + '</span>' +
+        '<span class="cw-vip-itemdate">' + esc(r.date) + '</span>' +
+        '<span class="cw-vip-itemamt">' + (amt === 0 ? '0만' : amt.toLocaleString('ko-KR') + '만') + '</span>' +
+        '<button type="button" class="cw-vip-minicopy" data-id="' + esc(r.id) + '" data-vtype="' + esc(r.type) + '" onclick="event.stopPropagation();cwVipCopyOne(this.getAttribute(\'data-id\'), this.getAttribute(\'data-vtype\'))">복사</button>' +
+        '</div>';
+    }
+    listEl.innerHTML = html;
+    if (btn) btn.style.display = '';
+  }
+  function renderPreview() {
+    var slot = currentSlot();
+    var msg = buildMessage(slot, CW_VIP.type, CW_VIP.contract);
+    var pv = $('cwVipPreview');
+    if (pv) pv.textContent = msg;
+    var url = buildUrl(slot, true, CW_VIP.type, CW_VIP.contract);
+    if ($('cwVipUrl')) $('cwVipUrl').textContent = url;
+    if ($('cwVipUrlWho')) $('cwVipUrlWho').textContent = slot ? (slot.name + ' ' + slot.role + ' · ' + slot.branch) : '—';
+    if ($('cwVipUrlBase')) $('cwVipUrlBase').textContent = '계약번호 없는 기본 주소: ' + buildUrl(slot, false, CW_VIP.type, '');
+    var hasBase = !!effectiveBase();
+    if ($('cwVipBaseHint')) {
+      $('cwVipBaseHint').textContent = hasBase
+        ? '고객님이 이 주소로 열람·응원·상담신청하면 클릭률이 자동 집계됩니다.'
+        : 'VIP편지_기본URL 미설정 — 앱 설정에 VIP편지_기본URL을 넣거나 VIP_LETTER_BASE_URL 상수를 채우면 실제 링크로 자동 교체됩니다. (지금은 예시 주소 표시)';
+    }
+    var seg = $('cwVipTypeSeg');
+    if (seg) {
+      var btns = seg.querySelectorAll('button[data-vtype]');
+      for (var i = 0; i < btns.length; i++) btns[i].className = (btns[i].getAttribute('data-vtype') === CW_VIP.type) ? 'is-on' : '';
+    }
+    var cb = $('cwVipCountBtn');
+    var link = (CW_VIP.meta && CW_VIP.meta.logSheetUrl) || '';
+    if (cb) {
+      if (link) { cb.setAttribute('href', link); cb.classList.remove('is-off'); }
+      else { cb.setAttribute('href', '#'); cb.classList.add('is-off'); }
+    }
+    renderState();
+  }
+  function renderAll() { renderSlots(); renderBulk(); renderPreview(); }
+
+  /* ---------- 메타 (getVipSupporterMeta) ---------- */
+  function ensureMeta() {
+    if (CW_VIP.meta) return Promise.resolve(CW_VIP.meta);
+    if (CW_VIP.metaPending) return CW_VIP.metaPending;
+    var api = window.CWAPI;
+    if (!api || typeof api.vipSupporterMeta !== 'function') {
+      CW_VIP.metaError = '서버 연결에 감사문자 메타 기능이 없습니다.';
+      return Promise.resolve(null);
+    }
+    CW_VIP.metaPending = api.vipSupporterMeta().then(function (m) {
+      CW_VIP.metaPending = null;
+      CW_VIP.meta = m || null;
+      CW_VIP.metaError = '';
+      if (m && m.mySlotId && !CW_VIP.userPicked) CW_VIP.slotId = m.mySlotId;
+      else if (!findSlot(CW_VIP.slotId)) CW_VIP.slotId = defaultSlotId();
+      return m;
+    }).catch(function (err) {
+      CW_VIP.metaPending = null;
+      CW_VIP.meta = null;
+      CW_VIP.metaError = (err && err.message) || String(err || '');
+      return null;
+    });
+    return CW_VIP.metaPending;
+  }
+
+  /* ---------- 공개 핸들러 ---------- */
+  window.cwVipEnter = function () {
+    if (!allowed()) { try { window.cwV13ShowTab('wireless'); } catch (e) {} return; }
+    if (!CW_VIP.slotId) CW_VIP.slotId = defaultSlotId();
+    renderAll();
+    ensureMeta().then(function () {
+      if (!findSlot(CW_VIP.slotId)) CW_VIP.slotId = defaultSlotId();
+      renderAll();
+    });
+  };
+
+  window.cwVipSetType = function (type) {
+    CW_VIP.type = type === 'internet' ? 'internet' : 'mobile';
+    if ($('cwVipTypeHint')) $('cwVipTypeHint').textContent = '고객 구분: ' + (CW_VIP.type === 'internet' ? '🌐 인터넷 고객 (온가족 통신비 컨설팅)' : '📱 모바일 고객 (전국 아정당 케이스·필름 무상 교체)');
+    renderPreview();
+  };
+
+  window.cwVipOnContractInput = function () {
+    var el = $('cwVipContract');
+    var v = el ? String(el.value || '').trim() : '';
+    CW_VIP.contract = v;
+    var hint = '';
+    if (/(^|[-_ ])I/i.test(v) || /I\d+$/i.test(v)) hint = 'internet';
+    else if (/(^|[-_ ])M/i.test(v) || /M\d+$/i.test(v)) hint = 'mobile';
+    if (hint) {
+      CW_VIP.type = hint;
+      var h = $('cwVipTypeHint');
+      if (h) h.textContent = '계약번호 끝 문자로 ' + (hint === 'internet' ? '🌐 인터넷 고객' : '📱 모바일 고객') + '으로 자동 선택했습니다.';
+    }
+    renderPreview();
+    renderBulk();
+  };
+
+  window.cwVipPickSlot = function (id) {
+    var s = findSlot(id);
+    if (!s) return;
+    CW_VIP.slotId = s.id;
+    CW_VIP.userPicked = true;
+    renderSlots();
+    renderBulk();
+    renderPreview();
+  };
+
+  window.cwVipPickContract = function (id, type) {
+    CW_VIP.contract = String(id || '');
+    CW_VIP.type = type === 'internet' ? 'internet' : 'mobile';
+    var el = $('cwVipContract');
+    if (el) el.value = CW_VIP.contract;
+    if ($('cwVipTypeHint')) $('cwVipTypeHint').textContent = '선택한 계약: ' + CW_VIP.contract + ' · ' + (CW_VIP.type === 'internet' ? '🌐 인터넷 고객' : '📱 모바일 고객');
+    renderPreview();
+    renderBulk();
+    var step3 = $('cwVipPreview');
+    try { if (step3 && step3.scrollIntoView) step3.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  };
+
+  function copyOut(text, okMsg) {
+    if (!text) return;
+    var done = function (ok) {
+      if (ok) window.cwVipToast(okMsg || '복사 완료');
+      else window.cwVipToast('브라우저가 자동 복사를 막았습니다 — 미리보기 문구를 길게 눌러 복사해 주세요.');
+    };
+    if (window.cwCopyText) {
+      try { window.cwCopyText(text).then(done).catch(function () { done(false); }); return; } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); }); return;
+    }
+    done(false);
+  }
+
+  window.cwVipCopyAll = function () {
+    var slot = currentSlot();
+    var text = buildMessage(slot, CW_VIP.type, CW_VIP.contract);
+    copyOut(text, '📋 링크 + 감사 문자 1초 복사 완료 (' + (slot ? slot.name : '') + ' · ' + (CW_VIP.type === 'internet' ? '인터넷' : '모바일') + ')');
+  };
+  window.cwVipCopyOne = function (id, type) {
+    var slot = currentSlot();
+    copyOut(buildMessage(slot, type, id), '📋 ' + id + ' 감사문자 복사 완료');
+  };
+  window.cwVipCopyBulk = function () {
+    var slot = currentSlot();
+    var items = CW_VIP.bulkItems || [];
+    if (!items.length) { window.cwVipToast('일괄 복사할 계약이 없습니다.'); return; }
+    var blocks = items.map(function (r) { return buildMessage(slot, r.type, r.id); });
+    copyOut(blocks.join('\n\n────────────\n\n'), '📋 ' + (slot ? slot.name : '') + ' 계약 ' + items.length + '건 일괄 복사 완료');
+  };
+
+  window.cwVipOpenMyUrl = function () {
+    var slot = currentSlot();
+    var url = buildUrl(slot, true, CW_VIP.type, CW_VIP.contract);
+    if (!effectiveBase()) {
+      copyOut(url, 'VIP편지_기본URL 미설정 — 예시 주소를 복사했습니다 (앱 설정에 VIP편지_기본URL을 넣으면 실제 링크로 열립니다)');
+      return;
+    }
+    try { window.open(url, '_blank', 'noopener,noreferrer'); } catch (e) {}
+    window.cwVipToast('🔗 ' + (slot ? slot.name : '') + ' 전용 URL을 새 창에서 열었습니다.');
+  };
+  window.cwVipOpenCount = function (ev) {
+    var link = (CW_VIP.meta && CW_VIP.meta.logSheetUrl) || '';
+    if (!link) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      window.cwVipToast('카운팅 시트 링크를 불러오는 중입니다 — 잠시 후 다시 눌러 주세요.');
+      ensureMeta().then(function () { renderPreview(); });
+      return false;
+    }
+    return true;
+  };
+
+  /* ---------- 11.html 일괄 파싱 ---------- */
+  function cleanWho(n) { return String(n || '').replace(/^퇴사자\((.+)\)$/, '$1').replace(/\(.+\)$/, '').trim(); }
+  function baseWho(n) { return cleanWho(n).replace(/[a-zA-Z]+$/, ''); }
+  function fmtDate(d) {
+    var s = String(d || '');
+    if (s.length === 6) return s.slice(0, 2) + '.' + s.slice(2, 4) + '.' + s.slice(4, 6);
+    return s;
+  }
+  function parseSalesHtml(text) {
+    var doc = new DOMParser().parseFromString(text, 'text/html');
+    function lines(id) {
+      var el = doc.getElementById(id);
+      if (!el) return null;
+      return String(el.textContent || '').replace(/\r/g, '').split('\n').filter(function (l) { return l.trim() !== ''; });
+    }
+    var ctr = lines('d-ctr');
+    if (!ctr) return { ok: false, error: 'd-ctr 데이터를 찾지 못했습니다 — 성지 매출 현황에서 저장한 HTML 파일인지 확인해 주세요.' };
+    var who = lines('d-who') || [];
+    var prod = (lines('d-prod') || []).map(function (l) { return l.split('|'); });
+    var out = [];
+    for (var i = 0; i < ctr.length; i++) {
+      var r = ctr[i].split('|');
+      if (r.length < 7) continue;
+      var wi = Number(r[1]);
+      var pi = Number(r[4]);
+      var ptype = (prod[pi] || [])[0] || '';
+      var type = ptype === '인터넷' ? 'internet' : ((ptype === '모바일' || ptype === '알뜰 요금제' || ptype === '유심만') ? 'mobile' : '');
+      if (!type) continue; // 렌탈 등 감사 편지 대상 외 상품 제외
+      var id = String(r[5] || '').trim();
+      if (!id) continue;
+      out.push({ staff: baseWho(who[wi] || ''), id: id, type: type, date: fmtDate(r[0]), dateRaw: String(r[0] || ''), amount: Number(r[6]) || 0 });
+    }
+    return { ok: true, rows: out };
+  }
+  function handleFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var res = parseSalesHtml(String(reader.result || ''));
+        if (!res.ok) { CW_VIP.bulkParsed = false; var m = $('cwVipBulkMsg'); if (m) m.textContent = '⚠️ ' + res.error; return; }
+        CW_VIP.bulkParsed = true;
+        CW_VIP.bulkAll = res.rows;
+        CW_VIP.bulkFile = file.name || '11.html';
+        renderBulk();
+        window.cwVipToast('📂 ' + CW_VIP.bulkFile + ' 불러옴 — 계약 ' + res.rows.length + '건 추출 (개인정보 0)');
+      } catch (e) {
+        CW_VIP.bulkParsed = false;
+        var m2 = $('cwVipBulkMsg'); if (m2) m2.textContent = '⚠️ 파일을 읽지 못했습니다 — HTML 파일인지 확인해 주세요.';
+      }
+    };
+    reader.onerror = function () { var m3 = $('cwVipBulkMsg'); if (m3) m3.textContent = '⚠️ 파일을 읽지 못했습니다.'; };
+    reader.readAsText(file, 'utf-8');
+  }
+  window.cwVipFileChosen = function (files) { if (files && files.length) handleFile(files[0]); };
+  window.cwVipDropOver = function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); var d = $('cwVipDrop'); if (d) d.classList.add('is-over'); };
+  window.cwVipDropLeave = function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); var d = $('cwVipDrop'); if (d) d.classList.remove('is-over'); };
+  window.cwVipDropFile = function (ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var d = $('cwVipDrop'); if (d) d.classList.remove('is-over');
+    var dt = ev && ev.dataTransfer;
+    if (dt && dt.files && dt.files.length) handleFile(dt.files[0]);
+  };
+
+  /* ---------- 상태 스냅샷(테스트·점검용) ---------- */
+  window.cwVipState = function () {
+    var slot = currentSlot();
+    return {
+      allowed: allowed(), type: CW_VIP.type, contract: CW_VIP.contract, slotId: CW_VIP.slotId,
+      slotName: slot ? slot.name : '', slotCount: mergedSlots().length, slots: mergedSlots().map(function (s) { return s.id + ':' + s.name; }),
+      metaLoaded: !!CW_VIP.meta, metaError: CW_VIP.metaError || '',
+      baseUrl: effectiveBase(), url: buildUrl(slot, true, CW_VIP.type, CW_VIP.contract),
+      baseOnlyUrl: buildUrl(slot, false, CW_VIP.type, ''),
+      message: buildMessage(slot, CW_VIP.type, CW_VIP.contract),
+      logSheetUrl: (CW_VIP.meta && CW_VIP.meta.logSheetUrl) || '',
+      bulkParsed: !!CW_VIP.bulkParsed, bulkAllCount: (CW_VIP.bulkAll || []).length,
+      bulkItems: (CW_VIP.bulkItems || []).length
+    };
+  };
+  window.cwVipParseSalesHtml = parseSalesHtml; // 테스트용(클라이언트 전용 파서)
+})();
+</script>
   </div>
 
   <!-- 🔑 ImgBB API 키 풀 설정 모달 (여러 키 입력 시 요청마다 자동 분산 · 실패 시 스페어 즉시 전환) -->
@@ -9903,6 +10498,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     adminSettings: function () { return cwCallFn('adminGetSettings', []); },
     adminSetSetting: function (k, v) { return cwCallFn('adminSetSetting', [k, v]); },
     adminSetLevel: function (e, l) { return cwCallFn('adminSetUserLevel', [e, l]); },
+    adminSetThanks: function (e, s) { return cwCallFn('adminSetUserThanks', [e, s]); },
+    vipSupporterMeta: function () { return cwCallFn('getVipSupporterMeta', []); },
     bidding: function (refresh) { return cwCallFn('getBiddingData', [!!refresh]); },
     biddingSave: function (p) { return cwCallFn('saveBiddingPolicy', [p]); },
     biddingDelete: function (row) { return cwCallFn('deleteBiddingPolicy', [row]); },
@@ -10937,6 +11534,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<td>' + cwEsc(u.branch) + '</td>' +
         '<td>' + cwStatusBadge(u.status) + (u.role === '관리자' ? ' <span class="cw-badge info">관리자</span>' : '') + '</td>' +
         '<td>' + cwAdminLevelSelect(u) + '</td>' +
+        '<td>' + cwAdminThanksToggle(u) + '</td>' +
         '<td class="cw-hide-sm" style="font-size:10.8px;color:#94a3b8">' + cwEsc(u.appliedAt) + '</td>' +
         '<td class="cw-hide-sm" style="font-size:10.8px;color:#94a3b8">' + cwEsc(u.approvedBy || '-') + '</td>' +
         '<td style="white-space:nowrap">' +
@@ -10952,8 +11550,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div style="font-size:12.5px;color:#cbd5e1">등록 <b>' + r.users.length + '</b>명 · 승인 대기 <b style="color:var(--warn)">' + pending + '</b>명</div>' +
         '<button type="button" class="cw-btn sm" onclick="cwAdminTab(\'users\')">새로고침</button>' +
       '</div>' +
-      '<table class="cw-table"><thead><tr><th>이름 / 이메일</th><th>지점</th><th>상태</th><th>레벨</th><th class="cw-hide-sm">신청일</th><th class="cw-hide-sm">승인자</th><th>처리</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div class="cw-note">레벨 — Lv.1: 📱 무선 · 🌐 유선 / Lv.2: + 🏠 렌탈 / Lv.3: + 📦 보유 재고(본인 지점) / Lv.4: + 📡 알뜰(MCC) / Lv.5: + ⚔️ 셀프가입 비딩(온·오프) · 전체 지점 재고. 바꾸면 즉시 반영됩니다.</div>';
+      '<table class="cw-table"><thead><tr><th>이름 / 이메일</th><th>지점</th><th>상태</th><th>레벨</th><th>💌 감사문자</th><th class="cw-hide-sm">신청일</th><th class="cw-hide-sm">승인자</th><th>처리</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="cw-note">레벨 — Lv.1: 📱 무선 · 🌐 유선 / Lv.2: + 🏠 렌탈 / Lv.3: + 📦 보유 재고(본인 지점) / Lv.4: + 📡 알뜰(MCC) / Lv.5: + ⚔️ 셀프가입 비딩(온·오프) · 전체 지점 재고. 바꾸면 즉시 반영됩니다.<br>💌 감사문자(레벨 무관) — ON 이면 Lv.1이어도 감사문자 서포터 탭이 열리고, OFF 면 Lv.5라도 닫힙니다. 마스터는 항상 ON. 바꾸면 즉시 반영됩니다.</div>';
   }
 
   // v13: 레벨 드롭다운(Lv.1 / Lv.2 / Lv.3 / Lv.4 / Lv.5)
@@ -10969,6 +11567,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     html += '</select>';
     return html;
+  }
+
+  // v27: 💌 감사문자 서포터 ON/OFF 토글 — 레벨 드롭다운 옆 · 레벨 Lv.1~5와 완전 분리(이용자 승인 시트 K열)
+  function cwAdminThanksToggle(u) {
+    var on = !!u.thanksOn;
+    if (u.role === '관리자') {
+      return '<button type="button" class="cw-thxbtn is-on" disabled title="마스터 계정은 항상 감사문자 서포터 사용 가능">ON · 마스터</button>';
+    }
+    return '<button type="button" class="cw-thxbtn ' + (on ? 'is-on' : 'is-off') + '" data-cwthanks="' + cwEsc(u.email) + '" data-cwthankstoggle="' + (on ? '0' : '1') + '" onclick="cwAdminSetThanks(this.getAttribute(\'data-cwthanks\'), this.getAttribute(\'data-cwthankstoggle\') === \'1\')" title="감사문자 서포터 권한 — 레벨(Lv.1~5)과 무관">' + (on ? 'ON' : 'OFF') + '</button>';
+  }
+
+  function cwAdminSetThanks(email, on) {
+    CWAPI.adminSetThanks(email, !!on).then(function (r) {
+      cwRenderAdminUsers(r);
+      setStatus('💌 ' + email + ' 감사문자 서포터 → ' + (on ? 'ON' : 'OFF') + ' 저장됨', 'ok');
+      if (CW_S && String(CW_S.email || '').toLowerCase() === String(email || '').toLowerCase()) {
+        CWAPI.session(true).then(function (s) { CW_S = s || CW_S; if (typeof window.cwV13Apply === 'function') window.cwV13Apply(); }).catch(function () {});
+      }
+    }).catch(function (err) {
+      alert('감사문자 권한 변경 실패: ' + ((err && err.message) || ''));
+      cwAdminTab('users');
+    });
   }
 
   function cwAdminSetLevel(email, level) {
@@ -11139,6 +11759,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       s.onclick = function () { window.cwV13ShowTab('stock'); };
       tabs.appendChild(s);
     }
+    // v27: 💌 감사문자 서포터 — 레벨 Lv.1~5와 무관 · 감사문자 K열 ON 또는 마스터(관리자)만 노출
+    if (!$('tabVip')) {
+      var v = document.createElement('button');
+      v.type = 'button'; v.id = 'tabVip'; v.className = 'mode-tab-btn cw-tab-vip';
+      v.textContent = '💌 감사문자 서포터'; v.style.display = 'none';
+      v.onclick = function () { window.cwV13ShowTab('vip'); };
+      tabs.appendChild(v);
+    }
+  }
+
+  function vipAllowed() {
+    return !!(window.CW_S && (window.CW_S.thanks || window.CW_S.isAdmin));
   }
 
   window.cwV13Apply = function () {
@@ -11159,8 +11791,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!el) continue;
       el.style.display = (allowed.indexOf(k) !== -1) ? '' : 'none';
     }
+    // v27: 💌 감사문자 서포터 탭은 레벨과 별개 — 감사문자 ON 또는 마스터만 노출
+    var vipOn = vipAllowed();
+    var tv = $('tabVip');
+    if (tv) tv.style.display = vipOn ? '' : 'none';
     // 권한이 없어진 탭에 머물러 있으면 무선으로 되돌린다
-    if (CW_V13.tab !== 'wireless' && CW_V13.tab !== 'wired' && allowed.indexOf(CW_V13.tab) === -1) {
+    if (CW_V13.tab === 'vip' && !vipOn) {
+      try { window.cwV13ShowTab('wireless'); } catch (eV) {}
+    } else if (CW_V13.tab !== 'wireless' && CW_V13.tab !== 'wired' && CW_V13.tab !== 'vip' && allowed.indexOf(CW_V13.tab) === -1) {
       try { window.cwV13ShowTab('wireless'); } catch (e) {}
     }
     // 권한이 없는 탭이면 비딩/알뜰/재고 패널 DOM 데이터도 비운다(백엔드 차단과 이중 방어)
@@ -11174,23 +11812,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- 2) 탭 전환 ---------- */
   function setTabClasses(active) {
-    var cls = { wireless: 'active-wireless', wired: 'active-wired', rental: 'active-rental', bidding: 'active-bidding', mcc: 'active-mcc', stock: 'active-stock' };
-    var ids = { wireless: 'tabWireless', wired: 'tabWired', rental: 'tabRental', bidding: 'tabBidding', mcc: 'tabMcc', stock: 'tabStock' };
+    var cls = { wireless: 'active-wireless', wired: 'active-wired', rental: 'active-rental', bidding: 'active-bidding', mcc: 'active-mcc', stock: 'active-stock', vip: 'active-vip' };
+    var ids = { wireless: 'tabWireless', wired: 'tabWired', rental: 'tabRental', bidding: 'tabBidding', mcc: 'tabMcc', stock: 'tabStock', vip: 'tabVip' };
     for (var k in ids) {
       var el = $(ids[k]);
       if (!el) continue;
-      var extra = k === 'bidding' ? ' cw-tab-bidding' : (k === 'mcc' ? ' cw-tab-mcc' : (k === 'stock' ? ' cw-tab-stock' : ''));
+      var extra = k === 'bidding' ? ' cw-tab-bidding' : (k === 'mcc' ? ' cw-tab-mcc' : (k === 'stock' ? ' cw-tab-stock' : (k === 'vip' ? ' cw-tab-vip' : '')));
       el.className = 'mode-tab-btn' + extra + (active === k ? (' ' + cls[k]) : '');
     }
   }
   function setCustomMode(on) {
     var mc = $('mainContainer');
     if (!mc) return;
-    mc.classList.remove('cw-bidding-mode', 'cw-mcc-mode', 'cw-stock-mode');
-    document.body.classList.remove('cw-bidding-mode', 'cw-mcc-mode', 'cw-stock-mode');
+    mc.classList.remove('cw-bidding-mode', 'cw-mcc-mode', 'cw-stock-mode', 'cw-vip-mode');
+    document.body.classList.remove('cw-bidding-mode', 'cw-mcc-mode', 'cw-stock-mode', 'cw-vip-mode');
     if (on === 'bidding') { mc.classList.add('cw-bidding-mode'); document.body.classList.add('cw-bidding-mode'); }
     if (on === 'mcc') { mc.classList.add('cw-mcc-mode'); document.body.classList.add('cw-mcc-mode'); }
     if (on === 'stock') { mc.classList.add('cw-stock-mode'); document.body.classList.add('cw-stock-mode'); }
+    if (on === 'vip') { mc.classList.add('cw-vip-mode'); document.body.classList.add('cw-vip-mode'); }
   }
   window.cwV13SetCustomMode = setCustomMode;
 
@@ -11198,6 +11837,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ensureExtraTabs();
     // 레벨 권한이 없는 탭은 전환 자체를 막는다(백엔드 차단과 이중 방어)
     var _lvInfo = LEVEL_INFO[CW_V13.level] || { tabs: ['wireless', 'wired'] };
+    if (name === 'vip' && !vipAllowed()) name = 'wireless'; // v27: 감사문자 ON 또는 마스터만 — 레벨과 무관
     if ((name === 'rental' || name === 'bidding' || name === 'mcc' || name === 'stock') && _lvInfo.tabs.indexOf(name) === -1) name = 'wireless';
     var badge = $('topModeBadge');
     if (name === 'rental') {
@@ -11209,18 +11849,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       window.cwV13SyncSteps();
       return;
     }
-    if (name === 'bidding' || name === 'mcc' || name === 'stock') {
+    if (name === 'bidding' || name === 'mcc' || name === 'stock' || name === 'vip') {
       try { window.cwRentalExit(); } catch (e1) {}
       var mc = $('mainContainer');
       if (mc) mc.classList.remove('wired-theme');
       setCustomMode(name);
       setTabClasses(name);
       CW_V13.tab = name;
-      if (badge) badge.textContent = name === 'bidding' ? '⚔️ 셀프가입 비딩 모드' : (name === 'mcc' ? '📡 알뜰(MCC) 정책 모드' : '📦 보유 재고 모드');
+      if (badge) badge.textContent = name === 'bidding' ? '⚔️ 셀프가입 비딩 모드' : (name === 'mcc' ? '📡 알뜰(MCC) 정책 모드' : (name === 'stock' ? '📦 보유 재고 모드' : '💌 감사문자 서포터 모드'));
       try {
         if (name === 'bidding' && typeof window.cwBiddingEnter === 'function') window.cwBiddingEnter();
         if (name === 'mcc' && typeof window.cwMccEnter === 'function') window.cwMccEnter();
         if (name === 'stock' && typeof window.cwStockEnter === 'function') window.cwStockEnter();
+        if (name === 'vip' && typeof window.cwVipEnter === 'function') window.cwVipEnter();
       } catch (e2) {}
       window.cwV13SyncSteps();
       return;
@@ -11631,6 +12272,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           </section>
         </div>
         <div class="cw-guide-foot">아정당 딸깍 힐러 · 사내 전용</div>
+
       </div>
     </div>
 
