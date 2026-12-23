@@ -682,9 +682,12 @@
     return "";
   }
 
+  /* 담당자별 자산: face(프로필 사진, 기본 "face.jpg") · letter(자필 편지, 기본 "handwritten_letter.png") */
+  const DEFAULT_FACE = "face.jpg";
+  const DEFAULT_LETTER = "handwritten_letter.png";
   const STAFF = {
     "신상용": { name: "신상용", role: "점장", branch: "천호점" },
-    "허재호": { name: "허재호", role: "매니저", branch: "강남점" },
+    "허재호": { name: "허재호", role: "매니저", branch: "강남점", face: "face_heojaeho.jpg" },
     "함유비": { name: "함유비", role: "매니저", branch: "천호점" },
     "김동욱": { name: "김동욱", role: "매니저", branch: "천호점" },
     "이호기": { name: "이호기", role: "매니저", branch: "천호점" }
@@ -876,8 +879,14 @@
 
   function applyStaff() {
     const roleLabel = staff.name + " " + staff.role;
-    document.getElementById("avatarImg").alt = roleLabel;
-    document.getElementById("letterImg").alt = staff.name + " 자필 감사 편지";
+    const avatarImg = document.getElementById("avatarImg");
+    const faceSrc = staff.face || DEFAULT_FACE;
+    const letterSrc = staff.letter || DEFAULT_LETTER;
+    if (avatarImg.getAttribute("src") !== faceSrc) avatarImg.setAttribute("src", faceSrc);
+    avatarImg.alt = roleLabel;
+    const letterImg = document.getElementById("letterImg");
+    if (letterImg.getAttribute("src") !== letterSrc) letterImg.setAttribute("src", letterSrc);
+    letterImg.alt = staff.name + " 자필 감사 편지";
     document.getElementById("greetingTitle").textContent = "안녕하세요, 고객님의 든든한 파트너 \u201C" + staff.name + "\u201D입니다.";
     document.getElementById("serialLabel").textContent = "담당 " + roleLabel;
     document.getElementById("cheerTitle").textContent = roleLabel + " 응원하기";
