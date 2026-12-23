@@ -2259,6 +2259,11 @@
     .cw-vip-seg button { appearance: none; border: 0; background: transparent; color: #5b6b82; font-family: inherit; font-size: 12.8px; font-weight: 800; padding: 9px 14px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
     .cw-vip-seg button.is-on { background: #1e3a5f; color: #ffffff; box-shadow: 0 2px 6px rgba(30, 58, 95, .25); }
     .cw-vip-hint { margin-top: 8px; font-size: 12px; color: #6b7c93; line-height: 1.5; word-break: keep-all; }
+    /* v28: 지점 선택 (천호점 · 강남점) — 담당자 소속과 별개로 직접 고르는 토글 */
+    .cw-vip-branchrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .cw-vip-branchlab { font-size: 12.4px; font-weight: 900; color: #0f2545; }
+    .cw-vip-branchrow .cw-vip-seg button { padding: 8px 18px; font-size: 13.4px; }
+    .cw-vip-branchnote { font-size: 11.6px; font-weight: 700; color: #6b7c93; }
 
     .cw-vip-bulk { margin-top: 12px; border-top: 1px dashed #dfe6f0; padding-top: 10px; }
     .cw-vip-bulk > summary { cursor: pointer; font-size: 12.6px; font-weight: 800; color: #27415f; line-height: 1.5; word-break: keep-all; }
@@ -7663,7 +7668,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   </div>
 
   <section class="cw-vip-card">
-    <div class="cw-vip-cardhead"><span class="cw-vip-stepno">STEP 1</span><h3>계약번호 입력 &amp; 고객 구분</h3></div>
+    <div class="cw-vip-cardhead"><span class="cw-vip-stepno">STEP 1</span><h3>계약번호 입력 · 지점 · 고객 구분</h3></div>
+    <div class="cw-vip-branchrow">
+      <span class="cw-vip-branchlab">📍 지점</span>
+      <div class="cw-vip-seg" id="cwVipBranchSeg" role="group" aria-label="지점 선택">
+        <button type="button" data-vbranch="천호점" class="is-on" onclick="cwVipSetBranch('천호점')">천호점</button>
+        <button type="button" data-vbranch="강남점" onclick="cwVipSetBranch('강남점')">강남점</button>
+      </div>
+      <span class="cw-vip-branchnote" id="cwVipBranchNote">담당자 소속과 별개로 직접 고르는 지점입니다</span>
+    </div>
     <div class="cw-vip-row">
       <input id="cwVipContract" class="cw-vip-input" type="text" autocomplete="off" placeholder="계약번호 입력 — 예: AJO20261222-M01" oninput="cwVipOnContractInput()" />
       <div class="cw-vip-seg" id="cwVipTypeSeg" role="group" aria-label="고객 구분">
@@ -7721,6 +7734,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   var CW_VIP = window.CW_VIP = window.CW_VIP || {
     type: 'mobile', slotId: '', userPicked: false, contract: '',
+    branch: '', branchPicked: false,
     meta: null, metaPending: null, metaError: '',
     bulkAll: null, bulkParsed: false, bulkFile: '', toastTimer: null
   };
@@ -7729,16 +7743,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   //   예: var VIP_LETTER_BASE_URL = 'https://vip.ajd.co.kr/letter';
   var VIP_LETTER_BASE_URL = '';
 
+  /* v28: 지점 선택 — 담당자(슬랙 인사 기준) 소속과 별개로 딸깍웹에서 직접 고른다.
+     · 고른 지점은 모든 VIP 감사 편지 URL 에 &b=천호점|강남점(URL 인코딩)으로 실린다.
+     · 공개 VIP 감사 편지 페이지가 b 값을 읽어 그 지점의 응원하기(당근·구글) 링크를 연결한다. */
+  var VIP_BRANCHES = ['천호점', '강남점'];
+  var VIP_BRANCH_LINKS = {
+    '천호점': { daangnUrl: 'https://www.daangn.com/kr/local-profile/se4k4h6cq4ow/?referrer=share', googleUrl: 'https://search.google.com/local/writereview?placeid=ChIJUzD7bhClfDURWT3S0bUFTIo' },
+    '강남점': { daangnUrl: 'https://www.daangn.com/kr/local-profile/%EC%84%9C%EC%9A%B8-%EA%B0%95%EB%82%A8%EA%B5%AC-%ED%9C%B4%EB%8C%80%ED%8F%B0-%EC%84%B1%EC%A7%80-%EC%95%84%EC%A0%95%EB%8B%B9-%EA%B0%95%EB%82%A8%EC%A0%90-cj27h995fhpu/?referrer=share', googleUrl: 'https://search.google.com/local/writereview?placeid=ChIJd7mL4IGhfDURZddXK-cXOZU' }
+  };
+  function normBranch(v) {
+    var s = String(v === null || v === undefined ? '' : v).trim();
+    for (var i = 0; i < VIP_BRANCHES.length; i++) {
+      if (s === VIP_BRANCHES[i] || s === VIP_BRANCHES[i].replace(/점$/, '')) return VIP_BRANCHES[i];
+    }
+    return '';
+  }
+
   /* v27: VIP 감사문자 담당자 슬롯 — 사진·손글씨·실제 URL 교체는 이 배열 한 곳만 고치면 됩니다.
      · 모든 슬롯은 지금 바로 선택·미리보기·복사 가능 (감사문자 ON 또는 마스터 · 레벨 Lv.1~5와 무관).
      · faceUrl·letterUrl·daangnUrl·googleUrl 만 갈아 끼우면 VIP 감사 편지에 바로 반영됩니다.
      · 공개(GitHub Pages) 빌드에서는 이름이 서버 getVipSupporterMeta 응답으로 채워집니다. */
   var VIP_STAFF_SLOTS = [
-    { id: 'v1', name: '담당자 1', role: '점장', branch: '천호점', ready: true, faceUrl: '', letterUrl: '', daangnUrl: 'https://www.daangn.com/kr/local-profile/se4k4h6cq4ow/?referrer=share', googleUrl: 'https://search.google.com/local/writereview?placeid=ChIJUzD7bhClfDURWT3S0bUFTIo' },
-    { id: 'v2', name: '담당자 2', role: '매니저', branch: '강남점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: '', googleUrl: '' },
-    { id: 'v3', name: '담당자 3', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: '', googleUrl: '' },
-    { id: 'v4', name: '담당자 4', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: '', googleUrl: '' },
-    { id: 'v5', name: '담당자 5', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: '', googleUrl: '' }
+    { id: 'v1', name: '담당자 1', role: '점장', branch: '천호점', ready: true, faceUrl: '', letterUrl: '', daangnUrl: VIP_BRANCH_LINKS['천호점'].daangnUrl, googleUrl: VIP_BRANCH_LINKS['천호점'].googleUrl },
+    { id: 'v2', name: '담당자 2', role: '매니저', branch: '강남점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: VIP_BRANCH_LINKS['강남점'].daangnUrl, googleUrl: VIP_BRANCH_LINKS['강남점'].googleUrl },
+    { id: 'v3', name: '담당자 3', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: VIP_BRANCH_LINKS['천호점'].daangnUrl, googleUrl: VIP_BRANCH_LINKS['천호점'].googleUrl },
+    { id: 'v4', name: '담당자 4', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: VIP_BRANCH_LINKS['천호점'].daangnUrl, googleUrl: VIP_BRANCH_LINKS['천호점'].googleUrl },
+    { id: 'v5', name: '담당자 5', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: VIP_BRANCH_LINKS['천호점'].daangnUrl, googleUrl: VIP_BRANCH_LINKS['천호점'].googleUrl }
   ];
   window.VIP_STAFF_SLOTS = VIP_STAFF_SLOTS;
   window.VIP_LETTER_BASE_URL = VIP_LETTER_BASE_URL;
@@ -7783,6 +7813,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     for (var i = 0; i < slots.length; i++) if (mine && slots[i].name === mine) return slots[i].id;
     return slots.length ? slots[0].id : '';
   }
+  function branchOfSlot(slot) {
+    return normBranch(slot && slot.branch) || normBranch((window.CW_S || {}).branch) || VIP_BRANCHES[0];
+  }
+  /* 지점 선택값: 직접 고른 적이 있으면(branchPicked) 그 값, 아니면 현재 담당자 소속 지점을 따른다 */
+  function currentBranch(slot) {
+    var picked = CW_VIP.branchPicked ? normBranch(CW_VIP.branch) : '';
+    if (picked) return picked;
+    return branchOfSlot(slot || currentSlot());
+  }
 
   /* ---------- URL · 문구 ---------- */
   function effectiveBase() {
@@ -7798,6 +7837,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (withContract && cid) q.push('id=' + encodeURIComponent(cid));
     q.push('m=' + name);
     if (withContract && cid) q.push('type=' + (type === 'internet' ? 'internet' : 'mobile'));
+    q.push('b=' + encodeURIComponent(currentBranch(slot)));
     return (base || 'https://ajd-vip.example') + '/?' + q.join('&');
   }
   function josa(word, withBatchim, withoutBatchim) {
@@ -7811,7 +7851,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var t = type === 'internet' ? 'internet' : 'mobile';
     var name = (slot && slot.name) || '';
     var role = (slot && slot.role) || '매니저';
-    var branch = (slot && slot.branch) || '';
+    var branch = currentBranch(slot);
     var url = buildUrl(slot, true, t, contract === undefined ? CW_VIP.contract : contract);
     var lines = [];
     if (t === 'internet') {
@@ -7865,7 +7905,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       html += '<button type="button" class="cw-vip-slot' + (on ? ' is-on' : '') + '" data-slot="' + esc(s.id) + '" onclick="cwVipPickSlot(this.getAttribute(\'data-slot\'))">' +
         '<span class="cw-vip-av' + (s.faceUrl ? '' : ' cw-vip-avinit') + '">' + av + '</span>' +
         '<span class="cw-vip-slotmeta"><b>' + esc(s.name) + ' ' + esc(s.role) + '</b>' +
-        '<span>' + esc(s.branch) + (s.ready ? '' : ' · 사진·손글씨 취합 전') + '</span></span></button>';
+        '<span>소속 ' + esc(s.branch) + (s.ready ? '' : ' · 사진·손글씨 취합 전') + '</span></span></button>';
     }
     host.innerHTML = html;
     var note = $('cwVipSlotNote');
@@ -7915,7 +7955,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (pv) pv.textContent = msg;
     var url = buildUrl(slot, true, CW_VIP.type, CW_VIP.contract);
     if ($('cwVipUrl')) $('cwVipUrl').textContent = url;
-    if ($('cwVipUrlWho')) $('cwVipUrlWho').textContent = slot ? (slot.name + ' ' + slot.role + ' · ' + slot.branch) : '—';
+    if ($('cwVipUrlWho')) $('cwVipUrlWho').textContent = slot ? (slot.name + ' ' + slot.role + ' · ' + currentBranch(slot)) : '—';
+    var bseg = $('cwVipBranchSeg');
+    if (bseg) {
+      var cbranch = currentBranch(slot);
+      var bbtns = bseg.querySelectorAll('button[data-vbranch]');
+      for (var bi = 0; bi < bbtns.length; bi++) bbtns[bi].className = (bbtns[bi].getAttribute('data-vbranch') === cbranch) ? 'is-on' : '';
+    }
     if ($('cwVipUrlBase')) $('cwVipUrlBase').textContent = '계약번호 없는 기본 주소: ' + buildUrl(slot, false, CW_VIP.type, '');
     var hasBase = !!effectiveBase();
     if ($('cwVipBaseHint')) {
@@ -8003,6 +8049,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     CW_VIP.userPicked = true;
     renderSlots();
     renderBulk();
+    renderPreview();
+  };
+
+  window.cwVipSetBranch = function (b) {
+    var nb = normBranch(b);
+    if (!nb) return;
+    CW_VIP.branch = nb;
+    CW_VIP.branchPicked = true;
     renderPreview();
   };
 
@@ -8140,6 +8194,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var slot = currentSlot();
     return {
       allowed: allowed(), type: CW_VIP.type, contract: CW_VIP.contract, slotId: CW_VIP.slotId,
+      branch: currentBranch(slot), branchPicked: !!CW_VIP.branchPicked, branchOfSlot: branchOfSlot(slot),
       slotName: slot ? slot.name : '', slotCount: mergedSlots().length, slots: mergedSlots().map(function (s) { return s.id + ':' + s.name; }),
       metaLoaded: !!CW_VIP.meta, metaError: CW_VIP.metaError || '',
       baseUrl: effectiveBase(), url: buildUrl(slot, true, CW_VIP.type, CW_VIP.contract),

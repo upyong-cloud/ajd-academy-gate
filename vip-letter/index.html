@@ -7,7 +7,8 @@
 <style>
   /*
     따뜻한 아이보리 편지지 · 담당자 원형 인장 · 자필 감사 편지 · 모바일 / 인터넷 구분 탭.
-    주소 파라미터: ?id={계약번호}&m={담당자}&type={mobile|internet}
+    주소 파라미터: ?id={계약번호}&m={담당자}&type={mobile|internet}&b={천호점|강남점}
+    · b(또는 branch)가 있으면 담당자 소속보다 우선해 그 지점의 응원하기(당근·구글) 링크를 연결한다.
   */
   :root {
     --bg: #efe9de;
@@ -663,8 +664,23 @@
       daangnUrl: "https://www.daangn.com/kr/local-profile/se4k4h6cq4ow/?referrer=share",
       googleUrl: "https://search.google.com/local/writereview?placeid=ChIJUzD7bhClfDURWT3S0bUFTIo"
     },
-    "강남점": { daangnUrl: "", googleUrl: "" }
+    "강남점": {
+      daangnUrl: "https://www.daangn.com/kr/local-profile/%EC%84%9C%EC%9A%B8-%EA%B0%95%EB%82%A8%EA%B5%AC-%ED%9C%B4%EB%8C%80%ED%8F%B0-%EC%84%B1%EC%A7%80-%EC%95%84%EC%A0%95%EB%8B%B9-%EA%B0%95%EB%82%A8%EC%A0%90-cj27h995fhpu/?referrer=share",
+      googleUrl: "https://search.google.com/local/writereview?placeid=ChIJd7mL4IGhfDURZddXK-cXOZU"
+    }
   };
+
+  /* 지점 선택: 주소의 b(또는 branch) 값이 지점이면 담당자 소속보다 우선한다. "천호" → "천호점", "강남" → "강남점" 허용 */
+  function normalizeBranch(raw) {
+    const v = String(raw || "").trim();
+    if (!v) return "";
+    const keys = Object.keys(STORE_LINKS);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (v === k || v === k.replace(/점$/, "")) return k;
+    }
+    return "";
+  }
 
   const STAFF = {
     "신상용": { name: "신상용", role: "점장", branch: "천호점" },
@@ -720,13 +736,15 @@
     }
   };
 
-  /* 주소 파라미터: ?id={계약번호}&m={담당자}&type={mobile|internet} */
+  /* 주소 파라미터: ?id={계약번호}&m={담당자}&type={mobile|internet}&b={천호점|강남점} */
   const query = new URLSearchParams(window.location.search);
   const contract = String(query.get("id") || "").trim();
   const askedName = String(query.get("m") || "").trim();
   const staffName = Object.prototype.hasOwnProperty.call(STAFF, askedName) ? askedName : DEFAULT_STAFF;
   const staff = STAFF[staffName];
-  const staffBranch = STORE_LINKS[staff.branch] || { daangnUrl: "", googleUrl: "" };
+  const askedBranch = normalizeBranch(query.get("b") || query.get("branch") || "");
+  const branch = askedBranch || staff.branch;
+  const staffBranch = STORE_LINKS[branch] || { daangnUrl: "", googleUrl: "" };
   const initialType = String(query.get("type") || "").toLowerCase() === "internet" ? "internet" : "mobile";
 
   let currentMode = initialType;
@@ -759,7 +777,7 @@
       contract: contract,
       staff: staff.name,
       role: staff.role,
-      branch: staff.branch,
+      branch: branch,
       type: currentMode,
       at: new Date().toISOString()
     };
@@ -863,8 +881,8 @@
     document.getElementById("greetingTitle").textContent = "안녕하세요, 고객님의 든든한 파트너 \u201C" + staff.name + "\u201D입니다.";
     document.getElementById("serialLabel").textContent = "담당 " + roleLabel;
     document.getElementById("cheerTitle").textContent = roleLabel + " 응원하기";
-    document.getElementById("cheerBadge").textContent = staff.branch;
-    document.getElementById("cheerDesc").textContent = "오늘 상담이 편하셨다면 짧은 응원 한 줄이 큰 힘이 됩니다. 누르시면 " + staff.branch + " 페이지로 바로 열립니다.";
+    document.getElementById("cheerBadge").textContent = branch;
+    document.getElementById("cheerDesc").textContent = "오늘 상담이 편하셨다면 짧은 응원 한 줄이 큰 힘이 됩니다. 누르시면 " + branch + " 페이지로 바로 열립니다.";
     document.getElementById("requestBtn").textContent = roleLabel + "에게 상담 요청하기";
 
     const btnDaangn = document.getElementById("btnDaangn");
@@ -882,7 +900,7 @@
     if (staffBranch.daangnUrl === "" && staffBranch.googleUrl === "") {
       document.getElementById("cheerSection").hidden = true;
     }
-    document.title = "아정당 " + staff.branch + " " + roleLabel + " VIP 감사 편지";
+    document.title = "아정당 " + branch + " " + roleLabel + " VIP 감사 편지";
   }
 
   function applyMode(mode, showPopup) {
@@ -896,7 +914,7 @@
       t.setAttribute("aria-selected", active ? "true" : "false");
     });
 
-    document.getElementById("eyebrowText").textContent = "아정당 " + staff.branch + " " + (isNet ? "인터넷" : "모바일") + " VIP 감사 편지";
+    document.getElementById("eyebrowText").textContent = "아정당 " + branch + " " + (isNet ? "인터넷" : "모바일") + " VIP 감사 편지";
     document.getElementById("serialText").textContent = currentSerial();
 
     document.getElementById("popupMobileImg").hidden = isNet;
@@ -937,7 +955,7 @@
 
   function openRequestModal(items) {
     const rows = [
-      ["담당자", staff.name + " " + staff.role + " · " + staff.branch]
+      ["담당자", staff.name + " " + staff.role + " · " + branch]
     ];
     if (contract) rows.push(["계약번호", contract]);
     rows.push(["고객 구분", currentMode === "internet" ? "인터넷 고객" : "모바일 고객"]);
@@ -960,12 +978,12 @@
   });
 
   document.getElementById("btnDaangn").addEventListener("click", () => {
-    record("응원", staff.branch + " 당근 동네소식 이동");
-    sendVipEvent("응원_당근", staff.branch + " 당근 동네소식 클릭");
+    record("응원", branch + " 당근 동네소식 이동");
+    sendVipEvent("응원_당근", branch + " 당근 동네소식 클릭");
   });
   document.getElementById("btnGoogle").addEventListener("click", () => {
-    record("응원", staff.branch + " 구글 리뷰 쓰기 이동");
-    sendVipEvent("응원_구글", staff.branch + " 구글 리뷰 쓰기 클릭");
+    record("응원", branch + " 구글 리뷰 쓰기 이동");
+    sendVipEvent("응원_구글", branch + " 구글 리뷰 쓰기 클릭");
   });
 
   document.getElementById("requestBtn").addEventListener("click", () => {
