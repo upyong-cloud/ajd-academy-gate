@@ -831,6 +831,106 @@
   }
   window.sendVipEvent = sendVipEvent;
 
+  /* ---- 체류시간·클릭수 추적: 화면을 떠날 때 '체류종료' 이벤트로 남긴다 ----
+     · 체류시간은 탭이 실제로 보이는(visibilityState === "visible") 동안만 누적한다.
+     · hidden 전환과 pagehide 는 같은 이탈 지점이라 추가분이 있을 때만 한 번 보낸다.
+     · 다시 돌아와 visible 이 되면 계속 누적하고, 다음 이탈 때 누적값을 다시 보낸다. */
+  const dwell = {
+    accumMs: 0,          // visible 구간을 합산한 누적 체류(ms)
+    visibleSince: document.visibilityState === "visible" ? Date.now() : 0,
+    sentMs: -1,          // 마지막 '체류종료' 전송 시점의 누적 ms (같은 이탈 중복 방지)
+    sentClicks: -1       // 마지막 '체류종료' 전송 시점의 클릭수 (중복 방지)
+  };
+  const clickCounts = {};  // 라벨별 클릭수 (예: { "인터넷": 2, "비데": 1 })
+  let clickTotal = 0;
+
+  function dwellTotalMs() {
+    return dwell.accumMs + (dwell.visibleSince ? Math.max(0, Date.now() - dwell.visibleSince) : 0);
+  }
+
+  function trackClick(label) {
+    if (!label) return;
+    clickCounts[label] = (clickCounts[label] || 0) + 1;
+    clickTotal += 1;
+  }
+
+  /* 주요 클릭 요소를 라벨로 집계한다 (동적으로 그려지는 상품 카드·모달 포함) */
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const el = t.closest(".mode-tab, .tile, #btnDaangn, #btnGoogle, #requestBtn, #reopenPopup, #popupClose, #modalClose");
+    let label = "";
+    if (el) {
+      if (el.classList.contains("mode-tab")) {
+        label = el.dataset.mode === "internet" ? "인터넷" : "모바일";
+      } else if (el.classList.contains("tile")) {
+        label = el.dataset.item || "상품";
+      } else if (el.id === "btnDaangn") {
+        label = "당근";
+      } else if (el.id === "btnGoogle") {
+        label = "구글";
+      } else if (el.id === "requestBtn") {
+        label = "상담신청";
+      } else if (el.id === "reopenPopup") {
+        label = "혜택배너";
+      } else if (el.id === "popupClose") {
+        label = "팝업닫기";
+      } else if (el.id === "modalClose") {
+        label = "모달닫기";
+      }
+    } else if (t === popup) {
+      label = "팝업닫기";
+    } else if (t === requestModal) {
+      label = "모달닫기";
+    }
+    trackClick(label);
+  }, true);
+
+  function buildDwellDetail() {
+    const sec = Math.max(0, Math.round(dwellTotalMs() / 1000));
+    let detail = "체류 " + sec + "초 · 클릭 " + clickTotal + "회";
+    const labels = Object.keys(clickCounts);
+    if (labels.length) {
+      const parts = labels.map((k) => (clickCounts[k] > 1 ? k + "x" + clickCounts[k] : k));
+      /* 라벨 목록은 200자 안쪽으로 자른다 — 라벨 경계에서 멈추고 넘치면 말줄임 */
+      let out = detail + " | ";
+      let added = 0;
+      for (let i = 0; i < parts.length; i++) {
+        const piece = (added ? ", " : "") + parts[i];
+        if (out.length + piece.length <= 200) {
+          out += piece;
+          added += 1;
+        } else {
+          out += added ? "…" : piece.slice(0, Math.max(0, 199 - out.length)) + "…";
+          break;
+        }
+      }
+      detail = out;
+    }
+    return detail;
+  }
+
+  function flushDwell() {
+    if (dwell.visibleSince) {
+      dwell.accumMs += Math.max(0, Date.now() - dwell.visibleSince);
+      dwell.visibleSince = 0;
+    }
+    /* 같은 이탈 지점(hidden → pagehide)이거나 이전 전송 이후 추가분이 없으면 보내지 않는다 */
+    if (dwell.accumMs <= dwell.sentMs && clickTotal <= dwell.sentClicks) return;
+    dwell.sentMs = dwell.accumMs;
+    dwell.sentClicks = clickTotal;
+    sendVipEvent("체류종료", buildDwellDetail());
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      if (!dwell.visibleSince) dwell.visibleSince = Date.now();
+    } else {
+      flushDwell();
+    }
+  });
+  window.addEventListener("pagehide", flushDwell);
+
   function currentSerial() {
     return contract ? contract : MODES[currentMode].serial;
   }
