@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>아정당 VIP 감사 편지</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="고객님은 아정당의 VIP입니다">
+<meta property="og:description" content="감사한 마음을 담아 준비한 단골 고객 전용 감사 편지입니다.">
+<meta property="og:image" content="https://upyong-cloud.github.io/ajd-academy-gate/vip-letter/og_vip.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://upyong-cloud.github.io/ajd-academy-gate/vip-letter/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="고객님은 아정당의 VIP입니다">
+<meta name="twitter:description" content="감사한 마음을 담아 준비한 단골 고객 전용 감사 편지입니다.">
+<meta name="twitter:image" content="https://upyong-cloud.github.io/ajd-academy-gate/vip-letter/og_vip.png">
 <style>
   /*
     따뜻한 아이보리 편지지 · 담당자 원형 인장 · 자필 감사 편지 · 모바일 / 인터넷 구분 탭.
@@ -789,10 +800,28 @@
       q.push(payload);
       window.localStorage.setItem(OUTBOX_KEY, JSON.stringify(q.slice(-100)));
     } catch (e) {}
+    /* Apps Script doPost 는 e.postData.contents 를 JSON.parse 한다. CORS preflight 를 피하려고 text/plain 으로 보낸다. */
     try {
-      const ep = String(window.VIP_EVENT_ENDPOINT || "");
-      if (ep && window.navigator.sendBeacon) {
-        window.navigator.sendBeacon(ep, new Blob([JSON.stringify(payload)], { type: "application/json" }));
+      const ep = String(window.VIP_EVENT_ENDPOINT || "").trim();
+      if (ep) {
+        const body = JSON.stringify(payload);
+        let queued = false;
+        try {
+          if (window.navigator.sendBeacon) {
+            queued = window.navigator.sendBeacon(ep, new Blob([body], { type: "text/plain;charset=UTF-8" }));
+          }
+        } catch (e) { queued = false; }
+        if (!queued && window.fetch) {
+          try {
+            window.fetch(ep, {
+              method: "POST",
+              mode: "no-cors",
+              keepalive: true,
+              headers: { "Content-Type": "text/plain;charset=UTF-8" },
+              body: body
+            }).catch(function () {});
+          } catch (e) {}
+        }
       }
     } catch (e) {}
     try {
