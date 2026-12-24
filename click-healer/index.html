@@ -7401,7 +7401,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     'SK텔레콤': 'sk skt sk텔레콤 sktelecom ',
     'LG유플러스': 'lg lgu u+ u플러스 유플러스 lg유플러스'
   };
-  // 통신사 토큰은 통신사 자체에만 매칭한다 (예: 'kt 942'의 kt가 상부점 'KT M&S'에 걸리지 않게)
+  // 통신사 토큰은 통신사 자체에만 매칭한다 (예: 'kt 942'의 kt가 상부점명에 걸리지 않게)
   var CARRIER_TOKENS = { 'kt': 'KT', 'skt': 'SK텔레콤', 'sk': 'SK텔레콤', 'lg': 'LG유플러스', 'lgu': 'LG유플러스', 'u+': 'LG유플러스', 'u플러스': 'LG유플러스', '유플러스': 'LG유플러스' };
   // 통신사별 아이폰 모델코드 앞글자가 다르다(KT AIP… / SKT IP·IPP·IPPM·IPA·IPD… / LG UIP…).
   //   검색 토큰 aip·iip·uip·아이폰 → 통신사 구분 없이 3사 아이폰 전체와 매칭. (kt aip 처럼 통신사 토큰을 쓰면 해당 통신사만)
@@ -8413,6 +8413,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 })();
 </script>
   <!-- ===== v30: 🔥 맛돌이 (지점장 전용 · Lv.5) — 정책 단가에서 목표 마진을 뗀 후보 뽑아보기 · 아정당 온라인(셀프가입) 스타일 단가 카드 ===== -->
+<!-- v31: 상부별 원터치 부가/조건 칩 — 체크 한 번으로 해당 상부·조건 카드에만 자동 가감(수동 조정과 합산) -->
+<style>
+  /* v31: 상부별 원터치 부가/조건 칩 (맛돌이 탭 전용) */
+  .cw-md-chiprow { margin-top: 9px; padding-top: 8px; border-top: 1px dashed #f0e0d0; min-width: 0; }
+  .cw-md-chiphead { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+  .cw-md-chiphelp { font-size: 11px; font-weight: 700; color: #6b7c93; line-height: 1.4; }
+  .cw-md-chipreset { margin-left: auto; border: 1.5px solid #c7d7ea; background: #ffffff; color: #33415c; font-family: inherit; font-size: 11.4px; font-weight: 900; border-radius: 999px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+  .cw-md-chipreset:hover { border-color: #1d4ed8; color: #1d4ed8; }
+  .cw-md-chipgroups { display: flex; flex-direction: column; gap: 6px; margin-top: 7px; }
+  .cw-md-chipgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
+  .cw-md-chipagency { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; font-size: 11.8px; font-weight: 900; color: #33415c; white-space: nowrap; }
+  .cw-md-chipagency .cw-md-car { font-size: 10.4px; padding: 2px 6px; margin-top: 0; }
+  .cw-md-badge-base { font-size: 9.6px; font-weight: 900; color: #b45309; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+  .cw-md-chiplist { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+  .cw-md-chip { display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #cfe0f2; background: #ffffff; color: #33415c; font-family: inherit; font-size: 11.8px; font-weight: 800; line-height: 1.25; border-radius: 999px; padding: 5px 9px; cursor: pointer; white-space: nowrap; }
+  .cw-md-chip:hover { border-color: #3b82f6; }
+  .cw-md-chip b { font-weight: 900; font-size: 11px; color: #1d4ed8; }
+  .cw-md-chip[data-dir="minus"] b { color: #be123c; }
+  .cw-md-chip.is-on { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); border-color: #1d4ed8; color: #ffffff; box-shadow: 0 2px 6px rgba(29, 78, 216, .22); }
+  .cw-md-chip.is-on b { color: #dbeafe; }
+  .cw-md-chip[data-dir="minus"].is-on { background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%); border-color: #b91c1c; box-shadow: 0 2px 6px rgba(185, 28, 28, .22); }
+  .cw-md-chip[data-dir="minus"].is-on b { color: #fee2e2; }
+  .cw-md-chiphit { font-size: 10px; font-weight: 900; opacity: .92; background: rgba(255, 255, 255, .22); border-radius: 999px; padding: 0 5px; }
+  .cw-md-chipbadge { font-size: 10.8px; font-weight: 900; color: #0e7490; background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+  .cw-md-line.cw-md-chipline.is-on { background: #ecfeff; border-radius: 7px; padding-left: 6px; padding-right: 6px; margin: 0 -6px; }
+  .cw-md-line.cw-md-chipline.is-on span, .cw-md-line.cw-md-chipline.is-on b { color: #0e7490; }
+  @media (max-width: 720px) {
+    .cw-md-chip { font-size: 11.2px; padding: 5px 8px; }
+    .cw-md-chiphelp { flex: 1 1 100%; order: 5; }
+    .cw-md-chipagency { flex: 1 1 100%; }
+  }
+</style>
 <div class="cw-md-root" id="cwMatdoriRoot" aria-label="맛돌이">
   <div class="cw-md-head">
     <div class="cw-md-titlewrap">
@@ -8430,6 +8462,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <p>· <b>부가/조건 조정</b>은 정책단가에 ±로 반영됩니다. +는 부가서비스 적용 등으로 추가 수령, −는 부가 미가입·조건 미충족 차감입니다.</p>
       <p>· 할부원금이 0원 아래로 내려가면 <b>초과(페이백)</b> 금액을 배지로 보여 줍니다. 현금 처리 여부는 상부점에 확인하세요.</p>
       <p>· 출고가·공통지원금은 최신 실측 정책지 기준이며, 실제 청구는 개통 시점 단가·공시로 확정됩니다.</p>
+      <p>· <b>원터치 부가/조건 칩</b>은 상부와 조건(선약 · 110이상 · 추가지원금 20만 이상/10만 미만)이 맞는 카드에만 자동 가감되며, 위 수동 <b>부가/조건 조정</b>과 합산됩니다. 기본은 모두 OFF입니다.</p>
+      <p>· 요금제 구간 괄호 안은 하한 월정액 기준입니다(예: 60이상 = 60~61K 요금제 구간).</p>
     </div>
   </details>
 
@@ -8465,6 +8499,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <span class="cw-md-adjhelp">+ 부가서비스 적용 등 추가 수령 · − 조건 미충족 차감</span>
     </div>
 
+    <div class="cw-md-chiprow" id="cwMdChipRow">
+      <div class="cw-md-chiphead">
+        <span class="cw-md-lab">⚡ 상부별 원터치 부가/조건 칩</span>
+        <span class="cw-md-chiphelp">켜면 해당 상부·조건 카드에만 자동 가감 — 수동 조정과 합산</span>
+        <button type="button" class="cw-md-chipreset" id="cwMdChipReset" onclick="cwMdResetChips()" title="켜진 칩을 모두 끕니다 (수동 조정·목표 마진은 그대로)">칩 전체 초기화</button>
+      </div>
+      <div class="cw-md-chipgroups" id="cwMdChipGroups"></div>
+    </div>
+
     <div class="cw-md-ctrlrow">
       <div class="cw-md-searchwrap">
         <input class="cw-md-search" id="cwMdSearch" type="search" autocomplete="off" placeholder="🔍 모델명 검색 — 예: S26, Fold8, 아이폰" oninput="cwMdSearchInput()" aria-label="모델명 검색" />
@@ -8492,13 +8535,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <label class="cw-md-lab" for="cwMdTier">요금제 구간</label>
       <select class="cw-md-sel" id="cwMdTier" onchange="cwMdSetTier(this.value)" aria-label="요금제 구간">
         <option value="all">전체</option>
-        <option value="110이상">110이상</option>
-        <option value="100이상">100이상</option>
-        <option value="90이상">90이상</option>
-        <option value="80이상">80이상</option>
-        <option value="60이상">60이상</option>
-        <option value="43이상">43이상</option>
-        <option value="33이상">33이상</option>
+        <option value="110이상">110이상 (110K~)</option>
+        <option value="100이상">100이상 (100K~)</option>
+        <option value="90이상">90이상 (90K~)</option>
+        <option value="80이상">80이상 (80K~)</option>
+        <option value="60이상">60이상 (60~61K)</option>
+        <option value="43이상">43이상 (43K~)</option>
+        <option value="33이상">33이상 (33K~)</option>
       </select>
       <label class="cw-md-lab" for="cwMdSort">정렬</label>
       <select class="cw-md-sel" id="cwMdSort" onchange="cwMdSetSort(this.value)" aria-label="정렬 기준">
@@ -8532,6 +8575,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
  *   · 공시: 추가지원금 = max(0, 유효 정책단가 - 마진) · 할부원금 = max(0, 출고가 - 공통지원금 - 추가지원금) · 총혜택 = 공통지원금 + 추가지원금
  *   · 선약: 추가지원금 = max(0, 유효 정책단가 - 마진) · 할부원금 = max(0, 출고가 - 추가지원금) · 총혜택 = 추가지원금 + 24개월 요금25%할인
  *   · 할인율 = 총혜택 / 출고가 * 100 (선약은 실질할인율) · 현금=할부 동일 금액 기준
+ *   · v31: 상부별 원터치 부가/조건 칩 — 총 조정 = 수동 adjWon + 이 카드에 적용된 칩 합계(상부·조건이 맞는 카드에만).
  */
 (function () {
   function $(id) { return document.getElementById(id); }
@@ -8555,10 +8599,57 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return (n > 0 ? '+' : '−') + Math.abs(n) + '만 원';
   }
 
+  /* ---------- v31: 상부별 원터치 부가/조건 칩 ----------
+     · 각 칩은 '해당 상부(agency)' + 조건(선약 / 110이상 / 추가지원금 20만↑·10만↓)을 모두 만족하는 카드에만 가감된다.
+     · 총 조정 = 수동 부가/조건 조정(adjMan) + 이 카드에 적용된 칩 합계.
+     · 상부는 key(상부명 djb2 해시)로 매칭한다 — 공개 빌드는 agency 리터럴을 비우고 key 로만 찾는다(상부명은 권한 게이트 뒤 서버 데이터에서만 온다).
+     · 추지20만↑/추지10만↓ 조건은 다른 칩을 더하기 전 추가지원금(수동 조정 반영) 기준으로 판정한다. */
+  function mdAgencyKey(name) {
+    var s = String(name || ''), h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return 'ag' + h.toString(36);
+  }
+  var MD_CHIP_GROUPS = [
+    { key: 'ag1sidayd', carrier: 'SK', agency: '', chips: [
+      { id: 'skp_allcare6', label: 'T ALL케어6', man: 1, title: '모든 카드 +1만' },
+      { id: 'skp_mascall3', label: '마이스마트콜3', man: 2, title: '모든 카드 +2만' },
+      { id: 'skp_woozoo_plan', label: '우주패스/선약', man: 2, cond: 'plan', title: '선약 카드에만 +2만' }
+    ] },
+    { key: 'ag3tx031', carrier: 'SK', agency: '', chips: [
+      { id: 'skd_allcare6', label: 'T 올케어6', man: 2, title: '모든 카드 +2만' },
+      { id: 'skd_mascall3', label: '마이스마트콜3', man: 2, title: '모든 카드 +2만' },
+      { id: 'skd_woozoo_plan', label: '우주패스/선약', man: 2, cond: 'plan', title: '선약 카드에만 +2만' },
+      { id: 'skd_woozoo_100k', label: '우주패스 100K↑', man: 4, cond: 'plan100', title: '선약 · 100K 이상 요금제 카드에만 +4만' }
+    ] },
+    { key: 'ag1ewgwwy', carrier: 'KT', agency: '', chips: [
+      { id: 'ktm_yt110', label: '유튜브·폰케어 110K', man: 2, cond: 'tier110', title: '110이상 요금제 카드에만 +2만' },
+      { id: 'ktm_365', label: '365폰케어', man: 2, title: '모든 카드 +2만' },
+      { id: 'ktm_essentialL', label: '필수팩L', man: 7, title: '모든 카드 +7만' },
+      { id: 'ktm_ott', label: 'OTT', man: 3, title: '모든 카드 +3만' }
+    ] },
+    { key: 'ag3pe52m', carrier: 'KT', agency: '', chips: [
+      { id: 'ktj_365', label: '365폰케어', man: 2, title: '모든 카드 +2만' },
+      { id: 'ktj_essentialL', label: '필수팩L', man: 5, title: '모든 카드 +5만' },
+      { id: 'ktj_ott', label: 'OTT', man: 3, title: '모든 카드 +3만' }
+    ] },
+    { key: 'ag3l3cz2', carrier: 'LG', agency: '', chips: [
+      { id: 'lga_phonepass', label: '폰교체패스', man: 3, title: '모든 카드 +3만' },
+      { id: 'lga_vcoloring', label: 'V컬러링팩', man: 3, title: '모든 카드 +3만' },
+      { id: 'lga_kyobo', label: '교보문고+원', man: 3, title: '모든 카드 +3만' },
+      { id: 'lga_chuji20', label: '추지20만↑', man: 3, cond: 'extra20', title: '추가 지원금 20만 원 이상 카드에만 +3만' },
+      { id: 'lga_chuji10', label: '추지10만↓', man: -2, cond: 'extraBelow10', title: '추가 지원금 10만 원 미만 카드에만 −2만' }
+    ] },
+    { key: 'ag3l23e3', carrier: 'LG', agency: '', chips: [
+      { id: 'lgs_chuji20', label: '추지20만↑', man: 3, cond: 'extra20', title: '추가 지원금 20만 원 이상 카드에만 +3만' },
+      { id: 'lgs_chuji10', label: '추지10만↓', man: -1, cond: 'extraBelow10', title: '추가 지원금 10만 원 미만 카드에만 −1만' }
+    ] }
+  ];
+
   var MD = window.CW_MATDORI = window.CW_MATDORI || {
     data: null, loaded: false, loading: false, error: '',
     marginMan: 27, marginTouched: false,
     adjMan: 0, adjTouched: false,
+    chips: {},
     q: '', sub: 'all', car: 'all', tier: 'all', sort: 'rate',
     stockOnly: true, bestOnly: false
   };
@@ -8606,6 +8697,54 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     };
   }
 
+  /* ---------- v31: 부가/조건 칩 계산 ---------- */
+  function chipMatches(chip, c, baseR) {
+    if (chip.cond === 'plan') return c.subsidyType === '선약';
+    if (chip.cond === 'tier110') return c.planTier === '110이상';
+    if (chip.cond === 'plan100') return c.subsidyType === '선약' && (c.planTier === '110이상' || c.planTier === '100이상');
+    if (chip.cond === 'extra20') return num(baseR.extraDiscount) >= 200000;
+    if (chip.cond === 'extraBelow10') return num(baseR.extraDiscount) < 100000;
+    return true;
+  }
+  function chipsForAgency(agency) {
+    var k = mdAgencyKey(agency);
+    for (var i = 0; i < MD_CHIP_GROUPS.length; i++) if (MD_CHIP_GROUPS[i].key === k) return MD_CHIP_GROUPS[i].chips;
+    return null;
+  }
+  function chipManShort(man) {
+    var n = Math.round(num(man) * 100) / 100;
+    return (n < 0 ? '−' : '+') + Math.abs(n) + '만';
+  }
+  function chipDeltaFor(c, baseR) {
+    var out = { won: 0, names: [], parts: [], ids: [] };
+    var chips = chipsForAgency(c.agency);
+    if (!chips) return out;
+    for (var i = 0; i < chips.length; i++) {
+      var ch = chips[i];
+      if (!MD.chips || !MD.chips[ch.id]) continue;
+      if (!chipMatches(ch, c, baseR)) continue;
+      out.won += Math.round(num(ch.man) * 10000);
+      out.names.push(ch.label);
+      out.parts.push(ch.label + ' ' + chipManShort(ch.man));
+      out.ids.push(ch.id);
+    }
+    return out;
+  }
+  function activeChipCount() {
+    var n = 0;
+    if (!MD.chips) return 0;
+    for (var k in MD.chips) if (MD.chips[k]) n++;
+    return n;
+  }
+  function agencyNameMap() {
+    var map = {}, cands = (MD.data && MD.data.candidates) || [];
+    for (var i = 0; i < cands.length; i++) {
+      var a = String(cands[i].agency || '');
+      if (a) { var k = mdAgencyKey(a); if (!map[k]) map[k] = a; }
+    }
+    return map;
+  }
+
   /* ---------- 정렬 ---------- */
   function byModelAsc(a, b) { return String(a.c.model || '').localeCompare(String(b.c.model || '')); }
   function cmpFor(kind) {
@@ -8650,7 +8789,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var hay = (String(c.model || '') + ' ' + String(c.modelCode || '')).toLowerCase();
         if (hay.indexOf(q) === -1) continue;
       }
-      out.push({ c: c, r: calc(c, margin, adj) });
+      var base = calc(c, margin, adj);
+      var cd = chipDeltaFor(c, base);
+      var r = calc(c, margin, adj + cd.won);
+      r.manualAdjWon = adj;
+      r.chipWon = cd.won;
+      r.chipApplied = cd.ids.length > 0;
+      r.chipIds = cd.ids;
+      r.chipNames = cd.names;
+      r.chipParts = cd.parts;
+      out.push({ c: c, r: r });
     }
     out.sort(cmpFor(MD.sort));
     if (MD.bestOnly) {
@@ -8700,7 +8848,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var sCh = num(c.stockCheonho), sGn = num(c.stockGangnam);
     var ag = (num(c.agencyStockCheonho) || num(c.agencyStockGangnam))
       ? '<i>' + esc(c.agency) + ' 재고 천호 ' + num(c.agencyStockCheonho) + ' / 강남 ' + num(c.agencyStockGangnam) + '</i>' : '';
-    var adjOn = r.adjWon !== 0;
+    var adjOn = r.manualAdjWon !== 0;
+    var chipOn = !!r.chipApplied;
+    var anyAdj = adjOn || chipOn;
     var underMargin = r.expectedMargin < marginWon();
     var priceBox =
       '<div class="cw-md-pricebox ' + (isPub ? 'is-pub' : 'is-plan') + '">' +
@@ -8709,6 +8859,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<strong class="cw-md-principal">' + esc(fmtWon(r.installmentPrincipal)) + '</strong>' +
           (r.payback > 0 ? '<span class="cw-md-payback">초과(페이백) ' + esc(fmtWon(r.payback)) + '</span>' : '') +
           (adjOn ? '<span class="cw-md-adjchip">부가/조건 조정 ' + esc(fmtSignedMan(MD.adjMan)) + '</span>' : '') +
+          (chipOn ? '<span class="cw-md-chipbadge">부가/조건 칩 ' + esc(fmtSignedMan(r.chipWon / 10000)) + '</span>' : '') +
         '</div>' +
       '</div>';
     var receipt =
@@ -8717,8 +8868,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (isPub
           ? lineHtml('공통지원금 <i>(공시)</i>', esc(fmtWon(r.officialSubsidy)))
           : lineHtml('24개월 요금 25% 할인 <i>(별도)</i>', esc(fmtWon(r.planDiscount24m)), 'cw-md-sep')) +
-        lineHtml('정책단가 <i>(스팟·추지' + (adjOn ? ' + 조정' : '') + ')</i>', esc(fmtWon(r.effectivePayout))) +
-        lineHtml('부가/조건 조정', adjOn ? esc(fmtSignedWon(r.adjWon)) : '미적용 <i>(0원)</i>', adjOn ? 'cw-md-adjline is-on' : 'cw-md-adjline') +
+        lineHtml('정책단가 <i>(스팟·추지' + (anyAdj ? ' + 조정' : '') + ')</i>', esc(fmtWon(r.effectivePayout))) +
+        lineHtml('부가/조건 조정', adjOn ? esc(fmtSignedWon(r.manualAdjWon)) : '미적용 <i>(0원)</i>', adjOn ? 'cw-md-adjline is-on' : 'cw-md-adjline') +
+        (chipOn ? lineHtml('부가/조건 <i>(' + esc(r.chipParts.join(' · ')) + ')</i>', esc(fmtSignedWon(r.chipWon)), 'cw-md-chipline is-on') : '') +
         lineHtml('예상 마진' + (underMargin ? ' <i>(목표 ' + esc(fmtMan(MD.marginMan)) + ' 미달)</i>' : ''), esc(fmtWon(r.expectedMargin)), underMargin ? 'cw-md-under' : '') +
         lineHtml('추가지원금 <i>(스팟·추지 포함)</i>', esc(fmtWon(r.extraDiscount))) +
         lineHtml('최종 할부원금 <i>(현금=할부 동일)</i>', esc(fmtWon(r.installmentPrincipal)), 'cw-md-final') +
@@ -8776,11 +8928,46 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var bo = $('cwMdBestOnly'); if (bo) bo.checked = !!MD.bestOnly;
   }
 
+  function renderChips(rows) {
+    var host = $('cwMdChipGroups');
+    if (!host) return;
+    var hits = {};
+    if (rows) {
+      for (var i = 0; i < rows.length; i++) {
+        var ids = rows[i].r.chipIds || [];
+        for (var j = 0; j < ids.length; j++) hits[ids[j]] = (hits[ids[j]] || 0) + 1;
+      }
+    }
+    var nameMap = agencyNameMap();
+    var html = '';
+    for (var g = 0; g < MD_CHIP_GROUPS.length; g++) {
+      var grp = MD_CHIP_GROUPS[g];
+      if (MD.car !== 'all' && grp.carrier !== MD.car) continue;
+      var agencyName = nameMap[grp.key] || grp.agency || '';
+      var chipHtml = '';
+      for (var k = 0; k < grp.chips.length; k++) {
+        var ch = grp.chips[k];
+        var on = !!(MD.chips && MD.chips[ch.id]);
+        chipHtml += '<button type="button" class="cw-md-chip' + (on ? ' is-on' : '') + '" data-chip="' + esc(ch.id) + '" data-dir="' + (num(ch.man) < 0 ? 'minus' : 'plus') + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(ch.title || '') + '" onclick="cwMdToggleChip(\'' + esc(ch.id) + '\')">' +
+          '<span>' + esc(ch.label) + '</span> <b>' + esc(chipManShort(ch.man)) + '</b>' +
+          (on ? ' <span class="cw-md-chiphit">적용 ' + (hits[ch.id] || 0) + '건</span>' : '') +
+          '</button>';
+      }
+      html += '<div class="cw-md-chipgroup" data-agency-key="' + esc(grp.key) + '" data-agency="' + esc(agencyName) + '">' +
+        '<div class="cw-md-chipagency"><span class="cw-md-car ' + carrierCls(grp.carrier) + '">' + esc(grp.carrier) + '</span>' + esc(agencyName) +
+          (grp.carrier === 'KT' ? ' <span class="cw-md-badge-base">부가 미포함(기본)</span>' : '') + '</div>' +
+        '<div class="cw-md-chiplist">' + chipHtml + '</div></div>';
+    }
+    host.innerHTML = html;
+  }
+
   function render() {
     if (!MD.loaded || !MD.data) return;
     var sel = selectRows();
     var rows = sel.rows;
     var data = MD.data, meta = data.meta || {};
+    var chipN = activeChipCount();
+    renderChips(rows);
 
     var sum = $('cwMdSummary');
     if (sum) {
@@ -8789,6 +8976,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ' <span class="cw-md-dot">·</span> 재고 <b>' + esc((meta.stock && meta.stock.asOf) || data.fileUpdatedAt || '-') + '</b>' +
         ' <span class="cw-md-dot">·</span> 목표 마진 <b>' + esc(fmtMan(MD.marginMan)) + '</b>' +
         ' <span class="cw-md-dot">·</span> 부가/조건 조정 <b>' + esc(adjWon() !== 0 ? fmtSignedMan(MD.adjMan) : '0만 원(미적용)') + '</b>' +
+        (chipN ? ' <span class="cw-md-dot">·</span> 부가/조건 칩 <b>' + chipN + '개 켜짐</b>' : '') +
         ' <span class="cw-md-dot">·</span> <b>현금=할부 동일</b>';
     }
 
@@ -8803,7 +8991,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var html = '';
       for (var i = 0; i < rows.length; i++) html += cardHtml(rows[i]);
       if (host) host.innerHTML = html;
-      setStatus('🔥 후보 ' + rows.length + '건 · 목표 마진 ' + fmtMan(MD.marginMan) + (adjWon() !== 0 ? (' · 부가/조건 조정 ' + fmtSignedMan(MD.adjMan)) : '') + ' 기준 — 마진·조정을 바꾸면 바로 다시 계산합니다.', 'is-ok');
+      setStatus('🔥 후보 ' + rows.length + '건 · 목표 마진 ' + fmtMan(MD.marginMan) + (adjWon() !== 0 ? (' · 부가/조건 조정 ' + fmtSignedMan(MD.adjMan)) : '') + (chipN ? (' · 부가/조건 칩 ' + chipN + '개 켜짐') : '') + ' 기준 — 마진·조정을 바꾸면 바로 다시 계산합니다.', 'is-ok');
     }
 
     var foot = $('cwMdFoot');
@@ -8858,10 +9046,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   window.cwMatdoriReset = function () {
     MD.data = null; MD.loaded = false; MD.loading = false; MD.error = '';
+    MD.chips = {};
     var c = $('cwMdCards'); if (c) c.innerHTML = '';
+    var cg = $('cwMdChipGroups'); if (cg) cg.innerHTML = '';
     var f = $('cwMdFoot'); if (f) f.textContent = '';
     var s = $('cwMdStatus'); if (s) { s.className = 'cw-md-status'; s.textContent = ''; }
     var sm = $('cwMdSummary'); if (sm) sm.textContent = '권한을 확인하는 중…';
+  };
+
+  /* v31: 상부별 원터치 칩 토글 · 전체 초기화(수동 조정·목표 마진은 건드리지 않는다) */
+  window.cwMdToggleChip = function (id) {
+    if (!id) return;
+    MD.chips = MD.chips || {};
+    if (MD.chips[id]) delete MD.chips[id]; else MD.chips[id] = true;
+    if (MD.loaded) render();
+  };
+  window.cwMdResetChips = function () {
+    MD.chips = {};
+    if (MD.loaded) render();
   };
 
   window.cwMdSetMargin = function (v) {
@@ -8929,9 +9131,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
 
   window.cwMatdoriState = function () {
+    var act = [];
+    if (MD.chips) for (var k in MD.chips) if (MD.chips[k]) act.push(k);
     return {
       loaded: MD.loaded, loading: MD.loading, error: MD.error,
-      marginMan: MD.marginMan, adjMan: MD.adjMan, q: MD.q, sub: MD.sub, car: MD.car, tier: MD.tier, sort: MD.sort,
+      marginMan: MD.marginMan, adjMan: MD.adjMan, chips: act, chipCount: act.length, q: MD.q, sub: MD.sub, car: MD.car, tier: MD.tier, sort: MD.sort,
       stockOnly: MD.stockOnly, bestOnly: MD.bestOnly,
       total: MD.data ? ((MD.data.candidates || []).length) : 0,
       shown: MD.loaded ? (document.querySelectorAll('#cwMdCards .cw-md-card').length) : 0
