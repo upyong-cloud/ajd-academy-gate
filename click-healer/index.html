@@ -8708,7 +8708,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function chipsForAgency(agency) {
     var k = mdAgencyKey(agency);
-    for (var i = 0; i < MD_CHIP_GROUPS.length; i++) if (MD_CHIP_GROUPS[i].key === k) return MD_CHIP_GROUPS[i].chips;
+    for (var i = 0; i < MD_CHIP_GROUPS.length; i++) {
+      var g = MD_CHIP_GROUPS[i];
+      if (g.key === k || (g.agency && g.agency === agency)) return g.chips;
+    }
     return null;
   }
   function chipManShort(man) {
@@ -8944,6 +8947,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var grp = MD_CHIP_GROUPS[g];
       if (MD.car !== 'all' && grp.carrier !== MD.car) continue;
       var agencyName = nameMap[grp.key] || grp.agency || '';
+      if (!agencyName) continue; // 상부명을 데이터에서 찾지 못한 그룹은 안전하게 숨김(공개 빌드는 agency 리터럴 없음)
       var chipHtml = '';
       for (var k = 0; k < grp.chips.length; k++) {
         var ch = grp.chips[k];
