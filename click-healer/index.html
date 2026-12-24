@@ -2377,6 +2377,140 @@
       .cw-monkey-field { flex-direction: column; align-items: stretch; gap: 4px; }
       .cw-monkey-field span { flex: 0 0 auto; }
     }
+
+    /* ---------- v30: 🔥 맛돌이 (지점장 전용 · Lv.5) — 정책 단가에서 목표 마진을 뗀 후보 뽑아보기 ---------- */
+    .cw-md-root, .cw-md-root * { box-sizing: border-box; }
+    .cw-md-root { display: none; margin: 0 0 12px; min-width: 0; overflow-wrap: anywhere; }
+    #mainContainer.cw-matdori-mode .header-row,
+    #mainContainer.cw-matdori-mode .control-panel,
+    #mainContainer.cw-matdori-mode .grid,
+    #mainContainer.cw-matdori-mode .cw-v13-steps,
+    #mainContainer.cw-matdori-mode #btnAutoDetect { display: none !important; }
+    #mainContainer.cw-matdori-mode .mode-selector-bar { margin-bottom: 12px; }
+    #mainContainer.cw-matdori-mode .cw-md-root { display: block; }
+    body.cw-matdori-mode .cw-rail { display: flex; }
+    .mode-tab-btn.active-matdori { background: linear-gradient(135deg, #b91c1c 0%, #f97316 100%); border-color: #b91c1c; color: #ffffff; box-shadow: 0 3px 12px rgba(185, 28, 28, .28); }
+    .mode-tab-btn.cw-tab-matdori { font-weight: 900; }
+
+    .cw-md-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #ffffff; border: 1px solid #f3d9c4; border-radius: 16px; padding: 14px 16px; box-shadow: 0 4px 16px rgba(120, 53, 15, .06); }
+    .cw-md-titlewrap { min-width: 0; }
+    .cw-md-title { margin: 0; font-size: 20px; font-weight: 900; color: #0f2545; letter-spacing: -.5px; line-height: 1.3; }
+    .cw-md-badge { display: inline-block; font-size: 11px; font-weight: 900; color: #ffffff; background: linear-gradient(135deg, #b91c1c 0%, #f97316 100%); border-radius: 999px; padding: 3px 9px; vertical-align: middle; margin-left: 4px; letter-spacing: 0; }
+    .cw-md-sub { margin: 5px 0 0; font-size: 12.4px; font-weight: 700; color: #5b6b82; line-height: 1.5; word-break: keep-all; }
+    .cw-md-sub b { color: #b91c1c; }
+
+    .cw-md-notice { margin-top: 8px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 7px 11px; }
+    .cw-md-notice summary { cursor: pointer; font-size: 12px; font-weight: 900; color: #9a3412; line-height: 1.45; list-style: none; }
+    .cw-md-notice summary::-webkit-details-marker { display: none; }
+    .cw-md-notice summary::after { content: ' ▾'; color: #c2410c; }
+    .cw-md-notice[open] summary::after { content: ' ▴'; }
+    .cw-md-notice-body { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #fdba74; }
+    .cw-md-notice-body p { margin: 0 0 4px; font-size: 11.6px; font-weight: 700; color: #7c2d12; line-height: 1.5; }
+    .cw-md-notice-body p:last-child { margin-bottom: 0; }
+
+    .cw-md-strip { margin-top: 8px; background: #fffaf5; border: 1px solid #f3d9c4; border-radius: 11px; padding: 8px 11px; font-size: 12px; font-weight: 800; color: #7c4a2d; line-height: 1.55; }
+    .cw-md-strip b { color: #9a3412; font-weight: 900; }
+    .cw-md-dot { color: #d6b49a; margin: 0 2px; }
+
+    .cw-md-controls { margin-top: 9px; background: #ffffff; border: 1px solid #e2e8f1; border-radius: 16px; padding: 11px 13px; box-shadow: 0 1px 6px rgba(15, 37, 69, .04); }
+    .cw-md-ctrlrow { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 8px; margin-top: 8px; min-width: 0; }
+    .cw-md-ctrlrow:first-child { margin-top: 0; }
+    .cw-md-lab { font-size: 12px; font-weight: 900; color: #33415c; white-space: nowrap; }
+    .cw-md-marginbox { display: inline-flex; align-items: center; gap: 4px; }
+    .cw-md-num { width: 74px; border: 1.5px solid #fdba74; border-radius: 10px; padding: 7px 8px; font-family: inherit; font-size: 16px; font-weight: 900; color: #9a3412; background: #fffaf5; text-align: right; outline: none; }
+    .cw-md-num:focus { border-color: #f97316; box-shadow: 0 0 0 3px rgba(249, 115, 22, .16); }
+    .cw-md-unit { font-size: 12px; font-weight: 800; color: #8a6a55; white-space: nowrap; }
+    .cw-md-presets { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+    .cw-md-preset { border: 1.5px solid #f0d0b0; background: #ffffff; color: #9a3412; font-family: inherit; font-size: 12.4px; font-weight: 900; border-radius: 999px; padding: 7px 13px; cursor: pointer; white-space: nowrap; }
+    .cw-md-preset:hover { border-color: #f97316; }
+    .cw-md-preset.is-on { background: linear-gradient(135deg, #b91c1c 0%, #f97316 100%); color: #ffffff; border-color: #b91c1c; box-shadow: 0 2px 6px rgba(185, 28, 28, .22); }
+    .cw-md-searchwrap { position: relative; flex: 1 1 100%; display: flex; align-items: center; min-width: 0; }
+    .cw-md-search { width: 100%; max-width: 100%; border: 1.5px solid #cfe0f2; border-radius: 11px; padding: 10px 34px 10px 13px; font-family: inherit; font-size: 13px; font-weight: 800; color: #0b2545; background: #ffffff; outline: none; }
+    .cw-md-search:focus { border-color: #f97316; box-shadow: 0 0 0 3px rgba(249, 115, 22, .13); }
+    .cw-md-clear { position: absolute; right: 6px; border: 0; background: transparent; color: #64748b; font-size: 14px; font-weight: 900; cursor: pointer; padding: 5px 8px; display: none; }
+    .cw-md-seg { display: inline-flex; flex-wrap: wrap; gap: 3px; background: #eef2f8; padding: 3px; border-radius: 11px; }
+    .cw-md-seg button { appearance: none; border: 0; background: transparent; color: #5b6b82; font-family: inherit; font-size: 12.4px; font-weight: 800; padding: 7px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+    .cw-md-seg button.is-on { background: #b91c1c; color: #ffffff; box-shadow: 0 2px 5px rgba(185, 28, 28, .22); }
+    .cw-md-sel { border: 1.5px solid #cfe0f2; border-radius: 10px; padding: 8px 10px; font-family: inherit; font-size: 12.6px; font-weight: 800; color: #0b2545; background: #ffffff; max-width: 100%; min-width: 0; }
+    .cw-md-checks { gap: 8px 16px; }
+    .cw-md-check { display: inline-flex; align-items: center; gap: 6px; font-size: 12.6px; font-weight: 800; color: #33415c; cursor: pointer; }
+    .cw-md-check input[type="checkbox"] { width: 16px; height: 16px; accent-color: #b91c1c; }
+    .cw-md-tip { margin-top: 8px; font-size: 11.8px; font-weight: 800; color: #8a5f04; background: #fdf6e7; border: 1px solid #f0dfb9; border-radius: 10px; padding: 7px 10px; line-height: 1.45; }
+    .cw-md-adjrow { padding-top: 8px; border-top: 1px dashed #f0e0d0; margin-top: 9px; }
+    .cw-md-adjnum { border-color: #c7d7ea; color: #0b4a8f; background: #f8fbff; }
+    .cw-md-adjnum:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .14); }
+    .cw-md-adjpreset.is-on { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); border-color: #1d4ed8; box-shadow: 0 2px 6px rgba(29, 78, 216, .22); }
+    .cw-md-adjhelp { flex: 1 1 100%; font-size: 11px; font-weight: 700; color: #6b7c93; line-height: 1.4; }
+
+    .cw-md-status { margin-top: 8px; font-size: 12px; font-weight: 800; border-radius: 9px; padding: 8px 11px; background: #f5f9ff; border: 1px solid #dbe7f5; color: #3d5872; }
+    .cw-md-status.is-ok { background: #f0fbf7; border-color: #a7ebd8; color: #0b6b5a; }
+    .cw-md-status.is-warn { background: #fffaf0; border-color: #f3d9a4; color: #8a5f04; }
+    .cw-md-status.is-err { background: #fdeeee; border-color: #f3c2c2; color: #b42318; }
+    .cw-md-legend { margin-top: 8px; font-size: 11.4px; font-weight: 700; color: #5b7591; background: #f8fbff; border: 1px solid #dbe7f5; border-radius: 10px; padding: 7px 10px; line-height: 1.5; }
+    .cw-md-legend b { color: #b91c1c; font-weight: 900; }
+
+    .cw-md-cards { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    @media (min-width: 760px) { .cw-md-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .cw-md-card { background: #ffffff; border: 1px solid #dbe7f3; border-radius: 14px; padding: 10px 11px 9px; box-shadow: 0 2px 8px rgba(15, 60, 90, .06); min-width: 0; }
+    .cw-md-card.is-pub { border-top: 3px solid #2563eb; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 38%); }
+    .cw-md-card.is-plan { border-top: 3px solid #0d9488; background: linear-gradient(180deg, #effcf9 0%, #ffffff 38%); }
+    .cw-md-cardhead { display: flex; align-items: flex-start; gap: 7px; }
+    .cw-md-car { flex: 0 0 auto; font-size: 11px; font-weight: 900; color: #ffffff; border-radius: 7px; padding: 3px 7px; margin-top: 1px; letter-spacing: -.2px; }
+    .cw-md-names { min-width: 0; flex: 1 1 auto; }
+    .cw-md-model { font-size: 14.6px; font-weight: 900; color: #0b2545; letter-spacing: -.3px; line-height: 1.25; }
+    .cw-md-meta { font-size: 11.4px; font-weight: 800; color: #5b7591; margin-top: 2px; line-height: 1.35; }
+    .cw-md-subtype { flex: 0 0 auto; font-size: 11px; font-weight: 900; border-radius: 999px; padding: 3px 9px; white-space: nowrap; margin-top: 1px; }
+    .cw-md-subtype.is-pub { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .cw-md-subtype.is-plan { background: #d1fae5; color: #047857; border: 1px solid #a7f3d0; }
+    .cw-md-pricebox { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin: 7px 0 6px; padding: 8px 10px; border-radius: 11px; border: 1px solid #dbe7f3; }
+    .cw-md-pricebox.is-pub { background: #eff6ff; border-color: #bfdbfe; }
+    .cw-md-pricebox.is-plan { background: #f0fdfa; border-color: #99f6e4; }
+    .cw-md-pricelabel { font-size: 12px; font-weight: 900; color: #33415c; white-space: nowrap; }
+    .cw-md-pricelabel i { font-style: normal; font-size: 10.6px; font-weight: 900; color: #b91c1c; background: #fff1e6; border: 1px solid #fcd34d; border-radius: 999px; padding: 1px 6px; margin-left: 3px; }
+    .cw-md-pricewrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; margin-left: auto; }
+    .cw-md-principal { font-size: 27px; font-weight: 900; letter-spacing: -.9px; line-height: 1.05; white-space: nowrap; }
+    .cw-md-pricebox.is-pub .cw-md-principal { color: #1d4ed8; }
+    .cw-md-pricebox.is-plan .cw-md-principal { color: #0f766e; }
+    .cw-md-payback { font-size: 11px; font-weight: 900; color: #b45309; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+    .cw-md-adjchip { font-size: 10.8px; font-weight: 900; color: #1d4ed8; background: #dbeafe; border: 1px solid #bfdbfe; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+    .cw-md-receipt { border: 1px solid #e2ebf5; border-radius: 11px; background: #fbfdff; padding: 4px 9px; margin-bottom: 6px; }
+    .cw-md-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; padding: 4px 0; border-bottom: 1px dashed #e6eef7; font-size: 11.8px; line-height: 1.4; }
+    .cw-md-line:last-child { border-bottom: 0; }
+    .cw-md-line span { font-weight: 800; color: #5b7591; min-width: 0; }
+    .cw-md-line span i { font-style: normal; font-weight: 700; color: #8494a8; font-size: 10.6px; }
+    .cw-md-line b { font-weight: 900; color: #0b2545; white-space: nowrap; }
+    .cw-md-line.cw-md-sep span i { color: #0f766e; font-weight: 900; }
+    .cw-md-line.cw-md-adjline b { color: #8494a8; }
+    .cw-md-line.cw-md-adjline.is-on { background: #eff6ff; border-radius: 7px; padding-left: 6px; padding-right: 6px; margin: 0 -6px; }
+    .cw-md-line.cw-md-adjline.is-on span, .cw-md-line.cw-md-adjline.is-on b { color: #1d4ed8; }
+    .cw-md-line.cw-md-under b { color: #b45309; }
+    .cw-md-line.cw-md-under span i { color: #b45309; font-weight: 900; }
+    .cw-md-line.cw-md-final { border-top: 1.5px solid #cbd8e8; border-bottom: 0; margin-top: 2px; padding-top: 6px; }
+    .cw-md-line.cw-md-final span { color: #0b2545; font-weight: 900; }
+    .cw-md-line.cw-md-final b { font-size: 15px; }
+    .cw-md-card.is-pub .cw-md-line.cw-md-final b { color: #1d4ed8; }
+    .cw-md-card.is-plan .cw-md-line.cw-md-final b { color: #0f766e; }
+    .cw-md-benefit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; margin-bottom: 6px; font-size: 11.6px; font-weight: 800; color: #5b7591; }
+    .cw-md-benefit b { color: #0b2545; font-weight: 900; }
+    .cw-md-cardfoot { border-top: 1px dashed #e2ebf5; padding-top: 6px; }
+    .cw-md-stock { display: block; font-size: 11.8px; font-weight: 800; color: #3d5872; line-height: 1.45; }
+    .cw-md-stock b { color: #0b2545; font-weight: 900; }
+    .cw-md-stock i { font-style: normal; color: #7b8da3; font-weight: 700; font-size: 10.8px; margin-left: 5px; }
+    .cw-md-note { margin-top: 5px; font-size: 10.8px; font-weight: 700; color: #7b8da3; line-height: 1.4; }
+    .cw-md-empty { text-align: center; padding: 26px 12px; font-size: 13px; font-weight: 800; color: #5b7591; background: #f8fbff; border: 1px dashed #cfe0f2; border-radius: 13px; }
+    .cw-md-foot { margin-top: 10px; font-size: 10.8px; font-weight: 700; color: #6b8199; line-height: 1.5; }
+    @media (max-width: 720px) {
+      .cw-md-head { padding: 12px 13px; }
+      .cw-md-title { font-size: 18px; }
+      .cw-md-controls { padding: 10px 11px; }
+      .cw-md-principal { font-size: 24px; }
+      .cw-md-pricelabel { font-size: 11.4px; }
+      .cw-md-line { font-size: 11.4px; }
+      .cw-md-seg { flex: 1 1 auto; justify-content: space-between; }
+      .cw-md-seg button { padding: 7px 10px; }
+      .cw-md-sel { flex: 1 1 120px; }
+      .cw-md-num { width: 66px; }
+    }
   </style>
 </head>
 <body class="cw-loading">
@@ -8278,6 +8412,533 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.cwVipParseSalesHtml = parseSalesHtml; // 테스트용(클라이언트 전용 파서)
 })();
 </script>
+  <!-- ===== v30: 🔥 맛돌이 (지점장 전용 · Lv.5) — 정책 단가에서 목표 마진을 뗀 후보 뽑아보기 · 아정당 온라인(셀프가입) 스타일 단가 카드 ===== -->
+<div class="cw-md-root" id="cwMatdoriRoot" aria-label="맛돌이">
+  <div class="cw-md-head">
+    <div class="cw-md-titlewrap">
+      <h2 class="cw-md-title">🔥 맛돌이 <span class="cw-md-badge">지점장 전용 · Lv.5</span></h2>
+      <p class="cw-md-sub">원단(출고가)에서 스팟·추지와 마진을 떼고, 고객이 실제로 보는 <b>최종 할부원금</b>을 한눈에 뽑아 봅니다. <b>현금=할부 동일</b> 기준입니다.</p>
+    </div>
+  </div>
+
+  <details class="cw-md-notice" id="cwMdNotice">
+    <summary>⚠️ 주의 — 공시 110이상 실측분만 · 신규010 제외 · 선약은 24개월 유지 가정</summary>
+    <div class="cw-md-notice-body">
+      <p>· 공시 루트는 공통지원금이 확인된 110이상 요금제 실측분만 계산합니다. (그 아래 요금제 구간은 공시 후보에서 빠집니다)</p>
+      <p>· 신규010은 공통지원금이 확인되지 않아 공시 루트에서 제외했습니다.</p>
+      <p>· 선약 루트는 24개월 내내 해당 요금제 구간을 유지한다고 가정한 값입니다. 6개월 뒤 요금제를 낮추면 요금할인은 줄어듭니다.</p>
+      <p>· <b>부가/조건 조정</b>은 정책단가에 ±로 반영됩니다. +는 부가서비스 적용 등으로 추가 수령, −는 부가 미가입·조건 미충족 차감입니다.</p>
+      <p>· 할부원금이 0원 아래로 내려가면 <b>초과(페이백)</b> 금액을 배지로 보여 줍니다. 현금 처리 여부는 상부점에 확인하세요.</p>
+      <p>· 출고가·공통지원금은 최신 실측 정책지 기준이며, 실제 청구는 개통 시점 단가·공시로 확정됩니다.</p>
+    </div>
+  </details>
+
+  <div class="cw-md-strip" id="cwMdSummary" aria-live="polite">불러오는 중…</div>
+
+  <div class="cw-md-controls">
+    <div class="cw-md-ctrlrow">
+      <label class="cw-md-lab" for="cwMdMargin">💰 목표 마진</label>
+      <div class="cw-md-marginbox">
+        <input class="cw-md-num" id="cwMdMargin" type="number" inputmode="numeric" min="0" step="1" value="27" aria-label="목표 마진 만 원" oninput="cwMdSetMargin(this.value)" />
+        <span class="cw-md-unit">만 원</span>
+      </div>
+      <div class="cw-md-presets" role="group" aria-label="목표 마진 빠른 선택">
+        <button type="button" class="cw-md-preset" data-mm="25" onclick="cwMdPreset(25)">25만</button>
+        <button type="button" class="cw-md-preset is-on" data-mm="27" onclick="cwMdPreset(27)">27만</button>
+        <button type="button" class="cw-md-preset" data-mm="30" onclick="cwMdPreset(30)">30만</button>
+      </div>
+    </div>
+
+    <div class="cw-md-ctrlrow cw-md-adjrow">
+      <label class="cw-md-lab" for="cwMdAdj">🧾 부가/조건 조정</label>
+      <div class="cw-md-marginbox">
+        <input class="cw-md-num cw-md-adjnum" id="cwMdAdj" type="number" inputmode="numeric" step="1" value="0" aria-label="부가 조건 조정 만 원" oninput="cwMdSetAdj(this.value)" />
+        <span class="cw-md-unit">만 원</span>
+      </div>
+      <div class="cw-md-presets" role="group" aria-label="부가 조건 조정 빠른 선택">
+        <button type="button" class="cw-md-preset cw-md-adjpreset" data-adj="-10" title="−10만 원" onclick="cwMdAdjPreset(-10)">-10</button>
+        <button type="button" class="cw-md-preset cw-md-adjpreset" data-adj="-5" title="−5만 원" onclick="cwMdAdjPreset(-5)">-5</button>
+        <button type="button" class="cw-md-preset cw-md-adjpreset is-on" data-adj="0" title="조정 없음" onclick="cwMdAdjPreset(0)">0</button>
+        <button type="button" class="cw-md-preset cw-md-adjpreset" data-adj="5" title="+5만 원" onclick="cwMdAdjPreset(5)">+5</button>
+        <button type="button" class="cw-md-preset cw-md-adjpreset" data-adj="10" title="+10만 원" onclick="cwMdAdjPreset(10)">+10</button>
+      </div>
+      <span class="cw-md-adjhelp">+ 부가서비스 적용 등 추가 수령 · − 조건 미충족 차감</span>
+    </div>
+
+    <div class="cw-md-ctrlrow">
+      <div class="cw-md-searchwrap">
+        <input class="cw-md-search" id="cwMdSearch" type="search" autocomplete="off" placeholder="🔍 모델명 검색 — 예: S26, Fold8, 아이폰" oninput="cwMdSearchInput()" aria-label="모델명 검색" />
+        <button type="button" class="cw-md-clear" id="cwMdClear" onclick="cwMdClearSearch()" aria-label="검색 지우기">✕</button>
+      </div>
+    </div>
+
+    <div class="cw-md-ctrlrow">
+      <span class="cw-md-lab">구분</span>
+      <div class="cw-md-seg" id="cwMdSubSeg" role="group" aria-label="공시 선약">
+        <button type="button" data-sub="all" class="is-on" onclick="cwMdSetSub('all')">전체</button>
+        <button type="button" data-sub="공시" onclick="cwMdSetSub('공시')">공시</button>
+        <button type="button" data-sub="선약" onclick="cwMdSetSub('선약')">선약</button>
+      </div>
+      <span class="cw-md-lab">통신사</span>
+      <div class="cw-md-seg" id="cwMdCarSeg" role="group" aria-label="통신사">
+        <button type="button" data-car="all" class="is-on" onclick="cwMdSetCarrier('all')">전체</button>
+        <button type="button" data-car="SK" onclick="cwMdSetCarrier('SK')">SK</button>
+        <button type="button" data-car="KT" onclick="cwMdSetCarrier('KT')">KT</button>
+        <button type="button" data-car="LG" onclick="cwMdSetCarrier('LG')">LG</button>
+      </div>
+    </div>
+
+    <div class="cw-md-ctrlrow">
+      <label class="cw-md-lab" for="cwMdTier">요금제 구간</label>
+      <select class="cw-md-sel" id="cwMdTier" onchange="cwMdSetTier(this.value)" aria-label="요금제 구간">
+        <option value="all">전체</option>
+        <option value="110이상">110이상</option>
+        <option value="100이상">100이상</option>
+        <option value="90이상">90이상</option>
+        <option value="80이상">80이상</option>
+        <option value="60이상">60이상</option>
+        <option value="43이상">43이상</option>
+        <option value="33이상">33이상</option>
+      </select>
+      <label class="cw-md-lab" for="cwMdSort">정렬</label>
+      <select class="cw-md-sel" id="cwMdSort" onchange="cwMdSetSort(this.value)" aria-label="정렬 기준">
+        <option value="rate">할인율 높은순</option>
+        <option value="benefit">총혜택(원) 높은순</option>
+        <option value="principal">할부원금 낮은순</option>
+        <option value="extra">추가지원금 높은순</option>
+        <option value="payout">정책단가 높은순</option>
+      </select>
+    </div>
+
+    <div class="cw-md-ctrlrow cw-md-checks">
+      <label class="cw-md-check"><input type="checkbox" id="cwMdStockOnly" checked onchange="cwMdSetStockOnly(this.checked)" /> 천호·강남 재고만</label>
+      <label class="cw-md-check"><input type="checkbox" id="cwMdBestOnly" onchange="cwMdSetBestOnly(this.checked)" /> 모델별 최고조합만</label>
+    </div>
+    <div class="cw-md-tip" id="cwMdTip">💡 선약은 저가폰일수록 할인율이 과대해 보여요 — 저가폰 쏠림 방지를 위해 ‘총혜택(원) 높은순’ 정렬을 추천해요.</div>
+  </div>
+
+  <div class="cw-md-status" id="cwMdStatus" aria-live="polite">권한을 확인하는 중…</div>
+  <div class="cw-md-legend" id="cwMdLegend">📐 단가 기준: <b>현금=할부 동일</b> · 공시 = 출고가 − 공통지원금 − 추가지원금 · 선약 = 출고가 − 추가지원금 (24개월 요금 25% 할인은 별도 표기)</div>
+  <div class="cw-md-cards" id="cwMdCards"></div>
+  <div class="cw-md-foot" id="cwMdFoot"></div>
+</div>
+
+<script>
+/*
+ * v30 🔥 맛돌이 — 지점장 전용(Lv.5 · 마스터 계정 한정)
+ *   · 데이터: 서버 getMatdoriData() → Google Drive JSON(정책 단가·후보). 이 화면에는 단가·정책·후보 데이터를 하드코딩하지 않는다.
+ *   · 목표 마진·부가/조건 조정을 바꾸면 브라우저에서 전 후보를 즉시 재계산한다(서버 왕복 없음).
+ *   · 유효 정책단가 = policyPayout + adjWon (부가/조건 조정: + 추가 수령, − 조건 미충족 차감)
+ *   · 공시: 추가지원금 = max(0, 유효 정책단가 - 마진) · 할부원금 = max(0, 출고가 - 공통지원금 - 추가지원금) · 총혜택 = 공통지원금 + 추가지원금
+ *   · 선약: 추가지원금 = max(0, 유효 정책단가 - 마진) · 할부원금 = max(0, 출고가 - 추가지원금) · 총혜택 = 추가지원금 + 24개월 요금25%할인
+ *   · 할인율 = 총혜택 / 출고가 * 100 (선약은 실질할인율) · 현금=할부 동일 금액 기준
+ */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function fmtWon(v) { return Math.round(num(v)).toLocaleString('ko-KR') + '원'; }
+  function fmtSignedWon(v) {
+    var n = Math.round(num(v));
+    if (n === 0) return '0원';
+    return (n > 0 ? '+' : '−') + Math.abs(n).toLocaleString('ko-KR') + '원';
+  }
+  function fmtRate(v) { return (Math.round(num(v) * 100) / 100).toFixed(2) + '%'; }
+  function fmtMan(v) { var n = Math.round(num(v) * 100) / 100; return n + '만 원'; }
+  function fmtSignedMan(v) {
+    var n = Math.round(num(v) * 100) / 100;
+    if (n === 0) return '0만 원';
+    return (n > 0 ? '+' : '−') + Math.abs(n) + '만 원';
+  }
+
+  var MD = window.CW_MATDORI = window.CW_MATDORI || {
+    data: null, loaded: false, loading: false, error: '',
+    marginMan: 27, marginTouched: false,
+    adjMan: 0, adjTouched: false,
+    q: '', sub: 'all', car: 'all', tier: 'all', sort: 'rate',
+    stockOnly: true, bestOnly: false
+  };
+
+  function allowedNow() {
+    if (typeof window.cwMatdoriAllowed === 'function') return !!window.cwMatdoriAllowed();
+    var s = window.CW_S || {};
+    if (Number(s.level) < 5) return false;
+    return s.isAdmin === true;
+  }
+
+  /* ---------- 계산 ---------- */
+  function marginWon() {
+    var m = Math.round(num(MD.marginMan) * 10000);
+    return m < 0 ? 0 : m;
+  }
+  function adjWon() {
+    return Math.round(num(MD.adjMan) * 10000);
+  }
+  function calc(c, margin, adj) {
+    var type = (c.subsidyType === '선약') ? '선약' : '공시';
+    var msrp = num(c.msrp);
+    var off = num(c.officialSubsidy);
+    var plan = num(c.planDiscount24m);
+    var basePayout = num(c.policyPayout);
+    var effPayout = basePayout + adj;
+    var extra = Math.max(0, effPayout - margin);
+    var expectedMargin = effPayout - extra; // 유효 정책단가 − 추가지원금 (목표보다 낮으면 그만큼만 남는다)
+    var raw, total;
+    if (type === '공시') {
+      raw = msrp - off - extra;
+      total = off + extra;
+    } else {
+      raw = msrp - extra;
+      total = extra + plan;
+    }
+    var principal = Math.max(0, raw);
+    var payback = raw < 0 ? (-raw) : 0;
+    var rate = msrp > 0 ? (total / msrp * 100) : 0;
+    return {
+      subsidyType: type, basePayout: basePayout, adjWon: adj, effectivePayout: effPayout,
+      expectedMargin: expectedMargin, extraDiscount: extra, rawPrincipal: raw, installmentPrincipal: principal, payback: payback,
+      officialSubsidy: (type === '공시') ? off : 0, planDiscount24m: (type === '선약') ? plan : 0,
+      totalBenefit: total, discountRate: Math.round(rate * 100) / 100
+    };
+  }
+
+  /* ---------- 정렬 ---------- */
+  function byModelAsc(a, b) { return String(a.c.model || '').localeCompare(String(b.c.model || '')); }
+  function cmpFor(kind) {
+    if (kind === 'benefit') return function (a, b) {
+      return (b.r.totalBenefit - a.r.totalBenefit) || (b.r.discountRate - a.r.discountRate) ||
+        (a.r.installmentPrincipal - b.r.installmentPrincipal) || byModelAsc(a, b);
+    };
+    if (kind === 'principal') return function (a, b) {
+      return (a.r.installmentPrincipal - b.r.installmentPrincipal) || (b.r.totalBenefit - a.r.totalBenefit) ||
+        (b.r.discountRate - a.r.discountRate) || byModelAsc(a, b);
+    };
+    if (kind === 'extra') return function (a, b) {
+      return (b.r.extraDiscount - a.r.extraDiscount) || (b.r.totalBenefit - a.r.totalBenefit) ||
+        (a.r.installmentPrincipal - b.r.installmentPrincipal) || byModelAsc(a, b);
+    };
+    if (kind === 'payout') return function (a, b) {
+      return (num(b.c.policyPayout) - num(a.c.policyPayout)) || (b.r.totalBenefit - a.r.totalBenefit) ||
+        (b.r.discountRate - a.r.discountRate) || byModelAsc(a, b);
+    };
+    return function (a, b) { // rate
+      return (b.r.discountRate - a.r.discountRate) || (b.r.totalBenefit - a.r.totalBenefit) ||
+        (a.r.installmentPrincipal - b.r.installmentPrincipal) || byModelAsc(a, b);
+    };
+  }
+
+  /* ---------- 필터 ---------- */
+  function selectRows() {
+    var data = MD.data || {};
+    var cands = data.candidates || [];
+    var margin = marginWon();
+    var adj = adjWon();
+    var q = String(MD.q || '').replace(/^\s+|\s+$/g, '').toLowerCase();
+    var out = [];
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      if (!c) continue;
+      if (MD.sub !== 'all' && c.subsidyType !== MD.sub) continue;
+      if (MD.car !== 'all' && c.carrier !== MD.car) continue;
+      if (MD.tier !== 'all' && c.planTier !== MD.tier) continue;
+      if (MD.stockOnly && !(num(c.stockCheonho) > 0 || num(c.stockGangnam) > 0)) continue;
+      if (q) {
+        var hay = (String(c.model || '') + ' ' + String(c.modelCode || '')).toLowerCase();
+        if (hay.indexOf(q) === -1) continue;
+      }
+      out.push({ c: c, r: calc(c, margin, adj) });
+    }
+    out.sort(cmpFor(MD.sort));
+    if (MD.bestOnly) {
+      var seen = {}, best = [];
+      for (var j = 0; j < out.length; j++) {
+        var key = String(out[j].c.model || '');
+        if (seen[key]) continue;
+        seen[key] = 1; best.push(out[j]);
+      }
+      out = best;
+    }
+    return { total: cands.length, rows: out };
+  }
+
+  /* ---------- 표시 도우미 ---------- */
+  function roundShort(policy) {
+    var p = policy || {};
+    var round = String(p.round || '');
+    var mRound = round.match(/(\d+)\s*차/);
+    var mDate = round.match(/(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})/);
+    if (!mDate && p.postedAt) mDate = String(p.postedAt).match(/(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})/);
+    var date = mDate ? (Number(mDate[2]) + '/' + Number(mDate[3])) : '';
+    if (mRound) return (date ? date + ' ' : '') + mRound[1] + '차';
+    return round || '-';
+  }
+  function cleanNote(n) {
+    var s = String(n || '');
+    s = s.replace('선약 개통 → 공통지원금 0(요금 25% 할인으로 대체)', '');
+    s = s.replace(/^[\s;·]+|[\s;·]+$/g, '');
+    if (/할부원금 0\s*·\s*초과분/.test(s)) return ''; // 초과분은 페이백 배지로 따로 표시
+    return s;
+  }
+  function carrierCls(car) {
+    if (car === 'KT') return 'cw-c-kt';
+    if (car === 'SK') return 'cw-c-skt';
+    if (car === 'LG') return 'cw-c-lgu';
+    return 'cw-c-etc';
+  }
+  function lineHtml(label, value, cls) {
+    return '<div class="cw-md-line' + (cls ? (' ' + cls) : '') + '"><span>' + label + '</span><b>' + value + '</b></div>';
+  }
+
+  function cardHtml(row) {
+    var c = row.c, r = row.r;
+    var isPub = r.subsidyType === '공시';
+    var note = cleanNote(c.note);
+    var sCh = num(c.stockCheonho), sGn = num(c.stockGangnam);
+    var ag = (num(c.agencyStockCheonho) || num(c.agencyStockGangnam))
+      ? '<i>' + esc(c.agency) + ' 재고 천호 ' + num(c.agencyStockCheonho) + ' / 강남 ' + num(c.agencyStockGangnam) + '</i>' : '';
+    var adjOn = r.adjWon !== 0;
+    var underMargin = r.expectedMargin < marginWon();
+    var priceBox =
+      '<div class="cw-md-pricebox ' + (isPub ? 'is-pub' : 'is-plan') + '">' +
+        '<div class="cw-md-pricelabel">할부원금 <i>현금=할부 동일</i></div>' +
+        '<div class="cw-md-pricewrap">' +
+          '<strong class="cw-md-principal">' + esc(fmtWon(r.installmentPrincipal)) + '</strong>' +
+          (r.payback > 0 ? '<span class="cw-md-payback">초과(페이백) ' + esc(fmtWon(r.payback)) + '</span>' : '') +
+          (adjOn ? '<span class="cw-md-adjchip">부가/조건 조정 ' + esc(fmtSignedMan(MD.adjMan)) + '</span>' : '') +
+        '</div>' +
+      '</div>';
+    var receipt =
+      '<div class="cw-md-receipt">' +
+        lineHtml('출고가 <i>(원단)</i>', esc(fmtWon(c.msrp))) +
+        (isPub
+          ? lineHtml('공통지원금 <i>(공시)</i>', esc(fmtWon(r.officialSubsidy)))
+          : lineHtml('24개월 요금 25% 할인 <i>(별도)</i>', esc(fmtWon(r.planDiscount24m)), 'cw-md-sep')) +
+        lineHtml('정책단가 <i>(스팟·추지' + (adjOn ? ' + 조정' : '') + ')</i>', esc(fmtWon(r.effectivePayout))) +
+        lineHtml('부가/조건 조정', adjOn ? esc(fmtSignedWon(r.adjWon)) : '미적용 <i>(0원)</i>', adjOn ? 'cw-md-adjline is-on' : 'cw-md-adjline') +
+        lineHtml('예상 마진' + (underMargin ? ' <i>(목표 ' + esc(fmtMan(MD.marginMan)) + ' 미달)</i>' : ''), esc(fmtWon(r.expectedMargin)), underMargin ? 'cw-md-under' : '') +
+        lineHtml('추가지원금 <i>(스팟·추지 포함)</i>', esc(fmtWon(r.extraDiscount))) +
+        lineHtml('최종 할부원금 <i>(현금=할부 동일)</i>', esc(fmtWon(r.installmentPrincipal)), 'cw-md-final') +
+      '</div>';
+    var benefit =
+      '<div class="cw-md-benefit">' +
+        '<span>총혜택 <b>' + esc(fmtWon(r.totalBenefit)) + '</b></span>' +
+        '<span>' + (isPub ? '할인율' : '실질할인율') + ' <b>' + esc(fmtRate(r.discountRate)) + '</b></span>' +
+      '</div>';
+    return '<article class="cw-md-card ' + (isPub ? 'is-pub' : 'is-plan') + '" data-sub="' + esc(r.subsidyType) + '">' +
+      '<div class="cw-md-cardhead">' +
+        '<span class="cw-md-car ' + carrierCls(c.carrier) + '">' + esc(c.carrier) + '</span>' +
+        '<div class="cw-md-names">' +
+          '<div class="cw-md-model">' + esc(c.model) + '</div>' +
+          '<div class="cw-md-meta">' + esc(c.carrier) + ' · ' + esc(c.agency) + ' / ' + esc(c.joinType) + ' · ' + esc(c.planTier) + ' 요금제</div>' +
+        '</div>' +
+        '<span class="cw-md-subtype ' + (isPub ? 'is-pub' : 'is-plan') + '">' + esc(r.subsidyType) + '</span>' +
+      '</div>' +
+      priceBox + receipt + benefit +
+      '<div class="cw-md-cardfoot"><span class="cw-md-stock">천호 <b>' + sCh + '</b>대 · 강남 <b>' + sGn + '</b>대' + ag + '</span></div>' +
+      (note ? '<div class="cw-md-note">* ' + esc(note) + '</div>' : '') +
+      '</article>';
+  }
+
+  function setStatus(msg, cls) {
+    var el = $('cwMdStatus');
+    if (!el) return;
+    el.className = 'cw-md-status' + (cls ? (' ' + cls) : '');
+    el.textContent = msg || '';
+  }
+
+  function syncPresets() {
+    var btns = document.querySelectorAll('.cw-md-preset[data-mm]');
+    for (var i = 0; i < btns.length; i++) {
+      var v = Number(btns[i].getAttribute('data-mm'));
+      btns[i].className = 'cw-md-preset' + (Math.abs(v - num(MD.marginMan)) < 0.0001 ? ' is-on' : '');
+    }
+    var abtns = document.querySelectorAll('.cw-md-preset[data-adj]');
+    for (var j = 0; j < abtns.length; j++) {
+      var av = Number(abtns[j].getAttribute('data-adj'));
+      abtns[j].className = 'cw-md-preset cw-md-adjpreset' + (Math.abs(av - num(MD.adjMan)) < 0.0001 ? ' is-on' : '');
+    }
+  }
+  function syncSegs() {
+    function mark(host, attr, val) {
+      if (!host) return;
+      var bs = host.querySelectorAll('button[' + attr + ']');
+      for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute(attr) === val) ? 'is-on' : '';
+    }
+    mark($('cwMdSubSeg'), 'data-sub', MD.sub);
+    mark($('cwMdCarSeg'), 'data-car', MD.car);
+    var t = $('cwMdTier'); if (t && t.value !== MD.tier) t.value = MD.tier;
+    var s = $('cwMdSort'); if (s && s.value !== MD.sort) s.value = MD.sort;
+    var so = $('cwMdStockOnly'); if (so) so.checked = !!MD.stockOnly;
+    var bo = $('cwMdBestOnly'); if (bo) bo.checked = !!MD.bestOnly;
+  }
+
+  function render() {
+    if (!MD.loaded || !MD.data) return;
+    var sel = selectRows();
+    var rows = sel.rows;
+    var data = MD.data, meta = data.meta || {};
+
+    var sum = $('cwMdSummary');
+    if (sum) {
+      sum.innerHTML = '<b>표시 ' + rows.length + '건</b> / 전체 ' + sel.total + '건' +
+        ' <span class="cw-md-dot">·</span> 기준 <b>' + esc(roundShort(meta.policy)) + '</b>' +
+        ' <span class="cw-md-dot">·</span> 재고 <b>' + esc((meta.stock && meta.stock.asOf) || data.fileUpdatedAt || '-') + '</b>' +
+        ' <span class="cw-md-dot">·</span> 목표 마진 <b>' + esc(fmtMan(MD.marginMan)) + '</b>' +
+        ' <span class="cw-md-dot">·</span> 부가/조건 조정 <b>' + esc(adjWon() !== 0 ? fmtSignedMan(MD.adjMan) : '0만 원(미적용)') + '</b>' +
+        ' <span class="cw-md-dot">·</span> <b>현금=할부 동일</b>';
+    }
+
+    var tip = $('cwMdTip');
+    if (tip) tip.style.display = (MD.sub === '공시' || !!MD.bestOnly) ? 'none' : '';
+
+    var host = $('cwMdCards');
+    if (!rows.length) {
+      if (host) host.innerHTML = '<div class="cw-md-empty">조건에 맞는 후보가 없어요. 검색어·필터를 바꿔 보세요.</div>';
+      setStatus('🔍 조건에 맞는 후보 0건 — 검색어·필터를 바꿔 보세요.', 'is-warn');
+    } else {
+      var html = '';
+      for (var i = 0; i < rows.length; i++) html += cardHtml(rows[i]);
+      if (host) host.innerHTML = html;
+      setStatus('🔥 후보 ' + rows.length + '건 · 목표 마진 ' + fmtMan(MD.marginMan) + (adjWon() !== 0 ? (' · 부가/조건 조정 ' + fmtSignedMan(MD.adjMan)) : '') + ' 기준 — 마진·조정을 바꾸면 바로 다시 계산합니다.', 'is-ok');
+    }
+
+    var foot = $('cwMdFoot');
+    if (foot) {
+      foot.textContent = '※ 단가는 현금 완납·할부 모두 같은 기준 금액(현금=할부 동일)입니다. 정책 단가는 상부점 재량·재고에 따라 달라지며, 최종 청구는 개통 시점 단가·공시로 확정됩니다.' +
+        ' · 데이터 파일 갱신 ' + ((data.fileUpdatedAt) || '-');
+    }
+  }
+
+  /* ---------- 데이터 로드 ---------- */
+  function load() {
+    if (!allowedNow()) { window.cwMatdoriReset(); return; }
+    if (MD.loading) return;
+    MD.loading = true; MD.error = '';
+    setStatus('맛돌이 후보를 불러오는 중…', '');
+    var p = (window.CWAPI && typeof window.CWAPI.matdori === 'function')
+      ? window.CWAPI.matdori()
+      : ((typeof window.cwCallFn === 'function') ? window.cwCallFn('getMatdoriData', []) : Promise.reject(new Error('서버 연결이 없습니다.')));
+    p.then(function (res) {
+      MD.loading = false;
+      var payload = (res && res.result) ? res.result : res;
+      if (!payload) throw new Error('빈 응답');
+      if (payload.ok === false) {
+        MD.error = payload.error || '지점장 전용 기능이에요.';
+        if (payload.code === 'forbidden') setStatus('🔒 ' + MD.error, 'is-err');
+        else setStatus('⚠️ 맛돌이 데이터를 불러오지 못했어요 — ' + MD.error, 'is-err');
+        return;
+      }
+      var data = payload.data || payload;
+      if (!data || !data.candidates || !data.candidates.length) throw new Error('후보 데이터가 비어 있어요.');
+      MD.data = data; MD.loaded = true; MD.error = '';
+      if (!MD.marginTouched) {
+        var dm = num((data.meta && data.meta.defaultMargin) || data.defaultMargin);
+        if (dm) MD.marginMan = Math.round(dm / 10000) || 27;
+      }
+      var inp = $('cwMdMargin'); if (inp && String(inp.value) !== String(MD.marginMan)) inp.value = MD.marginMan;
+      syncPresets(); syncSegs();
+      render();
+    }).catch(function (err) {
+      MD.loading = false;
+      MD.error = (err && err.message) || String(err);
+      setStatus('⚠️ 맛돌이 데이터를 불러오지 못했어요 — ' + MD.error, 'is-err');
+    });
+  }
+
+  /* ---------- 공개 진입점 ---------- */
+  window.cwMatdoriEnter = function () {
+    if (!allowedNow()) { window.cwMatdoriReset(); return; }
+    if (MD.loaded) { render(); return; }
+    if (!MD.loading) load();
+  };
+
+  window.cwMatdoriReset = function () {
+    MD.data = null; MD.loaded = false; MD.loading = false; MD.error = '';
+    var c = $('cwMdCards'); if (c) c.innerHTML = '';
+    var f = $('cwMdFoot'); if (f) f.textContent = '';
+    var s = $('cwMdStatus'); if (s) { s.className = 'cw-md-status'; s.textContent = ''; }
+    var sm = $('cwMdSummary'); if (sm) sm.textContent = '권한을 확인하는 중…';
+  };
+
+  window.cwMdSetMargin = function (v) {
+    var n = Number(v);
+    if (!isFinite(n) || n < 0) n = 0;
+    MD.marginMan = n; MD.marginTouched = true;
+    syncPresets();
+    if (MD.loaded) render();
+  };
+  window.cwMdPreset = function (man) {
+    MD.marginMan = Number(man) || 0; MD.marginTouched = true;
+    var inp = $('cwMdMargin'); if (inp) inp.value = MD.marginMan;
+    syncPresets();
+    if (MD.loaded) render();
+  };
+  window.cwMdSetAdj = function (v) {
+    var n = Number(v);
+    if (!isFinite(n)) n = 0;
+    MD.adjMan = n; MD.adjTouched = true;
+    syncPresets();
+    if (MD.loaded) render();
+  };
+  window.cwMdAdjPreset = function (man) {
+    MD.adjMan = Number(man) || 0; MD.adjTouched = true;
+    var inp = $('cwMdAdj'); if (inp) inp.value = MD.adjMan;
+    syncPresets();
+    if (MD.loaded) render();
+  };
+  window.cwMdSearchInput = function () {
+    var q = $('cwMdSearch'); MD.q = q ? String(q.value || '') : '';
+    var c = $('cwMdClear'); if (c) c.style.display = MD.q ? 'inline-block' : 'none';
+    if (MD.loaded) render();
+  };
+  window.cwMdClearSearch = function () {
+    MD.q = '';
+    var q = $('cwMdSearch'); if (q) { q.value = ''; try { q.focus(); } catch (e) {} }
+    var c = $('cwMdClear'); if (c) c.style.display = 'none';
+    if (MD.loaded) render();
+  };
+  window.cwMdSetSub = function (v) {
+    MD.sub = (v === '공시' || v === '선약') ? v : 'all';
+    syncSegs();
+    if (MD.loaded) render();
+  };
+  window.cwMdSetCarrier = function (v) {
+    MD.car = (v === 'SK' || v === 'KT' || v === 'LG') ? v : 'all';
+    syncSegs();
+    if (MD.loaded) render();
+  };
+  window.cwMdSetTier = function (v) {
+    MD.tier = String(v || 'all');
+    if (MD.loaded) render();
+  };
+  window.cwMdSetSort = function (v) {
+    MD.sort = (['rate', 'benefit', 'principal', 'extra', 'payout'].indexOf(String(v)) !== -1) ? String(v) : 'rate';
+    if (MD.loaded) render();
+  };
+  window.cwMdSetStockOnly = function (on) {
+    MD.stockOnly = !!on;
+    if (MD.loaded) render();
+  };
+  window.cwMdSetBestOnly = function (on) {
+    MD.bestOnly = !!on;
+    if (MD.loaded) render();
+  };
+
+  window.cwMatdoriState = function () {
+    return {
+      loaded: MD.loaded, loading: MD.loading, error: MD.error,
+      marginMan: MD.marginMan, adjMan: MD.adjMan, q: MD.q, sub: MD.sub, car: MD.car, tier: MD.tier, sort: MD.sort,
+      stockOnly: MD.stockOnly, bestOnly: MD.bestOnly,
+      total: MD.data ? ((MD.data.candidates || []).length) : 0,
+      shown: MD.loaded ? (document.querySelectorAll('#cwMdCards .cw-md-card').length) : 0
+    };
+  };
+})();
+</script>
   </div>
 
   <!-- 🔑 ImgBB API 키 풀 설정 모달 (여러 키 입력 시 요청마다 자동 분산 · 실패 시 스페어 즉시 전환) -->
@@ -10635,7 +11296,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     monkeyLogin: function (id, pw, branch) { return cwCallFn('loginMonkey', [id, pw, branch]); },
     monkeyLogout: function (branch) { return cwCallFn('logoutMonkey', [branch]); },
     monkeyList: function (branch) { return cwCallFn('listMonkeyPrints', [branch]); },
-    monkeyFetch: function (idx, branch) { return cwCallFn('fetchMonkeyPrint', [idx, branch]); }
+    monkeyFetch: function (idx, branch) { return cwCallFn('fetchMonkeyPrint', [idx, branch]); },
+    matdori: function () { return cwCallFn('getMatdoriData', []); }
   };
 
   function cwBridgeLogin() {
@@ -11674,11 +12336,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       v.onclick = function () { window.cwV13ShowTab('vip'); };
       tabs.appendChild(v);
     }
+    // v30: 🔥 맛돌이 — 지점장 계정(이메일 소문자 일치 + Lv.5)에만 노출
+    if (!$('tabMatdori')) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.id = 'tabMatdori'; d.className = 'mode-tab-btn cw-tab-matdori';
+      d.textContent = '🔥 맛돌이'; d.style.display = 'none';
+      d.onclick = function () { window.cwV13ShowTab('matdori'); };
+      tabs.appendChild(d);
+    }
   }
 
   function vipAllowed() {
     return !!(window.CW_S && (window.CW_S.thanks || window.CW_S.isAdmin));
   }
+
+  // v30: 🔥 맛돌이 접근 — 지점장 계정 이메일(소문자 정규화) 일치 + Lv.5 이상.
+  //   · GAS 직접 빌드에서는 이메일을 정확히 비교한다.
+  //   · 공개(GitHub Pages) 빌드는 이메일 리터럴을 싣지 않고 서버 getSession().isAdmin(같은 이메일 판정)으로 대신 검증한다.
+  var MATDORI_MASTER = ''; // 공개 빌드: 서버 isAdmin 응답으로만 판별
+  function matdoriAllowed() {
+    var s = window.CW_S || {};
+    var lv = Number(s.level) || 0;
+    if (lv < 5) return false;
+    if (MATDORI_MASTER) return String(s.email || '').toLowerCase() === String(MATDORI_MASTER).toLowerCase();
+    return s.isAdmin === true;
+  }
+  window.cwMatdoriAllowed = matdoriAllowed;
 
   window.cwV13Apply = function () {
     ensureExtraTabs();
@@ -11702,9 +12385,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var vipOn = vipAllowed();
     var tv = $('tabVip');
     if (tv) tv.style.display = vipOn ? '' : 'none';
+    // v30: 🔥 맛돌이 — 지점장 계정 + Lv.5만 노출 (권한이 없으면 DOM 데이터도 비운다)
+    var mdOn = matdoriAllowed();
+    var tm = $('tabMatdori');
+    if (tm) tm.style.display = mdOn ? '' : 'none';
+    try { if (!mdOn && typeof window.cwMatdoriReset === 'function') window.cwMatdoriReset(); } catch (eMd) {}
     // 권한이 없어진 탭에 머물러 있으면 무선으로 되돌린다
     if (CW_V13.tab === 'vip' && !vipOn) {
       try { window.cwV13ShowTab('wireless'); } catch (eV) {}
+    } else if (CW_V13.tab === 'matdori') {
+      if (!mdOn) { try { window.cwV13ShowTab('wireless'); } catch (eV2) {} }
     } else if (CW_V13.tab !== 'wireless' && CW_V13.tab !== 'wired' && CW_V13.tab !== 'vip' && allowed.indexOf(CW_V13.tab) === -1) {
       try { window.cwV13ShowTab('wireless'); } catch (e) {}
     }
@@ -11719,24 +12409,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- 2) 탭 전환 ---------- */
   function setTabClasses(active) {
-    var cls = { wireless: 'active-wireless', wired: 'active-wired', rental: 'active-rental', bidding: 'active-bidding', mcc: 'active-mcc', stock: 'active-stock', vip: 'active-vip' };
-    var ids = { wireless: 'tabWireless', wired: 'tabWired', rental: 'tabRental', bidding: 'tabBidding', mcc: 'tabMcc', stock: 'tabStock', vip: 'tabVip' };
+    var cls = { wireless: 'active-wireless', wired: 'active-wired', rental: 'active-rental', bidding: 'active-bidding', mcc: 'active-mcc', stock: 'active-stock', vip: 'active-vip', matdori: 'active-matdori' };
+    var ids = { wireless: 'tabWireless', wired: 'tabWired', rental: 'tabRental', bidding: 'tabBidding', mcc: 'tabMcc', stock: 'tabStock', vip: 'tabVip', matdori: 'tabMatdori' };
     for (var k in ids) {
       var el = $(ids[k]);
       if (!el) continue;
-      var extra = k === 'bidding' ? ' cw-tab-bidding' : (k === 'mcc' ? ' cw-tab-mcc' : (k === 'stock' ? ' cw-tab-stock' : (k === 'vip' ? ' cw-tab-vip' : '')));
+      var extra = k === 'bidding' ? ' cw-tab-bidding' : (k === 'mcc' ? ' cw-tab-mcc' : (k === 'stock' ? ' cw-tab-stock' : (k === 'vip' ? ' cw-tab-vip' : (k === 'matdori' ? ' cw-tab-matdori' : ''))));
       el.className = 'mode-tab-btn' + extra + (active === k ? (' ' + cls[k]) : '');
     }
   }
   function setCustomMode(on) {
     var mc = $('mainContainer');
     if (!mc) return;
-    mc.classList.remove('cw-bidding-mode', 'cw-mcc-mode', 'cw-stock-mode', 'cw-vip-mode');
-    document.body.classList.remove('cw-bidding-mode', 'cw-mcc-mode', 'cw-stock-mode', 'cw-vip-mode');
+    mc.classList.remove('cw-bidding-mode', 'cw-mcc-mode', 'cw-stock-mode', 'cw-vip-mode', 'cw-matdori-mode');
+    document.body.classList.remove('cw-bidding-mode', 'cw-mcc-mode', 'cw-stock-mode', 'cw-vip-mode', 'cw-matdori-mode');
     if (on === 'bidding') { mc.classList.add('cw-bidding-mode'); document.body.classList.add('cw-bidding-mode'); }
     if (on === 'mcc') { mc.classList.add('cw-mcc-mode'); document.body.classList.add('cw-mcc-mode'); }
     if (on === 'stock') { mc.classList.add('cw-stock-mode'); document.body.classList.add('cw-stock-mode'); }
     if (on === 'vip') { mc.classList.add('cw-vip-mode'); document.body.classList.add('cw-vip-mode'); }
+    if (on === 'matdori') { mc.classList.add('cw-matdori-mode'); document.body.classList.add('cw-matdori-mode'); }
   }
   window.cwV13SetCustomMode = setCustomMode;
 
@@ -11745,6 +12436,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // 레벨 권한이 없는 탭은 전환 자체를 막는다(백엔드 차단과 이중 방어)
     var _lvInfo = LEVEL_INFO[CW_V13.level] || { tabs: ['wireless', 'wired'] };
     if (name === 'vip' && !vipAllowed()) name = 'wireless'; // v27: 감사문자 ON 또는 마스터만 — 레벨과 무관
+    if (name === 'matdori' && !matdoriAllowed()) name = 'wireless'; // v30: 🔥 맛돌이 — 지점장 계정 + Lv.5만
     if ((name === 'rental' || name === 'bidding' || name === 'mcc' || name === 'stock') && _lvInfo.tabs.indexOf(name) === -1) name = 'wireless';
     var badge = $('topModeBadge');
     if (name === 'rental') {
@@ -11756,19 +12448,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       window.cwV13SyncSteps();
       return;
     }
-    if (name === 'bidding' || name === 'mcc' || name === 'stock' || name === 'vip') {
+    if (name === 'bidding' || name === 'mcc' || name === 'stock' || name === 'vip' || name === 'matdori') {
       try { window.cwRentalExit(); } catch (e1) {}
       var mc = $('mainContainer');
       if (mc) mc.classList.remove('wired-theme');
       setCustomMode(name);
       setTabClasses(name);
       CW_V13.tab = name;
-      if (badge) badge.textContent = name === 'bidding' ? '⚔️ 셀프가입 비딩 모드' : (name === 'mcc' ? '📡 알뜰(MCC) 정책 모드' : (name === 'stock' ? '📦 보유 재고 모드' : '💌 감사문자 서포터 모드'));
+      if (badge) badge.textContent = name === 'bidding' ? '⚔️ 셀프가입 비딩 모드' : (name === 'mcc' ? '📡 알뜰(MCC) 정책 모드' : (name === 'stock' ? '📦 보유 재고 모드' : (name === 'matdori' ? '🔥 맛돌이 모드' : '💌 감사문자 서포터 모드')));
       try {
         if (name === 'bidding' && typeof window.cwBiddingEnter === 'function') window.cwBiddingEnter();
         if (name === 'mcc' && typeof window.cwMccEnter === 'function') window.cwMccEnter();
         if (name === 'stock' && typeof window.cwStockEnter === 'function') window.cwStockEnter();
         if (name === 'vip' && typeof window.cwVipEnter === 'function') window.cwVipEnter();
+        if (name === 'matdori' && typeof window.cwMatdoriEnter === 'function') window.cwMatdoriEnter();
       } catch (e2) {}
       window.cwV13SyncSteps();
       return;
