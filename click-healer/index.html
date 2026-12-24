@@ -2320,6 +2320,43 @@
       .cw-vip-list { grid-template-columns: 1fr; }
       .cw-vip-urlbtns > * { flex: 1 1 auto; }
     }
+
+    /* ===== v29: ⏰ 스팟 마감 임박 1줄 띠배너 ===== */
+    .cw-spotbar { margin: 0 0 8px; border-radius: 12px; border: 1px solid #ffd9a3; background: linear-gradient(100deg, #fff7e8 0%, #fff1f1 100%); overflow: hidden; }
+    .cw-spotbar[hidden], .cw-spotbar.cw-hidden { display: none !important; }
+    .cw-spot-main { width: 100%; display: flex; align-items: center; gap: 7px; padding: 7px 12px; border: 0; background: transparent; font-family: inherit; cursor: pointer; text-align: left; color: #7a3e05; font-size: 12px; line-height: 1.45; }
+    .cw-spot-ic { font-size: 13px; flex: 0 0 auto; }
+    .cw-spot-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cw-spot-text b { color: #b23c00; font-weight: 900; margin-right: 4px; }
+    .cw-spot-more { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: #b45309; opacity: .85; }
+    .cw-spot-list { border-top: 1px dashed #f2cf9a; padding: 7px 12px 8px; display: flex; flex-direction: column; gap: 5px; }
+    .cw-spot-list[hidden] { display: none !important; }
+    .cw-spot-row { display: flex; align-items: center; gap: 8px; font-size: 11.6px; color: #5b3a12; flex-wrap: wrap; }
+    .cw-spot-dday { flex: 0 0 auto; font-size: 10.6px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: #fff; border: 1px solid #f3c98f; color: #b45309; }
+    .cw-spot-row.is-today .cw-spot-dday { background: #e11d48; border-color: #e11d48; color: #ffffff; }
+    .cw-spot-who { min-width: 0; }
+    .cw-spot-who b { color: #7a3e05; font-weight: 900; }
+    .cw-spot-due { color: #92610f; font-size: 11px; }
+    .cw-spot-go { align-self: flex-start; margin-top: 2px; padding: 5px 10px; border-radius: 8px; border: 1px solid #f0c890; background: #ffffff; color: #8a4b07; font-family: inherit; font-size: 11.4px; font-weight: 800; cursor: pointer; }
+
+    /* ===== v29: 🐒 몽키에서 가져오기 ===== */
+    .cw-monkey-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; border: 1px solid #b8d7f5; background: #ffffff; color: #0b4a8f; font-family: inherit; font-size: 11.8px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(11, 74, 143, .08); }
+    .cw-monkey-btn:hover { background: #f0f7ff; border-color: #7fb4ea; }
+    .paste-zone { position: relative; }
+    .cw-monkey-inzone { position: absolute; top: 9px; right: 9px; z-index: 3; }
+    .cw-monkey-bar { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 8px; }
+    .cw-monkey-status { font-size: 11.6px; color: #6b7c93; font-weight: 700; }
+    .cw-monkey-list { display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow: auto; }
+    .cw-monkey-item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 10px; border: 1px solid #dfe8f4; border-radius: 11px; background: #ffffff; cursor: pointer; }
+    .cw-monkey-item:hover { border-color: #7fb4ea; background: #f7fbff; }
+    .cw-monkey-item input { margin-top: 3px; }
+    .cw-monkey-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .cw-monkey-info b { font-size: 12.8px; color: #17263c; font-weight: 800; word-break: break-all; }
+    .cw-monkey-info span { font-size: 11.2px; color: #6b7c93; }
+    @media (max-width: 720px) {
+      .cw-spot-main { padding: 6px 10px; font-size: 11.4px; }
+      .cw-monkey-btn { padding: 5px 9px; font-size: 11.2px; }
+    }
   </style>
 </head>
 <body class="cw-loading">
@@ -2362,11 +2399,22 @@
       </div>
     </div>
 
+    <!-- ===== v29: ⏰ 스팟 마감 임박 1줄 띠배너 (마감 임박 스팟이 있을 때만 표시 · 없으면 자동 숨김) ===== -->
+    <div class="cw-spotbar cw-hidden" id="cwSpotBar" hidden>
+      <button type="button" class="cw-spot-main" id="cwSpotMain" onclick="cwSpotToggle()" aria-expanded="false" aria-controls="cwSpotList">
+        <span class="cw-spot-ic">⏰</span>
+        <span class="cw-spot-text" id="cwSpotText"></span>
+        <span class="cw-spot-more" id="cwSpotMore">자세히 ▾</span>
+      </button>
+      <div class="cw-spot-list" id="cwSpotList" hidden></div>
+    </div>
+
     <!-- ===== v6 작업창 안내 띠 (표지·밈은 좌측 레일로 이동) ===== -->
     <div class="cw-strip" id="cwStrip">
       <div class="cw-strip-txt">
         <span class="cw-strip-desc">견적서 캡처를 <b>Ctrl + V</b> 하면 AI가 무선·유선 보드를 읽어 모순을 걸러내고, 이미지 직링크까지 들어간 문자·카톡 문구로 만들어 드립니다.</span>
       </div>
+      <button type="button" class="cw-monkey-btn" id="cwMonkeyBtn" onclick="cwMonkeyOpen()" title="몽키컨설팅 출력페이지에 오늘 올라온 견적서(PDF)를 불러와 바로 AI 변환합니다">🐒 몽키에서 가져오기</button>
       <div class="cw-strip-badges">
         <span class="cw-hero-badge" id="cwHeroTeam">1팀</span>
         <span class="cw-hero-badge ghost" id="cwHeroBranch">지점 확인 중</span>
@@ -2539,6 +2587,7 @@
         <!-- [A] 무선 단일 캡처보드 -->
         <div id="wirelessBoardWrap" class="wireless-board-wrap">
           <div class="paste-zone" id="wlsPasteZone" tabindex="0">
+            <button type="button" class="cw-monkey-btn cw-monkey-inzone" id="cwMonkeyBtnZone" onclick="event.stopPropagation(); if (typeof cwMonkeyOpen === 'function') cwMonkeyOpen();" title="몽키컨설팅 출력페이지 오늘 목록에서 견적서 가져오기">🐒 몽키에서 가져오기</button>
             <div class="paste-guide" id="wlsGuide">
               <div class="kbd">Ctrl + V</div><br>
               휴대폰(무선) 또는 인터넷·TV(유선) 견적 캡처 후<br>
@@ -3198,7 +3247,8 @@
       ln = ln.replace(/^[ \t]+/g, "");
       ln = ln.replace(/[ \t]{2,}/g, " ");
       ln = ln.replace(/^\s*-\s+/, "• ");
-      ln = ln.replace(/^([•·■▶✓★☆※📍🕒⚡📄🛡️💌📱🌐🏠])[ ]*/, "$1 ");
+      // v29 버그수정: 4바이트 이모지(서로게이트 페어)를 /u 없는 문자 클래스에 넣으면 앞쪽 코드유닛만 매칭돼 이모지가 쪼개진다(깨진 문자 표시). /u + 선택자(\uFE0F) 통째 매칭.
+      ln = ln.replace(/^([•·■▶✓★☆※⚡📍🕒📄💌📱🌐🏠🛡]\uFE0F?)[ \t]*/u, "$1 ");
       ln = ln.replace(/([0-9])\s+(원|개월|GB|TB|명|건|회|일|년)(?![가-힣])/g, "$1$2");
       ln = ln.replace(/ {2,}/g, " ");
       ln = ln.replace(/\s+$/, "");
@@ -10510,7 +10560,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return;
       }
       var id = 'c' + (++CW_BRG.seq) + '_' + Date.now();
-      var wait = (fn === 'apiGemini' || fn === 'apiUpload') ? 300000 : 90000;
+      var wait = (fn === 'apiGemini' || fn === 'apiUpload' || fn === 'fetchMonkeyPrint' || fn === 'listMonkeyPrints') ? 300000 : 90000;
       var timer = setTimeout(function () {
         if (CW_BRG.pending[id]) { delete CW_BRG.pending[id]; reject(new Error('서버 응답이 늦습니다. 잠시 후 다시 시도해 주세요.')); }
       }, wait);
@@ -10560,7 +10610,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     biddingDelete: function (row) { return cwCallFn('deleteBiddingPolicy', [row]); },
     mcc: function () { return cwCallFn('getMccData', []); },
     stock: function () { return cwCallFn('getStockData', []); },
-    stockRefresh: function () { return cwCallFn('refreshStockData', []); }
+    stockRefresh: function () { return cwCallFn('refreshStockData', []); },
+    spotBanner: function () { return cwCallFn('getSpotBanner', []); },
+    monkeyList: function () { return cwCallFn('listMonkeyPrints', []); },
+    monkeyFetch: function (idx) { return cwCallFn('fetchMonkeyPrint', [idx]); }
   };
 
   function cwBridgeLogin() {
@@ -10993,6 +11046,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try { setStatus('준비 완료 — ' + (CW_S.branch || '') + ' ' + (CW_S.name || '') + ' 님, 견적서를 Ctrl + V 하세요.', 'ok'); } catch (e) {}
     // v13: 레벨별 탭 노출·스텝 바 적용 (V13.html)
     try { if (typeof window.cwV13Apply === 'function') window.cwV13Apply(); } catch (e3) {}
+    // v29: ⏰ 스팟 마감 임박 띠배너 (없으면 숨김)
+    try { if (typeof window.cwSpotLoad === 'function') window.cwSpotLoad(); } catch (e4) {}
   }
 
   function cwShowGate(s, errMsg) {
@@ -11535,231 +11590,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ta.select();
     try { document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
-  }
-
-  /* ---------- 관리자 ---------- */
-  function cwOpenAdmin() {
-    if (!CW_APPROVED) return;
-    document.getElementById('cwAdminModal').classList.add('cw-visible');
-    cwAdminTab('users');
-  }
-
-  function cwAdminTab(tab) {
-    ['users', 'keys', 'reviews', 'settings'].forEach(function (t) {
-      var el = document.getElementById('cwAdmTab' + t.charAt(0).toUpperCase() + t.slice(1));
-      if (el) el.className = 'cw-tab' + (t === tab ? ' active' : '');
-    });
-    var host = document.getElementById('cwAdminBody');
-    host.innerHTML = '<div class="cw-empty">불러오는 중…</div>';
-    if (tab === 'users') {
-      CWAPI.adminUsers().then(function (r) { cwRenderAdminUsers(r); }).catch(cwAdminFail);
-    } else if (tab === 'keys') {
-      CWAPI.adminKeys().then(function (r) { cwRenderAdminKeys(r); }).catch(cwAdminFail);
-    } else if (tab === 'reviews') {
-      CWAPI.adminReviews(60).then(function (r) { cwRenderAdminReviews(r); }).catch(cwAdminFail);
-    } else {
-      CWAPI.adminSettings().then(function (r) { cwRenderAdminSettings(r); }).catch(cwAdminFail);
-    }
-  }
-
-  function cwAdminFail(err) {
-    var host = document.getElementById('cwAdminBody');
-    if (host) host.innerHTML = '<div class="cw-empty">관리자 기능을 열 수 없습니다 — ' + cwEsc((err && err.message) || '') + '</div>';
-  }
-
-  function cwStatusBadge(st) {
-    if (st === '승인') return '<span class="cw-badge ok">승인</span>';
-    if (st === '대기') return '<span class="cw-badge wait">대기</span>';
-    if (st === '거절') return '<span class="cw-badge no">거절</span>';
-    if (st === '차단') return '<span class="cw-badge no">차단</span>';
-    return '<span class="cw-badge info">' + cwEsc(st) + '</span>';
-  }
-
-  function cwRenderAdminUsers(r) {
-    var host = document.getElementById('cwAdminBody');
-    if (!r || !r.ok) { host.innerHTML = '<div class="cw-empty">불러오지 못했습니다.</div>'; return; }
-    var pending = 0;
-    var rows = '';
-    for (var i = 0; i < r.users.length; i++) {
-      var u = r.users[i];
-      if (u.status === '대기') pending++;
-      var self = CW_S && u.email === String(CW_S.email || '').toLowerCase();
-      rows += '<tr>' +
-        '<td><b>' + cwEsc(u.name) + '</b>' + (self ? ' <span class="cw-badge info">나</span>' : '') + '<div style="font-size:10.5px;color:#64748b">' + cwEsc(u.email) + '</div></td>' +
-        '<td>' + cwEsc(u.branch) + '</td>' +
-        '<td>' + cwStatusBadge(u.status) + (u.role === '관리자' ? ' <span class="cw-badge info">관리자</span>' : '') + '</td>' +
-        '<td>' + cwAdminLevelSelect(u) + '</td>' +
-        '<td>' + cwAdminThanksToggle(u) + '</td>' +
-        '<td class="cw-hide-sm" style="font-size:10.8px;color:#94a3b8">' + cwEsc(u.appliedAt) + '</td>' +
-        '<td class="cw-hide-sm" style="font-size:10.8px;color:#94a3b8">' + cwEsc(u.approvedBy || '-') + '</td>' +
-        '<td style="white-space:nowrap">' +
-          (u.status !== '승인' ? '<button type="button" class="cw-btn sm" onclick="cwAdminSetUser(\'' + cwEsc(u.email) + '\',\'승인\')">승인</button> ' : '') +
-          (u.status !== '대기' ? '<button type="button" class="cw-btn sm" onclick="cwAdminSetUser(\'' + cwEsc(u.email) + '\',\'대기\')">대기</button> ' : '') +
-          (u.status !== '거절' ? '<button type="button" class="cw-btn sm danger" onclick="cwAdminSetUser(\'' + cwEsc(u.email) + '\',\'거절\')">거절</button> ' : '') +
-          (u.status !== '차단' ? '<button type="button" class="cw-btn sm danger" onclick="cwAdminSetUser(\'' + cwEsc(u.email) + '\',\'차단\')">차단</button>' : '') +
-        '</td>' +
-      '</tr>';
-    }
-    host.innerHTML =
-      '<div class="cw-row" style="justify-content:space-between;margin-bottom:9px">' +
-        '<div style="font-size:12.5px;color:#cbd5e1">등록 <b>' + r.users.length + '</b>명 · 승인 대기 <b style="color:var(--warn)">' + pending + '</b>명</div>' +
-        '<button type="button" class="cw-btn sm" onclick="cwAdminTab(\'users\')">새로고침</button>' +
-      '</div>' +
-      '<table class="cw-table"><thead><tr><th>이름 / 이메일</th><th>지점</th><th>상태</th><th>레벨</th><th>💌 감사문자</th><th class="cw-hide-sm">신청일</th><th class="cw-hide-sm">승인자</th><th>처리</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div class="cw-note">레벨 — Lv.1: 📱 무선 · 🌐 유선 / Lv.2: + 🏠 렌탈 / Lv.3: + 📦 보유 재고(본인 지점) / Lv.4: + 📡 알뜰(MCC) / Lv.5: + ⚔️ 셀프가입 비딩(온·오프) · 전체 지점 재고. 바꾸면 즉시 반영됩니다.<br>💌 감사문자(레벨 무관) — ON 이면 Lv.1이어도 감사문자 서포터 탭이 열리고, OFF 면 Lv.5라도 닫힙니다. 마스터는 항상 ON. 바꾸면 즉시 반영됩니다.</div>';
-  }
-
-  // v13: 레벨 드롭다운(Lv.1 / Lv.2 / Lv.3 / Lv.4 / Lv.5)
-  function cwAdminLevelSelect(u) {
-    var lv = Number(u.level) || 1;
-    var opts = [1, 2, 3, 4, 5];
-    if (opts.indexOf(lv) === -1) opts.push(lv);
-    opts.sort(function (a, b) { return a - b; });
-    var label = { 1: 'Lv.1 · 📱 무선 · 🌐 유선', 2: 'Lv.2 · + 🏠 렌탈', 3: 'Lv.3 · + 📦 보유 재고', 4: 'Lv.4 · + 📡 알뜰(MCC)', 5: 'Lv.5 · + ⚔️ 셀프가입 비딩' };
-    var html = '<select class="cw-lvsel" data-cwlevel="' + cwEsc(u.email) + '" onchange="cwAdminSetLevel(this.getAttribute(\'data-cwlevel\'), this.value)">';
-    for (var i = 0; i < opts.length; i++) {
-      html += '<option value="' + opts[i] + '"' + (opts[i] === lv ? ' selected' : '') + '>' + (label[opts[i]] || ('Lv.' + opts[i])) + '</option>';
-    }
-    html += '</select>';
-    return html;
-  }
-
-  // v27: 💌 감사문자 서포터 ON/OFF 토글 — 레벨 드롭다운 옆 · 레벨 Lv.1~5와 완전 분리(이용자 승인 시트 K열)
-  function cwAdminThanksToggle(u) {
-    var on = !!u.thanksOn;
-    if (u.role === '관리자') {
-      return '<button type="button" class="cw-thxbtn is-on" disabled title="마스터 계정은 항상 감사문자 서포터 사용 가능">ON · 마스터</button>';
-    }
-    return '<button type="button" class="cw-thxbtn ' + (on ? 'is-on' : 'is-off') + '" data-cwthanks="' + cwEsc(u.email) + '" data-cwthankstoggle="' + (on ? '0' : '1') + '" onclick="cwAdminSetThanks(this.getAttribute(\'data-cwthanks\'), this.getAttribute(\'data-cwthankstoggle\') === \'1\')" title="감사문자 서포터 권한 — 레벨(Lv.1~5)과 무관">' + (on ? 'ON' : 'OFF') + '</button>';
-  }
-
-  function cwAdminSetThanks(email, on) {
-    CWAPI.adminSetThanks(email, !!on).then(function (r) {
-      cwRenderAdminUsers(r);
-      setStatus('💌 ' + email + ' 감사문자 서포터 → ' + (on ? 'ON' : 'OFF') + ' 저장됨', 'ok');
-      if (CW_S && String(CW_S.email || '').toLowerCase() === String(email || '').toLowerCase()) {
-        CWAPI.session(true).then(function (s) { CW_S = s || CW_S; if (typeof window.cwV13Apply === 'function') window.cwV13Apply(); }).catch(function () {});
-      }
-    }).catch(function (err) {
-      alert('감사문자 권한 변경 실패: ' + ((err && err.message) || ''));
-      cwAdminTab('users');
-    });
-  }
-
-  function cwAdminSetLevel(email, level) {
-    CWAPI.adminSetLevel(email, Number(level)).then(function (r) {
-      cwRenderAdminUsers(r);
-      setStatus('🎚️ ' + email + ' 레벨 → Lv.' + level + ' 저장됨', 'ok');
-      if (CW_S && String(CW_S.email || '').toLowerCase() === String(email || '').toLowerCase()) {
-        CWAPI.session(true).then(function (s) { CW_S = s || CW_S; if (typeof window.cwV13Apply === 'function') window.cwV13Apply(); }).catch(function () {});
-      }
-    }).catch(function (err) {
-      alert('레벨 변경 실패: ' + ((err && err.message) || ''));
-      cwAdminTab('users');
-    });
-  }
-
-  function cwAdminSetUser(email, status) {
-    CWAPI.adminSetUser(email, status).then(function (r) { cwRenderAdminUsers(r); }).catch(function (err) {
-      alert('처리 실패: ' + ((err && err.message) || ''));
-    });
-  }
-
-  function cwRenderAdminKeys(r) {
-    var host = document.getElementById('cwAdminBody');
-    if (!r || !r.ok) { host.innerHTML = '<div class="cw-empty">불러오지 못했습니다.</div>'; return; }
-    var rows = '';
-    for (var i = 0; i < r.keys.length; i++) {
-      var k = r.keys[i];
-      rows += '<tr>' +
-        '<td><b>' + cwEsc(k.label) + '</b><div style="font-size:10.5px;color:#64748b">' + cwEsc(k.id) + ' · ' + cwEsc(k.service) + '</div></td>' +
-        '<td style="font-family:monospace;font-size:11.5px">' + cwEsc(k.masked) + '</td>' +
-        '<td>' + (k.status === '활성' ? '<span class="cw-badge ok">활성</span>' : '<span class="cw-badge no">비활성</span>') + '</td>' +
-        '<td class="cw-num">' + cwNum(k.oks) + '</td>' +
-        '<td class="cw-num">' + cwNum(k.fails) + '</td>' +
-        '<td class="cw-hide-sm" style="font-size:10.6px;color:#94a3b8">' + cwEsc(k.lastUsed || '-') + (k.lastError ? '<div style="color:#fca5a5">' + cwEsc(k.lastError).slice(0, 70) + '</div>' : '') + '</td>' +
-        '<td>' + (k.status === '활성'
-          ? '<button type="button" class="cw-btn sm danger" onclick="cwAdminSetKey(\'' + cwEsc(k.id) + '\',\'비활성\')">비활성</button>'
-          : '<button type="button" class="cw-btn sm" onclick="cwAdminSetKey(\'' + cwEsc(k.id) + '\',\'활성\')">활성</button>') + '</td>' +
-      '</tr>';
-    }
-    host.innerHTML =
-      '<div class="cw-row" style="justify-content:space-between;margin-bottom:9px;gap:8px">' +
-        '<div style="font-size:12.5px;color:#cbd5e1">남은 활성 키 — Gemini <b style="color:var(--gold-light)">' + r.active.Gemini + '</b>개 · ImgBB <b style="color:var(--gold-light)">' + r.active.ImgBB + '</b>개</div>' +
-        '<button type="button" class="cw-btn sm" onclick="cwAdminTab(\'keys\')">새로고침</button>' +
-      '</div>' +
-      '<table class="cw-table"><thead><tr><th>라벨</th><th>키(마스킹)</th><th>상태</th><th class="cw-num">성공</th><th class="cw-num">실패</th><th class="cw-hide-sm">최근</th><th>전환</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed rgba(212,175,55,0.3)">' +
-        '<div style="font-size:12.5px;font-weight:800;color:var(--gold-light);margin-bottom:8px">키 추가</div>' +
-        '<div class="cw-row">' +
-          '<select id="cwNewKeyService" style="background:var(--bg-input);color:#e2e8f0;border:1px solid var(--border-subtle);border-radius:8px;padding:7px 9px;font-size:12.5px"><option value="Gemini">Gemini</option><option value="ImgBB">ImgBB</option></select>' +
-          '<input id="cwNewKeyValue" placeholder="키 값" style="flex:1;min-width:180px;background:var(--bg-input);color:#e2e8f0;border:1px solid var(--border-subtle);border-radius:8px;padding:7px 9px;font-size:12.5px;font-family:monospace" />' +
-          '<input id="cwNewKeyLabel" placeholder="라벨(선택)" style="width:120px;background:var(--bg-input);color:#e2e8f0;border:1px solid var(--border-subtle);border-radius:8px;padding:7px 9px;font-size:12.5px" />' +
-          '<button type="button" class="cw-btn primary" onclick="cwAdminAddKey()">추가</button>' +
-        '</div>' +
-        '<div class="cw-note">추가한 키는 즉시 풀에 들어가고, 한도 초과(429/403/503)면 다음 키로 자동 전환됩니다.</div>' +
-      '</div>';
-  }
-
-  function cwAdminAddKey() {
-    var svc = document.getElementById('cwNewKeyService').value;
-    var val = document.getElementById('cwNewKeyValue').value.trim();
-    var lb = document.getElementById('cwNewKeyLabel').value.trim();
-    if (!val) { alert('키 값을 입력해 주세요.'); return; }
-    CWAPI.adminAddKey(svc, val, lb).then(function (r) { cwRenderAdminKeys(r); }).catch(function (err) {
-      alert('추가 실패: ' + ((err && err.message) || ''));
-    });
-  }
-
-  function cwAdminSetKey(id, status) {
-    CWAPI.adminSetKey(id, status).then(function (r) { cwRenderAdminKeys(r); }).catch(function (err) {
-      alert('처리 실패: ' + ((err && err.message) || ''));
-    });
-  }
-
-  function cwRenderAdminReviews(r) {
-    var host = document.getElementById('cwAdminBody');
-    if (!r || !r.ok) { host.innerHTML = '<div class="cw-empty">불러오지 못했습니다.</div>'; return; }
-    if (!r.reviews.length) { host.innerHTML = '<div class="cw-empty">아직 재검수 기록이 없습니다.</div>'; return; }
-    var html = '<div class="cw-row" style="justify-content:space-between;margin-bottom:9px"><div style="font-size:12.5px;color:#cbd5e1">최근 <b>' + r.reviews.length + '</b>건</div><button type="button" class="cw-btn sm" onclick="cwAdminTab(\'reviews\')">새로고침</button></div>';
-    for (var i = 0; i < r.reviews.length; i++) {
-      var v = r.reviews[i];
-      html += '<div style="border:1px solid var(--border-subtle);border-radius:10px;padding:10px 11px;margin-bottom:8px;background:rgba(255,255,255,0.02)">' +
-        '<div class="cw-row" style="justify-content:space-between;margin-bottom:5px">' +
-          '<span style="font-size:12px;font-weight:800;color:var(--gold-light)">' + cwEsc(v.reasonCode) + '</span>' +
-          '<span style="font-size:10.8px;color:#94a3b8">' + cwEsc(v.when) + ' · ' + cwEsc(v.branch) + ' ' + cwEsc(v.name) + ' · ' + cwEsc(v.kind) + '</span>' +
-        '</div>' +
-        (v.reasonDetail ? '<div style="font-size:11.8px;color:#e2e8f0;margin-bottom:5px">' + cwEsc(v.reasonDetail) + '</div>' : '') +
-        (v.imageUrl ? '<div style="font-size:11px;margin-bottom:5px"><a href="' + cwEsc(v.imageUrl) + '" target="_blank" rel="noopener" style="color:var(--teal-light)">원본/결과 이미지 열기</a></div>' : '') +
-        (v.resultText ? '<pre style="white-space:pre-wrap;font-size:10.8px;color:#94a3b8;max-height:130px;overflow:auto;margin:0;background:#0b1017;border-radius:7px;padding:8px">' + cwEsc(v.resultText) + '</pre>' : '') +
-      '</div>';
-    }
-    host.innerHTML = html;
-  }
-
-  function cwRenderAdminSettings(r) {
-    var host = document.getElementById('cwAdminBody');
-    if (!r || !r.ok) { host.innerHTML = '<div class="cw-empty">불러오지 못했습니다.</div>'; return; }
-    var html = '<div class="cw-note" style="margin-bottom:10px">값을 고치고 [저장]을 누르면 5분 안에 앱 전체에 반영됩니다.</div>';
-    for (var i = 0; i < r.settings.length; i++) {
-      var s = r.settings[i];
-      html += '<div class="cw-field"><span>' + cwEsc(s.key) + (s.desc ? ' <span style="color:#64748b;font-weight:600">— ' + cwEsc(s.desc) + '</span>' : '') + '</span>' +
-        '<div class="cw-row"><input id="cwSet_' + i + '" value="' + cwEsc(s.value) + '" style="flex:1;min-width:200px;background:var(--bg-input);color:#e2e8f0;border:1px solid var(--border-subtle);border-radius:8px;padding:7px 9px;font-size:12.5px" />' +
-        '<button type="button" class="cw-btn sm" onclick="cwAdminSaveSetting(\'' + cwEsc(s.key) + '\',' + i + ')">저장</button></div></div>';
-    }
-    host.innerHTML = html;
-  }
-
-  function cwAdminSaveSetting(key, idx) {
-    var el = document.getElementById('cwSet_' + idx);
-    if (!el) return;
-    CWAPI.adminSetSetting(key, el.value).then(function (r) {
-      cwRenderAdminSettings(r);
-      CWAPI.session().then(function (s) { CW_S = s || CW_S; CW_CFG = (s && s.config) || CW_CFG; cwApplyConfig(); }).catch(function () {});
-      setStatus('⚙️ 설정 저장됨 — ' + key, 'ok');
-    }).catch(function (err) {
-      alert('저장 실패: ' + ((err && err.message) || ''));
-    });
   }
 
   /* ---------- 부팅 ---------- */
@@ -12354,6 +12184,537 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       function cwGuideBackdrop(e) {
         if (e && e.target && e.target.id === 'cwGuideModal') cwCloseGuide();
       }
+    </script>
+
+  <!-- ===================== v29: 🐒 몽키 출력페이지에서 가져오기 ===================== -->
+  <div class="cw-modal" id="cwMonkeyModal" onclick="if(event.target===this)cwMonkeyClose()">
+    <div class="cw-modal-box cw-narrow">
+      <div class="cw-modal-head">
+        <span class="cw-modal-title">🐒 몽키에서 가져오기</span>
+        <button type="button" class="cw-modal-close" onclick="cwMonkeyClose()">닫기</button>
+      </div>
+      <div class="cw-modal-desc">
+        오늘 몽키컨설팅 출력페이지에 올라온 견적서(PDF)를 불러와 <b>바로 AI 변환</b>합니다. 매일 새벽 1시 자동 삭제 · 목록은 이 화면에서만 쓰고 저장하지 않습니다.
+      </div>
+      <div class="cw-monkey-bar">
+        <button type="button" class="cw-btn" id="cwMonkeyReload" onclick="cwMonkeyLoad(true)">🔄 오늘 목록 새로고침</button>
+        <span class="cw-monkey-status" id="cwMonkeyStatus"></span>
+      </div>
+      <div class="cw-monkey-list" id="cwMonkeyList"><div class="cw-empty">불러오는 중…</div></div>
+      <div class="cw-row" style="margin-top:11px;justify-content:flex-end;">
+        <button type="button" class="cw-btn" onclick="cwMonkeyClose()">취소</button>
+        <button type="button" class="cw-btn primary" id="cwMonkeyGo" onclick="cwMonkeyImport()" disabled>이 견적서로 AI 변환</button>
+      </div>
+      <div class="cw-gate-msg" id="cwMonkeyMsg"></div>
+    </div>
+  </div>
+
+    <script>
+  /* ---------- 관리자 ---------- */
+  function cwOpenAdmin() {
+    if (!CW_APPROVED) return;
+    document.getElementById('cwAdminModal').classList.add('cw-visible');
+    cwAdminTab('users');
+  }
+
+  function cwAdminTab(tab) {
+    ['users', 'keys', 'reviews', 'settings'].forEach(function (t) {
+      var el = document.getElementById('cwAdmTab' + t.charAt(0).toUpperCase() + t.slice(1));
+      if (el) el.className = 'cw-tab' + (t === tab ? ' active' : '');
+    });
+    var host = document.getElementById('cwAdminBody');
+    host.innerHTML = '<div class="cw-empty">불러오는 중…</div>';
+    if (tab === 'users') {
+      CWAPI.adminUsers().then(function (r) { cwRenderAdminUsers(r); }).catch(cwAdminFail);
+    } else if (tab === 'keys') {
+      CWAPI.adminKeys().then(function (r) { cwRenderAdminKeys(r); }).catch(cwAdminFail);
+    } else if (tab === 'reviews') {
+      CWAPI.adminReviews(60).then(function (r) { cwRenderAdminReviews(r); }).catch(cwAdminFail);
+    } else {
+      CWAPI.adminSettings().then(function (r) { cwRenderAdminSettings(r); }).catch(cwAdminFail);
+    }
+  }
+
+  function cwAdminFail(err) {
+    var host = document.getElementById('cwAdminBody');
+    if (host) host.innerHTML = '<div class="cw-empty">관리자 기능을 열 수 없습니다 — ' + cwEsc((err && err.message) || '') + '</div>';
+  }
+
+  function cwStatusBadge(st) {
+    if (st === '승인') return '<span class="cw-badge ok">승인</span>';
+    if (st === '대기') return '<span class="cw-badge wait">대기</span>';
+    if (st === '거절') return '<span class="cw-badge no">거절</span>';
+    if (st === '차단') return '<span class="cw-badge no">차단</span>';
+    return '<span class="cw-badge info">' + cwEsc(st) + '</span>';
+  }
+
+  function cwRenderAdminUsers(r) {
+    var host = document.getElementById('cwAdminBody');
+    if (!r || !r.ok) { host.innerHTML = '<div class="cw-empty">불러오지 못했습니다.</div>'; return; }
+    var pending = 0;
+    var rows = '';
+    for (var i = 0; i < r.users.length; i++) {
+      var u = r.users[i];
+      if (u.status === '대기') pending++;
+      var self = CW_S && u.email === String(CW_S.email || '').toLowerCase();
+      rows += '<tr>' +
+        '<td><b>' + cwEsc(u.name) + '</b>' + (self ? ' <span class="cw-badge info">나</span>' : '') + '<div style="font-size:10.5px;color:#64748b">' + cwEsc(u.email) + '</div></td>' +
+        '<td>' + cwEsc(u.branch) + '</td>' +
+        '<td>' + cwStatusBadge(u.status) + (u.role === '관리자' ? ' <span class="cw-badge info">관리자</span>' : '') + '</td>' +
+        '<td>' + cwAdminLevelSelect(u) + '</td>' +
+        '<td>' + cwAdminThanksToggle(u) + '</td>' +
+        '<td class="cw-hide-sm" style="font-size:10.8px;color:#94a3b8">' + cwEsc(u.appliedAt) + '</td>' +
+        '<td class="cw-hide-sm" style="font-size:10.8px;color:#94a3b8">' + cwEsc(u.approvedBy || '-') + '</td>' +
+        '<td style="white-space:nowrap">' +
+          (u.status !== '승인' ? '<button type="button" class="cw-btn sm" onclick="cwAdminSetUser(\'' + cwEsc(u.email) + '\',\'승인\')">승인</button> ' : '') +
+          (u.status !== '대기' ? '<button type="button" class="cw-btn sm" onclick="cwAdminSetUser(\'' + cwEsc(u.email) + '\',\'대기\')">대기</button> ' : '') +
+          (u.status !== '거절' ? '<button type="button" class="cw-btn sm danger" onclick="cwAdminSetUser(\'' + cwEsc(u.email) + '\',\'거절\')">거절</button> ' : '') +
+          (u.status !== '차단' ? '<button type="button" class="cw-btn sm danger" onclick="cwAdminSetUser(\'' + cwEsc(u.email) + '\',\'차단\')">차단</button>' : '') +
+        '</td>' +
+      '</tr>';
+    }
+    host.innerHTML =
+      '<div class="cw-row" style="justify-content:space-between;margin-bottom:9px">' +
+        '<div style="font-size:12.5px;color:#cbd5e1">등록 <b>' + r.users.length + '</b>명 · 승인 대기 <b style="color:var(--warn)">' + pending + '</b>명</div>' +
+        '<button type="button" class="cw-btn sm" onclick="cwAdminTab(\'users\')">새로고침</button>' +
+      '</div>' +
+      '<table class="cw-table"><thead><tr><th>이름 / 이메일</th><th>지점</th><th>상태</th><th>레벨</th><th>💌 감사문자</th><th class="cw-hide-sm">신청일</th><th class="cw-hide-sm">승인자</th><th>처리</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="cw-note">레벨 — Lv.1: 📱 무선 · 🌐 유선 / Lv.2: + 🏠 렌탈 / Lv.3: + 📦 보유 재고(본인 지점) / Lv.4: + 📡 알뜰(MCC) / Lv.5: + ⚔️ 셀프가입 비딩(온·오프) · 전체 지점 재고. 바꾸면 즉시 반영됩니다.<br>💌 감사문자(레벨 무관) — ON 이면 Lv.1이어도 감사문자 서포터 탭이 열리고, OFF 면 Lv.5라도 닫힙니다. 마스터는 항상 ON. 바꾸면 즉시 반영됩니다.</div>';
+  }
+
+  // v13: 레벨 드롭다운(Lv.1 / Lv.2 / Lv.3 / Lv.4 / Lv.5)
+  function cwAdminLevelSelect(u) {
+    var lv = Number(u.level) || 1;
+    var opts = [1, 2, 3, 4, 5];
+    if (opts.indexOf(lv) === -1) opts.push(lv);
+    opts.sort(function (a, b) { return a - b; });
+    var label = { 1: 'Lv.1 · 📱 무선 · 🌐 유선', 2: 'Lv.2 · + 🏠 렌탈', 3: 'Lv.3 · + 📦 보유 재고', 4: 'Lv.4 · + 📡 알뜰(MCC)', 5: 'Lv.5 · + ⚔️ 셀프가입 비딩' };
+    var html = '<select class="cw-lvsel" data-cwlevel="' + cwEsc(u.email) + '" onchange="cwAdminSetLevel(this.getAttribute(\'data-cwlevel\'), this.value)">';
+    for (var i = 0; i < opts.length; i++) {
+      html += '<option value="' + opts[i] + '"' + (opts[i] === lv ? ' selected' : '') + '>' + (label[opts[i]] || ('Lv.' + opts[i])) + '</option>';
+    }
+    html += '</select>';
+    return html;
+  }
+
+  // v27: 💌 감사문자 서포터 ON/OFF 토글 — 레벨 드롭다운 옆 · 레벨 Lv.1~5와 완전 분리(이용자 승인 시트 K열)
+  function cwAdminThanksToggle(u) {
+    var on = !!u.thanksOn;
+    if (u.role === '관리자') {
+      return '<button type="button" class="cw-thxbtn is-on" disabled title="마스터 계정은 항상 감사문자 서포터 사용 가능">ON · 마스터</button>';
+    }
+    return '<button type="button" class="cw-thxbtn ' + (on ? 'is-on' : 'is-off') + '" data-cwthanks="' + cwEsc(u.email) + '" data-cwthankstoggle="' + (on ? '0' : '1') + '" onclick="cwAdminSetThanks(this.getAttribute(\'data-cwthanks\'), this.getAttribute(\'data-cwthankstoggle\') === \'1\')" title="감사문자 서포터 권한 — 레벨(Lv.1~5)과 무관">' + (on ? 'ON' : 'OFF') + '</button>';
+  }
+
+  function cwAdminSetThanks(email, on) {
+    CWAPI.adminSetThanks(email, !!on).then(function (r) {
+      cwRenderAdminUsers(r);
+      setStatus('💌 ' + email + ' 감사문자 서포터 → ' + (on ? 'ON' : 'OFF') + ' 저장됨', 'ok');
+      if (CW_S && String(CW_S.email || '').toLowerCase() === String(email || '').toLowerCase()) {
+        CWAPI.session(true).then(function (s) { CW_S = s || CW_S; if (typeof window.cwV13Apply === 'function') window.cwV13Apply(); }).catch(function () {});
+      }
+    }).catch(function (err) {
+      alert('감사문자 권한 변경 실패: ' + ((err && err.message) || ''));
+      cwAdminTab('users');
+    });
+  }
+
+  function cwAdminSetLevel(email, level) {
+    CWAPI.adminSetLevel(email, Number(level)).then(function (r) {
+      cwRenderAdminUsers(r);
+      setStatus('🎚️ ' + email + ' 레벨 → Lv.' + level + ' 저장됨', 'ok');
+      if (CW_S && String(CW_S.email || '').toLowerCase() === String(email || '').toLowerCase()) {
+        CWAPI.session(true).then(function (s) { CW_S = s || CW_S; if (typeof window.cwV13Apply === 'function') window.cwV13Apply(); }).catch(function () {});
+      }
+    }).catch(function (err) {
+      alert('레벨 변경 실패: ' + ((err && err.message) || ''));
+      cwAdminTab('users');
+    });
+  }
+
+  function cwAdminSetUser(email, status) {
+    CWAPI.adminSetUser(email, status).then(function (r) { cwRenderAdminUsers(r); }).catch(function (err) {
+      alert('처리 실패: ' + ((err && err.message) || ''));
+    });
+  }
+
+  function cwRenderAdminKeys(r) {
+    var host = document.getElementById('cwAdminBody');
+    if (!r || !r.ok) { host.innerHTML = '<div class="cw-empty">불러오지 못했습니다.</div>'; return; }
+    var rows = '';
+    for (var i = 0; i < r.keys.length; i++) {
+      var k = r.keys[i];
+      rows += '<tr>' +
+        '<td><b>' + cwEsc(k.label) + '</b><div style="font-size:10.5px;color:#64748b">' + cwEsc(k.id) + ' · ' + cwEsc(k.service) + '</div></td>' +
+        '<td style="font-family:monospace;font-size:11.5px">' + cwEsc(k.masked) + '</td>' +
+        '<td>' + (k.status === '활성' ? '<span class="cw-badge ok">활성</span>' : '<span class="cw-badge no">비활성</span>') + '</td>' +
+        '<td class="cw-num">' + cwNum(k.oks) + '</td>' +
+        '<td class="cw-num">' + cwNum(k.fails) + '</td>' +
+        '<td class="cw-hide-sm" style="font-size:10.6px;color:#94a3b8">' + cwEsc(k.lastUsed || '-') + (k.lastError ? '<div style="color:#fca5a5">' + cwEsc(k.lastError).slice(0, 70) + '</div>' : '') + '</td>' +
+        '<td>' + (k.status === '활성'
+          ? '<button type="button" class="cw-btn sm danger" onclick="cwAdminSetKey(\'' + cwEsc(k.id) + '\',\'비활성\')">비활성</button>'
+          : '<button type="button" class="cw-btn sm" onclick="cwAdminSetKey(\'' + cwEsc(k.id) + '\',\'활성\')">활성</button>') + '</td>' +
+      '</tr>';
+    }
+    host.innerHTML =
+      '<div class="cw-row" style="justify-content:space-between;margin-bottom:9px;gap:8px">' +
+        '<div style="font-size:12.5px;color:#cbd5e1">남은 활성 키 — Gemini <b style="color:var(--gold-light)">' + r.active.Gemini + '</b>개 · ImgBB <b style="color:var(--gold-light)">' + r.active.ImgBB + '</b>개</div>' +
+        '<button type="button" class="cw-btn sm" onclick="cwAdminTab(\'keys\')">새로고침</button>' +
+      '</div>' +
+      '<table class="cw-table"><thead><tr><th>라벨</th><th>키(마스킹)</th><th>상태</th><th class="cw-num">성공</th><th class="cw-num">실패</th><th class="cw-hide-sm">최근</th><th>전환</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed rgba(212,175,55,0.3)">' +
+        '<div style="font-size:12.5px;font-weight:800;color:var(--gold-light);margin-bottom:8px">키 추가</div>' +
+        '<div class="cw-row">' +
+          '<select id="cwNewKeyService" style="background:var(--bg-input);color:#e2e8f0;border:1px solid var(--border-subtle);border-radius:8px;padding:7px 9px;font-size:12.5px"><option value="Gemini">Gemini</option><option value="ImgBB">ImgBB</option></select>' +
+          '<input id="cwNewKeyValue" placeholder="키 값" style="flex:1;min-width:180px;background:var(--bg-input);color:#e2e8f0;border:1px solid var(--border-subtle);border-radius:8px;padding:7px 9px;font-size:12.5px;font-family:monospace" />' +
+          '<input id="cwNewKeyLabel" placeholder="라벨(선택)" style="width:120px;background:var(--bg-input);color:#e2e8f0;border:1px solid var(--border-subtle);border-radius:8px;padding:7px 9px;font-size:12.5px" />' +
+          '<button type="button" class="cw-btn primary" onclick="cwAdminAddKey()">추가</button>' +
+        '</div>' +
+        '<div class="cw-note">추가한 키는 즉시 풀에 들어가고, 한도 초과(429/403/503)면 다음 키로 자동 전환됩니다.</div>' +
+      '</div>';
+  }
+
+  function cwAdminAddKey() {
+    var svc = document.getElementById('cwNewKeyService').value;
+    var val = document.getElementById('cwNewKeyValue').value.trim();
+    var lb = document.getElementById('cwNewKeyLabel').value.trim();
+    if (!val) { alert('키 값을 입력해 주세요.'); return; }
+    CWAPI.adminAddKey(svc, val, lb).then(function (r) { cwRenderAdminKeys(r); }).catch(function (err) {
+      alert('추가 실패: ' + ((err && err.message) || ''));
+    });
+  }
+
+  function cwAdminSetKey(id, status) {
+    CWAPI.adminSetKey(id, status).then(function (r) { cwRenderAdminKeys(r); }).catch(function (err) {
+      alert('처리 실패: ' + ((err && err.message) || ''));
+    });
+  }
+
+  function cwRenderAdminReviews(r) {
+    var host = document.getElementById('cwAdminBody');
+    if (!r || !r.ok) { host.innerHTML = '<div class="cw-empty">불러오지 못했습니다.</div>'; return; }
+    if (!r.reviews.length) { host.innerHTML = '<div class="cw-empty">아직 재검수 기록이 없습니다.</div>'; return; }
+    var html = '<div class="cw-row" style="justify-content:space-between;margin-bottom:9px"><div style="font-size:12.5px;color:#cbd5e1">최근 <b>' + r.reviews.length + '</b>건</div><button type="button" class="cw-btn sm" onclick="cwAdminTab(\'reviews\')">새로고침</button></div>';
+    for (var i = 0; i < r.reviews.length; i++) {
+      var v = r.reviews[i];
+      html += '<div style="border:1px solid var(--border-subtle);border-radius:10px;padding:10px 11px;margin-bottom:8px;background:rgba(255,255,255,0.02)">' +
+        '<div class="cw-row" style="justify-content:space-between;margin-bottom:5px">' +
+          '<span style="font-size:12px;font-weight:800;color:var(--gold-light)">' + cwEsc(v.reasonCode) + '</span>' +
+          '<span style="font-size:10.8px;color:#94a3b8">' + cwEsc(v.when) + ' · ' + cwEsc(v.branch) + ' ' + cwEsc(v.name) + ' · ' + cwEsc(v.kind) + '</span>' +
+        '</div>' +
+        (v.reasonDetail ? '<div style="font-size:11.8px;color:#e2e8f0;margin-bottom:5px">' + cwEsc(v.reasonDetail) + '</div>' : '') +
+        (v.imageUrl ? '<div style="font-size:11px;margin-bottom:5px"><a href="' + cwEsc(v.imageUrl) + '" target="_blank" rel="noopener" style="color:var(--teal-light)">원본/결과 이미지 열기</a></div>' : '') +
+        (v.resultText ? '<pre style="white-space:pre-wrap;font-size:10.8px;color:#94a3b8;max-height:130px;overflow:auto;margin:0;background:#0b1017;border-radius:7px;padding:8px">' + cwEsc(v.resultText) + '</pre>' : '') +
+      '</div>';
+    }
+    host.innerHTML = html;
+  }
+
+  function cwRenderAdminSettings(r) {
+    var host = document.getElementById('cwAdminBody');
+    if (!r || !r.ok) { host.innerHTML = '<div class="cw-empty">불러오지 못했습니다.</div>'; return; }
+    var html = '<div class="cw-note" style="margin-bottom:10px">값을 고치고 [저장]을 누르면 5분 안에 앱 전체에 반영됩니다.</div>';
+    for (var i = 0; i < r.settings.length; i++) {
+      var s = r.settings[i];
+      html += '<div class="cw-field"><span>' + cwEsc(s.key) + (s.desc ? ' <span style="color:#64748b;font-weight:600">— ' + cwEsc(s.desc) + '</span>' : '') + '</span>' +
+        '<div class="cw-row"><input id="cwSet_' + i + '" value="' + cwEsc(s.value) + '" style="flex:1;min-width:200px;background:var(--bg-input);color:#e2e8f0;border:1px solid var(--border-subtle);border-radius:8px;padding:7px 9px;font-size:12.5px" />' +
+        '<button type="button" class="cw-btn sm" onclick="cwAdminSaveSetting(\'' + cwEsc(s.key) + '\',' + i + ')">저장</button></div></div>';
+    }
+    host.innerHTML = html;
+  }
+
+  function cwAdminSaveSetting(key, idx) {
+    var el = document.getElementById('cwSet_' + idx);
+    if (!el) return;
+    CWAPI.adminSetSetting(key, el.value).then(function (r) {
+      cwRenderAdminSettings(r);
+      CWAPI.session().then(function (s) { CW_S = s || CW_S; CW_CFG = (s && s.config) || CW_CFG; cwApplyConfig(); }).catch(function () {});
+      setStatus('⚙️ 설정 저장됨 — ' + key, 'ok');
+    }).catch(function (err) {
+      alert('저장 실패: ' + ((err && err.message) || ''));
+    });
+  }
+
+  /* ====================================================================
+     v29: ⏰ 스팟 마감 임박 띠배너 — getSpotBanner() 결과로 홈 맨 위 1줄 띠
+     · 마감 임박(D-DAY ~ D-3)이 없으면 띠배너를 아예 숨긴다(공간 낭비 0)
+     · 줄을 누르면 상세(마감일·메모)가 펼쳐진다
+     ==================================================================== */
+  var CW_SPOT = { items: [], open: false, loaded: false };
+
+  function cwSpotClear() {
+    CW_SPOT.items = []; CW_SPOT.open = false; CW_SPOT.loaded = false;
+    var bar = document.getElementById('cwSpotBar');
+    if (bar) { bar.hidden = true; bar.classList.add('cw-hidden'); }
+    var list = document.getElementById('cwSpotList');
+    if (list) { list.hidden = true; list.innerHTML = ''; }
+    var txt = document.getElementById('cwSpotText');
+    if (txt) txt.innerHTML = '';
+  }
+
+  function cwSpotLoad() {
+    if (typeof CWAPI === 'undefined' || !CWAPI.spotBanner) return;
+    CWAPI.spotBanner().then(function (r) {
+      if (!r || !r.ok || !r.items || !r.items.length) { cwSpotClear(); return; }
+      CW_SPOT.items = r.items; CW_SPOT.loaded = true; CW_SPOT.today = r.today || '';
+      cwSpotRender();
+    }).catch(function () { cwSpotClear(); });
+  }
+
+  function cwSpotRender() {
+    var bar = document.getElementById('cwSpotBar');
+    var txt = document.getElementById('cwSpotText');
+    var list = document.getElementById('cwSpotList');
+    if (!bar || !txt || !list) return;
+    if (!CW_SPOT.items.length) { bar.hidden = true; bar.classList.add('cw-hidden'); return; }
+    // 한 줄 요약: D-DAY/임박 순서, 최대 4건까지
+    var parts = [];
+    for (var i = 0; i < CW_SPOT.items.length && i < 4; i++) {
+      var it = CW_SPOT.items[i];
+      var tag = it.daysLeft === 0 ? '오늘 마감' : ('D-' + it.daysLeft + ' ' + it.dueShort);
+      parts.push((it.label || '스팟') + (it.name ? ' ' + it.name : '') + ' (' + tag + ')');
+    }
+    var more = CW_SPOT.items.length > 4 ? (' 외 ' + (CW_SPOT.items.length - 4) + '건') : '';
+    txt.innerHTML = '<b>스팟 마감 임박</b> ' + cwEsc(parts.join(' · ') + more);
+    // 상세
+    var html = '';
+    for (var j = 0; j < CW_SPOT.items.length; j++) {
+      var s = CW_SPOT.items[j];
+      html += '<div class="cw-spot-row' + (s.daysLeft === 0 ? ' is-today' : '') + '">' +
+        '<span class="cw-spot-dday">' + cwEsc(s.daysLeft === 0 ? 'D-DAY' : ('D-' + s.daysLeft)) + '</span>' +
+        '<span class="cw-spot-who"><b>' + cwEsc(s.label || '스팟') + '</b>' + (s.name ? ' · ' + cwEsc(s.name) : '') + '</span>' +
+        '<span class="cw-spot-due">~' + cwEsc(s.dueShort) + (s.note ? ' · ' + cwEsc(s.note) : '') + '</span>' +
+      '</div>';
+    }
+    // 정책 탭(Lv.5)로 이동 버튼 — 권한이 없으면 숨김
+    if (CW_S && Number(CW_S.level) >= 5) html += '<button type="button" class="cw-spot-go" onclick="cwSpotGoPolicy()">⚔️ 셀프가입 비딩 · 정책 탭에서 보기 →</button>';
+    list.innerHTML = html;
+    bar.hidden = false; bar.classList.remove('cw-hidden');
+    list.hidden = !CW_SPOT.open;
+    var main = document.getElementById('cwSpotMain');
+    if (main) main.setAttribute('aria-expanded', CW_SPOT.open ? 'true' : 'false');
+    var mo = document.getElementById('cwSpotMore');
+    if (mo) mo.textContent = CW_SPOT.open ? '접기 ▴' : '자세히 ▾';
+  }
+
+  function cwSpotToggle() {
+    CW_SPOT.open = !CW_SPOT.open;
+    cwSpotRender();
+  }
+  function cwSpotGoPolicy() {
+    try { window.cwV13ShowTab('bidding'); } catch (e) {}
+  }
+  window.cwSpotLoad = cwSpotLoad;
+  window.cwSpotToggle = cwSpotToggle;
+
+  /* ====================================================================
+     v29: 🐒 몽키 출력페이지 가져오기 — 목록은 메모리(CW_MONKEY)에만 둔다
+     · 선택 → fetchMonkeyPrint(idx) → PDF(base64) → pdf.js 로 이미지 렌더 →
+       기존 엔진 handleIncomingPaste(blob) → 기존 AI 변환 파이프라인 그대로
+     · localStorage·sessionStorage 에 저장하지 않는다(고객 실명 포함 가능)
+     ==================================================================== */
+  var CW_MONKEY = { items: [], sel: '', loading: false, busy: false, pdfjsReady: null, workerOk: false };
+  var CW_PDFJS_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  var CW_PDFJS_WRK = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var CW_PDFJS_ALT = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+  var CW_PDFJS_WRK_ALT = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+  function cwMonkeyOpen() {
+    if (!CW_APPROVED) return;
+    var m = document.getElementById('cwMonkeyModal'); if (!m) return;
+    m.classList.add('cw-visible');
+    CW_MONKEY.items = []; CW_MONKEY.sel = '';
+    var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">불러오는 중…</div>';
+    var msg = document.getElementById('cwMonkeyMsg'); if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
+    var go = document.getElementById('cwMonkeyGo'); if (go) go.disabled = true;
+    cwMonkeyLoad(false);
+  }
+  function cwMonkeyClose() {
+    var m = document.getElementById('cwMonkeyModal'); if (m) m.classList.remove('cw-visible');
+    CW_MONKEY.items = [];  // 고객 실명 포함 목록 — 화면을 닫으면 메모리에서도 즉시 비움
+    CW_MONKEY.sel = '';
+  }
+
+  function cwMonkeyError(text) {
+    var msg = document.getElementById('cwMonkeyMsg');
+    if (msg) { msg.className = 'cw-gate-msg err'; msg.textContent = text; }
+  }
+
+  function cwMonkeyLoad(force) {
+    if (CW_MONKEY.loading) return;
+    CW_MONKEY.loading = true;
+    CW_MONKEY.items = []; CW_MONKEY.sel = '';
+    var list = document.getElementById('cwMonkeyList');
+    var st = document.getElementById('cwMonkeyStatus');
+    var go = document.getElementById('cwMonkeyGo');
+    var msg = document.getElementById('cwMonkeyMsg');
+    if (st) st.textContent = '불러오는 중…';
+    if (go) go.disabled = true;
+    if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
+    if (list) list.innerHTML = '<div class="cw-empty">몽키 출력페이지에 접속하는 중…</div>';
+    CWAPI.monkeyList().then(function (r) {
+      CW_MONKEY.loading = false;
+      if (!r || !r.ok) {
+        var em = (r && r.error) || '몽키 목록을 불러오지 못했습니다.';
+        cwMonkeyError(em);
+        if (st) st.textContent = '불러오기 실패';
+        if (list) list.innerHTML = '<div class="cw-empty">목록을 불러오지 못했습니다.</div>';
+        return;
+      }
+      CW_MONKEY.items = r.items || [];
+      if (st) st.textContent = '오늘 ' + CW_MONKEY.items.length + '건 · 새벽 1시 자동 삭제';
+      if (!CW_MONKEY.items.length) { if (list) list.innerHTML = '<div class="cw-empty">오늘 올라온 몽키 출력물이 없습니다.</div>'; return; }
+      var html = '';
+      for (var i = 0; i < CW_MONKEY.items.length; i++) {
+        var it = CW_MONKEY.items[i];
+        html += '<label class="cw-monkey-item" data-idx="' + cwEsc(it.conentIdx) + '">' +
+          '<input type="radio" name="cwMonkeyPick" value="' + cwEsc(it.conentIdx) + '" onchange="cwMonkeyPick(this.value)" />' +
+          '<span class="cw-monkey-info"><b>' + cwEsc(it.info || ('출력물 ' + (it.no || (i + 1)))) + '</b>' +
+          '<span>' + cwEsc(it.time || '') + (it.detail ? ' · ' + cwEsc(it.detail) : '') + '</span></span>' +
+        '</label>';
+      }
+      if (list) list.innerHTML = html;
+    }).catch(function (err) {
+      CW_MONKEY.loading = false;
+      cwMonkeyError((err && err.message) || '몽키 목록을 불러오지 못했습니다.');
+      if (st) st.textContent = '불러오기 실패';
+      if (list) list.innerHTML = '<div class="cw-empty">목록을 불러오지 못했습니다.</div>';
+    });
+  }
+
+  function cwMonkeyPick(val) {
+    CW_MONKEY.sel = String(val || '');
+    var go = document.getElementById('cwMonkeyGo');
+    if (go) go.disabled = !CW_MONKEY.sel;
+    var msg = document.getElementById('cwMonkeyMsg'); if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
+  }
+
+  /* PDF → 이미지(전 페이지 세로 합성) — pdf.js 는 처음 쓸 때만 CDN 에서 불러온다 */
+  function cwLoadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = function () { resolve(true); };
+      s.onerror = function () { reject(new Error('script load failed')); };
+      document.head.appendChild(s);
+    });
+  }
+  function cwSetupPdfWorker(lib, wsrc, walt) {
+    if (CW_MONKEY.workerOk) return Promise.resolve(lib);
+    function grab(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error('w'); return r.text(); }); }
+    return grab(wsrc).catch(function () { return grab(walt); }).then(function (code) {
+      lib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
+      CW_MONKEY.workerOk = true;
+      return lib;
+    });
+  }
+  function cwEnsurePdfJs() {
+    if (window.pdfjsLib && CW_MONKEY.workerOk) return Promise.resolve(window.pdfjsLib);
+    if (CW_MONKEY.pdfjsReady) return CW_MONKEY.pdfjsReady;
+    CW_MONKEY.pdfjsReady = (window.pdfjsLib ? Promise.resolve(true) : cwLoadScript(CW_PDFJS_SRC).catch(function () { return cwLoadScript(CW_PDFJS_ALT); }))
+      .then(function () {
+        if (!window.pdfjsLib) throw new Error('PDF 변환 엔진을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        return cwSetupPdfWorker(window.pdfjsLib, CW_PDFJS_WRK, CW_PDFJS_WRK_ALT);
+      }).catch(function (e) { CW_MONKEY.pdfjsReady = null; throw e; });
+    return CW_MONKEY.pdfjsReady;
+  }
+
+  function cwBase64ToBlob(b64, mime) {
+    var bin = atob(String(b64 || ''));
+    var len = bin.length;
+    var u8 = new Uint8Array(len);
+    for (var i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
+    return new Blob([u8], { type: mime || 'application/pdf' });
+  }
+
+  function cwRenderPdfToImageBlob(pdfBlob) {
+    return cwEnsurePdfJs().then(function (lib) {
+      return pdfBlob.arrayBuffer().then(function (buf) { return lib.getDocument({ data: new Uint8Array(buf) }).promise; });
+    }).then(function (pdf) {
+      var pages = Math.min(pdf.numPages || 1, 6);
+      var targetW = 1500;
+      var chain = Promise.resolve();
+      var canvases = [];
+      var totalH = 0;
+      for (var n = 1; n <= pages; n++) {
+        (function (pno) {
+          chain = chain.then(function () { return pdf.getPage(pno); }).then(function (page) {
+            var vp0 = page.getViewport({ scale: 1 });
+            var scale = Math.min(3, Math.max(1, targetW / Math.max(1, vp0.width)));
+            var vp = page.getViewport({ scale: scale });
+            var cv = document.createElement('canvas');
+            cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+            var ctx = cv.getContext('2d');
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+            return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+              canvases.push(cv); totalH += cv.height;
+            });
+          });
+        })(n);
+      }
+      return chain.then(function () {
+        if (!canvases.length) throw new Error('PDF 페이지가 없습니다.');
+        var out = document.createElement('canvas');
+        var maxW = 0;
+        for (var w = 0; w < canvases.length; w++) maxW = Math.max(maxW, canvases[w].width);
+        out.width = maxW; out.height = totalH;
+        var octx = out.getContext('2d');
+        octx.fillStyle = '#ffffff'; octx.fillRect(0, 0, out.width, out.height);
+        var y = 0;
+        for (var k = 0; k < canvases.length; k++) { octx.drawImage(canvases[k], 0, y); y += canvases[k].height; }
+        return new Promise(function (resolve, reject) {
+          if (out.toBlob) {
+            out.toBlob(function (b) { if (b) resolve(b); else reject(new Error('이미지 변환에 실패했습니다.')); }, 'image/jpeg', 0.92);
+          } else {
+            try {
+              var parts = out.toDataURL('image/jpeg', 0.92).split(',');
+              var bin = atob(parts[1]); var u8 = new Uint8Array(bin.length);
+              for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+              resolve(new Blob([u8], { type: 'image/jpeg' }));
+            } catch (e) { reject(new Error('이미지 변환에 실패했습니다.')); }
+          }
+        });
+      });
+    });
+  }
+
+  function cwMonkeyImport() {
+    if (!CW_MONKEY.sel || CW_MONKEY.busy) return;
+    CW_MONKEY.busy = true;
+    var go = document.getElementById('cwMonkeyGo');
+    if (go) { go.disabled = true; go.textContent = '가져오는 중…'; }
+    var msg = document.getElementById('cwMonkeyMsg');
+    if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = '몽키에서 견적서를 내려받는 중…'; }
+    var picked = null;
+    for (var i = 0; i < CW_MONKEY.items.length; i++) if (String(CW_MONKEY.items[i].conentIdx) === String(CW_MONKEY.sel)) { picked = CW_MONKEY.items[i]; break; }
+    CWAPI.monkeyFetch(CW_MONKEY.sel).then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.error) || '몽키 견적서를 가져오지 못했습니다.');
+      if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = '견적서를 이미지로 바꾸는 중…'; }
+      var blob = cwBase64ToBlob(r.base64, r.mime || 'application/pdf');
+      if (/^image\//i.test(r.mime || '')) return blob;
+      return cwRenderPdfToImageBlob(blob);
+    }).then(function (imgBlob) {
+      // 무·유선 모드: 몽키 파일정보에 '유선'/'무선'이 적혀 있으면 그 모드로 맞춰 넣는다
+      var info = String((picked && picked.info) || '');
+      try {
+        if (/^\s*유선/.test(info) && typeof uiState !== 'undefined' && uiState.productMode !== 'wired' && typeof switchProductMode === 'function') switchProductMode('wired');
+        else if (/^\s*무선/.test(info) && typeof uiState !== 'undefined' && uiState.productMode !== 'wireless' && typeof switchProductMode === 'function') switchProductMode('wireless');
+      } catch (eMode) {}
+      cwMonkeyClose();
+      CW_MONKEY.busy = false;
+      if (go) { go.disabled = false; go.textContent = '이 견적서로 AI 변환'; }
+      try { setStatus('🐒 몽키 견적서를 불러왔습니다 — AI 변환을 시작합니다…'); } catch (e3) {}
+      if (typeof handleIncomingPaste === 'function') return handleIncomingPaste(imgBlob);
+      throw new Error('변환 엔진을 찾지 못했습니다. 새로고침 후 다시 시도해 주세요.');
+    }).catch(function (err) {
+      CW_MONKEY.busy = false;
+      if (go) { go.disabled = !CW_MONKEY.sel; go.textContent = '이 견적서로 AI 변환'; }
+      cwMonkeyError((err && err.message) || '몽키 견적서를 가져오지 못했습니다.');
+    });
+  }
+  window.cwMonkeyOpen = cwMonkeyOpen;
+  window.cwMonkeyClose = cwMonkeyClose;
+  window.cwMonkeyLoad = cwMonkeyLoad;
     </script>
 </body>
 </html>
