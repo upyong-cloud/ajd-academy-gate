@@ -2353,9 +2353,29 @@
     .cw-monkey-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .cw-monkey-info b { font-size: 12.8px; color: #17263c; font-weight: 800; word-break: break-all; }
     .cw-monkey-info span { font-size: 11.2px; color: #6b7c93; }
+    /* v29: 몽키 팝업 당일 로그인 — 지점 선택 · 로그인 폼 · 연결됨 표시 */
+    .cw-monkey-branchrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 10px; }
+    .cw-monkey-branchlab { font-size: 12.4px; font-weight: 900; color: #0f2545; }
+    .cw-monkey-seg { display: inline-flex; background: #eef2f8; padding: 4px; border-radius: 12px; gap: 4px; }
+    .cw-monkey-seg button { appearance: none; border: 0; background: transparent; color: #5b6b82; font-family: inherit; font-size: 12.8px; font-weight: 800; padding: 8px 18px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
+    .cw-monkey-seg button.is-on { background: #0b4a8f; color: #ffffff; box-shadow: 0 2px 6px rgba(11, 74, 143, .25); }
+    .cw-monkey-branchnote { font-size: 11.6px; font-weight: 700; color: #6b7c93; }
+    .cw-monkey-login { border: 1px solid #dfe8f4; border-radius: 13px; background: #f8fbff; padding: 14px 14px 12px; }
+    .cw-monkey-loginttl { font-size: 13.6px; font-weight: 900; color: #0f2545; margin-bottom: 10px; }
+    .cw-monkey-field { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+    .cw-monkey-field span { flex: 0 0 56px; font-size: 12.2px; font-weight: 800; color: #33415c; }
+    .cw-monkey-field input { flex: 1 1 auto; min-width: 0; padding: 10px 12px; border: 1px solid #cdd8e6; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 700; color: #0f2545; background: #ffffff; outline: none; }
+    .cw-monkey-field input:focus { border-color: #0b4a8f; box-shadow: 0 0 0 3px rgba(11, 74, 143, .12); }
+    .cw-monkey-note { margin-top: 2px; font-size: 11.4px; color: #6b7c93; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+    .cw-monkey-connected { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-bottom: 8px; padding: 8px 10px; border: 1px solid #cfe6d6; border-radius: 10px; background: #f3fbf5; }
+    .cw-monkey-who { font-size: 12.2px; font-weight: 800; color: #166534; word-break: break-all; }
+    .cw-monkey-who b { font-weight: 900; }
+    .cw-monkey-connected .cw-btn { padding: 5px 10px; font-size: 11.4px; }
     @media (max-width: 720px) {
       .cw-spot-main { padding: 6px 10px; font-size: 11.4px; }
       .cw-monkey-btn { padding: 5px 9px; font-size: 11.2px; }
+      .cw-monkey-field { flex-direction: column; align-items: stretch; gap: 4px; }
+      .cw-monkey-field span { flex: 0 0 auto; }
     }
   </style>
 </head>
@@ -10560,7 +10580,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return;
       }
       var id = 'c' + (++CW_BRG.seq) + '_' + Date.now();
-      var wait = (fn === 'apiGemini' || fn === 'apiUpload' || fn === 'fetchMonkeyPrint' || fn === 'listMonkeyPrints') ? 300000 : 90000;
+      var wait = (fn === 'apiGemini' || fn === 'apiUpload' || fn === 'fetchMonkeyPrint' || fn === 'listMonkeyPrints' || fn === 'loginMonkey') ? 300000 : 90000;
       var timer = setTimeout(function () {
         if (CW_BRG.pending[id]) { delete CW_BRG.pending[id]; reject(new Error('서버 응답이 늦습니다. 잠시 후 다시 시도해 주세요.')); }
       }, wait);
@@ -10612,8 +10632,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     stock: function () { return cwCallFn('getStockData', []); },
     stockRefresh: function () { return cwCallFn('refreshStockData', []); },
     spotBanner: function () { return cwCallFn('getSpotBanner', []); },
-    monkeyList: function () { return cwCallFn('listMonkeyPrints', []); },
-    monkeyFetch: function (idx) { return cwCallFn('fetchMonkeyPrint', [idx]); }
+    monkeyLogin: function (id, pw, branch) { return cwCallFn('loginMonkey', [id, pw, branch]); },
+    monkeyLogout: function (branch) { return cwCallFn('logoutMonkey', [branch]); },
+    monkeyList: function (branch) { return cwCallFn('listMonkeyPrints', [branch]); },
+    monkeyFetch: function (idx, branch) { return cwCallFn('fetchMonkeyPrint', [idx, branch]); }
   };
 
   function cwBridgeLogin() {
@@ -12186,7 +12208,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     </script>
 
-  <!-- ===================== v29: 🐒 몽키 출력페이지에서 가져오기 ===================== -->
+  <!-- ===================== v29: 🐒 몽키 출력페이지에서 가져오기 (팝업 당일 로그인) ===================== -->
   <div class="cw-modal" id="cwMonkeyModal" onclick="if(event.target===this)cwMonkeyClose()">
     <div class="cw-modal-box cw-narrow">
       <div class="cw-modal-head">
@@ -12196,16 +12218,49 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <div class="cw-modal-desc">
         오늘 몽키컨설팅 출력페이지에 올라온 견적서(PDF)를 불러와 <b>바로 AI 변환</b>합니다. 매일 새벽 1시 자동 삭제 · 목록은 이 화면에서만 쓰고 저장하지 않습니다.
       </div>
-      <div class="cw-monkey-bar">
-        <button type="button" class="cw-btn" id="cwMonkeyReload" onclick="cwMonkeyLoad(true)">🔄 오늘 목록 새로고침</button>
-        <span class="cw-monkey-status" id="cwMonkeyStatus"></span>
+      <div class="cw-monkey-branchrow">
+        <span class="cw-monkey-branchlab">📍 지점</span>
+        <div class="cw-monkey-seg" id="cwMonkeyBranchSeg" role="group" aria-label="몽키 지점 선택">
+          <button type="button" data-mbranch="cheonho" onclick="cwMonkeySetBranch('cheonho')">천호점</button>
+          <button type="button" data-mbranch="gangnam" onclick="cwMonkeySetBranch('gangnam')">강남점</button>
+        </div>
+        <span class="cw-monkey-branchnote">지점마다 몽키 계정이 달라요</span>
       </div>
-      <div class="cw-monkey-list" id="cwMonkeyList"><div class="cw-empty">불러오는 중…</div></div>
-      <div class="cw-row" style="margin-top:11px;justify-content:flex-end;">
-        <button type="button" class="cw-btn" onclick="cwMonkeyClose()">취소</button>
-        <button type="button" class="cw-btn primary" id="cwMonkeyGo" onclick="cwMonkeyImport()" disabled>이 견적서로 AI 변환</button>
+
+      <!-- 로그인 폼 — 세션이 없거나 만료되면 표시 -->
+      <div class="cw-monkey-login" id="cwMonkeyLogin" hidden>
+        <div class="cw-monkey-loginttl" id="cwMonkeyLoginTitle">천호점 몽키 로그인</div>
+        <label class="cw-monkey-field"><span>아이디</span>
+          <input type="text" id="cwMonkeyId" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="몽키 아이디" onkeydown="if(event.key==='Enter'){event.preventDefault();cwMonkeyLogin();}" />
+        </label>
+        <label class="cw-monkey-field"><span>비밀번호</span>
+          <input type="password" id="cwMonkeyPw" autocomplete="current-password" placeholder="비밀번호" onkeydown="if(event.key==='Enter'){event.preventDefault();cwMonkeyLogin();}" />
+        </label>
+        <div class="cw-monkey-note">비밀번호는 저장하지 않고 로그인 세션만 최대 6시간 임시 유지돼요.</div>
+        <div class="cw-row" style="margin-top:10px;justify-content:flex-end;">
+          <button type="button" class="cw-btn" onclick="cwMonkeyClose()">취소</button>
+          <button type="button" class="cw-btn primary" id="cwMonkeyLoginBtn" onclick="cwMonkeyLogin()">로그인하고 목록 보기</button>
+        </div>
+        <div class="cw-gate-msg" id="cwMonkeyLoginMsg"></div>
       </div>
-      <div class="cw-gate-msg" id="cwMonkeyMsg"></div>
+
+      <!-- 목록 — 로그인 완료 상태 -->
+      <div class="cw-monkey-listwrap" id="cwMonkeyListWrap">
+        <div class="cw-monkey-connected" id="cwMonkeyConnected" hidden>
+          <span class="cw-monkey-who">연결됨: <b id="cwMonkeyWho"></b></span>
+          <button type="button" class="cw-btn" id="cwMonkeyLogout" onclick="cwMonkeyLogout()">로그아웃</button>
+        </div>
+        <div class="cw-monkey-bar">
+          <button type="button" class="cw-btn" id="cwMonkeyReload" onclick="cwMonkeyLoad(true)">🔄 오늘 목록 새로고침</button>
+          <span class="cw-monkey-status" id="cwMonkeyStatus"></span>
+        </div>
+        <div class="cw-monkey-list" id="cwMonkeyList"><div class="cw-empty">불러오는 중…</div></div>
+        <div class="cw-row" style="margin-top:11px;justify-content:flex-end;">
+          <button type="button" class="cw-btn" onclick="cwMonkeyClose()">취소</button>
+          <button type="button" class="cw-btn primary" id="cwMonkeyGo" onclick="cwMonkeyImport()" disabled>이 견적서로 AI 변환</button>
+        </div>
+        <div class="cw-gate-msg" id="cwMonkeyMsg"></div>
+      </div>
     </div>
   </div>
 
@@ -12513,26 +12568,85 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        기존 엔진 handleIncomingPaste(blob) → 기존 AI 변환 파이프라인 그대로
      · localStorage·sessionStorage 에 저장하지 않는다(고객 실명 포함 가능)
      ==================================================================== */
-  var CW_MONKEY = { items: [], sel: '', loading: false, busy: false, pdfjsReady: null, workerOk: false };
+  var CW_MONKEY = { branch: '', branchPicked: false, monkeyId: '', items: [], sel: '', loading: false, reqSeq: 0, busy: false, pdfjsReady: null, workerOk: false };
+  var CW_MONKEY_LABELS = { cheonho: '천호점', gangnam: '강남점' };
   var CW_PDFJS_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
   var CW_PDFJS_WRK = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   var CW_PDFJS_ALT = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
   var CW_PDFJS_WRK_ALT = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
 
+  function cwMonkeyLabel(branch) {
+    return CW_MONKEY_LABELS[branch === 'gangnam' ? 'gangnam' : 'cheonho'];
+  }
+  /* 처음 열 때의 지점 — 내 소속 지점(강남점이면 gangnam, 그 외 천호점·기본은 cheonho) */
+  function cwMonkeyDefaultBranch() {
+    var b = String((CW_S && CW_S.branch) || '');
+    return /강남/.test(b) ? 'gangnam' : 'cheonho';
+  }
+  function cwMonkeyUpdateBranchUi() {
+    var b = CW_MONKEY.branch === 'gangnam' ? 'gangnam' : 'cheonho';
+    var seg = document.getElementById('cwMonkeyBranchSeg');
+    if (seg) {
+      var btns = seg.querySelectorAll('button[data-mbranch]');
+      for (var i = 0; i < btns.length; i++) btns[i].className = (btns[i].getAttribute('data-mbranch') === b) ? 'is-on' : '';
+    }
+    var tt = document.getElementById('cwMonkeyLoginTitle');
+    if (tt) tt.textContent = cwMonkeyLabel(b) + ' 몽키 로그인';
+  }
+  function cwMonkeyShowLogin(msg) {
+    var lg = document.getElementById('cwMonkeyLogin');
+    var lw = document.getElementById('cwMonkeyListWrap');
+    if (lw) lw.hidden = true;
+    if (lg) lg.hidden = false;
+    var con0 = document.getElementById('cwMonkeyConnected'); if (con0) con0.hidden = true;
+    var who0 = document.getElementById('cwMonkeyWho'); if (who0) who0.textContent = '';
+    var pw = document.getElementById('cwMonkeyPw'); if (pw) pw.value = '';
+    var lm = document.getElementById('cwMonkeyLoginMsg');
+    if (lm) {
+      if (msg) { lm.className = 'cw-gate-msg err'; lm.textContent = msg; }
+      else { lm.className = 'cw-gate-msg'; lm.textContent = ''; }
+    }
+    cwMonkeyUpdateBranchUi();
+  }
+  function cwMonkeyShowList() {
+    var lg = document.getElementById('cwMonkeyLogin');
+    var lw = document.getElementById('cwMonkeyListWrap');
+    if (lg) lg.hidden = true;
+    if (lw) lw.hidden = false;
+    var con = document.getElementById('cwMonkeyConnected');
+    var who = document.getElementById('cwMonkeyWho');
+    if (CW_MONKEY.monkeyId) {
+      if (who) who.textContent = CW_MONKEY.monkeyId;
+      if (con) con.hidden = false;
+    } else {
+      if (con) con.hidden = true;
+    }
+    cwMonkeyUpdateBranchUi();
+  }
+
   function cwMonkeyOpen() {
     if (!CW_APPROVED) return;
     var m = document.getElementById('cwMonkeyModal'); if (!m) return;
     m.classList.add('cw-visible');
-    CW_MONKEY.items = []; CW_MONKEY.sel = '';
-    var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">불러오는 중…</div>';
+    if (!CW_MONKEY.branch) CW_MONKEY.branch = cwMonkeyDefaultBranch();
+    CW_MONKEY.items = []; CW_MONKEY.sel = ''; CW_MONKEY.monkeyId = '';
+    var idEl = document.getElementById('cwMonkeyId'); if (idEl) idEl.value = '';
+    var pwEl = document.getElementById('cwMonkeyPw'); if (pwEl) pwEl.value = '';
     var msg = document.getElementById('cwMonkeyMsg'); if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
+    var lm = document.getElementById('cwMonkeyLoginMsg'); if (lm) { lm.className = 'cw-gate-msg'; lm.textContent = ''; }
+    var st = document.getElementById('cwMonkeyStatus'); if (st) st.textContent = '';
     var go = document.getElementById('cwMonkeyGo'); if (go) go.disabled = true;
+    var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">확인 중…</div>';
+    cwMonkeyUpdateBranchUi();
+    cwMonkeyShowList();
     cwMonkeyLoad(false);
   }
   function cwMonkeyClose() {
     var m = document.getElementById('cwMonkeyModal'); if (m) m.classList.remove('cw-visible');
-    CW_MONKEY.items = [];  // 고객 실명 포함 목록 — 화면을 닫으면 메모리에서도 즉시 비움
-    CW_MONKEY.sel = '';
+    // 고객 실명 포함 목록·아이디·비밀번호 입력값 — 화면을 닫으면 메모리·화면에서도 즉시 비움
+    CW_MONKEY.items = []; CW_MONKEY.sel = ''; CW_MONKEY.monkeyId = '';
+    var idEl = document.getElementById('cwMonkeyId'); if (idEl) idEl.value = '';
+    var pwEl = document.getElementById('cwMonkeyPw'); if (pwEl) pwEl.value = '';
   }
 
   function cwMonkeyError(text) {
@@ -12540,8 +12654,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (msg) { msg.className = 'cw-gate-msg err'; msg.textContent = text; }
   }
 
+  function cwMonkeySetBranch(branch) {
+    var b = (branch === 'gangnam') ? 'gangnam' : 'cheonho';
+    if (CW_MONKEY.branch === b) return;
+    CW_MONKEY.branch = b;
+    CW_MONKEY.branchPicked = true;
+    CW_MONKEY.items = []; CW_MONKEY.sel = ''; CW_MONKEY.monkeyId = '';
+    var idEl = document.getElementById('cwMonkeyId'); if (idEl) idEl.value = '';
+    var pwEl = document.getElementById('cwMonkeyPw'); if (pwEl) pwEl.value = '';
+    var lm = document.getElementById('cwMonkeyLoginMsg'); if (lm) { lm.className = 'cw-gate-msg'; lm.textContent = ''; }
+    var msg = document.getElementById('cwMonkeyMsg'); if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
+    var st = document.getElementById('cwMonkeyStatus'); if (st) st.textContent = '';
+    var go = document.getElementById('cwMonkeyGo'); if (go) go.disabled = true;
+    var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">확인 중…</div>';
+    cwMonkeyUpdateBranchUi();
+    cwMonkeyShowList();
+    cwMonkeyLoad(false);
+  }
+
   function cwMonkeyLoad(force) {
-    if (CW_MONKEY.loading) return;
+    var seq = (CW_MONKEY.reqSeq = (CW_MONKEY.reqSeq || 0) + 1);
     CW_MONKEY.loading = true;
     CW_MONKEY.items = []; CW_MONKEY.sel = '';
     var list = document.getElementById('cwMonkeyList');
@@ -12552,15 +12684,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (go) go.disabled = true;
     if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
     if (list) list.innerHTML = '<div class="cw-empty">몽키 출력페이지에 접속하는 중…</div>';
-    CWAPI.monkeyList().then(function (r) {
+    CWAPI.monkeyList(CW_MONKEY.branch).then(function (r) {
+      if (seq !== CW_MONKEY.reqSeq) return;
       CW_MONKEY.loading = false;
+      if (r && !r.ok && r.code === 'login_required') {
+        var expired = !!CW_MONKEY.monkeyId;
+        CW_MONKEY.monkeyId = '';
+        cwMonkeyShowLogin(expired ? '로그인이 만료됐어요. 다시 로그인해 주세요.' : '');
+        return;
+      }
       if (!r || !r.ok) {
         var em = (r && r.error) || '몽키 목록을 불러오지 못했습니다.';
+        cwMonkeyShowList();
         cwMonkeyError(em);
         if (st) st.textContent = '불러오기 실패';
         if (list) list.innerHTML = '<div class="cw-empty">목록을 불러오지 못했습니다.</div>';
         return;
       }
+      CW_MONKEY.monkeyId = r.monkeyId || CW_MONKEY.monkeyId || '';
+      cwMonkeyShowList();
       CW_MONKEY.items = r.items || [];
       if (st) st.textContent = '오늘 ' + CW_MONKEY.items.length + '건 · 새벽 1시 자동 삭제';
       if (!CW_MONKEY.items.length) { if (list) list.innerHTML = '<div class="cw-empty">오늘 올라온 몽키 출력물이 없습니다.</div>'; return; }
@@ -12575,10 +12717,77 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       if (list) list.innerHTML = html;
     }).catch(function (err) {
+      if (seq !== CW_MONKEY.reqSeq) return;
       CW_MONKEY.loading = false;
+      cwMonkeyShowList();
       cwMonkeyError((err && err.message) || '몽키 목록을 불러오지 못했습니다.');
       if (st) st.textContent = '불러오기 실패';
       if (list) list.innerHTML = '<div class="cw-empty">목록을 불러오지 못했습니다.</div>';
+    });
+  }
+
+  /* 팝업 당일 로그인 — 비밀번호는 요청을 보내는 즉시 화면에서도 비우고 어디에도 저장하지 않는다 */
+  function cwMonkeyLogin() {
+    if (CW_MONKEY.busy) return;
+    var idEl = document.getElementById('cwMonkeyId');
+    var pwEl = document.getElementById('cwMonkeyPw');
+    var msg = document.getElementById('cwMonkeyLoginMsg');
+    var mid = idEl ? String(idEl.value || '').trim() : '';
+    var mpw = pwEl ? String(pwEl.value || '') : '';
+    if (!mid || !mpw) {
+      if (msg) { msg.className = 'cw-gate-msg err'; msg.textContent = '아이디와 비밀번호를 입력해 주세요.'; }
+      if (!mid && idEl) idEl.focus(); else if (pwEl) pwEl.focus();
+      return;
+    }
+    if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
+    CW_MONKEY.busy = true;
+    var btn = document.getElementById('cwMonkeyLoginBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '로그인 중…'; }
+    var req = CWAPI.monkeyLogin(mid, mpw, CW_MONKEY.branch);
+    mpw = '';
+    if (pwEl) pwEl.value = '';
+    req.then(function (r) {
+      CW_MONKEY.busy = false;
+      if (btn) { btn.disabled = false; btn.textContent = '로그인하고 목록 보기'; }
+      if (!r || !r.ok) {
+        if (msg) { msg.className = 'cw-gate-msg err'; msg.textContent = (r && r.error) || '몽키 로그인에 실패했습니다.'; }
+        if (pwEl) pwEl.focus();
+        return;
+      }
+      CW_MONKEY.monkeyId = r.monkeyId || mid;
+      if (idEl) idEl.value = '';
+      var lg = document.getElementById('cwMonkeyLogin'); if (lg) lg.hidden = true;
+      var go = document.getElementById('cwMonkeyGo'); if (go) go.disabled = true;
+      var st = document.getElementById('cwMonkeyStatus'); if (st) st.textContent = '불러오는 중…';
+      var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">몽키 출력페이지에 접속하는 중…</div>';
+      cwMonkeyShowList();
+      cwMonkeyLoad(true);
+    }).catch(function (err) {
+      CW_MONKEY.busy = false;
+      if (btn) { btn.disabled = false; btn.textContent = '로그인하고 목록 보기'; }
+      if (msg) { msg.className = 'cw-gate-msg err'; msg.textContent = (err && err.message) || '몽키 로그인에 실패했습니다.'; }
+      if (pwEl) pwEl.focus();
+    });
+  }
+
+  function cwMonkeyLogout() {
+    if (CW_MONKEY.busy) return;
+    CW_MONKEY.busy = true;
+    var btn = document.getElementById('cwMonkeyLogout');
+    if (btn) btn.disabled = true;
+    CWAPI.monkeyLogout(CW_MONKEY.branch).then(function () {
+      CW_MONKEY.busy = false;
+      if (btn) btn.disabled = false;
+      CW_MONKEY.items = []; CW_MONKEY.sel = ''; CW_MONKEY.monkeyId = '';
+      var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '';
+      var st = document.getElementById('cwMonkeyStatus'); if (st) st.textContent = '';
+      var msg = document.getElementById('cwMonkeyMsg'); if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
+      cwMonkeyShowLogin('');
+      var idEl = document.getElementById('cwMonkeyId'); if (idEl) idEl.focus();
+    }).catch(function (err) {
+      CW_MONKEY.busy = false;
+      if (btn) btn.disabled = false;
+      cwMonkeyError((err && err.message) || '몽키 로그아웃에 실패했습니다.');
     });
   }
 
@@ -12687,13 +12896,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = '몽키에서 견적서를 내려받는 중…'; }
     var picked = null;
     for (var i = 0; i < CW_MONKEY.items.length; i++) if (String(CW_MONKEY.items[i].conentIdx) === String(CW_MONKEY.sel)) { picked = CW_MONKEY.items[i]; break; }
-    CWAPI.monkeyFetch(CW_MONKEY.sel).then(function (r) {
+    CWAPI.monkeyFetch(CW_MONKEY.sel, CW_MONKEY.branch).then(function (r) {
+      if (r && !r.ok && r.code === 'login_required') {
+        CW_MONKEY.busy = false;
+        if (go) { go.disabled = true; go.textContent = '이 견적서로 AI 변환'; }
+        CW_MONKEY.items = []; CW_MONKEY.sel = ''; CW_MONKEY.monkeyId = '';
+        cwMonkeyShowLogin('로그인이 만료됐어요. 다시 로그인해 주세요.');
+        return null;
+      }
       if (!r || !r.ok) throw new Error((r && r.error) || '몽키 견적서를 가져오지 못했습니다.');
       if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = '견적서를 이미지로 바꾸는 중…'; }
       var blob = cwBase64ToBlob(r.base64, r.mime || 'application/pdf');
       if (/^image\//i.test(r.mime || '')) return blob;
       return cwRenderPdfToImageBlob(blob);
     }).then(function (imgBlob) {
+      if (!imgBlob) return;
       // 무·유선 모드: 몽키 파일정보에 '유선'/'무선'이 적혀 있으면 그 모드로 맞춰 넣는다
       var info = String((picked && picked.info) || '');
       try {
@@ -12715,6 +12932,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.cwMonkeyOpen = cwMonkeyOpen;
   window.cwMonkeyClose = cwMonkeyClose;
   window.cwMonkeyLoad = cwMonkeyLoad;
+  window.cwMonkeyLogin = cwMonkeyLogin;
+  window.cwMonkeyLogout = cwMonkeyLogout;
+  window.cwMonkeySetBranch = cwMonkeySetBranch;
     </script>
 </body>
 </html>
