@@ -87,6 +87,21 @@
   .hcard-h .newv{background:#dcfce7; color:#166534; border:1px solid #86efac; border-radius:999px; padding:1px 7px; font-size:10px; font-weight:900}
   .hcard-h .newv.hide{display:none}
   .btn.sm{padding:7px 10px; font-size:12px; flex:1 1 auto}
+  /* v26.22 1단계: 상황 칩 · 즉발 힌트 · 👍/👎 */
+  .chiprow{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px}
+  .chip{flex:1 1 30%; border:1.5px solid #93c5fd; background:#eff6ff; color:#1e3a8a; border-radius:999px;
+        padding:9px 6px; font-size:12.5px; font-weight:900; cursor:pointer}
+  .chip:disabled{opacity:.45; cursor:default}
+  .chip.on{background:#1d4ed8; color:#fff; border-color:#1d4ed8}
+  .chipquick{display:none; margin:5px 0 2px; padding:8px 10px; border-radius:10px; background:#fef9c3;
+             border:1px solid #fde047; color:#713f12; font-size:13px; font-weight:800; line-height:1.35}
+  .chipquick.show{display:block}
+  .fbrow{display:none; gap:6px; margin-top:7px}
+  .fbrow.show{display:flex}
+  .fb{flex:1; border:1.5px solid #cbd5e1; background:#fff; border-radius:10px; padding:7px 8px;
+      font-size:12px; font-weight:800; cursor:pointer}
+  .fb.up.on{background:#dcfce7; border-color:#86efac}
+  .fb.down.on{background:#fee2e2; border-color:#fca5a5}
 </style>
 </head>
 <body>
@@ -98,7 +113,7 @@
 
   <div class="timerbox">
     <div class="timer" id="timer">00:00</div>
-    <div class="sub" id="timerSub">마이크 앞 대화만 듣고 50초마다 코칭 힌트를 보냅니다</div>
+    <div class="sub" id="timerSub">마이크 앞 대화만 듣고 주기적으로 코칭 힌트를 보냅니다</div>
     <div class="meter"><i id="meterBar"></i></div>
     <div class="metarow">
       <span class="micstate" id="micState">마이크 대기 — 녹음을 시작하면 입력 레벨이 움직입니다</span>
@@ -133,12 +148,28 @@
 
   <div class="card" id="hintCard">
     <div class="hcard-h">💡 지금 코칭 힌트 <span class="newv hide" id="hintNew">NEW</span></div>
-    <div class="hintstatus" id="hintStatus">녹음을 시작하면 50초마다 자동으로, 또는 [💡 지금 코칭 힌트 받기]로 바로 힌트를 받습니다.</div>
+    <!-- ▼ v26.22 추가 1: 상황 칩 5개 (라벨만 — 힌트 문구는 사관학교 앱이 AJD_LIVE_HINT_CFG 로 내려준다) -->
+    <div class="chiprow" id="chipRow" aria-label="상황 칩">
+      <button class="chip" type="button" data-chip="가격민감" disabled>가격민감</button>
+      <button class="chip" type="button" data-chip="알뜰비교" disabled>알뜰비교</button>
+      <button class="chip" type="button" data-chip="타사비교" disabled>타사비교</button>
+      <button class="chip" type="button" data-chip="이탈신호" disabled>이탈신호</button>
+      <button class="chip" type="button" data-chip="결합문의" disabled>결합문의</button>
+    </div>
+    <div class="chipquick" id="chipQuick"></div>
+    <!-- ▲ -->
+    <div class="hintstatus" id="hintStatus">녹음을 시작하면 주기적으로 자동 코칭 힌트를 받습니다.</div>
     <div class="hstage hide" id="hintStage"></div>
     <div class="hsum" id="hintSummary"></div>
     <div class="hmiss" id="hintMissing"></div>
     <div class="hment" id="hintMent" style="display:none"></div>
     <div class="hmeta" id="hintMeta"></div>
+    <!-- ▼ v26.22 추가 2: 👍/👎 (AI 힌트에만 표시) -->
+    <div class="fbrow" id="fbRow">
+      <button class="fb up" type="button" data-fb="up">👍 도움됨</button>
+      <button class="fb down" type="button" data-fb="down">👎 빗나감</button>
+    </div>
+    <!-- ▲ -->
     <div class="hlog" id="hintLog" style="display:none"></div>
   </div>
 
@@ -172,7 +203,7 @@
 <script>
 (function(){
   'use strict';
-  var HINT_EVERY_SEC = 50;         // 45~60초 범위의 준실시간 힌트 주기
+  var HINT_EVERY_SEC = 28;         // v26.22: 25~30초 경량 힌트 주기 (50 → 28)
   var BK_TIMESLICE_MS = 10000;     // 10초마다 조각 → IndexedDB 자동 백업
   var MAX_BYTES = 25 * 1024 * 1024;
   var DB_NAME = 'ajd_live_rec_db', DB_STORE = 'chunks', LS_SID = 'ajd_live_rec_sid';
@@ -188,6 +219,7 @@
     wakeLock: null, wakeLockOn: false, visBound: false,
     audioCtx: null, analyser: null, data: null, rafId: 0,
     prevContext: '', hintHistory: [],
+    chipCfg: null, chipPick: '', lastHintId: '', lastHintSource: '',
     db: null, lastBlob: null, lastFileName: '',
     lastLoudAt: 0, sendStep: 0
   };
@@ -277,6 +309,10 @@
     $('btnHint').disabled = (st !== 'rec') || S.hintBusy;
     $('btnHint').textContent = S.hintBusy ? '💡 힌트 만드는 중…' : '💡 지금 코칭 힌트 받기';
     $('btnDl').classList.remove('hot');
+    /* v26.22: 상황 칩은 '녹음 중 + 앱이 AJD_LIVE_HINT_CFG 를 내려준 뒤'에만 활성 (미연동·오프라인 = 비활성) */
+    var chipReady = !!(S.chipCfg && S.chipCfg.chips && S.chipCfg.chips.length);
+    var chips = document.querySelectorAll('#chipRow .chip');
+    for(var ci=0; ci<chips.length; ci++) chips[ci].disabled = (st !== 'rec' || !chipReady);
   }
 
   /* ── IndexedDB 자동 백업 ── */
@@ -537,6 +573,10 @@
       try{ dbClearAll().then(function(){ /* 새 세션 시작 — 이전 백업 정리 */ }); }catch(e2){ }
       S.chunks = []; S.hintChunks = []; S.seq = 0; S.bkCount = 0; S.lastBkAt = 0;
       S.prevContext = ''; S.hintHistory = [];
+      S.chipPick = ''; S.lastHintId = ''; S.lastHintSource = '';
+      var cq0 = $('chipQuick'); if(cq0){ cq0.textContent = ''; cq0.classList.remove('show'); }
+      var fbr0 = $('fbRow'); if(fbr0) fbr0.classList.remove('show');
+      var ch0 = document.querySelectorAll('#chipRow .chip'); for(var ci0=0; ci0<ch0.length; ci0++) ch0[ci0].classList.remove('on');
       S.lastBlob = null; S.lastFileName = '';
       $('hintSummary').textContent = ''; $('hintMissing').innerHTML = ''; $('hintMent').style.display = 'none';
       $('hintStage').textContent = ''; $('hintStage').classList.add('hide');
@@ -554,11 +594,11 @@
       if(S.timerId) clearInterval(S.timerId);
       S.timerId = setInterval(tick, 500);
       setPill('● 녹음 중', 'rec');
-      $('timerSub').textContent = '녹음 중 · 50초마다 자동 코칭 힌트';
+      $('timerSub').textContent = '녹음 중 · ' + HINT_EVERY_SEC + '초마다 자동 코칭 힌트';
       requestWakeLock();
       paintButtons();
       paintConn();
-      hintStatus('녹음이 시작됐습니다. 50초 뒤 첫 자동 힌트가 옵니다(또는 [💡 지금 코칭 힌트 받기]).');
+      hintStatus('녹음이 시작됐습니다. ' + HINT_EVERY_SEC + '초 뒤 첫 자동 힌트가 옵니다(또는 [💡 지금 코칭 힌트 받기]).');
       postToOpener({ type: 'AJD_LIVE_REC_STATE', state: 'recording' });
       tick();
     }).catch(function(e){
@@ -584,7 +624,7 @@
     if(S.hintBusy){ S.hintBusy = false; clearTimeout(S.hintTimer); }
     setPill('⏸ 일시정지', 'pause');
     $('timerSub').textContent = '일시정지 중 — [▶ 재개]를 누르면 이어서 녹음합니다';
-    hintStatus('일시정지 중입니다. 재개하면 다시 50초 주기로 힌트가 옵니다.');
+    hintStatus('일시정지 중입니다. 재개하면 다시 ' + HINT_EVERY_SEC + '초 주기로 힌트가 옵니다.');
     paintButtons();
     postToOpener({ type: 'AJD_LIVE_REC_STATE', state: 'paused' });
   }
@@ -596,7 +636,7 @@
     S.lastHintAt = Date.now();
     S.state = 'rec';
     setPill('● 녹음 중', 'rec');
-    $('timerSub').textContent = '녹음 중 · 50초마다 자동 코칭 힌트';
+    $('timerSub').textContent = '녹음 중 · ' + HINT_EVERY_SEC + '초마다 자동 코칭 힌트';
     requestWakeLock();
     paintButtons();
     postToOpener({ type: 'AJD_LIVE_REC_STATE', state: 'recording' });
@@ -725,6 +765,23 @@
     msg('저장할 녹음이 아직 없습니다.', 'info2');
   }
 
+  /* v26.22: 원탭 상황 칩 — 서버 호출 없이 즉발 1줄 힌트 (목표 ≤100ms). 문구는 앱이 내려준 AJD_LIVE_HINT_CFG.chips 에서만 읽는다. */
+  function chipHint(key){
+    if(S.state !== 'rec') return;
+    var cfg = null;
+    if(S.chipCfg && S.chipCfg.chips){
+      for(var i=0;i<S.chipCfg.chips.length;i++) if(S.chipCfg.chips[i].key === key) cfg = S.chipCfg.chips[i];
+    }
+    if(!cfg) return;
+    S.chipPick = key;
+    var box = $('chipQuick');
+    box.textContent = cfg.hint || '';
+    box.classList.add('show');
+    var chips = document.querySelectorAll('#chipRow .chip');
+    for(var j=0;j<chips.length;j++) chips[j].classList.toggle('on', chips[j].getAttribute('data-chip') === key);
+    postToOpener({ type:'AJD_LIVE_HINT_CHIP', chip:key, elapsedSec:Math.round(elapsedSec()), sessionId:S.sessionId || '', at:Date.now() });
+  }
+
   /* ── 힌트 요청/표시 ── */
   function takeHintBlob(cb){
     var hr = S.hintRec;
@@ -774,7 +831,7 @@
         S.hintBusy = false; setHintBusy(false);
         hintStatus('힌트 응답이 아직 오지 않았어요. 잠시 뒤 다시 시도해 주세요.');
       }
-    }, 45000);
+    }, 20000);   // v26.22: 28초 주기 × 경량 프롬프트 → 20초 상한
     takeHintBlob(function(blob){
       if(S.hintReqId !== myId) return;
       if(!blob){
@@ -832,6 +889,9 @@
     var hc = $('hintCard'), nw = $('hintNew');
     if(hc){ hc.classList.add('fresh'); try{ hc.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }catch(e){ } setTimeout(function(){ hc.classList.remove('fresh'); }, 2000); }
     if(nw){ nw.classList.remove('hide'); setTimeout(function(){ nw.classList.add('hide'); }, 4000); }
+    S.lastHintId = d.hintId || ''; S.lastHintSource = 'AI';
+    var fbr = $('fbRow');
+    if(fbr){ fbr.classList.toggle('show', !!S.lastHintId); fbr.querySelectorAll('.fb').forEach(function(x){ x.classList.remove('on'); }); }
   }
   function onHintRes(d){
     var stale = !!(d && d.reqId != null && S.hintReqId && String(d.reqId) !== String(S.hintReqId));   // v26.19-02: 늦게 온 이전 요청 응답은 잠금을 풀지 않는다
@@ -844,7 +904,7 @@
       var sum = String(d.summary || '').trim();
       var ment = String(d.nextMent || '').trim();
       var stg = String(d.stage || '').trim();
-      S.prevContext = ('[' + fmtSec(d.elapsedSec || 0) + ']' + (stg ? (' ' + stg) : '') + ' ' + sum + (ment ? (' / 추천: ' + ment) : '')).slice(0, 1000);
+      S.prevContext = ('[' + fmtSec(d.elapsedSec || 0) + ']' + (stg ? (' ' + stg) : '') + ' ' + sum + (ment ? (' / 추천: ' + ment) : '')).slice(0, 300);
       if(stale){ hintStatus('이전 요청의 힌트가 도착해 화면에 반영했습니다'); return; }
       if(S.state === 'rec'){
         var remain = Math.max(0, Math.ceil(HINT_EVERY_SEC - (Date.now() - S.lastHintAt) / 1000));
@@ -862,6 +922,7 @@
     if(!isTrustedOrigin(e.origin)) return;
     var d = (e && e.data) || {};
     if(d.type === 'AJD_LIVE_HINT_RES'){ onHintRes(d); }
+    else if(d.type === 'AJD_LIVE_HINT_CFG'){ S.chipCfg = d; paintButtons(); }
     else if(d.type === 'AJD_RECORD_ACK'){
       if(d.status === 'received'){ msg('📤 사관학교가 녹음을 받았습니다. 분석을 시작합니다…', 'info2'); setSendStep(2, '사관학교가 녹음을 받았습니다 — 곧 ③ AI 분석이 시작됩니다…'); }
       else if(d.status === 'done'){ msg('✅ 사관학교 AI 코칭 분석이 끝났습니다. 본 화면(사관학교 앱)에서 리포트를 확인해 주세요.', 'ok'); setPill('완료', 'done'); setSendStep(5, '✅ ④ 코칭 리포트 완성 — 사관학교 앱 화면에서 확인하세요. 이 창은 닫아도 됩니다.'); }
@@ -878,6 +939,20 @@
   });
   $('btnStop').addEventListener('click', stopAndSend);
   $('btnHint').addEventListener('click', function(){ requestHint(true); });
+  var chipRow = $('chipRow');
+  if(chipRow) chipRow.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.chip') : null;
+    if(b) chipHint(b.getAttribute('data-chip'));
+  });
+  var fbRow = $('fbRow');
+  if(fbRow) fbRow.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.fb') : null;
+    if(!b || !S.lastHintId) return;
+    var v = b.getAttribute('data-fb');
+    postToOpener({ type:'AJD_LIVE_HINT_FB', hintId:S.lastHintId, verdict:v, elapsedSec:Math.round(elapsedSec()) });
+    b.parentNode.querySelectorAll('.fb').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+  });
   $('btnDl').addEventListener('click', downloadLocal);
   var rc = $('btnReconnect');
   if(rc) rc.addEventListener('click', function(){
@@ -912,6 +987,8 @@
   /* ── 초기화 ── */
   function init(){
     showFormat();
+    var ts = $('timerSub'); if(ts) ts.textContent = '마이크 앞 대화만 듣고 ' + HINT_EVERY_SEC + '초마다 코칭 힌트를 보냅니다';
+    hintStatus('녹음을 시작하면 ' + HINT_EVERY_SEC + '초마다 자동으로, 또는 [💡 지금 코칭 힌트 받기]로 바로 힌트를 받습니다. 녹음 중에는 위 상황 칩을 누르면 즉시 1줄 힌트를 받습니다.');
     paintButtons();
     paintConn();
     postToOpener({ type: 'AJD_LIVE_REC_READY' });
