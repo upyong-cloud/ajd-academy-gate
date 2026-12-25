@@ -2287,6 +2287,13 @@
     .cw-thxbtn.is-on { background: #dcfce7; border-color: #86efac; color: #166534; }
     .cw-thxbtn.is-off { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
     .cw-thxbtn[disabled] { cursor: default; opacity: .9; }
+    /* v38: 관리자 패널 — 🔥 맛돌이 ON/OFF 체크박스 (감사문자 토글 옆) */
+    .cw-mdchk { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px; border: 1px solid #cdd8e6; background: #f1f5f9; color: #64748b; font-size: 11.4px; font-weight: 900; white-space: nowrap; cursor: pointer; user-select: none; }
+    .cw-mdchk input { width: 15px; height: 15px; margin: 0; accent-color: #16a34a; cursor: pointer; }
+    .cw-mdchk.is-on { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .cw-mdchk.is-off { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+    .cw-mdchk.is-master { cursor: default; opacity: .9; }
+    .cw-mdchk.is-master input { cursor: default; }
     @media (max-width: 720px) {
       .cw-vip-head { flex-direction: column; }
       .cw-vip-list { grid-template-columns: 1fr; }
@@ -2526,7 +2533,7 @@
           <span class="cw-brandname">아정당 딸깍 힐러</span>
           <span class="cw-brandsub">아정당 딸깍 힐러 · 유·무선 문자견적</span>
         </span>
-        <span class="cw-version" id="cwVersion">v37 · 2026-12-25 13:30</span>
+        <span class="cw-version" id="cwVersion">v38 · 2026-12-25 13:40</span>
         <span class="cw-levelchip" id="cwLevelChip" title="권한 레벨 — Lv.1 무선·유선 / Lv.2 +렌탈 / Lv.3 +보유 재고 / Lv.4 +알뜰(MCC) / Lv.5 +온·오프 비딩(셀프가입 비딩)·전체 지점 재고">Lv.5</span>
       </div>
       <div class="cw-user">
@@ -2556,7 +2563,7 @@
       <div class="cw-strip-badges">
         <span class="cw-hero-badge" id="cwHeroTeam">1팀</span>
         <span class="cw-hero-badge ghost" id="cwHeroBranch">지점 확인 중</span>
-        <span class="cw-hero-badge ghost" id="cwHeroVer">v37 · 2026-12-25 13:30</span>
+        <span class="cw-hero-badge ghost" id="cwHeroVer">v38 · 2026-12-25 13:40</span>
       </div>
     </div>
 
@@ -8769,8 +8776,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function allowedNow() {
     if (typeof window.cwMatdoriAllowed === 'function') return !!window.cwMatdoriAllowed();
     var s = window.CW_S || {};
-    if (Number(s.level) < 5) return false;
-    return s.isAdmin === true;
+    return !!(s.matdori || s.isAdmin); // v38: 이용자 승인 시트 L열 토글 또는 마스터
   }
 
   /* ---------- 계산 ---------- */
@@ -12140,10 +12146,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function cwApplyConfig() {
     var c = CW_CFG || {};
     // v35.1: 서버가 옛 버전(v35 등)을 보내도 화면엔 최신 배지를 유지 — 서버가 v35.1보다 높을 때만 덮어쓴다
-    var v = 'v37 · 2026-12-25 13:30';
+    var v = 'v38 · 2026-12-25 13:40';
     var sv = c.appVersion || '';
     var svm = /^v(\d+(?:\.\d+)?)/.exec(sv);
-    if (svm && parseFloat(svm[1]) > 37) v = sv;
+    if (svm && parseFloat(svm[1]) > 38) v = sv;
     var vEl = document.getElementById('cwVersion');
     if (vEl) vEl.textContent = v;
     var hvEl = document.getElementById('cwHeroVer');
@@ -12939,16 +12945,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return !!(window.CW_S && (window.CW_S.thanks || window.CW_S.isAdmin));
   }
 
-  // v30: 🔥 맛돌이 접근 — 지점장 계정 이메일(소문자 정규화) 일치 + Lv.5 이상.
-  //   · GAS 직접 빌드에서는 이메일을 정확히 비교한다.
-  //   · 공개(GitHub Pages) 빌드는 이메일 리터럴을 싣지 않고 서버 getSession().isAdmin(같은 이메일 판정)으로 대신 검증한다.
-  var MATDORI_MASTER = ''; // 공개 빌드: 서버 isAdmin 응답으로만 판별
+  // v38: 🔥 맛돌이 접근 — 이용자 승인 시트 L열 토글(서버 getSession().matdori) 또는 마스터(isAdmin) · 레벨 Lv.1~5와 무관
+  //   · 💌 감사문자 서포터(vipAllowed)와 같은 구조다. 서버 getMatdoriData()가 권한을 다시 강제 검증한다.
   function matdoriAllowed() {
-    var s = window.CW_S || {};
-    var lv = Number(s.level) || 0;
-    if (lv < 5) return false;
-    if (MATDORI_MASTER) return String(s.email || '').toLowerCase() === String(MATDORI_MASTER).toLowerCase();
-    return s.isAdmin === true;
+    return !!(window.CW_S && (window.CW_S.matdori || window.CW_S.isAdmin));
   }
   window.cwMatdoriAllowed = matdoriAllowed;
 
@@ -13611,6 +13611,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<td>' + cwStatusBadge(u.status) + (u.role === '관리자' ? ' <span class="cw-badge info">관리자</span>' : '') + '</td>' +
         '<td>' + cwAdminLevelSelect(u) + '</td>' +
         '<td>' + cwAdminThanksToggle(u) + '</td>' +
+        '<td>' + cwAdminMatdoriToggle(u) + '</td>' +
         '<td class="cw-hide-sm" style="font-size:10.8px;color:#94a3b8">' + cwEsc(u.appliedAt) + '</td>' +
         '<td class="cw-hide-sm" style="font-size:10.8px;color:#94a3b8">' + cwEsc(u.approvedBy || '-') + '</td>' +
         '<td style="white-space:nowrap">' +
@@ -13626,8 +13627,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div style="font-size:12.5px;color:#cbd5e1">등록 <b>' + r.users.length + '</b>명 · 승인 대기 <b style="color:var(--warn)">' + pending + '</b>명</div>' +
         '<button type="button" class="cw-btn sm" onclick="cwAdminTab(\'users\')">새로고침</button>' +
       '</div>' +
-      '<table class="cw-table"><thead><tr><th>이름 / 이메일</th><th>지점</th><th>상태</th><th>레벨</th><th>💌 감사문자</th><th class="cw-hide-sm">신청일</th><th class="cw-hide-sm">승인자</th><th>처리</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div class="cw-note">레벨 — Lv.1: 📱 무선 · 🌐 유선 / Lv.2: + 🏠 렌탈 / Lv.3: + 📦 보유 재고(본인 지점) / Lv.4: + 📡 알뜰(MCC) / Lv.5: + ⚔️ 셀프가입 비딩(온·오프) · 전체 지점 재고. 바꾸면 즉시 반영됩니다.<br>💌 감사문자(레벨 무관) — ON 이면 Lv.1이어도 감사문자 서포터 탭이 열리고, OFF 면 Lv.5라도 닫힙니다. 마스터는 항상 ON. 바꾸면 즉시 반영됩니다.</div>';
+      '<table class="cw-table"><thead><tr><th>이름 / 이메일</th><th>지점</th><th>상태</th><th>레벨</th><th>💌 감사문자</th><th>🔥 맛돌이</th><th class="cw-hide-sm">신청일</th><th class="cw-hide-sm">승인자</th><th>처리</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="cw-note">레벨 — Lv.1: 📱 무선 · 🌐 유선 / Lv.2: + 🏠 렌탈 / Lv.3: + 📦 보유 재고(본인 지점) / Lv.4: + 📡 알뜰(MCC) / Lv.5: + ⚔️ 셀프가입 비딩(온·오프) · 전체 지점 재고. 바꾸면 즉시 반영됩니다.<br>💌 감사문자(레벨 무관) — ON 이면 Lv.1이어도 감사문자 서포터 탭이 열리고, OFF 면 Lv.5라도 닫힙니다. 마스터는 항상 ON. 바꾸면 즉시 반영됩니다.<br>🔥 맛돌이(레벨 무관) — 체크하면 맛돌이 탭이 열리고, 끄면 닫힙니다. 마스터는 항상 ON. 바꾸면 즉시 반영됩니다.</div>';
   }
 
   // v13: 레벨 드롭다운(Lv.1 / Lv.2 / Lv.3 / Lv.4 / Lv.5)
@@ -13652,6 +13653,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<button type="button" class="cw-thxbtn is-on" disabled title="마스터 계정은 항상 감사문자 서포터 사용 가능">ON · 마스터</button>';
     }
     return '<button type="button" class="cw-thxbtn ' + (on ? 'is-on' : 'is-off') + '" data-cwthanks="' + cwEsc(u.email) + '" data-cwthankstoggle="' + (on ? '0' : '1') + '" onclick="cwAdminSetThanks(this.getAttribute(\'data-cwthanks\'), this.getAttribute(\'data-cwthankstoggle\') === \'1\')" title="감사문자 서포터 권한 — 레벨(Lv.1~5)과 무관">' + (on ? 'ON' : 'OFF') + '</button>';
+  }
+
+  // v38: 🔥 맛돌이 ON/OFF 체크박스 — 이용자 승인 시트 L열 · 레벨 Lv.1~5와 완전 분리 · 마스터는 항상 ON
+  function cwAdminMatdoriToggle(u) {
+    var on = !!u.matdoriOn;
+    if (u.role === '관리자') {
+      return '<label class="cw-mdchk is-on is-master" title="마스터 계정은 항상 맛돌이 사용 가능"><input type="checkbox" checked disabled /><span>🔥 맛돌이 ON · 마스터</span></label>';
+    }
+    return '<label class="cw-mdchk ' + (on ? 'is-on' : 'is-off') + '" title="🔥 맛돌이 권한 — 레벨(Lv.1~5)과 무관">' +
+      '<input type="checkbox" data-cwmatdori="' + cwEsc(u.email) + '"' + (on ? ' checked' : '') + ' onchange="cwAdminSetMatdori(this.getAttribute(\'data-cwmatdori\'), this.checked)" />' +
+      '<span>🔥 맛돌이 ' + (on ? 'ON' : 'OFF') + '</span></label>';
+  }
+
+  function cwAdminSetMatdori(email, on) {
+    CWAPI.adminSetMatdori(email, !!on).then(function (r) {
+      cwRenderAdminUsers(r);
+      setStatus('🔥 ' + email + ' 맛돌이 → ' + (on ? 'ON' : 'OFF') + ' 저장됨', 'ok');
+      if (CW_S && String(CW_S.email || '').toLowerCase() === String(email || '').toLowerCase()) {
+        CWAPI.session(true).then(function (s) { CW_S = s || CW_S; if (typeof window.cwV13Apply === 'function') window.cwV13Apply(); }).catch(function () {});
+      }
+    }).catch(function (err) {
+      alert('맛돌이 권한 변경 실패: ' + ((err && err.message) || ''));
+      cwAdminTab('users');
+    });
   }
 
   function cwAdminSetThanks(email, on) {
