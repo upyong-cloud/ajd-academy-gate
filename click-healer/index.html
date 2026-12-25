@@ -627,7 +627,7 @@
       .sold-dates-grid-5, .sold-dates-grid-3 { grid-template-columns: repeat(2, 1fr); }
       .grid { grid-template-columns: 1fr; }
     }
-      /* ================= 아정당 딸깍 힐러 : 앱바·게이트·청구서·관리자 ================= */
+      /* ================= 아정당 딸깍 힐러 : 앱바·게이트·관리자 ================= */
     body.cw-loading #mainContainer { display: none; }
 
     .cw-appbar {
@@ -715,7 +715,7 @@
     .cw-gate-msg.ok { color: var(--ok); }
     .cw-gate-foot { margin-top: 13px; font-size: 10.6px; color: #64748b; }
 
-    /* 공용 모달 (청구서·관리자·재검수) */
+    /* 공용 모달 (관리자·재검수) */
     .cw-modal {
       display: none; position: fixed; inset: 0; z-index: 4000;
       background: rgba(3,7,12,0.78); padding: 14px; overflow: auto;
@@ -761,13 +761,6 @@
     .cw-badge.wait { color: #fcd34d; background: rgba(251,191,36,0.13); border-color: rgba(251,191,36,0.4); }
     .cw-badge.no { color: #fca5a5; background: rgba(248,113,113,0.13); border-color: rgba(248,113,113,0.4); }
     .cw-badge.info { color: #7dd3fc; background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.38); }
-
-    .cw-invoice {
-      background: #0d131b; border: 1px solid rgba(212,175,55,0.35); border-radius: 11px;
-      padding: 14px 15px; font-family: 'D2Coding', 'Consolas', monospace;
-      font-size: 12.2px; line-height: 1.65; color: #e6edf7; white-space: pre-wrap;
-    }
-    .cw-invoice b { color: var(--gold-light); }
 
     .cw-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .cw-btn {
@@ -895,18 +888,6 @@
     }
     .cw-zoom-cap { margin-top: 10px; font-size: 12.4px; color: #cbd5e1; }
     .cw-zoom-cap b { color: var(--gold-light); }
-
-    /* 청구서 모달 상단 밈 */
-    .cw-bill-meme {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 11px;
-      padding: 7px 10px; border-radius: 10px; cursor: pointer;
-      border: 1px dashed rgba(212,175,55,.28); background: rgba(10,14,20,.5);
-    }
-    .cw-bill-meme img { height: 64px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.45); }
-    .cw-bill-meme-txt { display: grid; gap: 2px; }
-    .cw-bill-meme-txt b { font-size: 12.4px; color: var(--gold-light); }
-    .cw-bill-meme-txt span { font-size: 10.6px; color: #7c8899; font-weight: 700; }
-    .cw-bill-meme-branchb { border-color: rgba(212,175,55,.5); background: linear-gradient(90deg, rgba(212,175,55,.12), rgba(10,14,20,.5)); }
 
     /* =====================================================================
        v6 — 《아정당 딸깍 힐러》 밝은 테마 (화이트 · 라이트 스카이 · 민트)
@@ -1259,8 +1240,6 @@
     .cw-badge.wait { color: #a35a08; background: #fff6e6; border-color: #fbdcae; }
     .cw-badge.no { color: #b83232; background: #fdeeee; border-color: #f6c9c9; }
     .cw-badge.info { color: #0b6a99; background: #e8f5ff; border-color: #c6e3f8; }
-    .cw-invoice { background: #f8fcff; border-color: #d5e7f6; color: #24425f; }
-    .cw-invoice b { color: #9c6708; }
     .cw-btn { color: #8a5f04; background: #fff8e6; border-color: #f0d79a; }
     .cw-btn:hover { background: #fff1cc; }
     .cw-btn.primary { background: linear-gradient(135deg, #ffd469, #f0b429); color: #3a2a05; }
@@ -1288,13 +1267,6 @@
     .cw-zoom-box img { border: 4px solid #ffffff; box-shadow: 0 26px 60px rgba(20, 70, 110, 0.28); }
     .cw-zoom-cap { color: #24425f; }
     .cw-zoom-cap b { color: #0b6d68; }
-
-    /* ---- 청구서 모달 상단 밈 ---- */
-    .cw-bill-meme { border-color: #e6d3a6; background: linear-gradient(100deg, #fffdf6, #f7fdff); }
-    .cw-bill-meme img { border: 2px solid #ffffff; box-shadow: 0 4px 12px rgba(20,70,110,.16); }
-    .cw-bill-meme-txt b { color: #0c2b45; }
-    .cw-bill-meme-txt span { color: #7b93aa; }
-    .cw-bill-meme-branchb { border-color: #f0d79a; background: linear-gradient(100deg, #fff8e6, #f7fdff); }
 
     /* ---- v7: 사용설명서 모달 ---- */
     .cw-guide .cw-guide-box { max-width: min(760px, 94vw); max-height: 88vh; overflow: auto; padding: 18px 20px 16px; }
@@ -2548,7 +2520,6 @@
         <span class="cw-chip" id="cwMyUsage" style="display:none">이번 달 0건</span>
         <span class="cw-chip" id="cwChip">확인 중…</span>
         <button type="button" class="cw-navbtn cw-guidebtn" onclick="cwOpenGuide()">📖 사용설명서</button>
-        <button type="button" class="cw-navbtn" onclick="cwOpenBilling()">📄 지점별 청구서</button>
         <button type="button" class="cw-navbtn cw-teal" id="cwAdminBtn" style="display:none" onclick="cwOpenAdmin()">🔧 관리자</button>
       </div>
     </div>
@@ -3982,63 +3953,8 @@
       apply();
     }
 
-    /* ---- 🔍 검색바 ② 지점별 청구서 모달 — 지점·직원 필터 ---- */
-    function initBillSearch() {
-      var body = $("cwBillingBody"); if (!body || $("cwV12BillSearch")) return;
-      var box = document.createElement("div");
-      box.className = "cw-v12-search cw-v12-bill-search";
-      box.innerHTML = '<span class="cw-v12-search-ic">🔍</span>' +
-        '<input type="text" id="cwV12BillSearch" autocomplete="off" placeholder="지점·직원 검색" aria-label="지점·직원 검색" />' +
-        '<span class="cw-v12-search-count" id="cwV12BillCount"></span>' +
-        '<button type="button" class="cw-v12-search-clear" id="cwV12BillClear" title="검색어 지우기">✕</button>';
-      body.parentNode.insertBefore(box, body);
-      var empty = document.createElement("div");
-      empty.className = "cw-v12-search-empty"; empty.id = "cwV12BillEmpty";
-      empty.textContent = "검색 결과가 없습니다 — 다른 지점·직원 이름으로 검색해 보세요";
-      empty.style.display = "none";
-      body.parentNode.insertBefore(empty, body.nextSibling);
-      var input = $("cwV12BillSearch");
-      function apply() {
-        var q = String(input.value || "").trim().toLowerCase();
-        var rows = body.querySelectorAll("table tbody tr");
-        var shown = 0;
-        for (var i = 0; i < rows.length; i++) {
-          var hit = !q || String(rows[i].textContent || "").toLowerCase().indexOf(q) !== -1;
-          rows[i].style.display = hit ? "" : "none";
-          if (hit) shown++;
-        }
-        var sel = body.querySelector("select");
-        var optShown = 0, hasSel = false;
-        if (sel) {
-          hasSel = true;
-          for (var j = 0; j < sel.options.length; j++) {
-            var oh = !q || String(sel.options[j].textContent || "").toLowerCase().indexOf(q) !== -1;
-            sel.options[j].hidden = !oh; sel.options[j].disabled = !oh;
-            if (oh) optShown++;
-          }
-        }
-        var count = "";
-        if (q) {
-          if (rows.length) count = shown ? shown + "건" : "0건";
-          else if (hasSel) count = optShown ? optShown + "개 지점" : "0개 지점";
-        }
-        var cnt = $("cwV12BillCount"); if (cnt) cnt.textContent = count;
-        var hasEmpty = !!body.querySelector(".cw-empty");
-        var none = q && !hasEmpty && ((rows.length && shown === 0) || (!rows.length && hasSel && optShown === 0) || (!rows.length && !hasSel));
-        var emp = $("cwV12BillEmpty"); if (emp) emp.style.display = none ? "block" : "none";
-      }
-      input.addEventListener("input", apply);
-      var clearBtn = $("cwV12BillClear");
-      if (clearBtn) clearBtn.addEventListener("click", function () { input.value = ""; apply(); try { input.focus(); } catch (e) {} });
-      if (window.MutationObserver) {
-        try { new MutationObserver(function () { apply(); }).observe(body, { childList: true }); } catch (e) {}
-      }
-      apply();
-    }
-
     function initSearches() {
       try { initGuideSearch(); } catch (e) {}
-      try { initBillSearch(); } catch (e) {}
     }
 
     return {
@@ -4096,7 +4012,7 @@
     var tools = document.getElementById("cwV9Tools");
     if (host && tools && tools.parentNode !== host) host.insertBefore(tools, host.firstChild);
 
-    // v12: 프로그레스 바·스켈레톤 래퍼 마운트 + 검색바(사용설명서·청구서). 렌탈 안내 탭이 생긴 뒤에 넣도록 한 번 늦춘다
+    // v12: 프로그레스 바·스켈레톤 래퍼 마운트 + 검색바(사용설명서). 렌탈 안내 탭이 생긴 뒤에 넣도록 한 번 늦춘다
     try { v12.mount(); } catch (e) {}
     setTimeout(function () { try { v12.initSearches(); } catch (e) {} }, 0);
 
@@ -11957,23 +11873,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     </div>
   </div>
 
-  <!-- ===================== 지점별 청구서 / 사용량 순위 ===================== -->
-  <div class="cw-modal" id="cwBillingModal" onclick="if(event.target===this)cwClose('cwBillingModal')">
-    <div class="cw-modal-box">
-      <div class="cw-modal-head">
-        <span class="cw-modal-title">📄 지점별 청구서 · 사용량 순위</span>
-        <button type="button" class="cw-modal-close" onclick="cwClose('cwBillingModal')">닫기</button>
-      </div>
-      <div class="cw-tabs">
-        <button type="button" class="cw-tab active" id="cwBillTabInvoice" onclick="cwShowBillTab('invoice')">청구서</button>
-        <button type="button" class="cw-tab" id="cwBillTabBranch" onclick="cwShowBillTab('branch')">지점별 사용량</button>
-        <button type="button" class="cw-tab" id="cwBillTabStaff" onclick="cwShowBillTab('staff')">직원별 순위</button>
-      </div>
-      <div class="cw-bill-meme" id="cwBillMeme"></div>
-      <div id="cwBillingBody"><div class="cw-empty">불러오는 중…</div></div>
-    </div>
-  </div>
-
   <!-- ===================== 관리자 대시보드 ===================== -->
   <div class="cw-modal" id="cwAdminModal" onclick="if(event.target===this)cwClose('cwAdminModal')">
     <div class="cw-modal-box">
@@ -11993,16 +11892,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   <script>
   /* =========================================================================
-     아정당 딸깍 힐러 v1.0 — 서버 브리지 / 승인 게이트 / 청구서 / 관리자
+     아정당 딸깍 힐러 v1.0 — 서버 브리지 / 승인 게이트 / 관리자
      · 딸깍이-PRO 엔진은 위쪽 원본 스크립트를 100% 그대로 쓰고, 네트워크 함수만
        Apps Script 서버 프록시로 바꿔 끼운다(브라우저에 API 키가 내려가지 않음).
      ========================================================================= */
   var CW_S = null;
   var CW_APPROVED = false;
   var CW_CFG = {};
-  var CW_BILL = null;
-  var CW_BILL_MONTH = '';
-  var CW_BILL_TAB = 'invoice';
   var CW_LAST_MODEL = '';
 
   function cwEsc(s) {
@@ -12125,7 +12021,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     upload: function (p) { return cwCallFn('apiUpload', [p]); },
     logRun: function (p) { return cwCallFn('apiLogRun', [p]); },
     review: function (p) { return cwCallFn('apiSubmitReview', [p]); },
-    billing: function (m) { return cwCallFn('getBilling', [m]); },
     myUsage: function () { return cwCallFn('getMyUsage', []); },
     adminUsers: function () { return cwCallFn('adminGetUsers', []); },
     adminSetUser: function (e, s) { return cwCallFn('adminSetUserStatus', [e, s]); },
@@ -12490,7 +12385,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function cwV7Ready(msg) {
     var m = String(msg || '');
     if (/복사되었습니다/.test(m)) {
-      if (!/청구서/.test(m)) cwReadyOverlay('relaxed', '복사 완료!', '고객에게 바로 전달하세요~', 1800, null, true);
+      cwReadyOverlay('relaxed', '복사 완료!', '고객에게 바로 전달하세요~', 1800, null, true);
       return;
     }
     cwConversionReady();
@@ -12923,217 +12818,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function cwClose(id) {
     var el = document.getElementById(id);
     if (el) el.classList.remove('cw-visible');
-  }
-
-  /* ---------- 청구서 ---------- */
-  function cwOpenBilling() {
-    if (!CW_APPROVED) return;
-    CW_BILL_MONTH = '';
-    document.getElementById('cwBillingModal').classList.add('cw-visible');
-    document.getElementById('cwBillingBody').innerHTML = '<div class="cw-empty">불러오는 중…</div>';
-    cwBillMemeRefresh('');
-    CWAPI.billing('').then(function (res) {
-      CW_BILL = res;
-      if (res && res.ok) CW_BILL_MONTH = res.month;
-      cwRenderBilling();
-    }).catch(function (err) {
-      document.getElementById('cwBillingBody').innerHTML = '<div class="cw-empty">불러오지 못했습니다 — ' + cwEsc((err && err.message) || '') + '</div>';
-    });
-  }
-
-  function cwBillMonth(delta) {
-    if (!CW_BILL_MONTH) return;
-    var parts = CW_BILL_MONTH.split('-');
-    var y = Number(parts[0]), m = Number(parts[1]) + delta;
-    if (m < 1) { m = 12; y -= 1; }
-    if (m > 12) { m = 1; y += 1; }
-    var target = y + '-' + String(m).padStart(2, '0');
-    CM_BILL_LOAD(target);
-  }
-  function CM_BILL_LOAD(target) {
-    document.getElementById('cwBillingBody').innerHTML = '<div class="cw-empty">' + cwEsc(target) + ' 불러오는 중…</div>';
-    CWAPI.billing(target).then(function (res) {
-      CW_BILL = res;
-      if (res && res.ok) CW_BILL_MONTH = res.month;
-      cwRenderBilling();
-    }).catch(function (err) {
-      document.getElementById('cwBillingBody').innerHTML = '<div class="cw-empty">불러오지 못했습니다 — ' + cwEsc((err && err.message) || '') + '</div>';
-    });
-  }
-
-  function cwShowBillTab(tab) {
-    CW_BILL_TAB = tab;
-    ['invoice', 'branch', 'staff'].forEach(function (t) {
-      var el = document.getElementById('cwBillTab' + t.charAt(0).toUpperCase() + t.slice(1));
-      if (el) el.className = 'cw-tab' + (t === tab ? ' active' : '');
-    });
-    if (tab !== 'invoice') cwBillMemeRefresh('');
-    cwRenderBilling();
-  }
-
-  function cwRenderBilling() {
-    var res = CW_BILL;
-    var host = document.getElementById('cwBillingBody');
-    if (!host) return;
-    if (!res || !res.ok) { host.innerHTML = '<div class="cw-empty">데이터가 없습니다.</div>'; return; }
-    var unit = cwNum(res.unitPrice) + (res.currency || '원');
-    var head = '<div class="cw-row" style="justify-content:space-between;margin-bottom:10px;gap:10px">' +
-      '<div class="cw-row">' +
-        '<button type="button" class="cw-btn sm" onclick="cwBillMonth(-1)">◀</button>' +
-        '<strong style="color:var(--gold-light);font-size:14px;letter-spacing:.4px">' + cwEsc(res.month) + '</strong>' +
-        '<button type="button" class="cw-btn sm" onclick="cwBillMonth(1)">▶</button>' +
-      '</div>' +
-      '<div style="font-size:12px;color:var(--text-muted)">단가 <b style="color:#fff">' + unit + '</b> · 합계 <b style="color:var(--gold-light)">' + cwNum(res.totalAmount) + (res.currency || '원') + '</b> (' + cwNum(res.total) + '건)</div>' +
-    '</div>';
-
-    if (!res.branches.length) {
-      host.innerHTML = head + '<div class="cw-empty">' + cwEsc(res.month) + ' 사용 기록이 아직 없습니다.<br>견적서를 한 번 변환하면 여기에 쌓입니다.</div>';
-      return;
-    }
-
-    if (CW_BILL_TAB === 'branch') {
-      var rows = '';
-      for (var i = 0; i < res.branches.length; i++) {
-        var b = res.branches[i];
-        rows += '<tr class="' + (i === 0 ? 'cw-top' : '') + '">' +
-          '<td><b>' + cwEsc(b.branch) + '</b></td>' +
-          '<td class="cw-num">' + cwNum(b.analyze) + '</td>' +
-          '<td class="cw-num">' + cwNum(b.upload) + '</td>' +
-          '<td class="cw-num">' + cwNum(b.recheck) + '</td>' +
-          '<td class="cw-num">' + cwNum(b.fail) + '</td>' +
-          '<td class="cw-num">' + cwNum(b.count) + '</td>' +
-          '<td class="cw-num">' + cwNum(b.amount) + '</td>' +
-        '</tr>';
-      }
-      host.innerHTML = head +
-        '<table class="cw-table"><thead><tr><th>지점</th><th class="cw-num">견적 분석</th><th class="cw-num">이미지 직링크</th><th class="cw-num">재검수</th><th class="cw-num">실패</th><th class="cw-num">합계</th><th class="cw-num">청구액(' + (res.currency || '원') + ')</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-        '<div class="cw-note">합계 = 분석 + 이미지 직링크 + 재검수 (단가 ' + unit + ') · 실패 건도 사용 시도로 집계합니다.</div>';
-      return;
-    }
-
-    if (CW_BILL_TAB === 'staff') {
-      var r2 = '';
-      for (var j = 0; j < res.staffRank.length; j++) {
-        var s = res.staffRank[j];
-        var medal = j === 0 ? '🥇' : (j === 1 ? '🥈' : (j === 2 ? '🥉' : (j + 1)));
-        r2 += '<tr class="' + (j < 3 ? 'cw-top' : '') + '">' +
-          '<td style="width:44px">' + medal + '</td>' +
-          '<td><b>' + cwEsc(s.name) + '</b><div style="font-size:10.5px;color:#64748b">' + cwEsc(s.email) + '</div></td>' +
-          '<td>' + cwEsc(s.branch) + '</td>' +
-          '<td class="cw-num">' + cwNum(s.count) + '</td>' +
-          '<td class="cw-num">' + cwNum(s.count * res.unitPrice) + '</td>' +
-        '</tr>';
-      }
-      host.innerHTML = head +
-        '<table class="cw-table"><thead><tr><th>순위</th><th>이름</th><th>지점</th><th class="cw-num">사용 건수</th><th class="cw-num">환산액</th></tr></thead><tbody>' + r2 + '</tbody></table>';
-      return;
-    }
-
-    // 청구서 탭 — 1위 지점의 장난 청구서 + 지점 선택
-    var top = res.branches[0];
-    var opts = '';
-    for (var k = 0; k < res.branches.length; k++) {
-      opts += '<option value="' + cwEsc(res.branches[k].branch) + '">' + cwEsc(res.branches[k].branch) + ' (' + cwNum(res.branches[k].count) + '건)</option>';
-    }
-    var bill = cwInvoiceText(top, res);
-    cwBillMemeRefresh(top.branch);
-    host.innerHTML = head +
-      '<div class="cw-row" style="margin-bottom:9px;gap:10px">' +
-        '<select id="cwBillBranchSel" onchange="cwRenderInvoice()" style="background:var(--bg-input);color:#e2e8f0;border:1px solid var(--border-subtle);border-radius:8px;padding:7px 9px;font-size:12.5px">' + opts + '</select>' +
-        '<button type="button" class="cw-btn teal" onclick="cwCopyInvoice()">청구서 복사</button>' +
-      '</div>' +
-      '<div class="cw-invoice" id="cwInvoiceBox">' + cwEsc(bill) + '</div>' +
-      '<div class="cw-note">※ 장난용 청구서입니다. 실제로 청구되지 않습니다. 문구·단가는 관리자 대시보드 → 앱 설정에서 바꿀 수 있습니다.</div>';
-  }
-
-  function cwPickBranch(name) {
-    if (!CW_BILL) return null;
-    for (var i = 0; i < CW_BILL.branches.length; i++) {
-      if (CW_BILL.branches[i].branch === name) return CW_BILL.branches[i];
-    }
-    return null;
-  }
-
-  function cwInvoiceText(b, res) {
-    var unit = cwNum(res.unitPrice) + (res.currency || '원');
-    var lines = [];
-    lines.push('📄 ' + b.invoiceTitle);
-    lines.push(b.invoiceTo);
-    lines.push('');
-    lines.push('이번 달(' + res.month + ') 딸깍딸깍 사용 내역');
-    lines.push('- 문자 견적 분석 : ' + cwNum(b.analyze) + '건');
-    lines.push('- 이미지 직링크  : ' + cwNum(b.upload) + '건');
-    lines.push('- 재검수 요청    : ' + cwNum(b.recheck) + '건');
-    if (b.fail) lines.push('- 실패 시도      : ' + cwNum(b.fail) + '건');
-    lines.push('────────────────────');
-    lines.push('합계 ' + cwNum(b.count) + '건 × ' + unit + ' = ' + cwNum(b.amount) + (res.currency || '원'));
-    if (b.staff && b.staff.length) {
-      lines.push('');
-      lines.push('[사용자별]');
-      for (var i = 0; i < b.staff.length; i++) {
-        lines.push('· ' + b.staff[i].name + ' : ' + cwNum(b.staff[i].count) + '건');
-      }
-    }
-    lines.push('');
-    lines.push('※ 본 청구서는 장난용이며 실제 청구되지 않습니다.');
-    lines.push('— 아정당 딸깍 힐러');
-    return lines.join('\n');
-  }
-
-  function cwRenderInvoice() {
-    var sel = document.getElementById('cwBillBranchSel');
-    if (!sel || !CW_BILL) return;
-    var b = cwPickBranch(sel.value);
-    if (!b) return;
-    cwBillMemeRefresh(sel.value);
-    var box = document.getElementById('cwInvoiceBox');
-    if (box) box.textContent = cwInvoiceText(b, CW_BILL);
-  }
-
-  /* 청구서 모달 상단 밈 — 보는 지점의 팀 밈으로 바뀌다 */
-  function cwBillMemeRefresh(branchName) {
-    var host = document.getElementById('cwBillMeme');
-    if (!host) return;
-    var team = branchName ? cwTeam(branchName) : cwTeam();
-    var url = cwMemeUrl('base', team);
-    var txt = (CW_CFG && CW_CFG.memeBillText) || '이번 달도 딸깍으로 정산 끝~';
-    var who = branchName ? branchName + ' · ' + cwTeamLabel(team) : cwTeamLabel(team);
-    host.className = 'cw-bill-meme cw-bill-meme-' + team;
-    host.innerHTML =
-      (url ? '<img src="' + cwEsc(url) + '" alt="청구서 캐릭터 밈" onerror="this.style.display=\'none\'" />' : '') +
-      '<span class="cw-bill-meme-txt"><b>' + cwEsc(txt) + '</b><span>' + cwEsc(who) + '</span></span>';
-    if (url) host.onclick = function () { cwMemeZoom('base', team); };
-  }
-
-  function cwCopyInvoice() {
-    var box = document.getElementById('cwInvoiceBox');
-    if (!box) return;
-    var txt = box.textContent || '';
-    var done = function () { setStatus('📄 청구서 문구가 복사되었습니다.', 'ok'); };
-    if (window.cwCopyText) {
-      window.cwCopyText(txt).then(function (copied) {
-        if (copied) { done(); return; }
-        cwFallbackCopy(txt);
-        setStatus('⚠️ 자동 복사가 막혀 청구서를 직접 선택해 주세요.', 'warn');
-      });
-      return;
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(done).catch(function () { cwFallbackCopy(txt); done(); });
-    } else { cwFallbackCopy(txt); done(); }
-  }
-
-  function cwFallbackCopy(txt) {
-    var plain = txt;
-    try { if (window.cwDressText) plain = window.cwDressText(txt); } catch (e) {}
-    var ta = document.createElement('textarea');
-    ta.value = plain;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(ta);
   }
 
   /* ---------- 부팅 ---------- */
