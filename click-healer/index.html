@@ -8243,11 +8243,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try { if (step3 && step3.scrollIntoView) step3.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
   };
 
-  function copyOut(text, okMsg) {
+  function copyOut(text, okMsg, onOk) {
     if (!text) return;
     var done = function (ok) {
       if (ok) window.cwVipToast(okMsg || '복사 완료');
       else window.cwVipToast('브라우저가 자동 복사를 막았습니다 — 미리보기 문구를 길게 눌러 복사해 주세요.');
+      if (ok && typeof onOk === 'function') { try { onOk(); } catch (e) {} }
     };
     if (window.cwCopyText) {
       try { window.cwCopyText(text).then(done).catch(function () { done(false); }); return; } catch (e) {}
@@ -8258,21 +8259,76 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     done(false);
   }
 
+  /* v39: '발송' 트레킹 — 계약번호가 실제로 매핑된 복사일 때만 개인 공개 로거로 보낸다.
+     · cwVipCopyAll / cwVipCopyOne / cwVipCopyBulk 에서만 호출. 내 URL 열기(cwVipOpenMyUrl)는 발송 아님 → 미호출.
+     · 계약번호는 AJO... 형식만. 빈 값 · 테스트(-TEST / BOTCHECK / ALIVE)는 절대 보내지 않는다.
+     · '발송'은 상담신청이 아니므로 슬랙 웹훅(한번보고두번보고bot)은 울리지 않는다. */
+  var VIP_EVENT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxI8-UcqGdIsC_iQLqAj0jGYL_W17d9VGYj2XFWtkNT2ehPseir95p2DBr9jxoksszI/exec';
+
+  function isSentContract(id) {
+    var cid = String(id === null || id === undefined ? '' : id).trim();
+    if (!cid) return false;
+    if (!/^AJO[0-9A-Za-z-]+$/.test(cid)) return false;
+    if (/TEST|BOTCHECK|ALIVE/i.test(cid)) return false;
+    return true;
+  }
+
+  function sendVipSent(ids, type) {
+    var ep = String(VIP_EVENT_ENDPOINT || '').trim();
+    if (!ep) return 0;
+    var slot = currentSlot();
+    var staff = slot ? (slot.name || '') : '';
+    var branch = currentBranch(slot);
+    var detail = '감사문자 복사 · ' + (type === 'internet' ? '인터넷' : '모바일');
+    var sent = 0;
+    (ids || []).forEach(function (id) {
+      if (!isSentContract(id)) return;
+      var body = JSON.stringify({
+        event: '발송', contract: String(id).trim(), branch: branch, staff: staff, detail: detail, at: new Date().toISOString()
+      });
+      sent += 1;
+      try {
+        var queued = false;
+        try {
+          if (window.navigator && window.navigator.sendBeacon) {
+            queued = window.navigator.sendBeacon(ep, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
+          }
+        } catch (e) { queued = false; }
+        if (!queued && window.fetch) {
+          try {
+            window.fetch(ep, {
+              method: 'POST', mode: 'no-cors', keepalive: true,
+              headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body
+            }).catch(function () {});
+          } catch (e) {}
+        }
+      } catch (e) {}
+    });
+    return sent;
+  }
+
   window.cwVipCopyAll = function () {
     var slot = currentSlot();
-    var text = buildMessage(slot, CW_VIP.type, CW_VIP.contract);
-    copyOut(text, '📋 링크 + 감사 문자 1초 복사 완료 (' + (slot ? slot.name : '') + ' · ' + (CW_VIP.type === 'internet' ? '인터넷' : '모바일') + ')');
+    var contract = CW_VIP.contract;
+    var text = buildMessage(slot, CW_VIP.type, contract);
+    copyOut(text, '📋 링크 + 감사 문자 1초 복사 완료 (' + (slot ? slot.name : '') + ' · ' + (CW_VIP.type === 'internet' ? '인터넷' : '모바일') + ')', function () {
+      sendVipSent([contract], CW_VIP.type);
+    });
   };
   window.cwVipCopyOne = function (id, type) {
     var slot = currentSlot();
-    copyOut(buildMessage(slot, type, id), '📋 ' + id + ' 감사문자 복사 완료');
+    copyOut(buildMessage(slot, type, id), '📋 ' + id + ' 감사문자 복사 완료', function () {
+      sendVipSent([id], type);
+    });
   };
   window.cwVipCopyBulk = function () {
     var slot = currentSlot();
     var items = CW_VIP.bulkItems || [];
     if (!items.length) { window.cwVipToast('일괄 복사할 계약이 없습니다.'); return; }
     var blocks = items.map(function (r) { return buildMessage(slot, r.type, r.id); });
-    copyOut(blocks.join('\n\n────────────\n\n'), '📋 ' + (slot ? slot.name : '') + ' 계약 ' + items.length + '건 일괄 복사 완료');
+    copyOut(blocks.join('\n\n────────────\n\n'), '📋 ' + (slot ? slot.name : '') + ' 계약 ' + items.length + '건 일괄 복사 완료', function () {
+      items.forEach(function (r) { sendVipSent([r.id], r.type); });
+    });
   };
 
   window.cwVipOpenMyUrl = function () {
