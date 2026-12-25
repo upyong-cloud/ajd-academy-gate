@@ -2541,7 +2541,7 @@
           <span class="cw-brandname">아정당 딸깍 힐러</span>
           <span class="cw-brandsub">아정당 딸깍 힐러 · 유·무선 문자견적</span>
         </span>
-        <span class="cw-version" id="cwVersion">v34 · 2026-12-25 11:13</span>
+        <span class="cw-version" id="cwVersion">v35 · 2026-12-25 11:57</span>
         <span class="cw-levelchip" id="cwLevelChip" title="권한 레벨 — Lv.1 무선·유선 / Lv.2 +렌탈 / Lv.3 +보유 재고 / Lv.4 +알뜰(MCC) / Lv.5 +온·오프 비딩(셀프가입 비딩)·전체 지점 재고">Lv.5</span>
       </div>
       <div class="cw-user">
@@ -2572,7 +2572,7 @@
       <div class="cw-strip-badges">
         <span class="cw-hero-badge" id="cwHeroTeam">1팀</span>
         <span class="cw-hero-badge ghost" id="cwHeroBranch">지점 확인 중</span>
-        <span class="cw-hero-badge ghost" id="cwHeroVer">v34 · 2026-12-25 11:13</span>
+        <span class="cw-hero-badge ghost" id="cwHeroVer">v35 · 2026-12-25 11:57</span>
       </div>
     </div>
 
@@ -12090,7 +12090,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return;
       }
       var id = 'c' + (++CW_BRG.seq) + '_' + Date.now();
-      var wait = (fn === 'apiGemini' || fn === 'apiUpload' || fn === 'fetchMonkeyPrint' || fn === 'listMonkeyPrints' || fn === 'loginMonkey') ? 300000 : 90000;
+      var wait = (fn === 'apiGemini' || fn === 'apiUpload' || fn === 'fetchMonkeyPrint' || fn === 'listMonkeyPrints' || fn === 'loginMonkey' || fn === 'loginAndListMonkeyPrints' || fn === 'loginAndFetchMonkeyPrint') ? 300000 : 90000;
       var timer = setTimeout(function () {
         if (CW_BRG.pending[id]) { delete CW_BRG.pending[id]; reject(new Error('서버 응답이 늦습니다. 잠시 후 다시 시도해 주세요.')); }
       }, wait);
@@ -12146,6 +12146,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     monkeyLogout: function (branch) { return cwCallFn('logoutMonkey', [branch]); },
     monkeyList: function (branch) { return cwCallFn('listMonkeyPrints', [branch]); },
     monkeyFetch: function (idx, branch) { return cwCallFn('fetchMonkeyPrint', [idx, branch]); },
+    monkeyLoginAndList: function (id, pw, branch) { return cwCallFn('loginAndListMonkeyPrints', [id, pw, branch]); },
+    monkeyLoginAndFetch: function (id, pw, idx, branch) { return cwCallFn('loginAndFetchMonkeyPrint', [id, pw, idx, branch]); },
     matdori: function () { return cwCallFn('getMatdoriData', []); }
   };
 
@@ -12211,11 +12213,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function cwApplyConfig() {
     var c = CW_CFG || {};
-    // v34: 서버가 옛 버전(v13 등)을 보내도 화면엔 최신 배지를 유지 — 서버가 v34 이상일 때만 덮어쓴다
-    var v = 'v34 · 2026-12-25 11:13';
+    // v35: 서버가 옛 버전(v13 등)을 보내도 화면엔 최신 배지를 유지 — 서버가 v35 이상일 때만 덮어쓴다
+    var v = 'v35 · 2026-12-25 11:57';
     var sv = c.appVersion || '';
     var svm = /^v(\d+)/.exec(sv);
-    if (svm && Number(svm[1]) >= 34) v = sv;
+    if (svm && Number(svm[1]) >= 35) v = sv;
     var vEl = document.getElementById('cwVersion');
     if (vEl) vEl.textContent = v;
     var hvEl = document.getElementById('cwHeroVer');
@@ -13769,8 +13771,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <div class="cw-monkey-seg" id="cwMonkeyBranchSeg" role="group" aria-label="몽키 지점 선택">
           <button type="button" data-mbranch="cheonho" onclick="cwMonkeySetBranch('cheonho')">천호점</button>
           <button type="button" data-mbranch="gangnam" onclick="cwMonkeySetBranch('gangnam')">강남점</button>
+          <button type="button" data-mbranch="other" onclick="cwMonkeySetBranch('other')">다른 지점</button>
         </div>
-        <span class="cw-monkey-branchnote">지점마다 몽키 계정이 달라요</span>
+        <span class="cw-monkey-branchnote">몽키 계정이 지점을 정해요</span>
       </div>
 
       <!-- 로그인 폼 — 세션이 없거나 만료되면 표시 -->
@@ -13782,7 +13785,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <label class="cw-monkey-field"><span>비밀번호</span>
           <input type="password" id="cwMonkeyPw" autocomplete="current-password" placeholder="비밀번호" onkeydown="if(event.key==='Enter'){event.preventDefault();cwMonkeyLogin();}" />
         </label>
-        <div class="cw-monkey-note">비밀번호는 저장하지 않고 로그인 세션만 최대 6시간 임시 유지돼요.</div>
+        <div class="cw-monkey-note">내 지점 몽키 출력ID/PW로 화곡·부평·천호·강남 전 지점 실시간 사용 가능 · 팝업 닫으면 비밀번호 즉시 삭제</div>
         <div class="cw-row" style="margin-top:10px;justify-content:flex-end;">
           <button type="button" class="cw-btn" onclick="cwMonkeyClose()">취소</button>
           <button type="button" class="cw-btn primary" id="cwMonkeyLoginBtn" onclick="cwMonkeyLogin()">로그인하고 목록 보기</button>
@@ -14113,16 +14116,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      · 선택 → fetchMonkeyPrint(idx) → PDF(base64) → pdf.js 로 이미지 렌더 →
        기존 엔진 handleIncomingPaste(blob) → 기존 AI 변환 파이프라인 그대로
      · localStorage·sessionStorage 에 저장하지 않는다(고객 실명 포함 가능)
+     v35: 몽키 단일 실행 — 로그인+목록(monkeyLoginAndList) / 로그인+목록+PDF(monkeyLoginAndFetch)
+       · 한 실행 안에서 몽키 로그인·목록·PDF 를 끝낸다(몽키 ci_session 출구 IP 바인딩 우회)
+       · 아이디·비밀번호는 팝업이 열려 있는 동안 JS 메모리(CW_MONKEY.memId/memPw)에만 보관,
+         팝업을 닫거나 로그아웃하면 즉시 완전 소거 — 저장소·쿠키 저장 없음
      ==================================================================== */
-  var CW_MONKEY = { branch: '', branchPicked: false, monkeyId: '', items: [], sel: '', loading: false, reqSeq: 0, busy: false, pdfjsReady: null, workerOk: false };
-  var CW_MONKEY_LABELS = { cheonho: '천호점', gangnam: '강남점' };
+  var CW_MONKEY = { branch: '', branchPicked: false, monkeyId: '', memId: '', memPw: '', items: [], sel: '', loading: false, reqSeq: 0, busy: false, pdfjsReady: null, workerOk: false };
+  var CW_MONKEY_LABELS = { cheonho: '천호점', gangnam: '강남점', other: '다른 지점' };
   var CW_PDFJS_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
   var CW_PDFJS_WRK = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   var CW_PDFJS_ALT = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
   var CW_PDFJS_WRK_ALT = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
 
+  function cwMonkeyNormBranch(branch) {
+    var b = String(branch === null || branch === undefined ? '' : branch).toLowerCase();
+    if (b === 'gangnam') return 'gangnam';
+    if (b === 'other') return 'other';
+    return 'cheonho';
+  }
   function cwMonkeyLabel(branch) {
-    return CW_MONKEY_LABELS[branch === 'gangnam' ? 'gangnam' : 'cheonho'];
+    return CW_MONKEY_LABELS[cwMonkeyNormBranch(branch)];
   }
   /* 처음 열 때의 지점 — 내 소속 지점(강남점이면 gangnam, 그 외 천호점·기본은 cheonho) */
   function cwMonkeyDefaultBranch() {
@@ -14130,7 +14143,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return /강남/.test(b) ? 'gangnam' : 'cheonho';
   }
   function cwMonkeyUpdateBranchUi() {
-    var b = CW_MONKEY.branch === 'gangnam' ? 'gangnam' : 'cheonho';
+    var b = cwMonkeyNormBranch(CW_MONKEY.branch);
     var seg = document.getElementById('cwMonkeyBranchSeg');
     if (seg) {
       var btns = seg.querySelectorAll('button[data-mbranch]');
@@ -14170,27 +14183,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     cwMonkeyUpdateBranchUi();
   }
 
+  /* v35: 팝업을 열면 로그인 폼부터 — 몽키 세션을 서버에 남기지 않는다(단일 실행) */
   function cwMonkeyOpen() {
     if (!CW_APPROVED) return;
     var m = document.getElementById('cwMonkeyModal'); if (!m) return;
     m.classList.add('cw-visible');
     if (!CW_MONKEY.branch) CW_MONKEY.branch = cwMonkeyDefaultBranch();
+    CW_MONKEY.reqSeq = (CW_MONKEY.reqSeq || 0) + 1;
     CW_MONKEY.items = []; CW_MONKEY.sel = ''; CW_MONKEY.monkeyId = '';
+    CW_MONKEY.memId = ''; CW_MONKEY.memPw = '';
     var idEl = document.getElementById('cwMonkeyId'); if (idEl) idEl.value = '';
     var pwEl = document.getElementById('cwMonkeyPw'); if (pwEl) pwEl.value = '';
     var msg = document.getElementById('cwMonkeyMsg'); if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
-    var lm = document.getElementById('cwMonkeyLoginMsg'); if (lm) { lm.className = 'cw-gate-msg'; lm.textContent = ''; }
     var st = document.getElementById('cwMonkeyStatus'); if (st) st.textContent = '';
-    var go = document.getElementById('cwMonkeyGo'); if (go) go.disabled = true;
-    var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">확인 중…</div>';
+    var go = document.getElementById('cwMonkeyGo'); if (go) { go.disabled = true; go.textContent = '이 견적서로 AI 변환'; }
+    var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">불러오는 중…</div>';
     cwMonkeyUpdateBranchUi();
-    cwMonkeyShowList();
-    cwMonkeyLoad(false);
+    cwMonkeyShowLogin('');
+    if (idEl) idEl.focus();
   }
   function cwMonkeyClose() {
     var m = document.getElementById('cwMonkeyModal'); if (m) m.classList.remove('cw-visible');
-    // 고객 실명 포함 목록·아이디·비밀번호 입력값 — 화면을 닫으면 메모리·화면에서도 즉시 비움
+    CW_MONKEY.reqSeq = (CW_MONKEY.reqSeq || 0) + 1;
+    // v35: 고객 실명 포함 목록·아이디와 함께 비밀번호(메모리)까지 — 팝업을 닫으면 즉시 완전 소거
     CW_MONKEY.items = []; CW_MONKEY.sel = ''; CW_MONKEY.monkeyId = '';
+    CW_MONKEY.memId = ''; CW_MONKEY.memPw = '';
     var idEl = document.getElementById('cwMonkeyId'); if (idEl) idEl.value = '';
     var pwEl = document.getElementById('cwMonkeyPw'); if (pwEl) pwEl.value = '';
   }
@@ -14201,24 +14218,58 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function cwMonkeySetBranch(branch) {
-    var b = (branch === 'gangnam') ? 'gangnam' : 'cheonho';
+    var b = cwMonkeyNormBranch(branch);
     if (CW_MONKEY.branch === b) return;
     CW_MONKEY.branch = b;
     CW_MONKEY.branchPicked = true;
     CW_MONKEY.items = []; CW_MONKEY.sel = ''; CW_MONKEY.monkeyId = '';
-    var idEl = document.getElementById('cwMonkeyId'); if (idEl) idEl.value = '';
-    var pwEl = document.getElementById('cwMonkeyPw'); if (pwEl) pwEl.value = '';
-    var lm = document.getElementById('cwMonkeyLoginMsg'); if (lm) { lm.className = 'cw-gate-msg'; lm.textContent = ''; }
     var msg = document.getElementById('cwMonkeyMsg'); if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
-    var st = document.getElementById('cwMonkeyStatus'); if (st) st.textContent = '';
     var go = document.getElementById('cwMonkeyGo'); if (go) go.disabled = true;
-    var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">확인 중…</div>';
+    var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">불러오는 중…</div>';
     cwMonkeyUpdateBranchUi();
-    cwMonkeyShowList();
-    cwMonkeyLoad(false);
+    // 실제 지점은 몽키 계정이 정한다 — 이미 로그인해 두었으면 새 지점 라벨로 바로 다시 조회한다
+    if (CW_MONKEY.memId && CW_MONKEY.memPw) { cwMonkeyLoad(true); return; }
+    cwMonkeyShowLogin('');
   }
 
+  /* v35: 로그인 실패 — 팝업 메모리의 비밀번호는 버리고 아이디만 입력칸에 남겨 로그인 폼으로 되돌린다 */
+  function cwMonkeyLoginFailed(r) {
+    var keepId = CW_MONKEY.memId || '';
+    CW_MONKEY.memId = ''; CW_MONKEY.memPw = '';
+    CW_MONKEY.monkeyId = ''; CW_MONKEY.items = []; CW_MONKEY.sel = '';
+    var idEl = document.getElementById('cwMonkeyId'); if (idEl) idEl.value = keepId;
+    var go = document.getElementById('cwMonkeyGo'); if (go) { go.disabled = true; go.textContent = '이 견적서로 AI 변환'; }
+    var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">불러오는 중…</div>';
+    cwMonkeyShowLogin((r && r.error) || '몽키 로그인에 실패했습니다. 아이디·비밀번호를 확인해 주세요.');
+    var pwEl = document.getElementById('cwMonkeyPw'); if (pwEl) pwEl.focus();
+  }
+
+  /* 목록 렌더 — 로그인 성공·새로고침이 같은 함수를 쓴다 */
+  function cwMonkeyRenderList(r) {
+    CW_MONKEY.items = (r && r.items) || [];
+    var list = document.getElementById('cwMonkeyList');
+    var st = document.getElementById('cwMonkeyStatus');
+    if (st) st.textContent = '오늘 ' + CW_MONKEY.items.length + '건 · 새벽 1시 자동 삭제';
+    if (!CW_MONKEY.items.length) { if (list) list.innerHTML = '<div class="cw-empty">오늘 올라온 몽키 출력물이 없습니다.</div>'; return; }
+    var html = '';
+    for (var i = 0; i < CW_MONKEY.items.length; i++) {
+      var it = CW_MONKEY.items[i];
+      html += '<label class="cw-monkey-item" data-idx="' + cwEsc(it.conentIdx) + '">' +
+        '<input type="radio" name="cwMonkeyPick" value="' + cwEsc(it.conentIdx) + '" onchange="cwMonkeyPick(this.value)" />' +
+        '<span class="cw-monkey-info"><b>' + cwEsc(it.info || ('출력물 ' + (it.no || (i + 1)))) + '</b>' +
+        '<span>' + cwEsc(it.time || '') + (it.detail ? ' · ' + cwEsc(it.detail) : '') + '</span></span>' +
+      '</label>';
+    }
+    if (list) list.innerHTML = html;
+  }
+
+  /* 🔄 오늘 목록 새로고침 — 팝업 메모리의 아이디·비밀번호로 단일 실행(로그인+목록) */
   function cwMonkeyLoad(force) {
+    if (!CW_MONKEY.memId || !CW_MONKEY.memPw) {
+      cwMonkeyShowLogin('아이디와 비밀번호를 입력하고 [로그인하고 목록 보기]를 눌러 주세요.');
+      var idEl0 = document.getElementById('cwMonkeyId'); if (idEl0) idEl0.focus();
+      return;
+    }
     var seq = (CW_MONKEY.reqSeq = (CW_MONKEY.reqSeq || 0) + 1);
     CW_MONKEY.loading = true;
     CW_MONKEY.items = []; CW_MONKEY.sel = '';
@@ -14230,49 +14281,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (go) go.disabled = true;
     if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
     if (list) list.innerHTML = '<div class="cw-empty">몽키 출력페이지에 접속하는 중…</div>';
-    CWAPI.monkeyList(CW_MONKEY.branch).then(function (r) {
+    CW_MONKEY.monkeyId = CW_MONKEY.monkeyId || CW_MONKEY.memId;
+    cwMonkeyShowList();
+    CWAPI.monkeyLoginAndList(CW_MONKEY.memId, CW_MONKEY.memPw, CW_MONKEY.branch).then(function (r) {
       if (seq !== CW_MONKEY.reqSeq) return;
       CW_MONKEY.loading = false;
-      if (r && !r.ok && r.code === 'login_required') {
-        var expired = !!CW_MONKEY.monkeyId;
-        CW_MONKEY.monkeyId = '';
-        cwMonkeyShowLogin(expired ? '로그인이 만료됐어요. 다시 로그인해 주세요.' : '');
-        return;
-      }
+      if (r && !r.ok && r.code === 'login_failed') { cwMonkeyLoginFailed(r); return; }
       if (!r || !r.ok) {
         var em = (r && r.error) || '몽키 목록을 불러오지 못했습니다.';
-        cwMonkeyShowList();
         cwMonkeyError(em);
         if (st) st.textContent = '불러오기 실패';
         if (list) list.innerHTML = '<div class="cw-empty">목록을 불러오지 못했습니다.</div>';
         return;
       }
-      CW_MONKEY.monkeyId = r.monkeyId || CW_MONKEY.monkeyId || '';
+      CW_MONKEY.monkeyId = r.monkeyId || CW_MONKEY.memId || CW_MONKEY.monkeyId || '';
       cwMonkeyShowList();
-      CW_MONKEY.items = r.items || [];
-      if (st) st.textContent = '오늘 ' + CW_MONKEY.items.length + '건 · 새벽 1시 자동 삭제';
-      if (!CW_MONKEY.items.length) { if (list) list.innerHTML = '<div class="cw-empty">오늘 올라온 몽키 출력물이 없습니다.</div>'; return; }
-      var html = '';
-      for (var i = 0; i < CW_MONKEY.items.length; i++) {
-        var it = CW_MONKEY.items[i];
-        html += '<label class="cw-monkey-item" data-idx="' + cwEsc(it.conentIdx) + '">' +
-          '<input type="radio" name="cwMonkeyPick" value="' + cwEsc(it.conentIdx) + '" onchange="cwMonkeyPick(this.value)" />' +
-          '<span class="cw-monkey-info"><b>' + cwEsc(it.info || ('출력물 ' + (it.no || (i + 1)))) + '</b>' +
-          '<span>' + cwEsc(it.time || '') + (it.detail ? ' · ' + cwEsc(it.detail) : '') + '</span></span>' +
-        '</label>';
-      }
-      if (list) list.innerHTML = html;
+      cwMonkeyRenderList(r);
     }).catch(function (err) {
       if (seq !== CW_MONKEY.reqSeq) return;
       CW_MONKEY.loading = false;
-      cwMonkeyShowList();
       cwMonkeyError((err && err.message) || '몽키 목록을 불러오지 못했습니다.');
       if (st) st.textContent = '불러오기 실패';
       if (list) list.innerHTML = '<div class="cw-empty">목록을 불러오지 못했습니다.</div>';
     });
   }
 
-  /* 팝업 당일 로그인 — 비밀번호는 요청을 보내는 즉시 화면에서도 비우고 어디에도 저장하지 않는다 */
+  /* v35: 로그인하고 목록 보기 — CWAPI.monkeyLoginAndList 단 1회 호출로 로그인+오늘 목록을 한 번에 받는다.
+     입력한 아이디·비밀번호는 팝업이 열려 있는 동안 JS 메모리(CW_MONKEY.memId/memPw)에만 보관한다
+     (localStorage·sessionStorage·cookie 저장 없음 · 팝업을 닫거나 로그아웃하면 즉시 소거). */
   function cwMonkeyLogin() {
     if (CW_MONKEY.busy) return;
     var idEl = document.getElementById('cwMonkeyId');
@@ -14287,54 +14323,56 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
     CW_MONKEY.busy = true;
+    var seq = (CW_MONKEY.reqSeq = (CW_MONKEY.reqSeq || 0) + 1);
     var btn = document.getElementById('cwMonkeyLoginBtn');
-    if (btn) { btn.disabled = true; btn.textContent = '로그인 중…'; }
-    var req = CWAPI.monkeyLogin(mid, mpw, CW_MONKEY.branch);
-    mpw = '';
-    if (pwEl) pwEl.value = '';
+    if (btn) { btn.disabled = true; btn.textContent = '로그인하고 목록 보는 중…'; }
+    var req = CWAPI.monkeyLoginAndList(mid, mpw, CW_MONKEY.branch);
+    if (pwEl) pwEl.value = '';   // 화면 입력칸에서는 즉시 비움 — 값은 팝업 메모리(CW_MONKEY.memPw)에만 있다
+    if (idEl) idEl.value = '';
     req.then(function (r) {
       CW_MONKEY.busy = false;
       if (btn) { btn.disabled = false; btn.textContent = '로그인하고 목록 보기'; }
+      if (seq !== CW_MONKEY.reqSeq) return;
       if (!r || !r.ok) {
+        CW_MONKEY.memId = ''; CW_MONKEY.memPw = '';
         if (msg) { msg.className = 'cw-gate-msg err'; msg.textContent = (r && r.error) || '몽키 로그인에 실패했습니다.'; }
+        if (idEl) idEl.value = mid;   // 아이디는 다시 입력하지 않아도 되게 남긴다
         if (pwEl) pwEl.focus();
         return;
       }
+      CW_MONKEY.memId = mid;
+      CW_MONKEY.memPw = mpw;
+      mpw = '';
       CW_MONKEY.monkeyId = r.monkeyId || mid;
-      if (idEl) idEl.value = '';
-      var lg = document.getElementById('cwMonkeyLogin'); if (lg) lg.hidden = true;
-      var go = document.getElementById('cwMonkeyGo'); if (go) go.disabled = true;
-      var st = document.getElementById('cwMonkeyStatus'); if (st) st.textContent = '불러오는 중…';
-      var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">몽키 출력페이지에 접속하는 중…</div>';
       cwMonkeyShowList();
-      cwMonkeyLoad(true);
+      cwMonkeyRenderList(r);
     }).catch(function (err) {
       CW_MONKEY.busy = false;
       if (btn) { btn.disabled = false; btn.textContent = '로그인하고 목록 보기'; }
+      if (seq !== CW_MONKEY.reqSeq) return;
+      CW_MONKEY.memId = ''; CW_MONKEY.memPw = '';
       if (msg) { msg.className = 'cw-gate-msg err'; msg.textContent = (err && err.message) || '몽키 로그인에 실패했습니다.'; }
+      if (idEl) idEl.value = mid;
       if (pwEl) pwEl.focus();
     });
   }
 
+  /* 로그아웃 — 팝업 메모리의 아이디·비밀번호를 즉시 완전 소거하고 로그인 폼으로 되돌린다 */
   function cwMonkeyLogout() {
     if (CW_MONKEY.busy) return;
-    CW_MONKEY.busy = true;
-    var btn = document.getElementById('cwMonkeyLogout');
-    if (btn) btn.disabled = true;
-    CWAPI.monkeyLogout(CW_MONKEY.branch).then(function () {
-      CW_MONKEY.busy = false;
-      if (btn) btn.disabled = false;
-      CW_MONKEY.items = []; CW_MONKEY.sel = ''; CW_MONKEY.monkeyId = '';
-      var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '';
-      var st = document.getElementById('cwMonkeyStatus'); if (st) st.textContent = '';
-      var msg = document.getElementById('cwMonkeyMsg'); if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
-      cwMonkeyShowLogin('');
-      var idEl = document.getElementById('cwMonkeyId'); if (idEl) idEl.focus();
-    }).catch(function (err) {
-      CW_MONKEY.busy = false;
-      if (btn) btn.disabled = false;
-      cwMonkeyError((err && err.message) || '몽키 로그아웃에 실패했습니다.');
-    });
+    CW_MONKEY.reqSeq = (CW_MONKEY.reqSeq || 0) + 1;
+    CW_MONKEY.memId = ''; CW_MONKEY.memPw = '';
+    CW_MONKEY.items = []; CW_MONKEY.sel = ''; CW_MONKEY.monkeyId = '';
+    var idEl = document.getElementById('cwMonkeyId'); if (idEl) idEl.value = '';
+    var pwEl = document.getElementById('cwMonkeyPw'); if (pwEl) pwEl.value = '';
+    var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">불러오는 중…</div>';
+    var st = document.getElementById('cwMonkeyStatus'); if (st) st.textContent = '';
+    var go = document.getElementById('cwMonkeyGo'); if (go) { go.disabled = true; go.textContent = '이 견적서로 AI 변환'; }
+    var msg = document.getElementById('cwMonkeyMsg'); if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
+    // v35: 서버에 남는 몽키 세션이 없으므로(단일 실행) 구 세션 캐시만 정리한다 — 응답은 기다리지 않는다
+    try { CWAPI.monkeyLogout(CW_MONKEY.branch).catch(function () {}); } catch (e) {}
+    cwMonkeyShowLogin('');
+    if (idEl) idEl.focus();
   }
 
   function cwMonkeyPick(val) {
@@ -14433,8 +14471,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
 
+  /* v35: 이 견적서로 AI 변환 — 비번 재입력 없이 팝업 메모리(memId/memPw)로 로그인+목록+PDF 를 한 실행에 받는다 */
   function cwMonkeyImport() {
     if (!CW_MONKEY.sel || CW_MONKEY.busy) return;
+    if (!CW_MONKEY.memId || !CW_MONKEY.memPw) {
+      cwMonkeyShowLogin('로그인이 필요해요. 아이디와 비밀번호를 다시 입력해 주세요.');
+      var idEl0 = document.getElementById('cwMonkeyId'); if (idEl0) idEl0.focus();
+      return;
+    }
     CW_MONKEY.busy = true;
     var go = document.getElementById('cwMonkeyGo');
     if (go) { go.disabled = true; go.textContent = '가져오는 중…'; }
@@ -14442,12 +14486,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = '몽키에서 견적서를 내려받는 중…'; }
     var picked = null;
     for (var i = 0; i < CW_MONKEY.items.length; i++) if (String(CW_MONKEY.items[i].conentIdx) === String(CW_MONKEY.sel)) { picked = CW_MONKEY.items[i]; break; }
-    CWAPI.monkeyFetch(CW_MONKEY.sel, CW_MONKEY.branch).then(function (r) {
-      if (r && !r.ok && r.code === 'login_required') {
+    CWAPI.monkeyLoginAndFetch(CW_MONKEY.memId, CW_MONKEY.memPw, CW_MONKEY.sel, CW_MONKEY.branch).then(function (r) {
+      if (r && !r.ok && r.code === 'login_failed') {
         CW_MONKEY.busy = false;
         if (go) { go.disabled = true; go.textContent = '이 견적서로 AI 변환'; }
-        CW_MONKEY.items = []; CW_MONKEY.sel = ''; CW_MONKEY.monkeyId = '';
-        cwMonkeyShowLogin('로그인이 만료됐어요. 다시 로그인해 주세요.');
+        cwMonkeyLoginFailed(r);
         return null;
       }
       if (!r || !r.ok) throw new Error((r && r.error) || '몽키 견적서를 가져오지 못했습니다.');
