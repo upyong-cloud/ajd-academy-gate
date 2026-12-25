@@ -2541,7 +2541,7 @@
           <span class="cw-brandname">아정당 딸깍 힐러</span>
           <span class="cw-brandsub">아정당 딸깍 힐러 · 유·무선 문자견적</span>
         </span>
-        <span class="cw-version" id="cwVersion">v35 · 2026-12-25 11:57</span>
+        <span class="cw-version" id="cwVersion">v35.1 · 2026-12-25 12:45</span>
         <span class="cw-levelchip" id="cwLevelChip" title="권한 레벨 — Lv.1 무선·유선 / Lv.2 +렌탈 / Lv.3 +보유 재고 / Lv.4 +알뜰(MCC) / Lv.5 +온·오프 비딩(셀프가입 비딩)·전체 지점 재고">Lv.5</span>
       </div>
       <div class="cw-user">
@@ -2572,7 +2572,7 @@
       <div class="cw-strip-badges">
         <span class="cw-hero-badge" id="cwHeroTeam">1팀</span>
         <span class="cw-hero-badge ghost" id="cwHeroBranch">지점 확인 중</span>
-        <span class="cw-hero-badge ghost" id="cwHeroVer">v35 · 2026-12-25 11:57</span>
+        <span class="cw-hero-badge ghost" id="cwHeroVer">v35.1 · 2026-12-25 12:45</span>
       </div>
     </div>
 
@@ -9896,6 +9896,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // 4개 모델이 전부 실패 → 'AI 분석 지연' 무한대기의 원인이었다. 현재 살아있는 모델로 교체하고,
     // 시작할 때 모델 목록을 1회 조회해 실제 사용 가능한 모델만 순서대로 시도한다(다음 폐기 때도 자동 대응).
     const ACCURATE_MODELS = [
+      // v35.1: 실측 기준 빠른 flash 우선 — 3-flash-preview 중앙 12.6초(108건 성공) 1순위 · 3.5/3.6/3.7-flash는 보조
       "gemini-3-flash-preview",
       "gemini-3.5-flash",
       "gemini-3.6-flash",
@@ -9905,8 +9906,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ];
     let availableModelCache = null;      // /v1beta/models 조회 결과 캐시
     let availableModelFetchedAt = 0;
-    const AI_ATTEMPT_TIMEOUT_MS = 22000; // v7: 22초 초과 시 즉시 다음 모델/키로 전환
-    const AI_TOTAL_BUDGET_MS = 130000;   // 전체 시도 예산
+    const AI_ATTEMPT_TIMEOUT_MS = 45000; // v35.1: 22→45초 — 지연 응답(21.8~129.9초)을 22초 컷이 실패 처리하던 것 수정
+    const AI_TOTAL_BUDGET_MS = 180000;   // v35.1: 45초 × 4모델 = 180초 전체 시도 예산
     const aiEngineLog = [];              // 실패 사유 수집(숨기지 않고 화면에 그대로 표시)
 
     // 유·무선 통합 정밀 OCR 프롬프트 (이미지를 보고 docKind="wireless" 또는 "wired"를 스스로 판별하여 정확한 필드 추출!)
@@ -11219,6 +11220,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ACCURATE_MODELS.forEach(function(m) { if (list.indexOf(m) !== -1 && usable(m)) push(m); });
         const rest = list.filter(function(m) { return usable(m) && !/-lite/i.test(m); });
         rest.sort(function(a, b) {
+          const fa = /flash/i.test(a) ? 1 : 0, fb = /flash/i.test(b) ? 1 : 0;
+          if (fb !== fa) return fb - fa; // v35.1: 빠른 flash 계열 우선
           const va = parseFloat((a.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1]) || 0;
           const vb = parseFloat((b.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1]) || 0;
           if (vb !== va) return vb - va;
@@ -12213,11 +12216,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function cwApplyConfig() {
     var c = CW_CFG || {};
-    // v35: 서버가 옛 버전(v13 등)을 보내도 화면엔 최신 배지를 유지 — 서버가 v35 이상일 때만 덮어쓴다
-    var v = 'v35 · 2026-12-25 11:57';
+    // v35.1: 서버가 옛 버전(v35 등)을 보내도 화면엔 최신 배지를 유지 — 서버가 v35.1보다 높을 때만 덮어쓴다
+    var v = 'v35.1 · 2026-12-25 12:45';
     var sv = c.appVersion || '';
-    var svm = /^v(\d+)/.exec(sv);
-    if (svm && Number(svm[1]) >= 35) v = sv;
+    var svm = /^v(\d+(?:\.\d+)?)/.exec(sv);
+    if (svm && parseFloat(svm[1]) > 35.1) v = sv;
     var vEl = document.getElementById('cwVersion');
     if (vEl) vEl.textContent = v;
     var hvEl = document.getElementById('cwHeroVer');
@@ -12769,6 +12772,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ACCURATE_MODELS.forEach(function (m) { if (list.indexOf(m) !== -1 && usable(m)) push(m); });
         var rest = list.filter(function (m) { return usable(m) && !/-lite/i.test(m); });
         rest.sort(function (a, b) {
+          var fa = /flash/i.test(a) ? 1 : 0, fb = /flash/i.test(b) ? 1 : 0;
+          if (fb !== fa) return fb - fa; // v35.1: 빠른 flash 계열 우선
           var va = parseFloat((a.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1]) || 0;
           var vb = parseFloat((b.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1]) || 0;
           if (vb !== va) return vb - va;
