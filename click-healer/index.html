@@ -2541,7 +2541,7 @@
           <span class="cw-brandname">아정당 딸깍 힐러</span>
           <span class="cw-brandsub">아정당 딸깍 힐러 · 유·무선 문자견적</span>
         </span>
-        <span class="cw-version" id="cwVersion">v13</span>
+        <span class="cw-version" id="cwVersion">v34 · 2026-12-25 11:13</span>
         <span class="cw-levelchip" id="cwLevelChip" title="권한 레벨 — Lv.1 무선·유선 / Lv.2 +렌탈 / Lv.3 +보유 재고 / Lv.4 +알뜰(MCC) / Lv.5 +온·오프 비딩(셀프가입 비딩)·전체 지점 재고">Lv.5</span>
       </div>
       <div class="cw-user">
@@ -2572,7 +2572,7 @@
       <div class="cw-strip-badges">
         <span class="cw-hero-badge" id="cwHeroTeam">1팀</span>
         <span class="cw-hero-badge ghost" id="cwHeroBranch">지점 확인 중</span>
-        <span class="cw-hero-badge ghost" id="cwHeroVer">v13</span>
+        <span class="cw-hero-badge ghost" id="cwHeroVer">v34 · 2026-12-25 11:13</span>
       </div>
     </div>
 
@@ -12211,7 +12211,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function cwApplyConfig() {
     var c = CW_CFG || {};
-    var v = c.appVersion || 'v13';
+    // v34: 서버가 옛 버전(v13 등)을 보내도 화면엔 최신 배지를 유지 — 서버가 v34 이상일 때만 덮어쓴다
+    var v = 'v34 · 2026-12-25 11:13';
+    var sv = c.appVersion || '';
+    var svm = /^v(\d+)/.exec(sv);
+    if (svm && Number(svm[1]) >= 34) v = sv;
     var vEl = document.getElementById('cwVersion');
     if (vEl) vEl.textContent = v;
     var hvEl = document.getElementById('cwHeroVer');
