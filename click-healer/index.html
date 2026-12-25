@@ -8261,16 +8261,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* v39: '발송' 트레킹 — 계약번호가 실제로 매핑된 복사일 때만 개인 공개 로거로 보낸다.
      · cwVipCopyAll / cwVipCopyOne / cwVipCopyBulk 에서만 호출. 내 URL 열기(cwVipOpenMyUrl)는 발송 아님 → 미호출.
-     · 계약번호는 AJO... 형식만. 빈 값 · 테스트(-TEST / BOTCHECK / ALIVE)는 절대 보내지 않는다.
+     · 계약번호는 표준 계약번호(AJO…/AJD… — 11.html 단축형은 fullContractId 로 변환)만. 빈 값 · 테스트(-TEST / BOTCHECK / ALIVE)는 절대 보내지 않는다.
      · '발송'은 상담신청이 아니므로 슬랙 웹훅(한번보고두번보고bot)은 울리지 않는다. */
   var VIP_EVENT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxI8-UcqGdIsC_iQLqAj0jGYL_W17d9VGYj2XFWtkNT2ehPseir95p2DBr9jxoksszI/exec';
 
   function isSentContract(id) {
     var cid = String(id === null || id === undefined ? '' : id).trim();
     if (!cid) return false;
-    if (!/^AJO[0-9A-Za-z-]+$/.test(cid)) return false;
+    if (!/^AJ[OD][0-9A-Za-z-]+$/.test(cid)) return false;
     if (/TEST|BOTCHECK|ALIVE/i.test(cid)) return false;
     return true;
+  }
+
+  /* v39: 11.html '계약서 번호' 단축형(O261218-26 · D260908-2992)을 표준 계약번호(AJO…/AJD…)로 변환.
+     성지 매출 현황 원본의 fullId 와 같은 규칙 — 예) O261208-106 → AJO20261208000106 · D260908-2992 → AJD20260908002992 */
+  function fullContractId(id) {
+    var raw = String(id === null || id === undefined ? '' : id).trim();
+    var x = raw.match(/^([A-Z])(\d{6})-(\d+)$/);
+    if (!x) return raw;
+    var seq = x[3];
+    while (seq.length < 6) seq = '0' + seq;
+    return 'AJ' + x[1] + '20' + x[2] + seq;
   }
 
   function sendVipSent(ids, type) {
@@ -8382,7 +8393,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!type) continue; // 렌탈 등 감사 편지 대상 외 상품 제외
       var id = String(r[5] || '').trim();
       if (!id) continue;
-      out.push({ staff: baseWho(who[wi] || ''), id: id, type: type, date: fmtDate(r[0]), dateRaw: String(r[0] || ''), amount: Number(r[6]) || 0 });
+      out.push({ staff: baseWho(who[wi] || ''), id: fullContractId(id), type: type, date: fmtDate(r[0]), dateRaw: String(r[0] || ''), amount: Number(r[6]) || 0 });
     }
     return { ok: true, rows: out };
   }
