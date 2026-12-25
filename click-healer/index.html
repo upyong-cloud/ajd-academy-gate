@@ -12082,6 +12082,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     adminSetSetting: function (k, v) { return cwCallFn('adminSetSetting', [k, v]); },
     adminSetLevel: function (e, l) { return cwCallFn('adminSetUserLevel', [e, l]); },
     adminSetThanks: function (e, s) { return cwCallFn('adminSetUserThanks', [e, s]); },
+    adminSetMatdori: function (e, s) { return cwCallFn('adminSetUserMatdori', [e, s]); }, // v38: 🔥 맛돌이 ON/OFF (L열)
     vipSupporterMeta: function () { return cwCallFn('getVipSupporterMeta', []); },
     bidding: function (refresh) { return cwCallFn('getBiddingData', [!!refresh]); },
     biddingSave: function (p) { return cwCallFn('saveBiddingPolicy', [p]); },
