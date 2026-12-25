@@ -2343,6 +2343,19 @@
     .cw-monkey-who { font-size: 12.2px; font-weight: 800; color: #166534; word-break: break-all; }
     .cw-monkey-who b { font-weight: 900; }
     .cw-monkey-connected .cw-btn { padding: 5px 10px; font-size: 11.4px; }
+    /* ---------- v37: 몽키 가져오기 실시간 진행률(%) — 클릭 순간부터 100%까지 ---------- */
+    .cw-monkey-prog { margin-top: 10px; padding: 10px 12px; border: 1px solid #cfe0f5; border-radius: 11px; background: #f5faff; }
+    .cw-monkey-prog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+    .cw-monkey-prog-stage { font-size: 12.4px; font-weight: 800; color: #0f2545; line-height: 1.4; word-break: keep-all; }
+    .cw-monkey-prog-pct { font-size: 17px; font-weight: 900; color: #0b4a8f; font-variant-numeric: tabular-nums; }
+    .cw-monkey-prog-track { height: 10px; border-radius: 999px; background: #dfeafa; overflow: hidden; }
+    .cw-monkey-prog-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #0b4a8f 0%, #0aa7a2 100%); transition: width .22s linear; }
+    .cw-monkey-prog.is-ok { border-color: #bfe3c9; background: #f3fbf5; }
+    .cw-monkey-prog.is-ok .cw-monkey-prog-fill { background: linear-gradient(90deg, #16a34a 0%, #0aa7a2 100%); }
+    .cw-monkey-prog.is-ok .cw-monkey-prog-pct { color: #166534; }
+    .cw-monkey-prog.is-err { border-color: #f5c2c7; background: #fff6f6; }
+    .cw-monkey-prog.is-err .cw-monkey-prog-fill { background: #dc2626; }
+    .cw-monkey-prog.is-err .cw-monkey-prog-pct { color: #b91c1c; }
     @media (max-width: 720px) {
       .cw-spot-main { padding: 6px 10px; font-size: 11.4px; }
       .cw-monkey-btn { padding: 5px 9px; font-size: 11.2px; }
@@ -2513,7 +2526,7 @@
           <span class="cw-brandname">아정당 딸깍 힐러</span>
           <span class="cw-brandsub">아정당 딸깍 힐러 · 유·무선 문자견적</span>
         </span>
-        <span class="cw-version" id="cwVersion">v35.1 · 2026-12-25 12:45</span>
+        <span class="cw-version" id="cwVersion">v37 · 2026-12-25 13:30</span>
         <span class="cw-levelchip" id="cwLevelChip" title="권한 레벨 — Lv.1 무선·유선 / Lv.2 +렌탈 / Lv.3 +보유 재고 / Lv.4 +알뜰(MCC) / Lv.5 +온·오프 비딩(셀프가입 비딩)·전체 지점 재고">Lv.5</span>
       </div>
       <div class="cw-user">
@@ -2543,7 +2556,7 @@
       <div class="cw-strip-badges">
         <span class="cw-hero-badge" id="cwHeroTeam">1팀</span>
         <span class="cw-hero-badge ghost" id="cwHeroBranch">지점 확인 중</span>
-        <span class="cw-hero-badge ghost" id="cwHeroVer">v35.1 · 2026-12-25 12:45</span>
+        <span class="cw-hero-badge ghost" id="cwHeroVer">v37 · 2026-12-25 13:30</span>
       </div>
     </div>
 
@@ -3702,7 +3715,7 @@
 
   /* ===================== v12. 🎄 프로그레스 바 · 스켈레톤 로딩 UI · 🔍 검색바 · ✨ 마이크로 인터랙션 ===================== */
   var v12 = (function () {
-    var active = false, step = 0, pct = 0, target = 14, aiTarget = 84;
+    var active = false, step = 0, pct = 0, target = 14, aiTarget = 84, basePct = 3, detail = "";
     var timer = null, hideTimer = null, upWaitTimer = null;
     var aiDone = false, aiOk = false, upDone = false, upWarn = false, hasUpload = true;
     var mounted = false;
@@ -3739,7 +3752,13 @@
       if (fill) fill.style.width = v + "%";
       if (pctEl) pctEl.textContent = v + "%";
       if (bar) bar.setAttribute("aria-valuenow", String(v));
-      if (stepEl) stepEl.textContent = STEP_LABEL[step] || "";
+      if (stepEl) stepEl.textContent = (STEP_LABEL[step] || "") + (detail ? " · " + detail : "");
+    }
+
+    /* v37: 진행률 바 옆에 현재 모델·경과초 같은 상세 문구 */
+    function setDetail(t) {
+      detail = String(t == null ? "" : t);
+      paint();
     }
 
     function paintSteps() {
@@ -3761,10 +3780,17 @@
 
     function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 
-    function start() {
+    function start(startPct) {
+      /* v37: 몽키 가져오기 → 이미지 변환(72%)에서 이어받기 — startPct(또는 window.__cwV12StartPct)가 있으면 그 %부터 시작한다.
+         이미 진행 중인 같은 변환(step 1 · AI 전)이면 재시작하지 않고 그대로 둔다. */
+      var sp = (typeof startPct === "number" && startPct > 0) ? startPct : 0;
+      if (!sp && window.__cwV12StartPct) { sp = Number(window.__cwV12StartPct) || 0; window.__cwV12StartPct = 0; }
+      if (!sp && active && !aiDone && step <= 1) return;
       if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
       if (upWaitTimer) { clearTimeout(upWaitTimer); upWaitTimer = null; }
-      active = true; step = 1; pct = 3; target = 14; aiTarget = 30;
+      active = true; step = 1;
+      basePct = sp > 0 ? Math.max(1, Math.min(95, Math.round(sp))) : 3;
+      pct = basePct; target = Math.max(14, basePct + 6); aiTarget = 30; detail = "";
       aiDone = false; aiOk = false; upDone = false; upWarn = false;
       hasUpload = (typeof uiState !== "undefined" && uiState) ? (uiState.imageUrl !== false) : true;
       var prog = $("cwV12Prog"), wrap = $("cwV12ResultWrap");
@@ -3777,8 +3803,8 @@
 
     function tick() {
       if (!active) return;
-      if (step === 2 && !aiDone) aiTarget = Math.min(90, aiTarget + 0.5);
-      if (step === 1) target = 14;
+      if (step === 2 && !aiDone) aiTarget = Math.min(95, aiTarget + 0.5);
+      if (step === 1) target = Math.max(14, Math.min(96, basePct + 6));
       else if (step === 2) target = aiDone ? ((upDone || upWarn || !hasUpload) ? 100 : 96) : aiTarget;
       else target = (upDone || upWarn) ? 100 : 95;
       pct += (target - pct) * 0.12;
@@ -3789,6 +3815,7 @@
     function aiStart() {
       if (!active) start();
       step = 2; aiTarget = Math.max(pct + 8, 30);
+      if (aiTarget > 95) aiTarget = 95;
       paint();
     }
 
@@ -3815,7 +3842,7 @@
 
     function complete() {
       if (!active) return;
-      active = false; aiDone = true; step = 3; pct = 100; target = 100;
+      active = false; aiDone = true; step = 3; pct = 100; target = 100; detail = "";
       stopTimer();
       if (upWaitTimer) { clearTimeout(upWaitTimer); upWaitTimer = null; }
       var wrap = $("cwV12ResultWrap"), prog = $("cwV12Prog"), outBox = document.querySelector(".output-box");
@@ -3841,7 +3868,8 @@
       if (prog) { prog.classList.add("is-err"); prog.classList.remove("is-ok"); }
       paint();
       var stepEl = $("cwV12ProgStep");
-      if (stepEl) stepEl.textContent = "실패 — [🔄 AI 재분석]으로 다시 시도";
+      detail = "";
+      if (stepEl) stepEl.textContent = "실패 (" + Math.round(pct) + "%) — [🔄 AI 재분석]으로 다시 시도";
       if (hideTimer) clearTimeout(hideTimer);
       hideTimer = setTimeout(function () {
         var p = $("cwV12Prog"); if (p) p.className = "cw-v12-prog";
@@ -3960,7 +3988,7 @@
     return {
       mount: mount, start: start, aiStart: aiStart, aiFinish: aiFinish, onStatus: onStatus,
       complete: complete, fail: fail, copyBurst: copyBurst, pop: pop, snowBurst: snowBurst,
-      initSearches: initSearches,
+      initSearches: initSearches, setDetail: setDetail,
       state: function () { return { active: active, step: step, pct: pct, aiDone: aiDone, aiOk: aiOk, upDone: upDone, upWarn: upWarn, hasUpload: hasUpload }; }
     };
   })();
@@ -9822,8 +9850,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ];
     let availableModelCache = null;      // /v1beta/models 조회 결과 캐시
     let availableModelFetchedAt = 0;
-    const AI_ATTEMPT_TIMEOUT_MS = 45000; // v35.1: 22→45초 — 지연 응답(21.8~129.9초)을 22초 컷이 실패 처리하던 것 수정
-    const AI_TOTAL_BUDGET_MS = 180000;   // v35.1: 45초 × 4모델 = 180초 전체 시도 예산
+    const AI_ATTEMPT_TIMEOUT_MS = 240000; // v37: 45→240초 — 서버 apiGemini 전체 예산(240초)과 맞춤 · 실측 성공 응답 55.8~78.2초를 55초 컷이 버리던 버그 수정
+    const AI_TOTAL_BUDGET_MS = 480000;   // v37: 180→480초 — 240초 × 2모델(첫 모델이 오래 걸려도 다음 모델 한 번 더 기회)
     const aiEngineLog = [];              // 실패 사유 수집(숨기지 않고 화면에 그대로 표시)
 
     // 유·무선 통합 정밀 OCR 프롬프트 (이미지를 보고 docKind="wireless" 또는 "wired"를 스스로 판별하여 정확한 필드 추출!)
@@ -12112,10 +12140,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function cwApplyConfig() {
     var c = CW_CFG || {};
     // v35.1: 서버가 옛 버전(v35 등)을 보내도 화면엔 최신 배지를 유지 — 서버가 v35.1보다 높을 때만 덮어쓴다
-    var v = 'v35.1 · 2026-12-25 12:45';
+    var v = 'v37 · 2026-12-25 13:30';
     var sv = c.appVersion || '';
     var svm = /^v(\d+(?:\.\d+)?)/.exec(sv);
-    if (svm && parseFloat(svm[1]) > 35.1) v = sv;
+    if (svm && parseFloat(svm[1]) > 37) v = sv;
     var vEl = document.getElementById('cwVersion');
     if (vEl) vEl.textContent = v;
     var hvEl = document.getElementById('cwHeroVer');
@@ -12598,17 +12626,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      엔진 네트워크 함수 교체 — 키는 서버(Code.gs)에만 있고 브라우저로 오지 않는다
      ===================================================================== */
 
-  /* [1] Gemini 호출: 서버 프록시(키 로테이션은 서버가 담당) */
+  /* [1] Gemini 호출: 서버 프록시(키 로테이션은 서버가 담당)
+     v37: 시도 대기 한도를 서버 apiGemini 전체 예산(240초)보다 길게 잡는다.
+     (실측 12-25 13:06~13:10: 서버가 3-flash-preview 74.6초 · 3.5-flash 78.2초 · 3.6-flash 55.8초 · 3.7-flash 74.9초에
+      모두 성공 응답을 돌려줬는데, 프론트가 45+10=55초에 먼저 끊어 성공 응답을 버리고 '시간초과 45s' 실패로 처리하던 버그) */
+  var CW_AI_WAIT_MS = 250000; // 240초(서버 예산) + 10초 여유
   function callGeminiUnified(modelName, aiBase64, aiMime, parentSignal) {
     var started = Date.now();
     return new Promise(function (resolve, reject) {
       var settled = false;
       var timer = null;
+      var ticker = null;
       var onAbort = null;
       function finish(fn, val) {
         if (settled) return;
         settled = true;
         if (timer) clearTimeout(timer);
+        if (ticker) { clearInterval(ticker); ticker = null; }
         if (parentSignal && onAbort) parentSignal.removeEventListener('abort', onAbort);
         fn(val);
       }
@@ -12616,7 +12650,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var e = new Error('시간초과');
         e.name = 'AbortError';
         finish(reject, e);
-      }, AI_ATTEMPT_TIMEOUT_MS + 10000);
+      }, CW_AI_WAIT_MS);
+      /* v37: 기다리는 동안 진행률 바 옆에 '모델 · N초' 를 1초마다 표시 — 멈춘 게 아님을 보여준다 */
+      (function () {
+        var shortName = String(modelName || '').replace('gemini-', '');
+        function tell() {
+          try {
+            if (window.cwV12 && window.cwV12.setDetail) window.cwV12.setDetail(shortName + ' · ' + Math.round((Date.now() - started) / 1000) + '초');
+          } catch (e1) {}
+        }
+        tell();
+        ticker = setInterval(tell, 1000);
+      })();
       onAbort = function () {
         var e = new Error('aborted');
         e.name = 'AbortError';
@@ -13497,6 +13542,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           <button type="button" class="cw-btn" onclick="cwMonkeyClose()">취소</button>
           <button type="button" class="cw-btn primary" id="cwMonkeyGo" onclick="cwMonkeyImport()" disabled>이 견적서로 AI 변환</button>
         </div>
+        <!-- v37: 몽키 견적서 가져오기 → 이미지 변환 → AI 변환까지 실시간 % 진행률 -->
+        <div class="cw-monkey-prog" id="cwMonkeyProg" hidden aria-live="polite">
+          <div class="cw-monkey-prog-head">
+            <span class="cw-monkey-prog-stage" id="cwMonkeyProgStage">몽키 로그인 중…</span>
+            <b class="cw-monkey-prog-pct" id="cwMonkeyProgPct">0%</b>
+          </div>
+          <div class="cw-monkey-prog-track" id="cwMonkeyProgBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="cw-monkey-prog-fill" id="cwMonkeyProgFill"></div>
+          </div>
+        </div>
         <div class="cw-gate-msg" id="cwMonkeyMsg"></div>
       </div>
     </div>
@@ -13812,10 +13867,72 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      ==================================================================== */
   var CW_MONKEY = { branch: '', branchPicked: false, monkeyId: '', memId: '', memPw: '', items: [], sel: '', loading: false, reqSeq: 0, busy: false, pdfjsReady: null, workerOk: false };
   var CW_MONKEY_LABELS = { cheonho: '천호점', gangnam: '강남점', other: '다른 지점' };
+  /* v37: pdf.js 는 GitHub Pages 같은 출처(./pdf.min.js)에서 먼저 불러온다 — 사내망이 CDN(cdnjs·jsdelivr)을 막아도 동작.
+     로컬 파일이 없으면 기존 CDN 2곳으로 폴백한다. */
+  var CW_PDFJS_LOCAL = './pdf.min.js';
+  var CW_PDFJS_WRK_LOCAL = './pdf.worker.min.js';
   var CW_PDFJS_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
   var CW_PDFJS_WRK = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   var CW_PDFJS_ALT = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
   var CW_PDFJS_WRK_ALT = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+  /* v37: 몽키 가져오기 실시간 진행률 — '이 견적서로 AI 변환' 클릭 순간부터
+     몽키 로그인(10%→) → 견적서 PDF(55%) → 이미지 변환(72%) → AI 정밀 추출(78→95%) → 완료 100% 까지 %·단계를 보여준다.
+     실패하면 멈춘 %와 사유를 그대로 표시한다. */
+  var CW_MONKEY_PROG = { timer: null, pct: 0, target: 0, stage: '', active: false };
+  function cwMonkeyProgPaint() {
+    var pctEl = document.getElementById('cwMonkeyProgPct');
+    var fill = document.getElementById('cwMonkeyProgFill');
+    var bar = document.getElementById('cwMonkeyProgBar');
+    var st = document.getElementById('cwMonkeyProgStage');
+    var v = Math.max(0, Math.min(100, Math.round(CW_MONKEY_PROG.pct)));
+    if (pctEl) pctEl.textContent = v + '%';
+    if (fill) fill.style.width = v + '%';
+    if (bar) bar.setAttribute('aria-valuenow', String(v));
+    if (st) st.textContent = CW_MONKEY_PROG.stage || '';
+  }
+  function cwMonkeyProgStop() {
+    if (CW_MONKEY_PROG.timer) { clearInterval(CW_MONKEY_PROG.timer); CW_MONKEY_PROG.timer = null; }
+  }
+  function cwMonkeyProgTick() {
+    if (!CW_MONKEY_PROG.active) return;
+    if (CW_MONKEY_PROG.pct < CW_MONKEY_PROG.target) {
+      CW_MONKEY_PROG.pct = Math.min(CW_MONKEY_PROG.target, CW_MONKEY_PROG.pct + Math.max(0.3, (CW_MONKEY_PROG.target - CW_MONKEY_PROG.pct) * 0.09));
+      cwMonkeyProgPaint();
+    }
+  }
+  function cwMonkeyProgStart(pct, stage, target) {
+    var box = document.getElementById('cwMonkeyProg');
+    if (box) { box.hidden = false; box.classList.remove('is-err', 'is-ok'); box.classList.add('is-on'); }
+    CW_MONKEY_PROG.active = true;
+    CW_MONKEY_PROG.pct = pct;
+    CW_MONKEY_PROG.target = Math.max(pct, target || pct);
+    CW_MONKEY_PROG.stage = stage || '';
+    cwMonkeyProgStop();
+    CW_MONKEY_PROG.timer = setInterval(cwMonkeyProgTick, 180);
+    cwMonkeyProgPaint();
+  }
+  function cwMonkeyProgTo(pct, stage, target) {
+    CW_MONKEY_PROG.pct = Math.max(CW_MONKEY_PROG.pct, pct);
+    CW_MONKEY_PROG.target = Math.max(CW_MONKEY_PROG.pct, target || pct);
+    CW_MONKEY_PROG.stage = stage || '';
+    cwMonkeyProgPaint();
+  }
+  function cwMonkeyProgEnd(ok, text) {
+    CW_MONKEY_PROG.active = false;
+    cwMonkeyProgStop();
+    if (text) CW_MONKEY_PROG.stage = text;
+    var box = document.getElementById('cwMonkeyProg');
+    if (box) { box.classList.remove('is-ok', 'is-err'); box.classList.add(ok ? 'is-ok' : 'is-err'); }
+    cwMonkeyProgPaint();
+  }
+  function cwMonkeyProgHide() {
+    CW_MONKEY_PROG.active = false; cwMonkeyProgStop();
+    CW_MONKEY_PROG.pct = 0; CW_MONKEY_PROG.target = 0; CW_MONKEY_PROG.stage = '';
+    var box = document.getElementById('cwMonkeyProg');
+    if (box) { box.hidden = true; box.classList.remove('is-on', 'is-ok', 'is-err'); }
+  }
+  function cwMonkeyProgPct() { return Math.round(CW_MONKEY_PROG.pct); }
 
   function cwMonkeyNormBranch(branch) {
     var b = String(branch === null || branch === undefined ? '' : branch).toLowerCase();
@@ -13887,6 +14004,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var st = document.getElementById('cwMonkeyStatus'); if (st) st.textContent = '';
     var go = document.getElementById('cwMonkeyGo'); if (go) { go.disabled = true; go.textContent = '이 견적서로 AI 변환'; }
     var list = document.getElementById('cwMonkeyList'); if (list) list.innerHTML = '<div class="cw-empty">불러오는 중…</div>';
+    cwMonkeyProgHide();
     cwMonkeyUpdateBranchUi();
     cwMonkeyShowLogin('');
     if (idEl) idEl.focus();
@@ -13899,6 +14017,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     CW_MONKEY.memId = ''; CW_MONKEY.memPw = '';
     var idEl = document.getElementById('cwMonkeyId'); if (idEl) idEl.value = '';
     var pwEl = document.getElementById('cwMonkeyPw'); if (pwEl) pwEl.value = '';
+    cwMonkeyProgHide();
   }
 
   function cwMonkeyError(text) {
@@ -14015,35 +14134,44 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var seq = (CW_MONKEY.reqSeq = (CW_MONKEY.reqSeq || 0) + 1);
     var btn = document.getElementById('cwMonkeyLoginBtn');
     if (btn) { btn.disabled = true; btn.textContent = '로그인하고 목록 보는 중…'; }
-    var req = CWAPI.monkeyLoginAndList(mid, mpw, CW_MONKEY.branch);
     if (pwEl) pwEl.value = '';   // 화면 입력칸에서는 즉시 비움 — 값은 팝업 메모리(CW_MONKEY.memPw)에만 있다
     if (idEl) idEl.value = '';
-    req.then(function (r) {
-      CW_MONKEY.busy = false;
-      if (btn) { btn.disabled = false; btn.textContent = '로그인하고 목록 보기'; }
-      if (seq !== CW_MONKEY.reqSeq) return;
-      if (!r || !r.ok) {
+    /* v37: 몽키가 순간적으로 로그인을 거절(login_failed)하면 1.5초 뒤 1회 자동 재시도
+       — 13:04 실측: 같은 아이디·비번으로 방금 전엔 거절, 1분 뒤엔 정상 로그인된 일시 거절 사례 */
+    function cwMonkeyLoginAttempt(n) {
+      CWAPI.monkeyLoginAndList(mid, mpw, CW_MONKEY.branch).then(function (r) {
+        if (seq !== CW_MONKEY.reqSeq) { CW_MONKEY.busy = false; return; }
+        if (r && !r.ok && r.code === 'login_failed' && n < 2) {
+          if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = '몽키가 잠시 로그인을 거절했습니다 — 자동으로 다시 시도하는 중…'; }
+          setTimeout(function () { cwMonkeyLoginAttempt(n + 1); }, 1500);
+          return;
+        }
+        CW_MONKEY.busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = '로그인하고 목록 보기'; }
+        if (!r || !r.ok) {
+          CW_MONKEY.memId = ''; CW_MONKEY.memPw = '';
+          if (msg) { msg.className = 'cw-gate-msg err'; msg.textContent = (r && r.error) || '몽키 로그인에 실패했습니다.'; }
+          if (idEl) idEl.value = mid;   // 아이디는 다시 입력하지 않아도 되게 남긴다
+          if (pwEl) pwEl.focus();
+          return;
+        }
+        CW_MONKEY.memId = mid;
+        CW_MONKEY.memPw = mpw;
+        mpw = '';
+        CW_MONKEY.monkeyId = r.monkeyId || mid;
+        cwMonkeyShowList();
+        cwMonkeyRenderList(r);
+      }).catch(function (err) {
+        if (seq !== CW_MONKEY.reqSeq) return;
+        CW_MONKEY.busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = '로그인하고 목록 보기'; }
         CW_MONKEY.memId = ''; CW_MONKEY.memPw = '';
-        if (msg) { msg.className = 'cw-gate-msg err'; msg.textContent = (r && r.error) || '몽키 로그인에 실패했습니다.'; }
-        if (idEl) idEl.value = mid;   // 아이디는 다시 입력하지 않아도 되게 남긴다
+        if (msg) { msg.className = 'cw-gate-msg err'; msg.textContent = (err && err.message) || '몽키 로그인에 실패했습니다.'; }
+        if (idEl) idEl.value = mid;
         if (pwEl) pwEl.focus();
-        return;
-      }
-      CW_MONKEY.memId = mid;
-      CW_MONKEY.memPw = mpw;
-      mpw = '';
-      CW_MONKEY.monkeyId = r.monkeyId || mid;
-      cwMonkeyShowList();
-      cwMonkeyRenderList(r);
-    }).catch(function (err) {
-      CW_MONKEY.busy = false;
-      if (btn) { btn.disabled = false; btn.textContent = '로그인하고 목록 보기'; }
-      if (seq !== CW_MONKEY.reqSeq) return;
-      CW_MONKEY.memId = ''; CW_MONKEY.memPw = '';
-      if (msg) { msg.className = 'cw-gate-msg err'; msg.textContent = (err && err.message) || '몽키 로그인에 실패했습니다.'; }
-      if (idEl) idEl.value = mid;
-      if (pwEl) pwEl.focus();
-    });
+      });
+    }
+    cwMonkeyLoginAttempt(1);
   }
 
   /* 로그아웃 — 팝업 메모리의 아이디·비밀번호를 즉시 완전 소거하고 로그인 폼으로 되돌린다 */
@@ -14084,7 +14212,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function cwSetupPdfWorker(lib, wsrc, walt) {
     if (CW_MONKEY.workerOk) return Promise.resolve(lib);
     function grab(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error('w'); return r.text(); }); }
-    return grab(wsrc).catch(function () { return grab(walt); }).then(function (code) {
+    return grab(CW_PDFJS_WRK_LOCAL).catch(function () { return grab(wsrc); }).catch(function () { return grab(walt); }).then(function (code) {
       lib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
       CW_MONKEY.workerOk = true;
       return lib;
@@ -14093,7 +14221,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function cwEnsurePdfJs() {
     if (window.pdfjsLib && CW_MONKEY.workerOk) return Promise.resolve(window.pdfjsLib);
     if (CW_MONKEY.pdfjsReady) return CW_MONKEY.pdfjsReady;
-    CW_MONKEY.pdfjsReady = (window.pdfjsLib ? Promise.resolve(true) : cwLoadScript(CW_PDFJS_SRC).catch(function () { return cwLoadScript(CW_PDFJS_ALT); }))
+    CW_MONKEY.pdfjsReady = (window.pdfjsLib ? Promise.resolve(true) : cwLoadScript(CW_PDFJS_LOCAL).catch(function () { return cwLoadScript(CW_PDFJS_SRC); }).catch(function () { return cwLoadScript(CW_PDFJS_ALT); }))
       .then(function () {
         if (!window.pdfjsLib) throw new Error('PDF 변환 엔진을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
         return cwSetupPdfWorker(window.pdfjsLib, CW_PDFJS_WRK, CW_PDFJS_WRK_ALT);
@@ -14160,7 +14288,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
 
-  /* v35: 이 견적서로 AI 변환 — 비번 재입력 없이 팝업 메모리(memId/memPw)로 로그인+목록+PDF 를 한 실행에 받는다 */
+  /* v35: 이 견적서로 AI 변환 — 비번 재입력 없이 팝업 메모리(memId/memPw)로 로그인+목록+PDF 를 한 실행에 받는다
+     v37: 클릭 순간부터 % 진행률(10% 몽키 로그인 → 55% PDF → 72% 이미지 → AI 78~95% → 100%) + 실패 시 멈춘 %와 사유 */
   function cwMonkeyImport() {
     if (!CW_MONKEY.sel || CW_MONKEY.busy) return;
     if (!CW_MONKEY.memId || !CW_MONKEY.memPw) {
@@ -14172,18 +14301,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var go = document.getElementById('cwMonkeyGo');
     if (go) { go.disabled = true; go.textContent = '가져오는 중…'; }
     var msg = document.getElementById('cwMonkeyMsg');
-    if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = '몽키에서 견적서를 내려받는 중…'; }
+    if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = ''; }
     var picked = null;
     for (var i = 0; i < CW_MONKEY.items.length; i++) if (String(CW_MONKEY.items[i].conentIdx) === String(CW_MONKEY.sel)) { picked = CW_MONKEY.items[i]; break; }
+    var curPct = 10;   // 실패 메시지에 멈춘 %를 그대로 쓰기 위한 기록(팝업 닫힌 뒤에도 유지)
+    cwMonkeyProgStart(10, '몽키 로그인 중… (아이디·비밀번호 확인 → 견적서 PDF 내려받는 중)', 34);
     CWAPI.monkeyLoginAndFetch(CW_MONKEY.memId, CW_MONKEY.memPw, CW_MONKEY.sel, CW_MONKEY.branch).then(function (r) {
       if (r && !r.ok && r.code === 'login_failed') {
         CW_MONKEY.busy = false;
         if (go) { go.disabled = true; go.textContent = '이 견적서로 AI 변환'; }
+        cwMonkeyProgEnd(false, curPct + '% 실패 — 몽키 로그인이 필요해요');
         cwMonkeyLoginFailed(r);
+        cwMonkeyError('❌ ' + curPct + '% 실패 — ' + ((r && r.error) || '몽키 로그인에 실패했습니다.'));
         return null;
       }
       if (!r || !r.ok) throw new Error((r && r.error) || '몽키 견적서를 가져오지 못했습니다.');
-      if (msg) { msg.className = 'cw-gate-msg'; msg.textContent = '견적서를 이미지로 바꾸는 중…'; }
+      curPct = 55;
+      cwMonkeyProgTo(55, '견적서 PDF 도착 · 이미지로 바꾸는 중…', 68);
       var blob = cwBase64ToBlob(r.base64, r.mime || 'application/pdf');
       if (/^image\//i.test(r.mime || '')) return blob;
       return cwRenderPdfToImageBlob(blob);
@@ -14195,6 +14329,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (/^\s*유선/.test(info) && typeof uiState !== 'undefined' && uiState.productMode !== 'wired' && typeof switchProductMode === 'function') switchProductMode('wired');
         else if (/^\s*무선/.test(info) && typeof uiState !== 'undefined' && uiState.productMode !== 'wireless' && typeof switchProductMode === 'function') switchProductMode('wireless');
       } catch (eMode) {}
+      curPct = 72;
+      cwMonkeyProgTo(72, '이미지 변환 완료 · AI 정밀 추출 시작…', 74);
+      window.__cwV12StartPct = 72;   // v37: 화면의 진행률 바가 72%에서 이어받아 100%까지 간다
       cwMonkeyClose();
       CW_MONKEY.busy = false;
       if (go) { go.disabled = false; go.textContent = '이 견적서로 AI 변환'; }
@@ -14204,7 +14341,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).catch(function (err) {
       CW_MONKEY.busy = false;
       if (go) { go.disabled = !CW_MONKEY.sel; go.textContent = '이 견적서로 AI 변환'; }
-      cwMonkeyError((err && err.message) || '몽키 견적서를 가져오지 못했습니다.');
+      window.__cwV12StartPct = 0;   // v37: 실패로 끝났으면 다음 일반 붙여넣기가 72%에서 시작하지 않게 정리
+      var em = (err && err.message) || '몽키 견적서를 가져오지 못했습니다.';
+      cwMonkeyProgEnd(false, curPct + '% 실패 — ' + em);
+      cwMonkeyError('❌ ' + curPct + '% 실패 — ' + em);
     });
   }
   window.cwMonkeyOpen = cwMonkeyOpen;
