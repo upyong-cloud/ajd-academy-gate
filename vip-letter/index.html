@@ -820,16 +820,24 @@
     }
   };
 
-  /* 주소 파라미터: ?id={계약번호}&m={담당자}&type={mobile|internet}&b={천호점|강남점} */
+  /* 주소 파라미터: ?id={계약번호}&m={담당자|영문코드}&type|t={mobile|internet|m|i}&b={천호점|강남점|ch|gn} */
+  const STAFF_CODES = {
+    ssy: "신상용", kdw: "김동욱", lhg: "이호기", hyb: "함유비", hjh: "허재호", ljh: "이종환"
+  };
+  const BRANCH_CODES = { ch: "천호점", gn: "강남점" };
   const query = new URLSearchParams(window.location.search);
-  const contract = String(query.get("id") || "").trim();
-  const askedName = String(query.get("m") || "").trim();
+  const contract = String(query.get("id") || query.get("i") || "").trim();
+  const rawM = String(query.get("m") || "").trim();
+  const askedName = Object.prototype.hasOwnProperty.call(STAFF_CODES, rawM.toLowerCase()) ? STAFF_CODES[rawM.toLowerCase()] : rawM;
   const staffName = Object.prototype.hasOwnProperty.call(STAFF, askedName) ? askedName : DEFAULT_STAFF;
   const staff = STAFF[staffName];
-  const askedBranch = normalizeBranch(query.get("b") || query.get("branch") || "");
+  const rawB = String(query.get("b") || query.get("branch") || "").trim();
+  const decodedB = Object.prototype.hasOwnProperty.call(BRANCH_CODES, rawB.toLowerCase()) ? BRANCH_CODES[rawB.toLowerCase()] : rawB;
+  const askedBranch = normalizeBranch(decodedB);
   const branch = askedBranch || staff.branch;
   const staffBranch = STORE_LINKS[branch] || { daangnUrl: "", googleUrl: "" };
-  const initialType = String(query.get("type") || "").toLowerCase() === "internet" ? "internet" : "mobile";
+  const rawType = String(query.get("type") || query.get("t") || "").toLowerCase();
+  const initialType = (rawType === "internet" || rawType === "i") ? "internet" : "mobile";
 
   let currentMode = initialType;
   const PREFIX = "v5_evt_";
