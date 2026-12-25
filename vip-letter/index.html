@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>아정당 VIP 감사 편지</title>
+<title>단골고객 감사 혜택 · 추가 사은금 / 비대면 계약 가능</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="고객님은 아정당의 VIP입니다">
-<meta property="og:description" content="감사한 마음을 담아 준비한 단골 고객 전용 감사 편지입니다.">
-<meta property="og:image" content="https://upyong-cloud.github.io/ajd-academy-gate/vip-letter/og_vip.png">
+<meta property="og:title" content="단골고객 감사 혜택 · 추가 사은금 / 비대면 계약 가능">
+<meta property="og:description" content="아정당 단골고객님께 드리는 감사 혜택. 추가 사은금과 비대면 계약이 가능하며, 전국 지점 케이스/필름 무상 교체도 함께 챙겨 드립니다.">
+<meta property="og:image" content="https://upyong-cloud.github.io/ajd-academy-gate/vip-letter/og_vip_v2.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://upyong-cloud.github.io/ajd-academy-gate/vip-letter/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="고객님은 아정당의 VIP입니다">
-<meta name="twitter:description" content="감사한 마음을 담아 준비한 단골 고객 전용 감사 편지입니다.">
-<meta name="twitter:image" content="https://upyong-cloud.github.io/ajd-academy-gate/vip-letter/og_vip.png">
+<meta name="twitter:title" content="단골고객 감사 혜택 · 추가 사은금 / 비대면 계약 가능">
+<meta name="twitter:description" content="아정당 단골고객님께 드리는 감사 혜택. 추가 사은금과 비대면 계약이 가능하며, 전국 지점 케이스/필름 무상 교체도 함께 챙겨 드립니다.">
+<meta name="twitter:image" content="https://upyong-cloud.github.io/ajd-academy-gate/vip-letter/og_vip_v2.png?v=2">
 <style>
   /*
     따뜻한 아이보리 편지지 · 담당자 원형 인장 · 자필 감사 편지 · 모바일 / 인터넷 구분 탭.
@@ -218,6 +218,66 @@
   @keyframes shrink3s {
     from { transform: scaleX(1); }
     to { transform: scaleX(0); }
+  }
+
+  /* 단골고객 감사 혜택 히어로 (OG v2 블랙·골드 톤) */
+  .vip-hero {
+    position: relative;
+    border-radius: 14px;
+    padding: 20px 14px 16px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 16% 10%, rgba(214, 168, 84, 0.28), transparent 46%),
+      radial-gradient(circle at 84% 92%, rgba(214, 168, 84, 0.2), transparent 50%),
+      linear-gradient(135deg, #0c0b09 0%, #1a150e 55%, #0c0b09 100%);
+    border: 1px solid rgba(214, 168, 84, 0.6);
+    box-shadow: inset 0 0 0 3px rgba(12, 11, 9, 0.92), inset 0 0 0 4px rgba(214, 168, 84, 0.3), 0 8px 20px rgba(40, 30, 10, 0.16);
+    overflow: hidden;
+  }
+  .vip-hero-badge {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 168, 84, 0.6);
+    background: rgba(214, 168, 84, 0.12);
+    color: #e9cf98;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .vip-hero-big {
+    margin: 0;
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 42px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #e9c272;
+    text-shadow: 0 0 18px rgba(226, 178, 84, 0.4), 0 2px 2px rgba(0, 0, 0, 0.55);
+  }
+  .vip-hero-sub {
+    margin: 2px 0 12px;
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 19px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #f6ecd8;
+    letter-spacing: 0.14em;
+  }
+  .vip-hero-benefit {
+    display: block;
+    margin: 0;
+    border-radius: 9px;
+    padding: 8px 8px;
+    background: linear-gradient(180deg, #f4d892 0%, #d9ac55 100%);
+    color: #2a1d08;
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
   }
 
   /* 감사 편지 메인 카드 */
@@ -596,10 +656,18 @@
 
   <!-- 1. 감사 편지 메인 -->
   <section class="letter-sheet" aria-label="고객 감사 편지">
+    <!-- 단골고객 감사 혜택 히어로 -->
+    <div class="vip-hero" aria-label="단골고객 감사 혜택">
+      <span class="vip-hero-badge">아정당 공식 감사 편지</span>
+      <p class="vip-hero-big">단골고객</p>
+      <p class="vip-hero-sub">감사 혜택</p>
+      <span class="vip-hero-benefit">추가 사은금 · 비대면 계약 가능</span>
+    </div>
+
     <div class="manager-row">
       <img class="avatar" id="avatarImg" src="face.jpg" alt="담당자">
       <div>
-        <p class="greeting-eyebrow" id="eyebrowText">아정당 VIP 감사 편지</p>
+        <p class="greeting-eyebrow" id="eyebrowText">아정당 단골고객 감사 편지</p>
         <h1 class="greeting-title" id="greetingTitle">안녕하세요, 고객님의 든든한 파트너입니다.</h1>
       </div>
     </div>
@@ -696,12 +764,14 @@
   /* 담당자별 자산: face(프로필 사진, 기본 "face.jpg") · letter(자필 편지, 기본 "handwritten_letter.png") */
   const DEFAULT_FACE = "face.jpg";
   const DEFAULT_LETTER = "handwritten_letter.png";
+  /* phone 은 직원 수신번호 메타(내부용) — 고객 버튼은 지금처럼 공개 로거 POST 유지 */
   const STAFF = {
     "신상용": { name: "신상용", role: "점장", branch: "천호점" },
-    "허재호": { name: "허재호", role: "매니저", branch: "강남점", face: "face_heojaeho.jpg" },
-    "함유비": { name: "함유비", role: "매니저", branch: "천호점" },
-    "김동욱": { name: "김동욱", role: "매니저", branch: "천호점" },
-    "이호기": { name: "이호기", role: "매니저", branch: "천호점" }
+    "허재호": { name: "허재호", role: "매니저", branch: "강남점", face: "face_heojaeho.jpg", letter: "letter_heojaeho.png", phone: "010-8036-3504" },
+    "이종환": { name: "이종환", role: "매니저", branch: "강남점", letter: "letter_leejonghwan.png" },
+    "함유비": { name: "함유비", role: "매니저", branch: "천호점", letter: "letter_hamyubi.png", phone: "010-8378-3504" },
+    "김동욱": { name: "김동욱", role: "매니저", branch: "천호점", letter: "letter_kimdongwook.png" },
+    "이호기": { name: "이호기", role: "매니저", branch: "천호점", letter: "letter_leehogi.png", phone: "010-8421-3504" }
   };
   const DEFAULT_STAFF = "신상용";
 
@@ -1038,7 +1108,6 @@
     if (staffBranch.daangnUrl === "" && staffBranch.googleUrl === "") {
       document.getElementById("cheerSection").hidden = true;
     }
-    document.title = "아정당 " + branch + " " + roleLabel + " VIP 감사 편지";
   }
 
   function applyMode(mode, showPopup) {
@@ -1052,7 +1121,7 @@
       t.setAttribute("aria-selected", active ? "true" : "false");
     });
 
-    document.getElementById("eyebrowText").textContent = "아정당 " + branch + " " + (isNet ? "인터넷" : "모바일") + " VIP 감사 편지";
+    document.getElementById("eyebrowText").textContent = "아정당 " + branch + " " + (isNet ? "인터넷" : "모바일") + " 단골고객 감사 편지";
     document.getElementById("serialText").textContent = currentSerial();
 
     document.getElementById("popupMobileImg").hidden = isNet;
