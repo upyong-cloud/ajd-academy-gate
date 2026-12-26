@@ -150,6 +150,59 @@
   .chipquick .cq-pts li{margin:2px 0}
   .chipquick .cq-kick{margin-top:7px; background:#eff6ff; border-left:4px solid #2563eb; border-radius:8px; padding:7px 9px; color:#0f172a; font-size:13.5px; font-weight:900; line-height:1.5}
   .chipquick .cq-do{margin-top:4px; font-size:11.5px; color:#475569; font-weight:700}
+  /* ══ v26.24: 0.1초 즉시 반응 스트리밍 엔진 · 실시간 자막 동기화 · 권매포인트 역질문 퀵 ══ */
+  .hcard-h{flex-wrap:wrap}
+  .livebadge{display:inline-flex; align-items:center; gap:4px; background:#0f172a; color:#fff; border-radius:999px; padding:2px 9px; font-size:10.5px; font-weight:900; letter-spacing:-.2px}
+  .livebadge b{color:#fde047; font-weight:900}
+  .instbox{margin:2px 0 8px; border:2px solid #2563eb; background:#fff; border-radius:14px; padding:10px 11px; box-shadow:0 2px 10px rgba(37,99,235,.14)}
+  .instbox.idle{border:1.5px dashed #cbd5e1; background:#f8fafc; box-shadow:none}
+  .instbox.idle .inst-body{display:none}
+  .instbox .inst-idle{display:none; font-size:12px; color:#64748b; font-weight:700; line-height:1.5}
+  .instbox.idle .inst-idle{display:block}
+  .inst-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:7px}
+  .inst-tag{background:#dc2626; color:#fff; border-radius:999px; padding:3px 9px; font-size:11.5px; font-weight:900; letter-spacing:-.2px}
+  .inst-tag.single{background:#1d4ed8}
+  .inst-nodes{background:#0f172a; color:#fff; border-radius:8px; padding:3px 8px; font-size:12px; font-weight:900; font-variant-numeric:tabular-nums}
+  .inst-nodes .inst-nt{font-weight:800; color:#cbd5e1; margin-left:4px; font-size:11px}
+  .inst-lat{margin-left:auto; font-size:10.5px; font-weight:900; color:#15803d; background:#dcfce7; border:1px solid #86efac; border-radius:999px; padding:2px 8px; white-space:nowrap}
+  .inst-kicklab{font-size:10.5px; font-weight:900; color:#1e40af; letter-spacing:.2px; margin-bottom:2px}
+  .kick-big{font-size:17.5px; font-weight:900; line-height:1.42; color:#0f172a; letter-spacing:-.3px; word-break:keep-all}
+  .kick-big.combo{font-size:16px}
+  .inst-pts{list-style:none; margin:8px 0 0; padding:7px 0 0; border-top:1px dashed #bfdbfe}
+  .inst-pts li{position:relative; padding-left:15px; font-size:12px; font-weight:800; color:#334155; line-height:1.45; margin:3px 0; word-break:keep-all}
+  .inst-pts li:before{content:'\2713'; position:absolute; left:0; top:0; color:#2563eb; font-weight:900}
+  .inst-pts li b{color:#1e3a8a}
+  .subsync{margin:6px 0 6px; border:1px solid #334155; background:#0b1220; color:#e2e8f0; border-radius:11px; padding:7px 10px}
+  .subsync .sub-lab{display:block; font-size:10px; font-weight:900; color:#93c5fd; letter-spacing:.2px; margin-bottom:2px}
+  .subsync .sub-line{font-size:13px; font-weight:700; line-height:1.5; word-break:keep-all; min-height:19px}
+  .subsync .sub-line:empty:after{content:'말씀하시면 방금 들린 문장이 여기 표시됩니다'; color:#64748b; font-weight:700}
+  .subsync mark.kw-hl{background:#fde047; color:#0f172a; font-weight:900; padding:0 2px; border-radius:4px}
+  .custchip.pulse{animation:custPulse .9s ease}
+  @keyframes custPulse{0%{background:#fde047; border-color:#f59e0b; transform:scale(1.12)} 100%{background:#eef2ff; border-color:#a5b4fc; transform:scale(1)}}
+  /* 권매포인트 역질문 Q&A — 한눈에 보는 컴팩트 카드 */
+  .upsell{margin:2px 0 8px; border:1.5px solid #fdba74; background:#fffaf2; border-radius:12px; padding:8px 9px}
+  .upsell.hide{display:none}
+  .usp-h{display:flex; align-items:center; gap:5px; flex-wrap:wrap; font-size:11.5px; font-weight:900; color:#9a3412; margin-bottom:5px}
+  .usp-h .usp-sub{font-weight:700; color:#b45309; font-size:10.5px}
+  .qlist{display:flex; flex-direction:column; gap:4px}
+  .qcard{display:flex; align-items:flex-start; gap:6px; width:100%; text-align:left; border:1.5px solid #fed7aa; background:#fff; border-radius:9px; padding:5px 7px; cursor:pointer; font-family:inherit}
+  .qcard .qb{flex:0 0 auto; background:#ea580c; color:#fff; border-radius:6px; padding:2px 6px; font-size:10.5px; font-weight:900; margin-top:1px; min-width:34px; text-align:center}
+  .qcard .qtx{flex:1 1 auto; min-width:0}
+  .qcard .qq{display:block; font-size:11.5px; font-weight:900; color:#7c2d12; line-height:1.35}
+  .qcard .qq:before{content:'\2753 '; font-weight:900}
+  .qcard .qa{display:block; font-size:11.5px; font-weight:700; color:#334155; line-height:1.4; margin-top:1px}
+  .qcard .qa:before{content:'\1F4AC '; font-weight:900}
+  .qcard.hot{border-color:#f59e0b; background:#fef3c7; box-shadow:0 0 0 2px rgba(245,158,11,.22)}
+  .qcard.sel{border-color:#ea580c; background:#fff7ed; box-shadow:0 0 0 2px rgba(234,88,12,.25)}
+  .qcard.sel .qq{font-size:14px; color:#431407}
+  .qcard.sel .qa{font-size:14.5px; font-weight:900; color:#0f172a}
+  /* AI 심화 응용 — 즉발 카드와 분리(덮어쓰지 않는다) */
+  .aiwrap{margin-top:4px; border-top:1px solid var(--line); padding-top:8px}
+  .ai-h{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:900; color:#4c1d95; margin-bottom:5px}
+  .aibadge{background:#ede9fe; border:1px solid #c4b5fd; color:#5b21b6; border-radius:999px; padding:1px 8px; font-size:10px; font-weight:900}
+  .aibadge.hide{display:none}
+  .aibadge.on{animation:aiPulse .8s ease}
+  @keyframes aiPulse{0%{background:#c4b5fd; transform:scale(1.1)} 100%{background:#ede9fe; transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -161,7 +214,7 @@
 
   <div class="timerbox">
     <div class="timer" id="timer">00:00</div>
-    <div class="sub" id="timerSub">마이크 앞 대화만 듣고 주기적으로 코칭 힌트를 보냅니다</div>
+    <div class="sub" id="timerSub">마이크 앞 대화를 듣고 말하는 순간 0.1초 반응 · AI 심화 보강</div>
     <div class="meter"><i id="meterBar"></i></div>
     <div class="metarow">
       <span class="micstate" id="micState">마이크 대기 — 녹음을 시작하면 입력 레벨이 움직입니다</span>
@@ -195,8 +248,30 @@
   </div>
 
   <div class="card" id="hintCard">
-    <div class="hcard-h">💡 지금 코칭 힌트 <span class="newv hide" id="hintNew">NEW</span></div>
-    <!-- ▼ v26.23: 누적 고객 상태 배지(custProfile 9슬롯) — 앞 턴에서 들은 조건을 다음 턴에도 잊지 않는다 -->
+    <div class="hcard-h">💡 실시간 코칭 힌트
+      <span class="livebadge" id="liveBadge">⚡ 실시간 즉시 반응 <b id="liveLat">즉시 매칭</b></span>
+      <span class="newv hide" id="hintNew">NEW</span>
+    </div>
+
+    <!-- ① v26.24: 최상단 즉발 — 현재 분기 노드 + 바로 말하기(큰 글씨) + 체크 포인트 2줄 -->
+    <div class="instbox idle" id="instantBox" aria-label="즉시 반응">
+      <div class="inst-head">
+        <span class="inst-tag single" id="instTag">⚡ 즉시 반응</span>
+        <span class="inst-nodes" id="instNodes">대기</span>
+        <span class="inst-lat" id="instLat">반응 &lt;50ms</span>
+      </div>
+      <div class="inst-idle" id="instIdle">녹음을 시작하면 고객이 말하는 순간 여기에 바로 읽을 멘트·체크 포인트 2줄이 뜹니다.</div>
+      <div class="inst-body">
+        <div class="inst-kicklab">🗣 바로 말하기</div>
+        <div class="kick-big" id="instKick"></div>
+        <ul class="inst-pts" id="instPts"></ul>
+      </div>
+    </div>
+
+    <!-- ▼ v26.24: 권매포인트 역질문 Q&A — 문구·숫자는 AJD_LIVE_HINT_CFG.upsellQuick 에서만 내려받는다 -->
+    <div class="upsell hide" id="upsellQuick" aria-label="권매 포인트 역질문"></div>
+
+    <!-- ② v26.24: 실시간 고객 상태 배지(누적) + 자막 하이라이트 -->
     <div class="custrow" id="custRow" aria-label="고객 상태 누적">
       <span class="custlab">🧠 고객 상태</span>
       <span class="custchip hide" data-cust="carrier"></span>
@@ -210,7 +285,13 @@
       <span class="custchip hide" data-cust="objections"></span>
       <span class="custnone" id="custNone">아직 없음 — 대화가 쌓이면 자동으로 기록됩니다</span>
     </div>
-    <!-- ▼ v26.23: 상황 칩 9개 (라벨만 — 힌트 문구·숫자·킥멘트는 사관학교 앱이 AJD_LIVE_HINT_CFG 로 내려준다) -->
+    <div class="sttrow" id="sttRow"></div>
+    <div class="subsync" id="subtitleSync" aria-label="실시간 자막 동기화">
+      <span class="sub-lab">📝 실시간 자막 동기화 · 방금 들린 말</span>
+      <div class="sub-line" id="sttHighlight"></div>
+    </div>
+
+    <!-- ③ v26.24: 원탭 칩 9개 (수동 보정/즉통 — 라벨만, 문구·숫자는 AJD_LIVE_HINT_CFG 로만) -->
     <div class="chiprow" id="chipRow" aria-label="상황 칩">
       <button class="chip" type="button" data-chip="가격민감" disabled>가격민감</button>
       <button class="chip" type="button" data-chip="알뜰비교" disabled>알뜰비교</button>
@@ -223,29 +304,31 @@
       <button class="chip" type="button" data-chip="유지기간" disabled>유지기간</button>
     </div>
     <div class="chipquick" id="chipQuick"></div>
-    <!-- ▲ -->
-    <div class="sttrow" id="sttRow"></div>
-    <!-- ▼ v26.23: 분기형 로직 트리 (B0~B5 + W1·D1·C1·M1) — 노드 데이터는 AJD_LIVE_HINT_CFG.logicTree 로만 -->
+
+    <!-- ④ v26.24: 로직 트리 전체 맵 + AI 심화 응용 (즉발 카드를 덮어쓰지 않는다) -->
     <div class="lt hide" id="logicTree" aria-label="로직 트리">
       <div class="lt-h">🧭 로직 트리 <span class="lt-cur" id="ltCur"></span></div>
       <div class="lt-pills" id="ltPills"></div>
       <div class="lt-card" id="ltCard"></div>
     </div>
-    <!-- ▲ -->
-    <div class="hintstatus" id="hintStatus">녹음을 시작하면 주기적으로 자동 코칭 힌트를 받습니다.</div>
-    <div class="hstage hide" id="hintStage"></div>
-    <div class="hintnode hide" id="hintNode"></div>
-    <div class="hsum" id="hintSummary"></div>
-    <div class="hmiss" id="hintMissing"></div>
-    <div class="hment" id="hintMent" style="display:none"></div>
-    <div class="hmeta" id="hintMeta"></div>
-    <!-- ▼ v26.22 추가 2: 👍/👎 (AI 힌트에만 표시) -->
-    <div class="fbrow" id="fbRow">
-      <button class="fb up" type="button" data-fb="up">👍 도움됨</button>
-      <button class="fb down" type="button" data-fb="down">👎 빗나감</button>
+
+    <div class="aiwrap" id="aiDeep">
+      <div class="ai-h">🧠 AI 심화 응용 <span class="aibadge hide" id="aiBadge">보강 도착</span></div>
+      <div class="hintstatus" id="hintStatus">녹음을 시작하면 고객이 말하는 순간 0.1초 안에 바로 말하기 카드가 뜹니다.</div>
+      <div class="hstage hide" id="hintStage"></div>
+      <div class="hintnode hide" id="hintNode"></div>
+      <div class="hsum" id="hintSummary"></div>
+      <div class="hmiss" id="hintMissing"></div>
+      <div class="hment" id="hintMent" style="display:none"></div>
+      <div class="hmeta" id="hintMeta"></div>
+      <!-- ▼ v26.22 추가 2: 👍/👎 (AI 힌트에만 표시) -->
+      <div class="fbrow" id="fbRow">
+        <button class="fb up" type="button" data-fb="up">👍 도움됨</button>
+        <button class="fb down" type="button" data-fb="down">👎 빗나감</button>
+      </div>
+      <!-- ▲ -->
+      <div class="hlog" id="hintLog" style="display:none"></div>
     </div>
-    <!-- ▲ -->
-    <div class="hlog" id="hintLog" style="display:none"></div>
   </div>
 
   <div class="recbox hide" id="recoverBox">
@@ -278,8 +361,10 @@
 <script>
 (function(){
   'use strict';
-  var HINT_EVERY_SEC = 20;         // v26.23: 오디오 폴백 모드 힌트 주기 (28 → 20 이하)
-  var STT_EVERY_SEC = 10;          // v26.23: 자막(STT) 모드 힌트 주기 — 최근 자막 150~400자만 보낸다(오디오 업로드 0)
+  var HINT_EVERY_SEC = 20;         // v26.24: 오디오 폴백 모드 힌트 주기
+  var AI_DEBOUNCE_MS = 2500;       // v26.24: isFinal 문장 확정 뒤 AI 심화 디바운스
+  var AI_COOLDOWN_MS = 5000;       // v26.24: AI 심화 최소 쿨다운
+  var INSTANT_HOLD_MS = 1500;      // v26.24: 즉발 카드 최소 유지(플리커 방지)
   var BK_TIMESLICE_MS = 10000;     // 10초마다 조각 → IndexedDB 자동 백업
   var MAX_BYTES = 25 * 1024 * 1024;
   var DB_NAME = 'ajd_live_rec_db', DB_STORE = 'chunks', LS_SID = 'ajd_live_rec_sid';
@@ -297,7 +382,8 @@
     prevContext: '', hintHistory: [],
     chipCfg: null, chipPick: '', lastHintId: '', lastHintSource: '',
     custProfile: null, currentNode: '',
-    stt: null, sttOn: false, sttFinal: '', sttInterim: '', sttFailCount: 0, sttEmptyCycles: 0, hintMode: 'audio',
+    stt: null, sttOn: false, sttFinal: '', sttInterim: '', sttFailCount: 0, sttHeardOnce: false, hintMode: 'audio',
+    instant: null, lastAiReqAt: 0, aiDebounceTimer: 0, aiBadgeTimer: 0, profileHits: [], upsellSig: '',
     db: null, lastBlob: null, lastFileName: '',
     lastLoudAt: 0, sendStep: 0
   };
@@ -590,17 +676,9 @@
     $('timer').textContent = fmtSec(el);
     if(S.state === 'rec'){
       if(S.hintMode === 'text'){
-        /* v26.23: 자막 모드 — 10초마다 최근 자막 150~400자만 전송(오디오 업로드 대기 0) */
-        var remainT = Math.max(0, Math.ceil(STT_EVERY_SEC - (Date.now() - S.lastHintAt) / 1000));
-        if(!S.hintBusy && remainT > 0){ hintStatus('다음 자막 힌트까지 ' + remainT + '초 · 자막 모드(10초) · [💡 지금 코칭 힌트 받기]로 바로 받을 수 있어요'); }
-        if(!S.hintBusy && remainT <= 0){
-          if(transcriptText().length >= 15){ requestTextHint(false); }
-          else {
-            S.lastHintAt = Date.now();
-            S.sttEmptyCycles = (S.sttEmptyCycles || 0) + 1;
-            if(S.sttEmptyCycles >= 2 && el >= 20){ fallbackToAudio('자막 무응답'); }   // 2주기 연속 자막 없음 → 오디오 폴백
-          }
-        }
+        /* v26.24: 자막 모드 — 고정 주기 대기 없음. onresult 즉시 로컬 매칭 + isFinal 뒤 2.5초 디바운스 AI 심화 */
+        if(!S.sttHeardOnce && el >= 20){ fallbackToAudio('자막 무응답'); }
+        else if(!S.sttHeardOnce && !S.hintBusy){ hintStatus('⚡ 자막 즉시 반응 대기 — 고객이 말하는 순간 바로 말하기 카드가 뜹니다'); }
       } else {
         var remain = Math.max(0, Math.ceil(HINT_EVERY_SEC - (Date.now() - S.lastHintAt) / 1000));
         if(!S.hintBusy && remain > 0){ hintStatus('다음 자동 코칭 힌트까지 ' + remain + '초 · [💡 지금 코칭 힌트 받기]로 바로 받을 수 있어요'); }
@@ -666,11 +744,16 @@
       S.chunks = []; S.hintChunks = []; S.seq = 0; S.bkCount = 0; S.lastBkAt = 0;
       S.prevContext = ''; S.hintHistory = [];
       S.chipPick = ''; S.lastHintId = ''; S.lastHintSource = '';
-      /* v26.23: 새 상담 = 고객 상태·로직 노드 초기화(이전 상담 조건을 섞지 않는다) */
-      S.custProfile = emptyProfile(); S.sttFinal = ''; S.sttInterim = ''; S.sttFailCount = 0; S.sttEmptyCycles = 0;
+      /* v26.24: 새 상담 = 고객 상태·로직 노드·즉발 카드 초기화(이전 상담 조건을 섞지 않는다) */
+      S.custProfile = emptyProfile(); S.sttFinal = ''; S.sttInterim = ''; S.sttFailCount = 0; S.sttHeardOnce = false;
+      S.profileHits = []; S.instant = null; S.lastAiReqAt = 0;
+      if(S.aiDebounceTimer){ clearTimeout(S.aiDebounceTimer); S.aiDebounceTimer = 0; }
       S.hintMode = 'audio';
       if(S.chipCfg && S.chipCfg.logicTree && S.chipCfg.logicTree.root) S.currentNode = String(S.chipCfg.logicTree.root);
-      paintCustChips();
+      paintCustChips(false);
+      resetInstantBox();
+      var uq0 = $('upsellQuick');
+      if(uq0){ var q0s = uq0.querySelectorAll('.qcard'); for(var qi0 = 0; qi0 < q0s.length; qi0++){ q0s[qi0].classList.remove('hot'); q0s[qi0].classList.remove('sel'); } }
       var cq0 = $('chipQuick'); if(cq0){ cq0.textContent = ''; cq0.classList.remove('show'); }
       var fbr0 = $('fbRow'); if(fbr0) fbr0.classList.remove('show');
       var ch0 = document.querySelectorAll('#chipRow .chip'); for(var ci0=0; ci0<ch0.length; ci0++) ch0[ci0].classList.remove('on');
@@ -694,14 +777,15 @@
       if(S.timerId) clearInterval(S.timerId);
       S.timerId = setInterval(tick, 500);
       setPill('● 녹음 중', 'rec');
-      $('timerSub').textContent = (S.hintMode === 'text') ? '녹음 중 · 자막 모드 — 10초마다 자동 코칭 힌트' : '녹음 중 · 오디오 모드 — ' + HINT_EVERY_SEC + '초마다 자동 코칭 힌트';
+      $('timerSub').textContent = (S.hintMode === 'text') ? '녹음 중 · ⚡ 자막 즉시 반응 — 말하는 순간 바로 카드' : '녹음 중 · 오디오 모드 — ' + HINT_EVERY_SEC + '초마다 자동 코칭 힌트';
       paintMode();
       renderLogicTree();
+      paintUpsellQuick();
       requestWakeLock();
       paintButtons();
       paintConn();
       hintStatus(S.hintMode === 'text'
-        ? '녹음이 시작됐습니다. 자막 모드 — 10초마다 최근 자막으로 자동 힌트가 옵니다(또는 [💡 지금 코칭 힌트 받기]).'
+        ? '녹음이 시작됐습니다. ⚡ 자막 즉시 반응 — 고객이 말하는 순간 0.1초 안에 바로 말하기 카드가 뜹니다. AI 심화는 문장이 끝나면 2.5초 뒤 조용히 보강됩니다.'
         : '녹음이 시작됐습니다. 이 브라우저는 자막 인식을 지원하지 않아 오디오 모드 — ' + HINT_EVERY_SEC + '초마다 자동 힌트가 옵니다.');
       postToOpener({ type: 'AJD_LIVE_REC_STATE', state: 'recording' });
       tick();
@@ -727,9 +811,10 @@
     stopSTT();   // v26.23: 일시정지 중엔 자막 인식도 멈춘다
     S.state = 'pause';
     if(S.hintBusy){ S.hintBusy = false; clearTimeout(S.hintTimer); }
+    if(S.aiDebounceTimer){ clearTimeout(S.aiDebounceTimer); S.aiDebounceTimer = 0; }
     setPill('⏸ 일시정지', 'pause');
     $('timerSub').textContent = '일시정지 중 — [▶ 재개]를 누르면 이어서 녹음합니다';
-    hintStatus('일시정지 중입니다. 재개하면 다시 ' + ((S.hintMode === 'text') ? '자막 10초' : ('오디오 ' + HINT_EVERY_SEC + '초')) + ' 주기로 힌트가 옵니다.');
+    hintStatus('일시정지 중입니다. 재개하면 다시 ' + ((S.hintMode === 'text') ? '⚡ 자막 즉시 반응' : ('오디오 ' + HINT_EVERY_SEC + '초')) + ' 모드로 이어집니다.');
     paintButtons();
     postToOpener({ type: 'AJD_LIVE_REC_STATE', state: 'paused' });
   }
@@ -745,7 +830,7 @@
     S.lastHintAt = Date.now();
     S.state = 'rec';
     setPill('● 녹음 중', 'rec');
-    $('timerSub').textContent = (S.hintMode === 'text') ? '녹음 중 · 자막 모드 — 10초마다 자동 코칭 힌트' : '녹음 중 · 오디오 모드 — ' + HINT_EVERY_SEC + '초마다 자동 코칭 힌트';
+    $('timerSub').textContent = (S.hintMode === 'text') ? '녹음 중 · ⚡ 자막 즉시 반응 — 말하는 순간 바로 카드' : '녹음 중 · 오디오 모드 — ' + HINT_EVERY_SEC + '초마다 자동 코칭 힌트';
     paintMode();
     requestWakeLock();
     paintButtons();
@@ -916,6 +1001,14 @@
     }
     return out;
   }
+  function pushProfileHit(v){
+    v = String(v || '').replace(/\s+/g, ' ').trim();
+    if(v.length < 2 || v.length > 16) return;
+    if(!S.profileHits) S.profileHits = [];
+    if(S.profileHits.indexOf(v) >= 0) return;
+    if(S.profileHits.length >= 10) S.profileHits.shift();
+    S.profileHits.push(v);
+  }
   /* 자막에서 조건 키워드만 로컬로 먼저 잡아 둔다(서버 profileUpd 가 오기 전에도 배지·다음 요청에 반영) */
   function quickProfileFromText(tr){
     var t = String(tr || ''); if(!t) return;
@@ -923,31 +1016,36 @@
     if(!S.custProfile) S.custProfile = emptyProfile();
     if(!S.custProfile.carrier){
       m = t.match(/(KT|케이티|SKT|SK|에스케이|LG ?U\+|LG유플러스|LG|엘지|유플러스)/i);
-      if(m){ var c = m[1].toUpperCase(); upd.carrier = /KT|케이티/.test(c) ? 'KT' : (/SK/.test(c) ? 'SK' : 'LG'); }
+      if(m){ var c = m[1].toUpperCase(); upd.carrier = /KT|케이티/.test(c) ? 'KT' : (/SK/.test(c) ? 'SK' : 'LG'); pushProfileHit(m[1]); }
     }
     if(!S.custProfile.welfare){
-      if(/기초연금/.test(t)) upd.welfare = '기초연금';
-      else if(/장애인|장애/.test(t)) upd.welfare = '장애인';
-      else if(/차상위/.test(t)) upd.welfare = '차상위';
-      else if(/유공자/.test(t)) upd.welfare = '국가유공자';
-      else if(/생계급여|의료급여|수급자/.test(t)) upd.welfare = '수급자';
+      m = t.match(/기초연금|장애인|장애|차상위|유공자|생계급여|의료급여|수급자/);
+      if(m){
+        var wt = m[0];
+        upd.welfare = /기초연금/.test(wt) ? '기초연금' : (/장애/.test(wt) ? '장애인' : (/차상위/.test(wt) ? '차상위' : (/유공자/.test(wt) ? '국가유공자' : '수급자')));
+        pushProfileHit(wt);
+      }
     }
     if(!S.custProfile.tier){
-      if(/와이드|버디|점프|A1[78]|A3[7]|효도폰|키즈폰|보급형|ZEM/i.test(t)) upd.tier = '보급형';
-      else if(/플래그십|울트라|울트라|폴드|플립|프로맥스/i.test(t)) upd.tier = '플래그십';
-      else if(/FE/i.test(t)) upd.tier = '중급';
+      m = t.match(/와이드|버디|점프|A1[78]|A3[7]|효도폰|키즈폰|보급형|ZEM|플래그십|울트라|폴드|플립|프로맥스|FE/i);
+      if(m){
+        if(/와이드|버디|점프|A1[78]|A3[7]|효도폰|키즈폰|보급형|ZEM/i.test(m[0])) upd.tier = '보급형';
+        else if(/FE/i.test(m[0])) upd.tier = '중급';
+        else upd.tier = '플래그십';
+        pushProfileHit(m[0]);
+      }
     }
     if(!S.custProfile.device){
       m = t.match(/(와이드 ?\d+|갤럭시 ?A\d+|A\d{2}|버디 ?\d?|점프 ?\d|S2\d(?: ?울트라| ?플러스| ?FE)?|아이폰 ?\d+(?: ?프로맥스| ?프로| ?에어)?|Z ?폴드 ?\d?|Z ?플립 ?\d?)/i);
-      if(m) upd.device = String(m[1]).replace(/\s+/g, ' ').slice(0, 24);
+      if(m){ upd.device = String(m[1]).replace(/\s+/g, ' ').slice(0, 24); pushProfileHit(m[1]); }
     }
     if(!S.custProfile.dataGb){
       m = t.match(/(\d{1,3})\s*(?:GB|기가|기가바이트)/i);
-      if(m && Number(m[1]) <= 300) upd.dataGb = String(m[1]);
+      if(m && Number(m[1]) <= 300){ upd.dataGb = String(m[1]); pushProfileHit(m[0]); }
     }
     if(!S.custProfile.budget){
       m = t.match(/(\d{1,2})\s*(?:만 ?원|만원)/);
-      if(m) upd.budget = String(m[1]) + '만';
+      if(m){ upd.budget = String(m[1]) + '만'; pushProfileHit(m[0]); }
     }
     if(!S.custProfile.combo && /결합|인터넷|IPTV|TV|요즘가족|온가족|투게더/.test(t)){
       upd.combo = /인터넷/.test(t) ? '인터넷' : (/TV|IPTV/.test(t) ? 'TV' : '결합문의');
@@ -961,7 +1059,7 @@
     if(obj.length) upd.objections = obj;
     if(Object.keys(upd).length){ S.custProfile = mergeProfile(S.custProfile, upd); }
   }
-  function paintCustChips(){
+  function paintCustChips(pulse){
     var p = S.custProfile || emptyProfile();
     var any = false;
     var els = document.querySelectorAll('#custRow .custchip');
@@ -970,8 +1068,19 @@
       var txt = '';
       if(Object.prototype.toString.call(v) === '[object Array]') txt = v.join('·');
       else if(v !== undefined && v !== null && v !== '') txt = String(v) + (k === 'dataGb' ? 'GB' : '');
-      if(txt){ any = true; els[i].innerHTML = '<b>' + esc(PROFILE_LABELS[k] || k) + '</b>' + esc(txt); els[i].classList.remove('hide'); }
-      else { els[i].classList.add('hide'); els[i].textContent = ''; }
+      var was = els[i].getAttribute('data-v') || '';
+      if(txt){
+        any = true;
+        els[i].innerHTML = '<b>' + esc(PROFILE_LABELS[k] || k) + '</b>' + esc(txt);
+        els[i].classList.remove('hide');
+        if(pulse && txt !== was){
+          els[i].classList.remove('pulse');
+          void els[i].offsetWidth;
+          els[i].classList.add('pulse');
+          (function(el){ setTimeout(function(){ el.classList.remove('pulse'); }, 900); })(els[i]);
+        }
+      } else { els[i].classList.add('hide'); els[i].textContent = ''; }
+      els[i].setAttribute('data-v', txt);
     }
     var nn = $('custNone'); if(nn) nn.classList.toggle('hide', any);
   }
@@ -979,6 +1088,405 @@
     var p = S.custProfile || emptyProfile(), out = {};
     for(var i=0;i<PROFILE_KEYS.length;i++){ var k = PROFILE_KEYS[i], v = p[k]; if(v && (!(Object.prototype.toString.call(v)==='[object Array]') || v.length)) out[k] = v; }
     return out;
+  }
+
+  /* ══════════ v26.24: 0.1초 즉시 반응 스트리밍 엔진 — onresult 마다 서버 호출 0회로 로컬 매칭 ══════════ */
+  function nsOf(v){ return String(v == null ? '' : v).toLowerCase().replace(/\s+/g, ''); }
+  function kwScore(kw){
+    var ns = nsOf(kw); if(!ns) return 0;
+    return Math.min(6, Math.max(1, ns.length)) + (/\s/.test(String(kw)) ? 1 : 0);
+  }
+  function nsMapOf(text){
+    var ns = '', map = [];
+    text = String(text || '');
+    for(var i = 0; i < text.length; i++){
+      var ch = text.charAt(i);
+      if(!/\s/.test(ch)){ ns += ch.toLowerCase(); map.push(i); }
+    }
+    return { ns: ns, map: map };
+  }
+  /* 띄어쓰기 무시 매칭 + 여러 토큰은 짧은 간격 허용(예: "KT 계속 쓰고" ↔ "KT 쓰고") */
+  function findKwRanges(text, kw, nm){
+    nm = nm || nsMapOf(text);
+    var toks = String(kw == null ? '' : kw).toLowerCase().trim().split(/\s+/).filter(function(x){ return !!x; });
+    if(!toks.length) return [];
+    var out = [], from = 0, idx, nsKw = toks.join('');
+    while((idx = nm.ns.indexOf(nsKw, from)) >= 0){
+      out.push([nm.map[idx], nm.map[idx + nsKw.length - 1] + 1]);
+      from = idx + 1;
+    }
+    if(out.length || toks.length < 2) return out;
+    var t0 = toks[0], pos = 0;
+    while(true){
+      var i = nm.ns.indexOf(t0, pos); if(i < 0) break;
+      var cur = i + t0.length, ok = true;
+      for(var k = 1; k < toks.length; k++){
+        var j = nm.ns.indexOf(toks[k], cur);
+        if(j < 0 || (j - cur) > 6){ ok = false; break; }
+        cur = j + toks[k].length;
+      }
+      if(ok){ out.push([nm.map[i], nm.map[cur - 1] + 1]); pos = i + t0.length; }
+      else pos = i + 1;
+    }
+    return out;
+  }
+  function kwMatched(text, kw, nm){ return findKwRanges(text, kw, nm).length > 0; }
+  function pickMatchedKws(text, kws, nm){
+    var hit = [], seen = {};
+    for(var i = 0; i < (kws || []).length; i++){
+      var kw = String(kws[i] || ''), n = nsOf(kw);
+      if(!n || seen[n]) continue;
+      if(kwMatched(text, kw, nm)){ seen[n] = 1; hit.push(kw); }
+    }
+    return hit;
+  }
+  function pruneContained(list){
+    var out = [];
+    for(var i = 0; i < list.length; i++){
+      var a = nsOf(list[i]), drop = false;
+      for(var j = 0; j < list.length; j++){
+        if(i === j) continue;
+        var b = nsOf(list[j]);
+        if(a !== b && b.indexOf(a) >= 0){ drop = true; break; }
+      }
+      if(!drop) out.push(list[i]);
+    }
+    return out;
+  }
+  function profileHasObj(p, v){
+    var o = p && p.objections;
+    if(!o) return false;
+    if(Object.prototype.toString.call(o) === '[object Array]') return o.indexOf(v) >= 0;
+    return String(o).indexOf(v) >= 0;
+  }
+  function clipTxt(v, n){
+    v = String(v == null ? '' : v);
+    return v.length > n ? (v.slice(0, n - 1) + '…') : v;
+  }
+  function firstSentence(v){
+    v = String(v || '').trim(); if(!v) return '';
+    var m = v.match(/^[^.!?]{2,}[.!?]/);
+    return m ? m[0].trim() : v;
+  }
+  function nodeKickText(n, chips){
+    n = n || {};
+    var k = String(n.kickMent || '');
+    if(!k && chips && chips[0] && chips[0].kickMent) k = String(chips[0].kickMent);
+    if(!k) k = String(n.action || n.sub || '');
+    return k;
+  }
+  function comboKick(ordered){
+    var parts = [];
+    for(var i = 0; i < ordered.length; i++){
+      var t = firstSentence(nodeKickText(ordered[i].node, ordered[i].chips));
+      if(t && parts.indexOf(t) < 0) parts.push(t);
+    }
+    return parts.join(' ');
+  }
+  function cleanChipHint(chip, node){
+    var h = (chip && chip.hint) || (node && node.action) || (node && node.sub) || '';
+    return String(h).replace(/^\s*\[[^\]]+\]\s*/, '').trim();
+  }
+  function pointLineFor(entry){
+    var n = (entry && entry.node) || {}, ch = entry && entry.chips && entry.chips[0];
+    var body = cleanChipHint(ch, n);
+    if((!body || body.length < 10) && n.tips && n.tips.length) body = String(n.tips[0]);
+    if(!body) body = String(n.sub || '');
+    return { t: String(n.id || '') + ' ' + String(n.title || ''), b: body };
+  }
+  var LOW_COMBO_NODES = { B0: 1, B1: 1, END: 1 };
+  /* 로컬 즉시 분석 — 노드 trigger[] + 칩 triggers[] 만 스캔(앱이 내려준 데이터 외 하드코딩 0) */
+  function instantAnalyzeStream(latestText, custProfile, opts){
+    opts = opts || {};
+    var res = { ok: false, kind: 'none', chosen: null, freshMap: {}, condFresh: 0, matchedKws: [], upsellHits: [] };
+    var lt = S.chipCfg && S.chipCfg.logicTree;
+    if(!lt || !lt.nodes || !lt.nodes.length) return res;
+    var win = String(latestText || '');
+    var freshText = String(opts.freshText || latestText || '');
+    var nmWin = nsMapOf(win), nmFresh = nsMapOf(freshText);
+    var p = custProfile || S.custProfile || emptyProfile();
+    var chips = (S.chipCfg && S.chipCfg.chips) || [];
+    var chipsByNode = {};
+    for(var ci = 0; ci < chips.length; ci++){
+      var ch = chips[ci] || {}, nd = String(ch.node || '');
+      if(!nd) continue;
+      if(!chipsByNode[nd]) chipsByNode[nd] = [];
+      chipsByNode[nd].push(ch);
+    }
+    var nodes = lt.nodes, scores = [], freshMap = {}, i, j;
+    for(i = 0; i < nodes.length; i++){
+      var n = nodes[i] || {}, id = String(n.id || '');
+      if(!id) continue;
+      var kws = [];
+      if(n.trigger && n.trigger.length) kws = kws.concat(n.trigger);
+      var myChips = chipsByNode[id] || [];
+      for(var c2 = 0; c2 < myChips.length; c2++){ if(myChips[c2].triggers && myChips[c2].triggers.length) kws = kws.concat(myChips[c2].triggers); }
+      var hitWin = pruneContained(pickMatchedKws(win, kws, nmWin));
+      var hitFresh = pruneContained(pickMatchedKws(freshText, kws, nmFresh));
+      var sc = 0, fs = 0;
+      for(j = 0; j < hitWin.length; j++) sc += kwScore(hitWin[j]);
+      for(j = 0; j < hitFresh.length; j++) fs += kwScore(hitFresh[j]);
+      /* 누적 custProfile 보정 — 앞 턴 조건을 이번 응답에 이어서 조합 */
+      var boost = 0;
+      if(id === 'W1' && p.welfare) boost += 2;
+      if(id === 'D1' && (p.tier === '보급형' || /와이드|버디|점프|A1[78]/i.test(String(p.device || '')))) boost += 2;
+      if(id === 'C1' && p.combo) boost += 2;
+      if(id === 'B4' && profileHasObj(p, '가격')) boost += 2;
+      if(id === 'B5' && p.intent === '결정 미룸') boost += 2;
+      if(id === 'M1' && profileHasObj(p, '알뜰')) boost += 2;
+      if(id === 'Z1' && p.intent === '가입') boost += 1;
+      if(boost) sc += boost;
+      scores.push({ id: id, node: n, chips: myChips, score: sc, raw: hitWin.length, kwWin: hitWin, kwFresh: hitFresh });
+      freshMap[id] = fs;
+    }
+    var condFresh = /(\d{1,3})\s*(?:GB|기가|기가바이트)/i.test(freshText) ? 4 : 0;
+    res.freshMap = freshMap; res.condFresh = condFresh;
+
+    /* upsellQuick 역질문 자동 점등용 트리거 스캔 */
+    var uq = (S.chipCfg && S.chipCfg.upsellQuick) || [];
+    for(var u = 0; u < uq.length; u++){
+      var it = uq[u] || {}, trg = it.triggers || [];
+      var hu = pickMatchedKws(freshText, trg, nmFresh);
+      if(!hu.length) hu = pickMatchedKws(win, trg, nmWin);
+      if(hu.length) res.upsellHits.push({ key: String(it.key || it.badge || ''), kws: hu });
+    }
+
+    /* 후보 선택: 이번 문장에서 직접 매칭된 노드(fresh) 우선 — 2개 이상이면 즉시 응용 조합, 1개면 단일 노드.
+       fresh 가 없을 때만 누적 창(win)·custProfile 보정으로 직전 카드를 유지한다(플리커 방지). */
+    scores.sort(function(a, b){ return b.score - a.score || ((Number(a.node.order) || 99) - (Number(b.node.order) || 99)); });
+    var matched = scores.filter(function(sc2){ return sc2.score >= 2; });
+    var eligible = matched.filter(function(sc3){ return !LOW_COMBO_NODES[sc3.id] && sc3.score >= 3; });
+    var freshEligible = eligible.filter(function(sc4){ return (freshMap[sc4.id] || 0) > 0; });
+    var chosen = null;
+    if(freshEligible.length >= 2){
+      var top2 = [freshEligible[0], freshEligible[1]];
+      var byOrder = top2.slice().sort(function(a, b){ return (Number(a.node.order) || 99) - (Number(b.node.order) || 99); });
+      var byScore = top2.slice().sort(function(a, b){ return b.score - a.score; });
+      chosen = { kind: 'combo', key: 'combo:' + byOrder.map(function(x){ return x.id; }).join('/'),
+                 nodes: byOrder, ordered: byScore, cond: '',
+                 freshScore: (freshMap[top2[0].id] || 0) + (freshMap[top2[1].id] || 0) };
+    } else if(freshEligible.length === 1 && freshEligible[0].id === 'M1' && p.dataGb){
+      chosen = { kind: 'combo', key: 'combo:M1+데이터', nodes: [freshEligible[0]], ordered: [freshEligible[0]],
+                 cond: '데이터 ' + String(p.dataGb) + 'GB', freshScore: (freshMap['M1'] || 0) + condFresh };
+    } else if(freshEligible.length === 1){
+      var f0 = freshEligible[0];
+      chosen = { kind: 'node', key: 'node:' + f0.id, nodes: [f0], ordered: [f0], cond: '', freshScore: (freshMap[f0.id] || 0) };
+    } else if(eligible.length >= 2){
+      var c2p = [eligible[0], eligible[1]];
+      var byOrder2 = c2p.slice().sort(function(a, b){ return (Number(a.node.order) || 99) - (Number(b.node.order) || 99); });
+      var byScore2 = c2p.slice().sort(function(a, b){ return b.score - a.score; });
+      chosen = { kind: 'combo', key: 'combo:' + byOrder2.map(function(x){ return x.id; }).join('/'),
+                 nodes: byOrder2, ordered: byScore2, cond: '', freshScore: 0 };
+    } else if(matched.length){
+      var top = matched[0];
+      chosen = { kind: 'node', key: 'node:' + top.id, nodes: [top], ordered: [top], cond: '', freshScore: 0 };
+    }
+
+    /* 자막 하이라이트용 — 이번 문장에서 매칭된 모든 키워드 + 누적 조건 히트 */
+    var hl = [], seenHl = {};
+    var pushHl = function(arr){ for(var z = 0; z < arr.length; z++){ var k2 = String(arr[z] || ''), nk = nsOf(k2); if(!nk || seenHl[nk]) continue; seenHl[nk] = 1; hl.push(k2); } };
+    for(i = 0; i < matched.length; i++) pushHl(matched[i].kwFresh);
+    for(i = 0; i < res.upsellHits.length; i++) pushHl(res.upsellHits[i].kws);
+    if(S.profileHits && S.profileHits.length) pushHl(S.profileHits);
+
+    res.ok = true;
+    res.chosen = chosen;
+    res.matchedKws = hl;
+    return res;
+  }
+
+  /* ── 실시간 자막 동기화 — 방금 들린 문장의 매칭 키워드 하이라이트 ── */
+  function mergeRanges(ranges){
+    if(!ranges.length) return [];
+    ranges.sort(function(a, b){ return a[0] - b[0] || b[1] - a[1]; });
+    var out = [ranges[0]];
+    for(var i = 1; i < ranges.length; i++){
+      var last = out[out.length - 1], r = ranges[i];
+      if(r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
+      else out.push([r[0], r[1]]);
+    }
+    return out;
+  }
+  function highlightHtml(text, kws){
+    text = String(text || '');
+    if(!text) return '';
+    var nm = nsMapOf(text), ranges = [];
+    for(var i = 0; i < (kws || []).length; i++){
+      var rs = findKwRanges(text, kws[i], nm);
+      for(var j = 0; j < rs.length; j++) ranges.push([rs[j][0], rs[j][1]]);
+    }
+    ranges = mergeRanges(ranges);
+    if(!ranges.length) return esc(text);
+    var out = '', last = 0;
+    for(var k = 0; k < ranges.length; k++){
+      var a = Math.max(0, ranges[k][0]), b = Math.min(text.length, ranges[k][1]);
+      if(b <= last) continue;
+      if(a < last) a = last;
+      out += esc(text.slice(last, a)) + '<mark class="kw-hl">' + esc(text.slice(a, b)) + '</mark>';
+      last = b;
+    }
+    out += esc(text.slice(last));
+    return out;
+  }
+  function latestHeardText(){
+    var inter = String(S.sttInterim || '').trim();
+    if(inter) return inter.slice(-160);
+    var fin = String(S.sttFinal || '').trim();
+    if(!fin) return '';
+    var m = fin.match(/[^.!?]+[.!?]?\s*$/);
+    var last = String((m && m[0]) || fin).trim();
+    if(last.length > 160) last = last.slice(-160);
+    return last;
+  }
+  function renderSubtitleSync(kws){
+    var el = $('sttHighlight'); if(!el) return;
+    var text = latestHeardText();
+    if(!text){ el.innerHTML = ''; return; }
+    el.innerHTML = highlightHtml(text, kws || []);
+  }
+
+  /* ── 즉발 카드 렌더(맨 위) ── */
+  function paintLatency(ms){
+    var il = $('instLat'), ll = $('liveLat');
+    ms = Math.max(0, Math.round(Number(ms) || 0));
+    if(il) il.textContent = '반응 ' + ms + 'ms';
+    if(ll) ll.textContent = (ms <= 50) ? '즉시 매칭' : (ms + 'ms');
+  }
+  function showInstantCard(cand, opts){
+    if(!cand || !cand.nodes || !cand.nodes.length) return;
+    var box = $('instantBox'); if(!box) return;
+    var nodes = cand.nodes, ordered = cand.ordered || nodes, now = Date.now();
+    var ids = nodes.map(function(x){ return String((x.node && x.node.id) || x.id || ''); });
+    var isCombo = (cand.kind === 'combo');
+    var tag = $('instTag');
+    if(tag){ tag.textContent = isCombo ? '⚡ 즉시 응용' : '⚡ 즉시 반응'; tag.className = 'inst-tag' + (isCombo ? '' : ' single'); }
+    var nEl = $('instNodes');
+    if(nEl){
+      var idTxt = ids.join('/') + (cand.cond ? ('+' + cand.cond) : '');
+      var extra = '';
+      if(isCombo && nodes.length > 1) extra = nodes.map(function(x){ return String((x.node && x.node.title) || ''); }).join(' + ');
+      else if(nodes.length === 1) extra = String((nodes[0].node && nodes[0].node.title) || '');
+      nEl.innerHTML = '<span class="inst-ids">' + esc(idTxt) + '</span>' + (extra ? (' <span class="inst-nt">' + esc(extra) + '</span>') : '');
+    }
+    var kick = '';
+    if(isCombo && ordered.length > 1) kick = comboKick(ordered);
+    else kick = nodeKickText(ordered[0] && ordered[0].node, ordered[0] && ordered[0].chips);
+    var kEl = $('instKick');
+    if(kEl){ kEl.textContent = kick; kEl.className = 'kick-big' + ((isCombo && ordered.length > 1) ? ' combo' : ''); }
+    var pts = [];
+    if(isCombo && nodes.length > 1){
+      for(var pi = 0; pi < nodes.length; pi++){
+        var pl = pointLineFor(nodes[pi]);
+        pts.push('<b>' + esc(pl.t) + '</b> — ' + esc(clipTxt(pl.b, 88)));
+      }
+    } else {
+      var e0 = nodes[0] || {}, ch0 = (e0.chips && e0.chips[0]) || null;
+      var line1 = cleanChipHint(ch0, e0.node) || String((e0.node && e0.node.action) || '');
+      var line2 = '';
+      if(ch0 && ch0.points && ch0.points.length) line2 = String(ch0.points[0]);
+      if(!line2 && e0.node && e0.node.tips && e0.node.tips.length) line2 = String(e0.node.tips[0]);
+      if(!line2) line2 = String((e0.node && e0.node.sub) || '');
+      if(cand.cond) line2 = String(cand.cond) + ' — ' + line2;
+      if(line1) pts.push(esc(clipTxt(line1, 88)));
+      if(line2 && line2 !== line1) pts.push(esc(clipTxt(line2, 88)));
+      if(!line2 && e0.node && e0.node.action) pts.push(esc(clipTxt(e0.node.action, 88)));
+    }
+    var pEl = $('instPts'); if(pEl) pEl.innerHTML = pts.slice(0, 2).map(function(t){ return '<li>' + t + '</li>'; }).join('');
+    box.classList.remove('idle');
+    var primary = String((ordered[0] && ordered[0].node && ordered[0].node.id) || ids[0] || '');
+    if(primary && primary !== S.currentNode && nodeById(primary)) setNode(primary, true);
+    S.instant = { key: cand.key, kind: cand.kind, nodeIds: ids, cond: cand.cond || '', primary: primary,
+                  shownAt: now, holdUntil: now + INSTANT_HOLD_MS, source: (opts && opts.source) || 'stream', freshScore: cand.freshScore || 0 };
+  }
+  function resetInstantBox(){
+    var box = $('instantBox'); if(box) box.classList.add('idle');
+    var tag = $('instTag'); if(tag){ tag.textContent = '⚡ 즉시 반응'; tag.className = 'inst-tag single'; }
+    var n = $('instNodes'); if(n) n.textContent = '대기';
+    var k = $('instKick'); if(k){ k.textContent = ''; k.className = 'kick-big'; }
+    var p = $('instPts'); if(p) p.innerHTML = '';
+    var il = $('instLat'); if(il) il.textContent = '반응 <50ms';
+    var ll = $('liveLat'); if(ll) ll.textContent = '즉시 매칭';
+    var hl = $('sttHighlight'); if(hl) hl.innerHTML = '';
+    var st = $('sttRow'); if(st) st.innerHTML = '';
+  }
+  /* onresult 마다 호출 — 분석 + 플리커 방지(1.5초 유지·새 문장 우선) + 렌더 */
+  function runInstantEngine(opts){
+    opts = opts || {};
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var win = transcriptText();
+    var fresh = opts.freshText || latestHeardText() || win;
+    var an = instantAnalyzeStream(win, S.custProfile, { freshText: fresh, isFinal: !!opts.isFinal });
+    if(!an.ok) return;
+    paintUpsellHot(an.upsellHits);
+    var cur = S.instant, curFresh = 0;
+    if(cur && cur.nodeIds && cur.nodeIds.length){
+      for(var i = 0; i < cur.nodeIds.length; i++) curFresh += (an.freshMap[cur.nodeIds[i]] || 0);
+      if(cur.cond && cur.cond.indexOf('데이터') === 0) curFresh += an.condFresh;
+    }
+    var cand = an.chosen, now = Date.now(), switchIt = false;
+    if(cand){
+      if(!cur || !cur.key) switchIt = true;
+      else if(cand.key !== cur.key){
+        if(now >= (cur.holdUntil || 0)) switchIt = true;
+        else if(curFresh === 0 && cand.freshScore > 0) switchIt = true;
+        else if(cand.freshScore >= curFresh * 1.5 + 2) switchIt = true;
+        else if(opts.isFinal && cand.freshScore > 0 && cand.freshScore >= curFresh) switchIt = true;
+      }
+    }
+    if(switchIt) showInstantCard(cand, { source: opts.isFinal ? 'final' : 'stream' });
+    renderSubtitleSync(an.matchedKws || []);
+    var ms = ((window.performance && performance.now) ? performance.now() : Date.now()) - t0;
+    paintLatency(ms);
+  }
+
+  /* ── <<권매포인트>> 역질문 퀵 — AJD_LIVE_HINT_CFG.upsellQuick 데이터만 사용 ── */
+  function paintUpsellQuick(){
+    var wrap = $('upsellQuick'); if(!wrap) return;
+    var items = (S.chipCfg && S.chipCfg.upsellQuick) || [];
+    if(!items.length){ wrap.classList.add('hide'); wrap.innerHTML = ''; S.upsellSig = ''; return; }
+    var sig = items.map(function(x){ return String(x.key || '') + '|' + String(x.badge || '') + '|' + String(x.q || '') + '|' + String(x.a || ''); }).join('§');
+    if(sig === S.upsellSig) return;
+    S.upsellSig = sig;
+    var h = '<div class="usp-h">&lt;&lt;권매포인트&gt;&gt; 역질문 퀵 <span class="usp-sub">보고 → 묻고 → 바로 팔기 · 탭하면 크게</span></div><div class="qlist">';
+    for(var i = 0; i < items.length; i++){
+      var it = items[i] || {}, k = String(it.key || it.badge || i);
+      h += '<button type="button" class="qcard" data-qk="' + esc(k) + '">'
+        + '<span class="qb">' + esc(String(it.badge || k)) + '</span>'
+        + '<span class="qtx"><span class="qq">' + esc(String(it.q || '')) + '</span><span class="qa">' + esc(String(it.a || '')) + '</span></span>'
+        + '</button>';
+    }
+    h += '</div>';
+    wrap.innerHTML = h;
+    wrap.classList.remove('hide');
+  }
+  function paintUpsellHot(hits){
+    var wrap = $('upsellQuick'); if(!wrap) return;
+    var map = {};
+    for(var i = 0; i < (hits || []).length; i++) map[String(hits[i].key)] = 1;
+    var els = wrap.querySelectorAll('.qcard');
+    for(var j = 0; j < els.length; j++) els[j].classList.toggle('hot', !!map[els[j].getAttribute('data-qk')]);
+  }
+  function flashAiBadge(){
+    var b = $('aiBadge'); if(!b) return;
+    b.textContent = 'AI 심화 보강 도착';
+    b.classList.remove('hide'); b.classList.remove('on');
+    void b.offsetWidth; b.classList.add('on');
+    if(S.aiBadgeTimer) clearTimeout(S.aiBadgeTimer);
+    S.aiBadgeTimer = setTimeout(function(){ var bb = $('aiBadge'); if(bb) bb.classList.remove('on'); }, 1200);
+  }
+  /* isFinal 문장 확정 → 2.5초 디바운스(최소 쿨다운 5초) → 백그라운드 AI 심화 */
+  function scheduleAiDeepening(){
+    if(S.state !== 'rec' || S.hintMode !== 'text') return;
+    if(S.aiDebounceTimer) clearTimeout(S.aiDebounceTimer);
+    var fire = function(){
+      S.aiDebounceTimer = 0;
+      if(S.state !== 'rec' || S.hintMode !== 'text') return;
+      if(transcriptText().length < 8) return;
+      var wait = AI_COOLDOWN_MS - (Date.now() - (S.lastAiReqAt || 0));
+      if(wait > 0){ S.aiDebounceTimer = setTimeout(fire, wait); return; }
+      requestTextHint(false, true);
+    };
+    S.aiDebounceTimer = setTimeout(fire, AI_DEBOUNCE_MS);
   }
 
   /* ── 자막(STT) 모드 — Web Speech API (Chrome/Edge). 미지원·실패 시 오디오 조각 모드(20초)로 자동 폴백 ── */
@@ -995,19 +1503,26 @@
       var r = new SR();
       r.lang = 'ko-KR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
       r.onresult = function(e){
-        var inter = '', fin = '';
+        var inter = '', fin = '', finText = '';
         try{
           for(var i = e.resultIndex; i < e.results.length; i++){
             var res = e.results[i];
             var tx = (res && res[0]) ? res[0].transcript : '';
-            if(res.isFinal) fin += (' ' + tx); else inter += tx;
+            if(res.isFinal){ fin += (' ' + tx); finText += (' ' + tx); } else inter += tx;
           }
         }catch(err){ }
-        if(fin){ S.sttFinal = ((S.sttFinal || '') + fin).replace(/\s+/g, ' ').trim().slice(-1600); S.sttEmptyCycles = 0; }
-        S.sttInterim = String(inter || '').replace(/\s+/g, ' ').slice(-200);
-        if((fin || inter) && S.hintMode !== 'text'){ S.hintMode = 'text'; S.lastHintAt = Date.now(); }   // 자막이 돌아오면 자막 모드 복귀
+        if(fin){ S.sttFinal = ((S.sttFinal || '') + fin).replace(/\s+/g, ' ').trim().slice(-1600); }
+        S.sttInterim = String(inter || '').replace(/\s+/g, ' ').slice(-240);
+        if(!fin && !inter) return;
+        S.sttHeardOnce = true;
+        if(S.hintMode !== 'text'){ S.hintMode = 'text'; S.lastHintAt = Date.now(); }   // 자막이 돌아오면 자막 모드 복귀
+        /* v26.24: 말하는 도중 — 서버 호출 0회. 로컬 즉시 매칭 → 배지 점등 → 자막 하이라이트 → 즉발 카드 */
         quickProfileFromText(transcriptText());
-        paintCustChips(); paintMode();
+        paintCustChips(true);
+        runInstantEngine({ isFinal: !!fin, freshText: String(fin ? finText : S.sttInterim).trim() });
+        paintMode();
+        /* v26.24: isFinal 문장 확정 → 2.5초 디바운스(최소 쿨다운 5초) 뒤 AI 심화를 백그라운드에서 조용히 보강 */
+        if(fin) scheduleAiDeepening();
       };
       r.onerror = function(e){
         var er = (e && e.error) || '';
@@ -1045,8 +1560,7 @@
     var row = $('sttRow'); if(!row) return;
     if(S.state !== 'rec' && S.state !== 'pause'){ row.innerHTML = ''; return; }
     if(S.hintMode === 'text' && S.state === 'rec'){
-      var tx = transcriptText();
-      row.innerHTML = '<span class="sttbadge on">🎧 자막 모드 · 10초</span><span class="sttline">' + esc(tx ? ('“' + tx.slice(-90) + '”') : '듣는 중… 말씀하시면 자막이 쌓입니다') + '</span>';
+      row.innerHTML = '<span class="sttbadge on">🎧 자막 즉시 반응 · 0.1초 로컬 매칭</span><span class="sttline">' + esc(note || '말하는 순간 바로 카드 · AI 심화는 문장 끝나고 2.5초 뒤 조용히 보강') + '</span>';
     } else if(S.state === 'rec'){
       row.innerHTML = '<span class="sttbadge off">🔊 오디오 모드 · ' + HINT_EVERY_SEC + '초</span><span class="sttline">' + esc(note || '녹음 조각으로 힌트를 만듭니다') + '</span>';
     } else {
@@ -1134,7 +1648,13 @@
     box.classList.add('show');
     var chips = document.querySelectorAll('#chipRow .chip');
     for(var j=0;j<chips.length;j++) chips[j].classList.toggle('on', chips[j].getAttribute('data-chip') === key);
-    if(cfg.node) setNode(cfg.node);   // 해당 로직 트리 노드로 즉시 이동
+    if(cfg.node){
+      var nChip = nodeById(cfg.node);
+      if(nChip){
+        var eChip = { node: nChip, chips: [cfg], score: 99, id: String(nChip.id) };
+        showInstantCard({ kind: 'node', key: 'chip:' + key + ':' + nChip.id, nodes: [eChip], ordered: [eChip], freshScore: 0 }, { source: 'chip' });
+      } else { setNode(cfg.node); }
+    }
     postToOpener({ type:'AJD_LIVE_HINT_CHIP', chip:key, node:cfg.node || '', elapsedSec:Math.round(elapsedSec()), sessionId:S.sessionId || '', at:Date.now() });
   }
 
@@ -1224,8 +1744,8 @@
       });
     });
   }
-  /* v26.23: 자막(STT) 모드 힌트 요청 — 최근 자막 150~400자만 보낸다(오디오 업로드 없음) */
-  function requestTextHint(manual){
+  /* v26.24: 자막(STT) 모드 AI 심화 요청 — isFinal 뒤 디바운스(quiet=true) 또는 [힌트] 수동 호출 */
+  function requestTextHint(manual, quiet){
     if(S.state !== 'rec'){
       hintStatus(manual ? '녹음 중일 때만 힌트를 받을 수 있어요. [🎙️ 녹음 시작]을 먼저 눌러 주세요.' : '');
       return;
@@ -1250,8 +1770,9 @@
     S.hintReqId = myId;
     S.hintBusy = true;
     S.lastHintAt = now;
+    S.lastAiReqAt = now;           // v26.24: AI 심화 최소 쿨다운 기준
     setHintBusy(true);
-    hintStatus('💡 최근 자막을 읽고 지금 쓸 힌트를 만들고 있어요…');
+    hintStatus(quiet ? '🧠 AI 심화 응용 보강 중… (바로 말하기 카드는 그대로 유지)' : '💡 최근 자막을 읽고 지금 쓸 힌트를 만들고 있어요…');
     clearTimeout(S.hintTimer);
     S.hintTimer = setTimeout(function(){
       if(S.hintBusy && S.hintReqId === myId){
@@ -1309,18 +1830,20 @@
     }
     if(d && d.ok){
       renderHint(d);
+      flashAiBadge();   // v26.24: AI 응답은 🧠 AI 심화 응용 배지로만 보강 — 즉발 카드는 덮어쓰지 않는다
       /* v26.23: 서버가 돌려준 누적 고객 상태(profile)·로직 노드(node)를 반영 — 다음 요청에도 이어서 보낸다 */
-      if(d.profile) { S.custProfile = mergeProfile(S.custProfile, d.profile); paintCustChips(); }
-      else if(d.profileUpd) { S.custProfile = mergeProfile(S.custProfile, d.profileUpd); paintCustChips(); }
+      if(d.profile) { S.custProfile = mergeProfile(S.custProfile, d.profile); paintCustChips(true); }
+      else if(d.profileUpd) { S.custProfile = mergeProfile(S.custProfile, d.profileUpd); paintCustChips(true); }
       if(d.node) setNode(d.node, true);
       var sum = String(d.summary || '').trim();
       var ment = String(d.nextMent || '').trim();
       var stg = String(d.stage || '').trim();
       S.prevContext = ('[' + fmtSec(d.elapsedSec || 0) + ']' + (stg ? (' ' + stg) : '') + ' ' + sum + (ment ? (' / 추천: ' + ment) : '')).slice(0, 300);
       if(stale){ hintStatus('이전 요청의 힌트가 도착해 화면에 반영했습니다'); return; }
-      if(S.state === 'rec'){
-        var everySec = (S.hintMode === 'text') ? STT_EVERY_SEC : HINT_EVERY_SEC;
-        var remain = Math.max(0, Math.ceil(everySec - (Date.now() - S.lastHintAt) / 1000));
+      if(S.state === 'rec' && S.hintMode === 'text'){
+        hintStatus('🧠 AI 심화 응용 보강 완료 · ⚡ 바로 말하기 카드는 그대로 유지됩니다');
+      } else if(S.state === 'rec'){
+        var remain = Math.max(0, Math.ceil(HINT_EVERY_SEC - (Date.now() - S.lastHintAt) / 1000));
         hintStatus('힌트 도착 · 다음 자동 힌트까지 ' + remain + '초');
       } else {
         hintStatus('힌트 도착');
@@ -1341,6 +1864,7 @@
         if(!S.currentNode || !nodeById(S.currentNode)) S.currentNode = String(d.logicTree.root || d.logicTree.nodes[0].id);
         renderLogicTree(); paintNodeTag();
       } else { var lt0 = $('logicTree'); if(lt0) lt0.classList.add('hide'); }
+      paintUpsellQuick();
       if(S.state === 'rec') paintMode();
       paintButtons();
     }
@@ -1367,6 +1891,20 @@
   if(chipRow) chipRow.addEventListener('click', function(e){
     var b = e.target && e.target.closest ? e.target.closest('.chip') : null;
     if(b) chipHint(b.getAttribute('data-chip'));
+  });
+  /* v26.24: 권매포인트 역질문 카드 탭 → 질문·답변 큰 글씨 강조 + 선택 기록(칩 로그 경로에 upsell 키) */
+  var uqEl = $('upsellQuick');
+  if(uqEl) uqEl.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.qcard') : null; if(!b) return;
+    var key = b.getAttribute('data-qk');
+    var items = (S.chipCfg && S.chipCfg.upsellQuick) || [];
+    var it = null;
+    for(var i = 0; i < items.length; i++) if(String(items[i].key || items[i].badge) === String(key)){ it = items[i]; break; }
+    if(!it) return;
+    var cards = uqEl.querySelectorAll('.qcard');
+    for(var j = 0; j < cards.length; j++) cards[j].classList.toggle('sel', cards[j] === b);
+    postToOpener({ type:'AJD_LIVE_HINT_CHIP', chip: String(it.chip || '결합문의'), upsell: String(it.key || key), node: String(it.node || ''), elapsedSec: Math.round(elapsedSec()), sessionId: S.sessionId || '', at: Date.now() });
+    if(it.node && nodeById(it.node)) setNode(it.node, true);
   });
   var ltEl = $('logicTree');
   if(ltEl) ltEl.addEventListener('click', function(e){
@@ -1418,9 +1956,10 @@
   /* ── 초기화 ── */
   function init(){
     showFormat();
-    var ts = $('timerSub'); if(ts) ts.textContent = '마이크 앞 대화를 듣고 자막 10초 · 오디오 ' + HINT_EVERY_SEC + '초마다 코칭 힌트를 보냅니다';
-    hintStatus('녹음을 시작하면 자막(지원 브라우저) 10초 · 오디오 ' + HINT_EVERY_SEC + '초마다 자동으로, 또는 [💡 지금 코칭 힌트 받기]로 바로 힌트를 받습니다. 상황 칩 9개나 로직 트리 노드를 누르면 서버 호출 없이 즉시 카드가 뜹니다.');
-    S.custProfile = emptyProfile(); paintCustChips();
+    var ts = $('timerSub'); if(ts) ts.textContent = '마이크 앞 대화를 듣고 말하는 순간 0.1초 반응 · AI 심화 보강';
+    hintStatus('녹음을 시작하면 자막(지원 브라우저)은 말하는 순간 0.1초 안에 바로 반응하고, AI 심화는 문장이 끝나면 2.5초 뒤 조용히 보강됩니다. 오디오 모드는 ' + HINT_EVERY_SEC + '초마다 힌트가 옵니다.');
+    S.custProfile = emptyProfile(); paintCustChips(false);
+    resetInstantBox();
     paintButtons();
     paintConn();
     postToOpener({ type: 'AJD_LIVE_REC_READY' });
