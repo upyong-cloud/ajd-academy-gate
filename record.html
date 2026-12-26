@@ -1703,8 +1703,7 @@
     var box = $('matdoriTiers'); if(!box) return;
     var mt = (S.chipCfg && S.chipCfg.matdoriTiers) || null;
     if(!show || !mt || !mt.tiers || !mt.tiers.length){ box.classList.add('hide'); S.tiersOn = false; return; }
-    var basis = Math.round((Number(mt.marginBasis) || 0) / 10000);
-    var h = '<div class="mt-h">🔥 맛돌이 급별 3줄 <span>마진 ' + basis + '만 · 재고 ' + esc(String(mt.stockLabel || '')) + '</span></div>';
+    var h = '<div class="mt-h">🔥 맛돌이 급별 3줄 <span>' + esc(String(mt.banner || '')) + '</span></div>';
     var alts = [];
     for(var i = 0; i < mt.tiers.length; i++){
       var t = mt.tiers[i] || {}, items = t.items || [], it = items[0] || null;
