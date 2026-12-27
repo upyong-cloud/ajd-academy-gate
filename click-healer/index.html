@@ -2503,6 +2503,26 @@
       .cw-md-sel { flex: 1 1 120px; }
       .cw-md-num { width: 66px; }
     }
+    /* ===== v38 P0-2: 모바일 390px 무선/유선 핵심 화면 오른쪽 잘림 수정 =====
+       원인: ≤980px .grid 1fr 트랙이 자식 min-content(textarea 439px·quick-check-bar 415px·switch-row 366px)에 밀려
+       #mainContainer(overflow:hidden) 밖으로 105~114px 잘림 → 트랙 minmax(0,1fr) + 자식 min-width:0 으로 고정 */
+    .grid > *, .output-box, .quick-check-bar > *, .check-field, .switch-row > *, .cw-v12-resultwrap { min-width: 0; }
+    .check-field { flex-wrap: wrap; }
+    .check-input { min-width: 0; }
+    .output-box textarea, #result { max-width: 100%; min-width: 0; }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .quick-check-bar { grid-template-columns: minmax(0, 1fr); }
+      .switch-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .switch-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      /* 2열 카드(130px) 안에서 제목이 상태 pill과 겹치지 않게 줄바꿈 허용 */
+      .switch-card { padding: 7px 8px; gap: 5px; }
+      .switch-title { font-size: 11.4px; white-space: normal; line-height: 1.25; }
+      .state-pill { min-width: 28px; padding: 2px 4px; font-size: 10px; }
+      .check-field .check-input { flex: 1 1 140px; }
+    }
   </style>
 </head>
 <body class="cw-loading">
@@ -12150,6 +12170,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     adminSetLevel: function (e, l) { return cwCallFn('adminSetUserLevel', [e, l]); },
     adminSetThanks: function (e, s) { return cwCallFn('adminSetUserThanks', [e, s]); },
     adminSetMatdori: function (e, s) { return cwCallFn('adminSetUserMatdori', [e, s]); }, // v38: 🔥 맛돌이 ON/OFF (L열)
+    adminProductivity: function () { return cwCallFn('adminGetProductivity', []); }, // v38 P0: 📊 생산성 누계 (총관리자 전용)
     vipSupporterMeta: function () { return cwCallFn('getVipSupporterMeta', []); },
     bidding: function (refresh) { return cwCallFn('getBiddingData', [!!refresh]); },
     biddingSave: function (p) { return cwCallFn('saveBiddingPolicy', [p]); },
@@ -13392,7 +13413,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function hookAdminProd() {
     if (window.CWAPI && typeof window.CWAPI.adminProductivity !== 'function') {
-      window.CWAPI.adminProductivity = function () { return window.cwCall(function (rr) { rr.adminGetProductivity(); }); };
+      // v38 P0: GAS 직접판은 cwCall, GitHub Pages 빌드는 cwCallFn(CWAPI 어댑터) — 어느 쪽이든 동작하도록 폴백
+      window.CWAPI.adminProductivity = function () {
+        if (typeof window.cwCall === 'function') return window.cwCall(function (rr) { rr.adminGetProductivity(); });
+        if (typeof window.cwCallFn === 'function') return window.cwCallFn('adminGetProductivity', []);
+        return Promise.reject(new Error('서버 연결이 없습니다.'));
+      };
     }
     if (window.cwAdminTab && !window.cwAdminTab.__cwProd) {
       var origTab = window.cwAdminTab;
@@ -13408,7 +13434,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           });
           var host = $('cwAdminBody');
           if (host) host.innerHTML = '<div class="cw-empty">생산성 누계 불러오는 중…</div>';
-          window.CWAPI.adminProductivity().then(function (res) { cwRenderAdminProductivity(res); }).catch(function (err) { try { window.cwAdminFail(err); } catch (e) {} });
+          (window.CWAPI && typeof window.CWAPI.adminProductivity === 'function'
+            ? window.CWAPI.adminProductivity()
+            : Promise.reject(new Error('서버 연결이 없습니다.'))
+          ).then(function (res) { cwRenderAdminProductivity(res); }).catch(function (err) { try { window.cwAdminFail(err); } catch (e) {} });
           return;
         }
         return origTab.apply(this, arguments);
