@@ -1971,9 +1971,24 @@
     var cfgItems = collectCfgMtItems();
     var requestKey = p.device ? canonicalDeviceKey(p.device) : '';
     var outOfStock = (p.stockIssue === '품절');
+    /* CFG.matdoriTiers 에 내장 카탈로그 외 모델이 있으면 전부 후보로 수집 */
+    var cats = DEVICE_CATALOG.slice();
+    var seenK = {};
+    for(var sk = 0; sk < DEVICE_CATALOG.length; sk++) seenK[DEVICE_CATALOG[sk].key] = 1;
+    var extraMap = {};
+    for(var xi = 0; xi < cfgItems.length; xi++){
+      var xiIt = cfgItems[xi];
+      if(!xiIt.cat && !seenK[xiIt.key] && !extraMap[xiIt.key]){
+        var xnm = xiIt.model;
+        var xtg = /(S26|S25|폴드8|플립8|아이폰 18|NEW)/i.test(xnm) ? ['최신'] : [];
+        var xtier = /플래그십|보급형|중급/.test(xiIt.tierLabel) ? xiIt.tierLabel : (/FE/i.test(xnm) ? '중급' : (/(와이드|버디|점프|A1[78]|A37|키즈|산리오)/i.test(xnm) ? '보급형' : '플래그십'));
+        extraMap[xiIt.key] = { key: xiIt.key, name: xnm, tier: xtier, tags: xtg, aliases: [xnm], order: 100 + cats.length, _fromCfg: true };
+        cats.push(extraMap[xiIt.key]);
+      }
+    }
     var rows = [];
-    for(var i = 0; i < DEVICE_CATALOG.length; i++){
-      var cat = DEVICE_CATALOG[i];
+    for(var i = 0; i < cats.length; i++){
+      var cat = cats[i];
       if(deviceHitNegated(cat.key, cat.name)) continue;
       var variants = cfgItems.filter(function(it){ return it.key === cat.key; });
       var vBest = null, vBestSv = -1;
@@ -2046,6 +2061,7 @@
     rows.sort(function(a, b){ return b.score - a.score || b.pct - a.pct || (a.cat.order - b.cat.order); });
     return rows;
   }
+  function catalogAllForTest(){ return DEVICE_CATALOG; }
   function buildBasisTags(){
     var p = S.custProfile || emptyProfile();
     var out = [];
