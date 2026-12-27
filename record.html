@@ -1006,7 +1006,9 @@
     /* v26.27: 오정보 *주의* 트리거 상태 */
     mis: null,
     /* v26.29: 정본 8종 실시간 연결 상태 */
-    hookCat: '', lastHookSig: '', critPickId: '', critCat: '', critQuery: '', forcedDeviceHook: '', weaponLit: {}, coachCtxOn: false
+    hookCat: '', lastHookSig: '', critPickId: '', critCat: '', critQuery: '', forcedDeviceHook: '', weaponLit: {}, coachCtxOn: false,
+    /* v26.30: opener origin 확인(P0-4) · 쿨다운 안내 유지 시각(P0-6) */
+    openerOrigin: '', hintNoticeUntil: 0
   };
 
   function $(id){ return document.getElementById(id); }
@@ -1047,15 +1049,25 @@
   }
   function postToOpener(m){
     if(!hasOpener()) return false;
-    try{ window.opener.postMessage(m, '*'); return true; }catch(e){ return false; }
+    try{
+      if(S.openerOrigin){ window.opener.postMessage(m, S.openerOrigin); return true; }
+      /* v26.30(P0-4): opener origin 확인 전에는 내용 없는 핸드셰이크(READY/PING/CLOSED)만 — 녹음·자막·힌트 메시지는 차단 */
+      if(!m || (m.type !== 'AJD_LIVE_REC_READY' && m.type !== 'AJD_LIVE_REC_PING' && m.type !== 'AJD_LIVE_REC_CLOSED')) return false;
+      window.opener.postMessage(m, '*'); return true;
+    }catch(e){ return false; }
   }
+  /* v26.30(P0-4): 사관학교 앱(신뢰 origin)의 첫 메시지에서 opener origin 을 확립하기 전에는 '연결됨'으로 표시하지 않는다 */
+  function isLinked(){ return hasOpener() && !!S.openerOrigin; }
 
   /* ── 상태 표시 ── */
   function paintConn(){
     var op = hasOpener();
-    $('connStatus').textContent = op
+    var linked = isLinked();
+    $('connStatus').textContent = linked
       ? '사관학교 앱과 연결됨 (힌트·자동 전송 가능)'
-      : '연결 안 됨 — 사관학교 앱의 [🎙️ 녹음 창 열기]로 열어야 힌트·자동 전송이 됩니다';
+      : (op
+        ? '연결 확인 중 — 사관학교 앱의 응답을 기다립니다 (확인 전에는 힌트·자동 전송이 잠깁니다)'
+        : '연결 안 됨 — 사관학교 앱의 [🎙️ 녹음 창 열기]로 열어야 힌트·자동 전송이 됩니다');
     /* v26.27: 허브 [본 앱] 버튼 상태 — 본 앱이 열려 있으면 복귀, 없으면 이동 */
     var hs = $('hubMainState'); if(hs) hs.textContent = op ? '복귀' : '이동';
   }
@@ -1299,13 +1311,15 @@
     var el = elapsedSec();
     $('timer').textContent = fmtSec(el);
     if(S.state === 'rec'){
+      /* v26.30(P0-6): 수동 쿨다운 안내(힌트Status)가 유지 시각 전에 0.5초 tick 으로 덮이지 않게 한다 */
+      var holdStatus = !!(S.hintNoticeUntil && Date.now() < S.hintNoticeUntil);
       if(S.hintMode === 'text'){
         /* v26.24: 자막 모드 — 고정 주기 대기 없음. onresult 즉시 로컬 매칭 + isFinal 뒤 2.5초 디바운스 AI 심화 */
         if(!S.sttHeardOnce && el >= 20){ fallbackToAudio('자막 무응답'); }
-        else if(!S.sttHeardOnce && !S.hintBusy){ hintStatus('⚡ 자막 즉시 반응 대기 — 고객이 말하는 순간 바로 말하기 카드가 뜹니다'); }
+        else if(!S.sttHeardOnce && !S.hintBusy && !holdStatus){ hintStatus('⚡ 자막 즉시 반응 대기 — 고객이 말하는 순간 바로 말하기 카드가 뜹니다'); }
       } else {
         var remain = Math.max(0, Math.ceil(HINT_EVERY_SEC - (Date.now() - S.lastHintAt) / 1000));
-        if(!S.hintBusy && remain > 0){ hintStatus('다음 자동 코칭 힌트까지 ' + remain + '초 · [💡 지금 코칭 힌트 받기]로 바로 받을 수 있어요'); }
+        if(!S.hintBusy && remain > 0 && !holdStatus){ hintStatus('다음 자동 코칭 힌트까지 ' + remain + '초 · [💡 지금 코칭 힌트 받기]로 바로 받을 수 있어요'); }
         if(remain <= 0 && !S.hintBusy){ requestHint(false); }
       }
     }
@@ -1521,7 +1535,7 @@
       $('btnDl').classList.add('hot');
       return;
     }
-    if(!hasOpener()){
+    if(!isLinked()){
       msg('사관학교 앱에 연결되어 있지 않아 자동 전송을 하지 못했습니다. [📥 로컬 파일 다운로드 백업]으로 저장한 뒤 사관학교의 [상담 올리기]에서 올려 주세요.', 'err');
       $('btnDl').classList.add('hot');
       return;
@@ -4732,12 +4746,14 @@
       return;
     }
     if(S.hintBusy){ return; }
-    if(!hasOpener()){
+    if(!isLinked()){
       hintStatus('사관학교 앱의 [🎙️ 녹음 창 열기]로 연 경우에만 실시간 힌트를 받을 수 있어요. 녹음·로컬 다운로드는 그대로 됩니다.');
       return;
     }
     var now = Date.now();
     if(manual && now - S.lastManualHintAt < 6000){
+      /* v26.30(P0-6): 0.5초 tick 이 이 쿨다운 안내를 덮지 않도록 유지 시각 기록(최소 1.2초·쿨다운 끝까지) */
+      S.hintNoticeUntil = Math.max(S.lastManualHintAt + 6000, now + 1200);
       hintStatus('방금 힌트를 받았어요. 잠시(5초) 뒤 다시 눌러 주세요.');
       return;
     }
@@ -4807,7 +4823,7 @@
       return;
     }
     if(S.hintBusy) return;
-    if(!hasOpener()){
+    if(!isLinked()){
       hintStatus('사관학교 앱의 [🎙️ 녹음 창 열기]로 연 경우에만 실시간 힌트를 받을 수 있어요. 녹음·로컬 다운로드는 그대로 됩니다.');
       return;
     }
@@ -4818,6 +4834,8 @@
     }
     var now = Date.now();
     if(manual && now - S.lastManualHintAt < 6000){
+      /* v26.30(P0-6): 0.5초 tick 이 이 쿨다운 안내를 덮지 않도록 유지 시각 기록(최소 1.2초·쿨다운 끝까지) */
+      S.hintNoticeUntil = Math.max(S.lastManualHintAt + 6000, now + 1200);
       hintStatus('방금 힌트를 받았어요. 잠시(5초) 뒤 다시 눌러 주세요.');
       return;
     }
@@ -4950,6 +4968,11 @@
   /* ── 사관학교 앱 메시지 ── */
   window.addEventListener('message', function(e){
     if(!isTrustedOrigin(e.origin)) return;
+    /* v26.30(P0-4): 사관학교 앱(신뢰 origin)의 첫 메시지에서 opener origin 확립 → 이후 모든 송신은 그 origin 으로만 */
+    if(!S.openerOrigin && hasOpener()){
+      S.openerOrigin = e.origin; paintConn();
+      if(S.state === 'idle') msg('사관학교 앱과 연결됐습니다. [🎙️ 녹음 시작]을 누르고 마이크 권한을 허용해 주세요.', 'info2');
+    }
     var d = (e && e.data) || {};
     if(d.type === 'AJD_LIVE_HINT_RES'){ onHintRes(d); }
     else if(d.type === 'AJD_LIVE_HINT_CFG'){
@@ -5166,8 +5189,10 @@
     paintConn();
     postToOpener({ type: 'AJD_LIVE_REC_READY' });
     checkRecover();
-    if(hasOpener()){
+    if(isLinked()){
       msg('사관학교 앱과 연결됐습니다. [🎙️ 녹음 시작]을 누르고 마이크 권한을 허용해 주세요.', 'info2');
+    } else if(hasOpener()){
+      msg('사관학교 앱과 연결을 확인하고 있습니다… 잠시 뒤 [🎙️ 녹음 시작]을 눌러 주세요. (확인이 안 되면 앱에서 [🎙️ 녹음 창 열기]로 다시 열어 주세요)', 'info2');
     } else {
       msg('사관학교 앱과 연결되어 있지 않습니다. 앱의 [🎙️ 녹음 창 열기]로 여는 것이 원래 사용법이에요. 지금도 녹음과 로컬 다운로드는 됩니다.', 'info2');
     }
