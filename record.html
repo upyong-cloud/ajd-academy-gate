@@ -587,12 +587,94 @@
     .mis-ment{font-size:10.5px}
   }
 
+  /* ══ v26.29: 사관학교 정본 8종 실시간 연결 — 승인 후킹 · 기준점 19 · 무기 바 · 단말 훅 ══ */
+  .hookbox{margin:8px 0 0; padding:7px 9px 8px; border:1.5px solid #7dd3fc; background:#f0f9ff; border-radius:11px}
+  .hk-top{display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+  .hk-title{font-size:11.5px; font-weight:900; color:#075985}
+  .hk-cat{font-size:9.5px; font-weight:900; color:#0369a1; background:#e0f2fe; border:1px solid #bae6fd; border-radius:999px; padding:0 6px}
+  .hk-badge{font-size:9.5px; font-weight:900; border-radius:999px; padding:1px 6px; background:#e2e8f0; color:#475569; margin-left:auto; white-space:nowrap}
+  .hk-badge.approved{background:#dcfce7; color:#166534}
+  .hk-badge.pk{background:#e0e7ff; color:#3730a3}
+  .hk-badge.proven{background:#fef3c7; color:#92400e}
+  .hk-badge.device{background:#ffedd5; color:#9a3412}
+  .hk-badge.mine{background:#fde047; color:#713f12; border:1px solid #eab308}
+  .hk-savebtn{border:1px solid #38bdf8; background:#fff; color:#0369a1; border-radius:999px; padding:1px 7px; font-size:10px; font-weight:900; cursor:pointer; font-family:inherit; white-space:nowrap}
+  .hk-savebtn:hover{background:#e0f2fe}
+  .hk-quote{margin-top:5px; font-size:17px; font-weight:900; color:#0c4a6e; line-height:1.34; letter-spacing:-.2px; word-break:keep-all}
+  .hk-quote.mine{color:#713f12}
+  .hk-quote.idle{font-size:12px; font-weight:700; color:#64748b}
+  .hk-alt{margin-top:3px; font-size:11px; font-weight:800; color:#334155; line-height:1.4}
+  .hk-alt b{color:#0369a1; margin-right:3px}
+  .hk-alt span{color:#64748b; font-weight:700}
+  .hk-foot{display:flex; align-items:flex-start; gap:5px; flex-wrap:wrap; margin-top:5px; padding-top:4px; border-top:1px dashed #bae6fd}
+  .crit-badge{flex:1 1 200px; min-width:0; font-size:11px; font-weight:900; color:#334155; background:#fff; border:1px solid #c7d2fe; border-radius:7px; padding:2px 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .crit-badge.hide{display:none}
+  .crit-toggle{border:1px solid #a5b4fc; background:#eef2ff; color:#3730a3; border-radius:999px; padding:2px 8px; font-size:10px; font-weight:900; cursor:pointer; font-family:inherit; white-space:nowrap}
+  .crit-toggle.hide{display:none}
+  .prompthint{flex:1 1 100%; font-size:10px; font-weight:800; color:#64748b; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .prompthint.hide{display:none}
+  .crit-panel{margin-top:6px; border:1.5px solid #a5b4fc; background:#fff; border-radius:9px; padding:6px 7px}
+  .crit-panel.hide{display:none}
+  .cp-h{display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:4px}
+  .cp-h b{font-size:11.5px; color:#3730a3}
+  .cp-h span{font-size:9px; font-weight:900; background:#e0e7ff; color:#3730a3; border-radius:999px; padding:0 5px}
+  .cp-h input{flex:1 1 120px; min-width:0; border:1px solid #cbd5e1; border-radius:6px; padding:3px 6px; font-size:10.5px; font-family:inherit; outline:none}
+  .cp-h input:focus{border-color:#6366f1}
+  .cp-cats{display:flex; flex-wrap:wrap; gap:3px; margin-bottom:4px}
+  .cchip{border:1px solid #c7d2fe; background:#f5f3ff; color:#3730a3; border-radius:999px; padding:1px 6px; font-size:9.5px; font-weight:900; cursor:pointer; font-family:inherit}
+  .cchip.on{background:#4338ca; border-color:#4338ca; color:#fff}
+  .cp-list{max-height:210px; overflow:auto}
+  .crit-row{display:block; padding:4px 4px; border-top:1px dashed #e2e8f0; cursor:pointer; line-height:1.35}
+  .crit-row:hover{background:#f8fafc}
+  .crit-row.on{background:#eef2ff}
+  .crit-row .cr-cat{display:inline-block; font-size:8.5px; font-weight:900; background:#e0e7ff; color:#3730a3; border-radius:4px; padding:0 4px; margin-right:4px}
+  .crit-row b{font-size:10.5px; color:#1e293b}
+  .crit-row .cr-line{display:block; font-size:10px; font-weight:700; color:#475569}
+  .cr-empty{font-size:10.5px; color:#94a3b8; font-weight:700; padding:4px 2px}
+  .hk-savebox{margin-top:6px; padding-top:5px; border-top:1px dashed #7dd3fc}
+  .hk-savebox.hide{display:none}
+  .hk-svrow{display:flex; gap:4px; flex-wrap:wrap; align-items:center}
+  .hk-savebox select, .hk-savebox input{border:1px solid #94a3b8; border-radius:6px; padding:3px 5px; font-size:10.5px; font-family:inherit; min-width:0}
+  .hk-savebox select{flex:0 0 92px}
+  .hk-savebox input{flex:1 1 150px}
+  .hk-savebox button{border:0; border-radius:6px; padding:3px 8px; font-size:10.5px; font-weight:900; cursor:pointer; font-family:inherit}
+  #hookSaveDo{background:#0369a1; color:#fff}
+  #hookSaveCancel{background:#e2e8f0; color:#334155}
+  .hk-mine{margin-top:4px}
+  .hk-mine-item{display:flex; align-items:flex-start; gap:4px; font-size:10.5px; font-weight:800; color:#713f12; background:#fefce8; border:1px solid #fde68a; border-radius:6px; padding:2px 5px; margin-top:2px; line-height:1.35}
+  .hkm-cat{flex:0 0 auto; font-size:8.5px; background:#fde047; color:#713f12; border-radius:4px; padding:0 4px}
+  .hkm-tx{flex:1 1 auto; min-width:0}
+  .hk-del{flex:0 0 auto; border:0; background:#fee2e2; color:#991b1b; border-radius:50%; width:15px; height:15px; font-size:9px; font-weight:900; cursor:pointer; padding:0; line-height:1; font-family:inherit}
+  .wbar{margin-top:7px; padding:6px 8px 5px; border:1.5px solid #fcd34d; background:#fffbeb; border-radius:10px}
+  .wbar.hide{display:none}
+  .wb-row{display:flex; align-items:center; gap:3px; flex-wrap:wrap; margin-bottom:3px}
+  .wb-lab{font-size:9.5px; font-weight:900; color:#92400e; margin-right:2px}
+  .wb-chip{display:inline-block; font-size:9.5px; font-weight:900; border-radius:999px; padding:1px 6px; background:#fff; border:1px solid #fde68a; color:#78350f; white-space:nowrap}
+  .wb-chip.on{background:#dcfce7; border-color:#86efac; color:#166534}
+  .wb-next{font-size:10.5px; font-weight:900; color:#9a3412; line-height:1.35}
+  .wb-next b{color:#7c2d12}
+  .wb-order{font-size:9px; font-weight:700; color:#a16207; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .rc-hook{margin-top:4px; font-size:10.5px; font-weight:800; color:#7c2d12; background:#fffbeb; border:1px solid #fde68a; border-radius:7px; padding:3px 6px; line-height:1.35}
+  .rc-hook b{color:#b45309; margin-right:3px}
+  .inst-pts li.inst-devhook{color:#9a3412}
+  .inst-pts li.inst-devhook:before{content:'\25C6'; left:0; color:#ea580c}
+  .hprinc{font-size:11px; font-weight:900; color:#5b21b6; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:8px; padding:4px 7px; margin-top:5px}
+  .hprinc.hide{display:none}
+  .col-mid .hookbox{margin-top:7px}
+  @media (max-width:767px){
+    .hk-quote{font-size:15px}
+    .hk-savebtn{font-size:9.5px}
+    .crit-badge{flex:1 1 140px; font-size:10px}
+    .wb-chip{font-size:9px; padding:1px 5px}
+    .rc-hook{font-size:10px}
+  }
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <h1><img class="emblem" src="assets/dapalja-icon-64.png" alt="" width="26" height="26"> 실시간 녹음(베타) <span class="ver">v26.28</span></h1>
+    <h1><img class="emblem" src="assets/dapalja-icon-64.png" alt="" width="26" height="26"> 실시간 녹음(베타) <span class="ver">v26.29</span></h1>
     <span class="reaction-meta" id="reactionMeta" title="반응 처리 시간 · 반영 출처">
       <span class="livebadge">⚡ <b id="liveLat">즉시 매칭</b></span>
       <span class="rm-ms" id="perfMs">⚡ -- ms</span>
@@ -733,6 +815,37 @@
           <div class="kick-big" id="instKick"></div>
           <ul class="inst-pts" id="instPts"></ul>
         </div>
+        <!-- v26.29: ⚡ 승인 후킹 멘트 슬롯(한 줄 큰따옴표) + 📏 기준점 배지·19 패널 + 🛡 4무·4대 무기 미니 바 -->
+        <div class="hookbox" id="hookBox" data-cat="default">
+          <div class="hk-top">
+            <span class="hk-title">⚡ 승인 후킹 멘트</span>
+            <span class="hk-cat" id="hookCat">상황 대기</span>
+            <span class="hk-badge" id="hookSrc">대기</span>
+            <button type="button" class="hk-savebtn" id="hookSaveBtn" aria-expanded="false" aria-controls="hookSaveBox">+ 먹힌 멘트 저장</button>
+          </div>
+          <div class="hk-quote idle" id="hookQuote">녹음을 시작하면 손님 상황에 맞는 승인 후킹 멘트가 여기 바로 뜹니다.</div>
+          <div class="hk-alt" id="hookAlt"></div>
+          <div class="hk-foot">
+            <span class="crit-badge hide" id="critBadge"></span>
+            <button type="button" class="crit-toggle hide" id="critToggle" aria-expanded="false" aria-controls="critPanel">📏 기준점 0</button>
+            <span class="prompthint hide" id="promptHint"></span>
+          </div>
+          <div class="hk-savebox hide" id="hookSaveBox">
+            <div class="hk-svrow">
+              <select id="hookCatSel" aria-label="상황 태그"></select>
+              <input type="text" id="hookMentInput" maxlength="160" placeholder="현장에서 실제로 먹힌 내 멘트 한 줄" aria-label="먹힌 멘트">
+              <button type="button" id="hookSaveDo">저장</button>
+              <button type="button" id="hookSaveCancel">닫기</button>
+            </div>
+            <div class="hk-mine" id="hookMine"></div>
+          </div>
+          <div class="crit-panel hide" id="critPanel" role="region" aria-label="기준점 19">
+            <div class="cp-h"><b>📏 기준점 19 · 검색</b><span id="critCount">0</span><input type="text" id="critSearch" placeholder="검색: 보험 · 중고폰 · 유지기간 · 인터넷"></div>
+            <div class="cp-cats" id="critCats"></div>
+            <div class="cp-list" id="critList"></div>
+          </div>
+        </div>
+        <div class="wbar hide" id="weaponBar" aria-label="4무·4대 무기"></div>
         <span class="sr-only" id="radarKick"></span>
       </div>
 
@@ -806,6 +919,7 @@
           <div class="hstage hide" id="hintStage"></div>
           <div class="hintnode hide" id="hintNode"></div>
           <div class="hsum" id="hintSummary"></div>
+          <div class="hprinc hide" id="hintPrinciple"></div>
           <div class="hmiss" id="hintMissing"></div>
           <div class="hment" id="hintMent" style="display:none"></div>
           <div class="hmeta" id="hintMeta"></div>
@@ -890,7 +1004,9 @@
     applyLog: [], naSeen: {}, lastTop1: '', lastFreshText: '', topRows: [], activeActions: [],
     reactionSource: 'local', reqTimes: {}, lastHintReqAt: 0, mtab: 'say',
     /* v26.27: 오정보 *주의* 트리거 상태 */
-    mis: null
+    mis: null,
+    /* v26.29: 정본 8종 실시간 연결 상태 */
+    hookCat: '', lastHookSig: '', critPickId: '', critCat: '', critQuery: '', forcedDeviceHook: '', weaponLit: {}, coachCtxOn: false
   };
 
   function $(id){ return document.getElementById(id); }
@@ -2069,6 +2185,7 @@
     }
     for(var bl = 0; bl < blocks.length; bl++) logApply('고정 유지: ' + blocks[bl], 'neg', sourceLabel(source));
     for(var sl = 0; sl < specialLogs.length; sl++) logApply(specialLogs[sl], 'neg', sourceLabel(source));
+    updateCoachOverlays(t, {});   /* v26.29: 승인 후킹 · 기준점 배지 · 무기 체크 · 상황 원칙 실시간 교체 */
 
     if(news.length || cors.length || negLogs.length || specialLogs.length || blocks.length){
       paintCustChips(true);
@@ -2105,6 +2222,45 @@
         cats.push(extraMap[xiIt.key]);
       }
     }
+    /* v26.29: 통신사×가입유형 carrierTypeTop·top10 모델은 카탈로그에 없어도 후보로 수집 (부스트용) */
+    var boostVariantByKey = {};
+    var boostOn = !!(p.carrier && p.joinType) && !(outOfStock && prefs.length > 0);
+    if(boostOn){
+      var extraNames = [];
+      var cttRow0 = parseCttRow(p.carrier, p.joinType);
+      if(cttRow0 && cttRow0.model) extraNames.push(cttRow0.model);
+      var t10list0 = ctxTop10();
+      for(var t10i = 0; t10i < t10list0.length; t10i++){
+        var e10 = t10list0[t10i] || {};
+        if(e10.carrier === p.carrier && joinKr(e10.join) === p.joinType && e10.model) extraNames.push(String(e10.model));
+      }
+      for(var en = 0; en < extraNames.length; en++){
+        var enm = String(extraNames[en]);
+        var foundCat = null;
+        for(var ci2 = 0; ci2 < cats.length; ci2++){ if(ctxModelMatches(enm, cats[ci2].name, cats[ci2].key)){ foundCat = cats[ci2]; break; } }
+        if(!foundCat){
+          var dkey = 'CTX:' + modelNorm2(enm);
+          foundCat = { key: dkey, name: enm, tier: /FE/i.test(enm) ? '중급' : (/(와이드|버디|점프|A1[78]|A37|키즈|산리오)/i.test(enm) ? '보급형' : '플래그십'), tags: (/S25(?!.*엣지)|작년|구형/i.test(enm) ? ['가성비', '작년모델'] : ['최신']), aliases: [enm], order: 150 + cats.length, _ctxOnly: true };
+          cats.push(foundCat);
+        }
+        if(!boostVariantByKey[foundCat.key]){
+          var t10e = null;
+          for(var ti2 = 0; ti2 < t10list0.length; ti2++){
+            var xe = t10list0[ti2] || {};
+            if(xe.carrier === p.carrier && joinKr(xe.join) === p.joinType && ctxModelMatches(xe.model, foundCat.name, foundCat.key)){
+              if(!t10e || (Number(xe.rank) || 99) < (Number(t10e.rank) || 99)) t10e = xe;
+            }
+          }
+          if(t10e){
+            var stk = String(t10e.stock || '').split('/');
+            var sc1 = Number(stk[0]), sg1 = Number(stk[1]);
+            boostVariantByKey[foundCat.key] = { model: String(t10e.model), key: foundCat.key, carrier: String(t10e.carrier), join: String(t10e.join || ''), type: String(t10e.type || ''), principal: Number(t10e.principal) || 0, stockHint: '', stockCheonho: isFinite(sc1) ? sc1 : null, stockGangnam: isFinite(sg1) ? sg1 : null, cat: foundCat, _fromTop10: true };
+          } else if(cttRow0 && ctxModelMatches(cttRow0.model, foundCat.name, foundCat.key)){
+            boostVariantByKey[foundCat.key] = { model: cttRow0.model, key: foundCat.key, carrier: p.carrier, join: (p.joinType === '번이' ? 'MNP' : '기변'), type: '', principal: undefined, stockHint: '', stockCheonho: null, stockGangnam: null, cat: foundCat, _fromCtt: true };
+          }
+        }
+      }
+    }
     var rows = [];
     for(var i = 0; i < cats.length; i++){
       var cat = cats[i];
@@ -2117,6 +2273,7 @@
         if(p.joinType && joinKr(v.join) === p.joinType) sv += 1;
         if(sv > vBestSv){ vBest = v; vBestSv = sv; }
       }
+      if(!vBest && boostVariantByKey[cat.key]) vBest = boostVariantByKey[cat.key];
       var stockNum = null;
       if(vBest && typeof vBest.stockCheonho === 'number' && typeof vBest.stockGangnam === 'number'){
         stockNum = { cheonho: vBest.stockCheonho, gangnam: vBest.stockGangnam };
@@ -2124,7 +2281,7 @@
       var isRequested = !!(requestKey && cat.key === requestKey);
       if(isRequested && (outOfStock || (stockNum && (stockNum.cheonho + stockNum.gangnam) <= 0))) continue;
       if(!isRequested && stockNum && (stockNum.cheonho + stockNum.gangnam) <= 0) continue;
-      var score = 0, max = 0, tags = [], reasons = [];
+      var score = 0, max = 0, tags = [], reasons = [], cttHit = false;
       var addTag = function(tg){ if(tg && tags.indexOf(tg) < 0) tags.push(tg); };
       var w = function(pts, ok, tag, note){ max += pts; if(ok){ score += pts; if(tag) addTag(tag); if(note) reasons.push(note); } };
       /* 1) 요청 기종 / 품절 대안 */
@@ -2170,7 +2327,19 @@
       w(6, (cat.tags || []).indexOf('최신') >= 0, '최신');
       /* 9) 복지 */
       if(p.welfare) w(8, cat.tier !== '플래그십', '복지할인');
+      /* 10) v26.29: 통신사×가입유형 최강 부스트 — carrierTypeTop · top10 실제 반영(매칭 행에만 가중 → 기존 추천도 % 보존) */
+      if(boostOn){
+        var wb = function(pts, ok, tag, note){ if(ok){ score += pts; max += pts; if(tag) addTag(tag); if(note) reasons.push(note); } };
+        var cttB = parseCttRow(p.carrier, p.joinType);
+        if(cttB && ctxModelMatches(cttB.model, cat.name, cat.key)){
+          cttHit = true;
+          wb(24, true, p.carrier + ' ' + p.joinType + ' TOP', p.carrier + ' ' + p.joinType + ' 최강' + (cttB.support ? (' · 지원 ' + cttB.support + '만') : '') + (cttB.rate ? (' · 할인율 ' + cttB.rate + '%') : ''));
+        }
+        var t10B = top10BestFor(cat.name, cat.key, p.carrier, p.joinType);
+        if(t10B) wb(8, true, '정책 최강', 'TOP10 ' + t10B.rank + '위 · 할인율 ' + t10B.rate + '%');
+      }
       var pct = max > 0 ? Math.round(100 * score / max) : 0;
+      if(cttHit) pct = 100;   /* 통신사×가입유형 carrierTypeTop 최강 — 1순위 표시 */
       if(pct > 100) pct = 100;
       if(pct < 0) pct = 0;
       var altFrom = !!(outOfStock && !isRequested && prefs.length > 0 && max > 0 && score / max >= 0.6);
@@ -2300,7 +2469,7 @@
       var tagHtml = '';
       for(var tg = 0; tg < r.tags.length; tg++){
         var tv = r.tags[tg];
-        var tc = (tv === '품절대안' || tv === '요청기종' || tv === '키즈') ? 'hot' : (tv === '천호·강남 재고' ? 'stock' : '');
+        var tc = (tv === '품절대안' || tv === '요청기종' || tv === '키즈' || /TOP$/.test(tv) || tv === '정책 최강') ? 'hot' : (tv === '천호·강남 재고' ? 'stock' : '');
         tagHtml += '<span class="' + tc + '">#' + esc(tv) + '</span>';
       }
       if(r.tags.indexOf(cat.tier) < 0) tagHtml += '<span>' + esc(cat.tier) + '</span>';
@@ -2310,6 +2479,7 @@
       if(r.altFrom) reasonTxt = (p.device || '요청 기종') + ' 품절 → ' + prefList(p.pref).join('·') + ' 대안';
       else if(r.isRequested) reasonTxt = '요청 기종 ' + p.device + (r.stock ? '' : ' · 재고는 전산 확인');
       else if(r.reasons.length) reasonTxt = r.reasons.join(' · ');
+      var dHook = deviceHookFor(r.key, cat.name);   /* v26.29: productKnowledge 단말 스펙·비교 한 줄 훅 */
       h += '<div class="rc-card' + (i === 0 ? ' rank1' : '') + (i === 0 && r.altFrom ? ' alt' : '') + '" data-model="' + esc(r.key) + '" data-pct="' + r.pct + '">'
         + '<div class="rc-rank">' + (i + 1) + '</div>'
         + '<div class="rc-body">'
@@ -2317,6 +2487,7 @@
         + '<div class="rc-tags">' + tagHtml + '</div>'
         + '<div class="rc-meta">' + priceHtml + ' · <span class="rc-stock ' + stockCls + '">' + esc(stockTxt) + '</span></div>'
         + (reasonTxt ? ('<div class="rc-reason">' + esc(reasonTxt) + '</div>') : '')
+        + (dHook ? ('<div class="rc-hook"><b>💬 한 줄 훅</b> ' + esc(dHook) + '</div>') : '')
         + (i > 0 ? ('<button type="button" class="rc-altbtn" data-pick="' + esc(r.key) + '">↔ 이 대안으로 전환</button>') : '')
         + '</div></div>';
     }
@@ -2765,6 +2936,7 @@
     }
     var pEl = $('instPts'); if(pEl) pEl.innerHTML = pts.slice(0, 2).map(function(t){ return '<li>' + t + '</li>'; }).join('');
     box.classList.remove('idle');
+    appendDeviceHookLi();   /* v26.29: 대안 전환으로 고정된 단말의 한 줄 훅을 지금 할 말에 함께 표시 */
     var primary = String((ordered[0] && ordered[0].node && ordered[0].node.id) || ids[0] || '');
     if(primary && primary !== S.currentNode && nodeById(primary)) setNode(primary, true);
     S.instant = { key: cand.key, kind: cand.kind, nodeIds: ids, cond: cand.cond || '', primary: primary,
@@ -2780,6 +2952,9 @@
     var ll = $('liveLat'); if(ll) ll.textContent = '즉시 매칭';
     var hl = $('sttHighlight'); if(hl) hl.innerHTML = '';
     var st = $('sttRow'); if(st) st.innerHTML = '';
+    /* v26.29: 새 상담 — 후킹 슬롯·기준점 배지·무기 칩 초기화 */
+    S.hookCat = ''; S.lastHookSig = ''; S.critPickId = ''; S.forcedDeviceHook = ''; S.weaponLit = {};
+    renderWeaponBar(); renderCritBadge(); renderHookSlot({ silent: true });
   }
   /* onresult 마다 호출 — 분석 + 플리커 방지(1.5초 유지·새 문장 우선) + 렌더 */
   function runInstantEngine(opts){
@@ -3877,6 +4052,659 @@
     postToOpener({ type:'AJD_LIVE_HINT_CHIP', chip:key, node:cfg.node || '', elapsedSec:Math.round(elapsedSec()), sessionId:S.sessionId || '', at:Date.now() });
   }
 
+  /* ══════════ v26.29: 사관학교 정본 8종 실시간 연결 — 승인 후킹 · 기준점 19 · 단말 훅 · 무기 바 · TOP 부스트 · AI 원칙 ══════════ */
+  var LS_HOOK_MINE = 'ajd_live_hook_mine_v1';
+  var HOOK_CATS = [
+    { k:'price', label:'가격 고민' }, { k:'compare', label:'비교족' }, { k:'stock', label:'품절 전환' },
+    { k:'combo', label:'결합' }, { k:'insurance', label:'보험' }, { k:'maint', label:'유지기간' }, { k:'closing', label:'클로징' }
+  ];
+  /* 12-26 본인 실시간 녹음 87행(R26122619393160 · 기여율 82 · 우수기여후보)에서 확인된 실제 문구만 — 지어낸 멘트 0 */
+  var PROVEN_HOOKS = {
+    stock: { text: '저는 솔직히 S26 일반 모델보다 이 엣지 모델을 강력하게 추천드려요. 제가 직접 쓰고 있어서 누구보다 잘 압니다.', sub: '제가 쓰고 있는 폰 한번 만져보세요 — 실사용 시연' },
+    compare: { text: '사장님, 패딩 같은 거 고를 때 오리털 살 거예요 거위털 살 거예요? 거위털은 작년에 만들었고 오리털은 이번 연도에 만들었어요. 뭐가 더 좋은 거예요? 그 차이랑 똑같은 거라서…', sub: '구형 모델 우려 반론 — 칩셋 급 차이 비유' },
+    insurance: { text: '저희는 통신사 유료 보험 안내 안 드리고요, 아정당에서 자체적으로 1년짜리 1회 파손보험을 넣어드려요. 통신사는 자부담 30%인데 저희 건 자부담 10%라 굳이 유료 부가서비스나 보험을 안 드셔도 됩니다.', sub: '4무 지키면서 파손보험 혜택으로 명분' }
+  };
+  var PROVEN_DEVICE_HOOK = { 'S25 엣지': '제가 쓰고 있는 폰 한번 만져보세요 — 직접 쓰는 S25 엣지 무게·그립감·티타늄 체감 시연' };
+  function sanTx(s){
+    var x = String(s == null ? '' : s);
+    x = x.replace(/5\.9\s*%/g, '');
+    x = x.replace(/[\uD560][\uBD80][\uC774][\uC790]/g, '필수안내');
+    x = x.replace(/[\uD53C][\uD074]/g, '사관학교');
+    x = x.replace(/(?:\uC8FC\uC548|\uC544\uB984|M\s*&\s*S|\uD504\uB9AC\uC2A4\uBE44|\uC218\uC11D|\uB300\uAD50)/g, '');
+    x = x.replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim();
+    return x;
+  }
+  function ctxGet(k){ return (S.chipCfg && S.chipCfg[k] !== undefined && S.chipCfg[k] !== null) ? S.chipCfg[k] : null; }
+  function ctxArray(k){ var v = ctxGet(k); return (Object.prototype.toString.call(v) === '[object Array]') ? v : []; }
+  function ctxPK(){ var v = ctxGet('productKnowledge'); return (v && typeof v === 'object') ? v : null; }
+  function ctxWeapons(){ var v = ctxGet('weapons'); return (v && typeof v === 'object') ? v : null; }
+  function ctxNoSingle(){
+    var v = ctxGet('noSingleAnswer');
+    if(!v) return { principle:'', meaning:'', rules:[] };
+    if(typeof v === 'string') return { principle: v, meaning:'', rules:[] };
+    return { principle: String(v.principle || ''), meaning: String(v.meaning || ''), rules: (Object.prototype.toString.call(v.rules) === '[object Array]') ? v.rules : [] };
+  }
+  function ctxCritAll(){ return ctxArray('approvedCriteria'); }
+  function ctxScriptsAll(){ return ctxArray('approvedScripts'); }
+  function ctxPromptLinesAll(){ return ctxArray('promptLines'); }
+  function ctxTop10(){ return ctxArray('top10'); }
+  function ctxCtt(){ var v = ctxGet('carrierTypeTop'); return (v && typeof v === 'object') ? v : null; }
+  function catLabelOf(k){ for(var i=0;i<HOOK_CATS.length;i++) if(HOOK_CATS[i].k === k) return HOOK_CATS[i].label; return ''; }
+
+  /* ── 먹힌 멘트 저장(localStorage) ── */
+  function loadMyHooks(){
+    try{
+      var raw = (window.localStorage) ? localStorage.getItem(LS_HOOK_MINE) : '';
+      var a = raw ? JSON.parse(raw) : [];
+      if(Object.prototype.toString.call(a) !== '[object Array]') return [];
+      return a.filter(function(x){ return x && x.text; });
+    }catch(e){ return []; }
+  }
+  function saveMyHooks(a){
+    try{ if(window.localStorage) localStorage.setItem(LS_HOOK_MINE, JSON.stringify(a || [])); }catch(e){ }
+  }
+  function renderMyHooks(){
+    var box = $('hookMine'); if(!box) return;
+    var list = loadMyHooks();
+    if(!list.length){ box.innerHTML = '<div class="cr-empty">아직 저장한 멘트가 없습니다 — 상황을 고르고 한 줄을 저장하면 그 상황 발화 때 ⭐ 내 필승 멘트로 최우선 표시됩니다.</div>'; }
+    else {
+      var h = '';
+      for(var i = list.length - 1; i >= 0; i--){
+        var it = list[i] || {};
+        h += '<div class="hk-mine-item" data-mid="' + esc(String(it.id || '')) + '"><span class="hkm-cat">' + esc(catLabelOf(it.cat) || it.cat || '상황') + '</span><span class="hkm-tx">' + esc(sanTx(it.text)) + '</span><button type="button" class="hk-del" data-del="' + esc(String(it.id || '')) + '" aria-label="이 멘트 삭제" title="삭제">✕</button></div>';
+      }
+      box.innerHTML = h;
+    }
+    var btn = $('hookSaveBtn'); if(btn) btn.textContent = '+ 먹힌 멘트 저장' + (list.length ? (' ' + list.length) : '');
+    var sel = $('hookCatSel');
+    if(sel && !sel.options.length){
+      var sh = '';
+      for(var c = 0; c < HOOK_CATS.length; c++) sh += '<option value="' + esc(HOOK_CATS[c].k) + '">' + esc(HOOK_CATS[c].label) + '</option>';
+      sel.innerHTML = sh;
+    }
+    if(sel && S.hookCat && sel.value !== S.hookCat) sel.value = S.hookCat;
+  }
+
+  /* ── 4무·4대 무기 미니 바 ── */
+  var WEAPON_RULES = {
+    fn0: /(제휴\s*카드|카드\s*없이|카드\s*없는|무제휴)/,
+    fn1: /(부가\s*서비스|부가\s*없이|부가\s*없는|무부가)/,
+    fn2: /(결합\s*없이|결합\s*없는|무결합|결합\s*조건\s*없이)/,
+    fn3: /(고가\s*부가|고가부가유지|부가\s*유지\s*없이|유지\s*조건\s*없이)/,
+    fw0: /(당일\s*개통|오늘\s*개통|바로\s*개통|즉시\s*개통|당일\s*수령|오늘\s*바로\s*받)/,
+    fw1: /(컨설팅|맞춤\s*설계|총액\s*비교|24개월\s*총액|총액\s*3줄|총액으로\s*비교)/,
+    fw2: /(네이버\s*예약|리뷰|포토\s*리뷰)/,
+    fw3: /(케이스|필름|2년\s*무상|무상\s*교체|사후\s*관리)/
+  };
+  function renderWeaponBar(){
+    var box = $('weaponBar'); if(!box) return;
+    var w = ctxWeapons();
+    if(!w || !w.fourNo || !w.fourNo.length){ box.classList.add('hide'); box.innerHTML = ''; box.removeAttribute('data-sig'); return; }
+    var fw = w.fourWeapons || [];
+    var sig = JSON.stringify([w.fourNo, fw, S.weaponLit || {}]);
+    if(box.getAttribute('data-sig') === sig) return;
+    box.setAttribute('data-sig', sig);
+    var h = '<div class="wb-row"><span class="wb-lab">4무</span>';
+    for(var i = 0; i < w.fourNo.length; i++){
+      var lit = !!(S.weaponLit && S.weaponLit['fn' + i]);
+      h += '<span class="wb-chip' + (lit ? ' on' : '') + '" data-w="fn' + i + '">' + (lit ? '✅ ' : '') + esc(sanTx(w.fourNo[i])) + '</span>';
+    }
+    h += '</div><div class="wb-row"><span class="wb-lab">4대 무기</span>';
+    for(var j = 0; j < fw.length; j++){
+      var f = fw[j] || {}, lit2 = !!(S.weaponLit && S.weaponLit['fw' + j]);
+      h += '<span class="wb-chip' + (lit2 ? ' on' : '') + '" data-w="fw' + j + '" title="' + esc(sanTx(f.d || '')) + '">' + (lit2 ? '✅ ' : '') + esc(sanTx(f.k || '')) + '</span>';
+    }
+    h += '</div>';
+    var next = null;
+    for(var n = 0; n < fw.length; n++){ if(!(S.weaponLit && S.weaponLit['fw' + n])){ next = fw[n]; break; } }
+    h += '<div class="wb-next" id="weaponNext">' + (next ? ('다음 추천 무기 → <b>' + esc(sanTx(next.k || '')) + '</b> — ' + esc(sanTx(next.d || ''))) : '4대 무기 모두 꺼냄 ✅') + '</div>';
+    if(w.order) h += '<div class="wb-order" title="' + esc(sanTx(w.order)) + '">' + esc(clipTxt(sanTx(w.order), 80)) + '</div>';
+    box.innerHTML = h;
+    box.classList.remove('hide');
+  }
+  function scanWeapons(text){
+    var w = ctxWeapons(); if(!w) return;
+    var t = String(text || ''); if(!t) return;
+    if(!S.weaponLit) S.weaponLit = {};
+    var newly = [];
+    var fourNo = w.fourNo || [], fw = w.fourWeapons || [];
+    for(var i = 0; i < fourNo.length; i++){
+      var k = 'fn' + i;
+      if(!S.weaponLit[k] && WEAPON_RULES[k] && WEAPON_RULES[k].test(t)){ S.weaponLit[k] = 1; newly.push(sanTx(fourNo[i])); }
+    }
+    for(var j = 0; j < fw.length; j++){
+      var k2 = 'fw' + j;
+      if(!S.weaponLit[k2] && WEAPON_RULES[k2] && WEAPON_RULES[k2].test(t)){ S.weaponLit[k2] = 1; newly.push(sanTx((fw[j] || {}).k || '')); }
+    }
+    if(newly.length){ renderWeaponBar(); }
+  }
+
+  /* ── 모델명 정규화 · productKnowledge 단말 훅 ── */
+  function modelNorm2(s){
+    var x = String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '');
+    x = x.replace(/갤럭시|galaxy/g, '');
+    x = x.replace(/ultra/g, '울트라').replace(/fold/g, '폴드').replace(/flip/g, '플립').replace(/edge/g, '엣지');
+    x = x.replace(/256g|512g|256|512/g, '');
+    x = x.replace(/_new/g, 'new');
+    return x;
+  }
+  function ctxModelMatches(modelName, rowName, rowKey){
+    var a = modelNorm2(modelName), b = modelNorm2(rowName), c = rowKey ? modelNorm2(rowKey) : '';
+    if(a === b || (c && a === c)) return true;
+    var aN = a.replace(/new$/, ''), bN = b.replace(/new$/, ''), cN = c ? c.replace(/new$/, '') : '';
+    if(aN === bN || (cN && aN === cN)){
+      if(/new$/.test(a) === /new$/.test(b)) return true;
+      if(a.indexOf('new') < 0 && b.indexOf('new') < 0) return true;
+      if(/울트라|폴드|플립|fe|아이폰/.test(aN)) return true;
+    }
+    return false;
+  }
+  function pkDeviceItemFor(modelName){
+    var pk = ctxPK(); if(!pk || !pk.devices || !pk.devices.items) return null;
+    var mn = modelNorm2(modelName), mnN = mn.replace(/new$/, '');
+    for(var i = 0; i < pk.devices.items.length; i++){
+      var it = pk.devices.items[i] || {}, inm = modelNorm2(it.m), inmN = inm.replace(/new$/, '');
+      if(inm === mn) return it;
+      if(inmN === mnN && (inm.indexOf('new') >= 0 || mn.indexOf('new') >= 0 || /울트라|폴드|플립|fe|프로맥스|엣지|준/.test(inmN))) return it;
+    }
+    return null;
+  }
+  function specHookOf(item){
+    if(!item) return '';
+    var spec = sanTx(item.spec || '');
+    if(/미출시|미확인|공식 스펙 없음/.test(spec)) return '';
+    var parts = spec.split('·').map(function(x){ return x.trim(); }).filter(function(x){ return !!x; });
+    var pick = [];
+    for(var i = 0; i < parts.length && pick.length < 3; i++){
+      var p = parts[i];
+      if(/형/.test(p) || /MP/.test(p) || /mAh/.test(p) || /S펜/.test(p) || /스냅드래곤/.test(p) || /A20|엑시노스/.test(p)) pick.push(p);
+    }
+    if(!pick.length) pick = parts.slice(0, 2);
+    var feat = pick.join(' · ');
+    var lead = /200MP/.test(spec) ? '사진·영상 많이 찍으시면 — ' : (/S펜/.test(spec) ? '메모·업무까지 쓰시면 — ' : (/커버/.test(spec) ? '접어서 쓰는 화면 — ' : '실사용 강점 — '));
+    return clipTxt(lead + feat, 96);
+  }
+  function deviceHookFor(key, name){
+    var nm = name || (catalogByKey(key) ? catalogByKey(key).name : key);
+    if(PROVEN_DEVICE_HOOK[key]) return PROVEN_DEVICE_HOOK[key];
+    var pk = ctxPK(); if(!pk) return '';
+    var it = pkDeviceItemFor(nm);
+    if(it){ var h = specHookOf(it); if(h) return h; }
+    if(pk.devices && pk.devices.hook) return clipTxt(sanTx(pk.devices.hook), 96);
+    if(pk.tierMatching && pk.tierMatching.hook) return clipTxt(sanTx(pk.tierMatching.hook), 96);
+    return '';
+  }
+
+  /* ── carrierTypeTop · top10 부스트 ── */
+  function parseCttRow(carrier, joinType){
+    var ctt = ctxCtt(); if(!ctt || !carrier || !joinType) return null;
+    var jk = joinType === '번이' ? 'MNP' : (joinType === '기변' ? '기변' : '');
+    if(!jk) return null;
+    var row = ctt[carrier]; if(!row) return null;
+    var s = String(row[jk] || ''); if(!s) return null;
+    var m = s.match(/^(.+?)\s*\(/);
+    var model = m ? m[1].trim() : s.split('·')[0].trim();
+    var sm = s.match(/정책\s*([\d.]+)\s*만/);
+    var rm = s.match(/([\d.]+)\s*%/);
+    return { model: model, support: sm ? sm[1] : '', rate: rm ? rm[1] : '' };
+  }
+  function top10BestFor(modelName, rowKey, carrier, joinType){
+    var list = ctxTop10(); if(!list.length || !carrier || !joinType) return null;
+    var best = null;
+    for(var i = 0; i < list.length; i++){
+      var e = list[i] || {};
+      if(e.carrier !== carrier) continue;
+      if(joinKr(e.join) !== joinType) continue;
+      if(!ctxModelMatches(e.model, modelName, rowKey)) continue;
+      if(!best || (Number(e.rank) || 99) < (Number(best.rank) || 99)) best = e;
+    }
+    return best;
+  }
+
+  /* ── 승인 스크립트 · 기준점 매칭 ── */
+  var SCRIPT_TRIGGERS = [
+    /(정수기|렌탈|3년|5년|소유권|의무사용)/,
+    /(상조)/,
+    /(PC|컴퓨터|추가단말|3대|요금이\s*더|왜\s*요금)/,
+    /(복지|기초연금|장애인|차상위|유공자|수급자|감면)/,
+    /(최근\s*3개월|3개월\s*안|중립기관|TO|2주)/,
+    /(중고폰|매입|팔면|팔아|보상)/,
+    /(가용조회|설치일|내일\s*설치|설치\s*가능|설치\s*돼|설치\s*되)/
+  ];
+  function scriptCatsOf(sc){
+    var s = String((sc && sc.situation) || '') + ' ' + String((sc && sc.track) || '');
+    var cats = [];
+    if(/정수기|렌탈|3년|5년|소유권|의무사용/.test(s)) cats.push('maint');
+    if(/상조/.test(s)) cats.push('closing');
+    if(/PC|추가단말|3대|요금이\s*더/.test(s)) cats.push('price');
+    if(/복지|기초연금|장애인|차상위|유공자|감면/.test(s)) cats.push('combo');
+    if(/최근\s*3개월|개통|중립기관|번호이동/.test(s)) cats.push('compare');
+    if(/중고폰|매입|팔면/.test(s)) cats.push('price');
+    if(/설치|가용조회|인터넷/.test(s)) cats.push('combo');
+    if(!cats.length) cats.push('closing');
+    return cats;
+  }
+  function pickScriptsFor(cat, text){
+    var list = ctxScriptsAll(), hit = [];
+    var t = String(text || '');
+    for(var i = 0; i < list.length; i++){
+      var sc = list[i] || {};
+      var trig = SCRIPT_TRIGGERS[i] ? SCRIPT_TRIGGERS[i].test(t) : false;
+      if(trig) hit.push(sc);   /* 상황 키워드가 실제로 맞는 승인 스크립트만 — 무관한 스크립트 노출 0 */
+    }
+    return hit;
+  }
+  function hookQuote(txt){
+    var s = sanTx(txt).replace(/^["“”']+|["“”']+$/g, '');
+    return '“' + clipTxt(s, 140) + '”';
+  }
+  function buildHookPack(cat, text){
+    var out = [];
+    var pk = ctxPK();
+    var scripts = pickScriptsFor(cat, text);
+    if(cat && PROVEN_HOOKS[cat]) out.push({ label:'🏆 실증 훅 · 12-26 본인 녹음', cls:'proven', text: PROVEN_HOOKS[cat].text, sub: PROVEN_HOOKS[cat].sub });
+    var added = 0;
+    for(var i = 0; i < scripts.length && added < 2; i++){
+      var sc = scripts[i] || {}, hk = String(sc.hook || '').trim();
+      if(!hk) continue;
+      out.push({ label:'✅ 승인 스크립트 · ' + sanTx(sc.persona || '') + (sc.track ? (' / ' + sanTx(sc.track)) : ''), cls:'approved', text: hk, sub: sanTx(sc.situation || '') });
+      added++;
+    }
+    if(pk){
+      var p = S.custProfile || emptyProfile();
+      if(cat === 'price'){
+        var cards = pk.cards || null, it = null;
+        if(cards && cards.items && p.carrier){
+          var want = p.carrier === 'SK' ? 'SKT' : (p.carrier === 'LG' ? 'LG U+' : 'KT');
+          for(var c = 0; c < cards.items.length; c++){ if(String(cards.items[c].carrier || '') === want){ it = cards.items[c]; break; } }
+        }
+        if(!it && cards && cards.items){
+          for(var c2 = 0; c2 < cards.items.length; c2++){ if(String(cards.items[c2].carrier || '') === '공통'){ it = cards.items[c2]; break; } }
+        }
+        if(it) out.push({ label:'✅ 기준점 · 제휴카드', cls:'pk', text: sanTx(it.name || '') + ' — ' + sanTx(it.discount || '') + ' · ' + clipTxt(sanTx(String(it.cond || '').split('·')[0].trim()), 40), sub: cards && cards.hook ? clipTxt(sanTx(cards.hook), 84) : '' });
+        if(pk.defense && pk.defense.hook) out.push({ label:'✅ 기준점 · 가격 방어', cls:'pk', text: pk.defense.hook, sub:'' });
+      } else if(cat === 'compare'){
+        if(pk.defense && pk.defense.hook) out.push({ label:'✅ 기준점 · 가격 방어', cls:'pk', text: pk.defense.hook, sub:'' });
+      } else if(cat === 'stock'){
+        if(pk.devices && pk.devices.hook) out.push({ label:'✅ 기준점 · 단말 안내', cls:'pk', text: pk.devices.hook, sub:'' });
+        var dev = pkDeviceItemFor((p && p.device) || 'S25 엣지');
+        if(dev){ var sh = specHookOf(dev); if(sh) out.push({ label:'✅ 기준점 · ' + sanTx(dev.m || ''), cls:'pk', text: sanTx(dev.m || '') + ' — ' + sh, sub:'' }); }
+      } else if(cat === 'combo'){
+        if(p.welfare && pk.welfare && pk.welfare.hook) out.push({ label:'✅ 기준점 · 복지할인', cls:'pk', text: pk.welfare.hook, sub:'' });
+        else if(pk.combo && pk.combo.hook) out.push({ label:'✅ 기준점 · 결합', cls:'pk', text: pk.combo.hook, sub:'' });
+        if(pk.simulSell && pk.simulSell.hook) out.push({ label:'✅ 기준점 · 동시소구', cls:'pk', text: pk.simulSell.hook, sub:'' });
+      } else if(cat === 'maint'){
+        var def = (pk.defense && pk.defense.items) ? pk.defense.items : [];
+        for(var d = 0; d < def.length; d++){
+          if(/유지기간/.test(String(def[d].k || ''))){ out.push({ label:'✅ 기준점 · 유지기간', cls:'pk', text: clipTxt(sanTx(def[d].v || ''), 130), sub:'요금제·부가·카드 세 가지를 벗긴 뒤 같은 기준' }); break; }
+        }
+        if(pk.defense && pk.defense.hook) out.push({ label:'✅ 기준점 · 가격 방어', cls:'pk', text: pk.defense.hook, sub:'' });
+      } else if(cat === 'insurance'){
+        var crit = ctxCritAll();
+        for(var k = 0; k < crit.length; k++){
+          if(/보험/.test(String(crit[k].title || ''))){ var ln = String(crit[k].line || '').split('①')[0]; out.push({ label:'📏 기준점 · 보험 3종', cls:'pk', text: clipTxt(sanTx(ln), 120), sub:'' }); break; }
+        }
+      } else if(cat === 'closing'){
+        var sc0 = ctxScriptsAll(), rev = '';
+        for(var r0 = 0; r0 < sc0.length; r0++){
+          if(sc0[r0] && sc0[r0].review_closing && /네이버\s*예약/.test(String(sc0[r0].review_closing))){ rev = String(sc0[r0].review_closing); break; }
+        }
+        if(rev) out.push({ label:'✅ 승인 클로징 · 리뷰 5만', cls:'approved', text: rev, sub:'' });
+      }
+      if(!cat && pk.discovery_flow && pk.discovery_flow.hook) out.push({ label:'✅ 기준점 · 발굴 순서', cls:'pk', text: pk.discovery_flow.hook, sub:'' });
+    }
+    return out;
+  }
+  function detectHookCat(fresh, p){
+    var t = String(fresh || '');
+    if(!t) return '';
+    /* 최신 발화(fresh) 기준으로만 판정 — 누적 반대·예산이 이전 상황에 붙잡지 않게 */
+    if(/(품절|재고\s*없|재고가?\s*없|안\s*나와|안\s*나옴|구할\s*수\s*없)/.test(t)) return 'stock';
+    if(/(정수기|렌탈|상조|소유권|의무사용)/.test(t)) return 'maint';
+    if(/(보험|파손|자부담|케어플러스)/.test(t)) return 'insurance';
+    if(/(비교|타사|성지|온라인\s*가격|작년\s*모델|구형|이전\s*모델|굳이|가격\s*차이|더\s*싸|싼\s*거|타\s*통신사)/.test(t)) return 'compare';
+    if(/(유지기간|유지\s*기간|186|273|365|약정\s*기간|위약금|요금제\s*유지|몇\s*개월\s*유지)/.test(t)) return 'maint';
+    if(/(결합|인터넷|IPTV|TV|티비|가족|제휴\s*카드)/.test(t)) return 'combo';
+    if(/(네이버\s*예약|리뷰|클로징|서류|가망|생각해\s*볼게|다음에|나중에|가입할게|개통\s*(?:할게|해|진행))/.test(t)) return 'closing';
+    if(/(비싸|부담|할인|깎|가격|월\s*요금|돈|싸게|저렴|예산|할부)/.test(t)) return 'price';
+    var scs = ctxScriptsAll();
+    for(var i = 0; i < SCRIPT_TRIGGERS.length; i++){
+      if(SCRIPT_TRIGGERS[i].test(t)){ if(scs[i]) return scriptCatsOf(scs[i])[0]; }
+    }
+    return '';
+  }
+
+  /* ── 기준점 19 — 배지 자동 매칭 · 카테고리/검색 패널 ── */
+  var CRIT_RULES = [
+    { key:'응대 4장면', kws:/(어서\s*오세요|맞이|배웅|인사|경청|대기)/, nodes:{ B0:1 } },
+    { key:'[불만]', kws:/(불만|화가|언성|컴플레인|항의|민원|112|짜증)/ },
+    { key:'[마무리]', kws:/(나중에|생각해\s*볼게|다음에|견적\s*문자|명함|가망)/, nodes:{ B5:1, END:1 } },
+    { key:'[쉬운 말]', kws:/(쉬운\s*말|금지어|용어)/ },
+    { key:'[사은품]', kws:/(사은품|입금|당일\s*저녁|16시|17시|15시)/ },
+    { key:'[중고폰]', kws:/(중고폰|매입|팔면|팔아|보상|반납)/ },
+    { key:'[렌탈] 플랫폼', kws:/(플랫폼|CRM으로|인입|유입)/ },
+    { key:'[렌탈] "3년', kws:/(렌탈|정수기|소유권|3년|5년|비데)/ },
+    { key:'[복지할인]', kws:/(복지|기초연금|장애인|차상위|유공자|수급자|감면)/ },
+    { key:'[보험]', kws:/(보험|파손|케어|자부담)/ },
+    { key:'[상조]', kws:/(상조|AJSTO)/ },
+    { key:'[개통] 번호이동', kws:/(최근\s*3개월|3개월\s*안|개통한|중립기관|2주)/ },
+    { key:'[인터넷] 가정용 PC', kws:/(PC|컴퓨터|추가단말|속도|100M|100메가)/ },
+    { key:'[인터넷] 가입 유형', kws:/(재약정|신규\s*가입|약정\s*끝|약정\s*만료|이사|그냥\s*쓰기)/ },
+    { key:'[CRM]', kws:/(CRM|이력|상담함|메모)/ },
+    { key:'[재연락]', kws:/(재연락|놀콜이|3일|6일|9일|가망)/ },
+    { key:'[렌탈] 접수 기본', kws:/(렌탈\s*접수|명의자|납부자|나이|매변)/ },
+    { key:'[인터넷] 가용조회', kws:/(가용조회|설치일|내일\s*설치|설치\s*가능|위약금\s*다)/ }
+  ];
+  function critTitle(c){
+    var t = sanTx(String((c && c.title) || ''));
+    if(/필수안내/.test(t)) return '[필수안내] 별도 서류 징구 — 녹취 미언급만으로 감점 판정 금지';
+    return t;
+  }
+  function critLine(c){ return sanTx(String((c && c.line) || '')); }
+  function critRuleFor(c){
+    var t = String((c && c.title) || '');
+    for(var i = 0; i < CRIT_RULES.length; i++){ if(t.indexOf(CRIT_RULES[i].key) >= 0) return CRIT_RULES[i]; }
+    return null;
+  }
+  function pickCriterion(fresh){
+    var list = ctxCritAll(); if(!list.length) return null;
+    if(S.critPickId){
+      for(var q = 0; q < list.length; q++){ if(String(list[q].id) === String(S.critPickId)) return list[q]; }
+    }
+    var f = String(fresh || '');
+    var nodeId = String(S.currentNode || '');
+    var fh = scanForbidden(f);
+    var best = null, bestSc = 0;
+    for(var i = 0; i < list.length; i++){
+      var c = list[i] || {};
+      if(/필수안내/.test(String(c.title || ''))) continue;   /* v26.29: 필수안내 미언급 감점 경고 매칭 금지 */
+      var r = critRuleFor(c); if(!r) continue;
+      var sc = 0;
+      var rx = new RegExp(r.kws.source, 'g');
+      var mf = f.match(rx); if(mf) sc += mf.length * 2;
+      if(r.nodes && r.nodes[nodeId]) sc += 1;
+      if(r.key === '[쉬운 말]' && fh && fh.length) sc += 10;
+      if(sc > bestSc){ bestSc = sc; best = c; }
+    }
+    if(best) return best;
+    return list[0] || null;
+  }
+  function renderCritBadge(){
+    var b = $('critBadge'), tg = $('critToggle');
+    var list = ctxCritAll();
+    if(tg){
+      if(list.length){ tg.textContent = '📏 기준점 ' + list.length; tg.classList.remove('hide'); }
+      else tg.classList.add('hide');
+    }
+    if(!b) return;
+    if(!list.length){ b.classList.add('hide'); b.textContent = ''; b.removeAttribute('data-crit'); return; }
+    var c = pickCriterion(S.lastFreshText || '');
+    if(!c){ b.classList.add('hide'); return; }
+    b.classList.remove('hide');
+    b.setAttribute('data-crit', String(c.id || ''));
+    b.textContent = '📏 기준점: ' + clipTxt(critTitle(c), 46) + (critLine(c) ? (' — ' + clipTxt(critLine(c), 44)) : '');
+    b.title = critTitle(c) + ' — ' + critLine(c);
+  }
+  function renderCritPanel(){
+    var pn = $('critPanel'); if(!pn) return;
+    var list = ctxCritAll();
+    if(!list.length){ pn.classList.add('hide'); return; }
+    var cats = [], map = {};
+    for(var i = 0; i < list.length; i++){
+      var c = String(list[i].category || '기타');
+      if(!map[c]){ map[c] = 1; cats.push(c); }
+    }
+    var cc = $('critCats');
+    if(cc){
+      var h = '<button type="button" class="cchip' + (!S.critCat ? ' on' : '') + '" data-ccat="">전체 ' + list.length + '</button>';
+      for(var j = 0; j < cats.length; j++){
+        var n = 0; for(var x = 0; x < list.length; x++){ if(String(list[x].category || '기타') === cats[j]) n++; }
+        h += '<button type="button" class="cchip' + (S.critCat === cats[j] ? ' on' : '') + '" data-ccat="' + esc(cats[j]) + '">' + esc(cats[j]) + ' ' + n + '</button>';
+      }
+      cc.innerHTML = h;
+    }
+    var q = String(S.critQuery || '').trim().toLowerCase();
+    var rows = '', n2 = 0;
+    for(var k = 0; k < list.length; k++){
+      var it = list[k] || {}, cat = String(it.category || '기타');
+      if(S.critCat && cat !== S.critCat) continue;
+      var hay = (String(it.title || '') + ' ' + String(it.situation || '') + ' ' + String(it.line || '') + ' ' + String(it.tags || '')).toLowerCase();
+      if(q && hay.indexOf(q) < 0) continue;
+      n2++;
+      rows += '<div class="crit-row' + (String(it.id) === String(S.critPickId) ? ' on' : '') + '" data-cid="' + esc(String(it.id || '')) + '"><span class="cr-cat">' + esc(cat) + '</span><b>' + esc(clipTxt(critTitle(it), 64)) + '</b><span class="cr-line">' + esc(clipTxt(critLine(it), 150)) + '</span></div>';
+    }
+    var cl = $('critList'); if(cl) cl.innerHTML = rows || '<div class="cr-empty">검색 결과 없음</div>';
+    var cnt = $('critCount'); if(cnt) cnt.textContent = String(n2);
+  }
+
+  /* ── promptLines · noSingleAnswer ── */
+  function pickPromptLines(fresh, limit){
+    var lines = ctxPromptLinesAll(); if(!lines.length) return [];
+    limit = limit || 5;
+    var p = S.custProfile || emptyProfile();
+    var node = nodeById(S.currentNode) || {};
+    var cat = S.hookCat || '';
+    var toks = [];
+    var addToks = function(v){
+      String(v || '').split(/[·,\s\/]+/).forEach(function(x){ x = String(x).trim(); if(x.length >= 2 && toks.indexOf(x) < 0) toks.push(x); });
+    };
+    addToks(String(node.title || '') + ' ' + String(node.action || '') + ' ' + String(node.kickMent || ''));
+    addToks(fresh);
+    addToks(p.carrier); addToks(p.joinType); addToks(p.device); addToks(p.tier); addToks(p.pref); addToks(p.combo); addToks(p.welfare); addToks(p.payType);
+    if(p.objections) addToks(p.objections.join(' '));
+    var catKw = { price:'가격 무기 4무 총액', compare:'타사 비교', stock:'품절 대안', combo:'결합 인터넷', insurance:'보험', maint:'유지기간', closing:'리뷰 클로징 5만' };
+    if(catKw[cat]) addToks(catKw[cat]);
+    var scored = [];
+    for(var i = 0; i < lines.length; i++){
+      var ln = String(lines[i] || ''); if(!ln) continue;
+      if(/5\.9\s*%/.test(ln)) continue;
+      if(/[\uD560][\uBD80][\uC774][\uC790]/.test(ln)) continue;
+      var sc = 0;
+      for(var k = 0; k < toks.length; k++){ if(toks[k] && ln.indexOf(toks[k]) >= 0) sc += (toks[k].length >= 3 ? 2 : 1); }
+      if(sc > 0) scored.push({ i: i, sc: sc, txt: ln });
+    }
+    scored.sort(function(a, b){ return b.sc - a.sc || a.i - b.i; });
+    var out = [];
+    for(var s = 0; s < scored.length && out.length < limit; s++) out.push(scored[s].txt);
+    if(out.length < limit){
+      var baseIdx = [21, 16, 19, 13];
+      for(var b = 0; b < baseIdx.length && out.length < limit; b++){
+        var bl = String(lines[baseIdx[b]] || '');
+        if(bl && out.indexOf(bl) < 0 && !/5\.9\s*%/.test(bl) && !/[\uD560][\uBD80][\uC774][\uC790]/.test(bl)) out.push(bl);
+      }
+    }
+    return out;
+  }
+  function renderPromptHint(fresh){
+    var el = $('promptHint'); if(!el) return;
+    var ls = pickPromptLines(fresh, 1);
+    if(!ls.length){ el.classList.add('hide'); el.textContent = ''; return; }
+    el.classList.remove('hide');
+    el.textContent = '📌 상황 원칙: ' + clipTxt(sanTx(ls[0]), 92);
+  }
+  function coachMetaPayload(){
+    var ns = ctxNoSingle();
+    var pl = pickPromptLines(S.lastFreshText || '', 5);
+    return { noSingleAnswer: ns, promptLines: pl };
+  }
+  function renderPrincipleLine(){
+    var el = $('hintPrinciple'); if(!el) return;
+    var ns = ctxNoSingle();
+    if(!ns.principle){ el.classList.add('hide'); el.textContent = ''; return; }
+    el.classList.remove('hide');
+    el.textContent = '🧭 ' + sanTx(ns.principle) + ' — 정답 하나 고정 없이 손님 상황에 맞는 짧은 한 줄로';
+  }
+
+  /* ── 승인 후킹 슬롯 렌더 ── */
+  function renderHookSlot(opts){
+    opts = opts || {};
+    var box = $('hookBox'); if(!box) return;
+    var qEl = $('hookQuote'), srcEl = $('hookSrc'), altEl = $('hookAlt'), catEl = $('hookCat');
+    var cat = S.hookCat || '';
+    var text = String(S.lastFreshText || '');
+    var my = loadMyHooks(), myHit = null;
+    if(cat){ for(var mi = 0; mi < my.length; mi++){ if(my[mi].cat === cat) myHit = my[mi]; } }
+    var pack = buildHookPack(cat, text);
+    var devHk = null;
+    if(S.forcedDeviceHook){
+      var nm = '', ck = catalogByKey(S.forcedDeviceHook); if(ck) nm = ck.name;
+      var tr = S.topRows || [];
+      for(var ti = 0; ti < tr.length; ti++){ if(tr[ti].key === S.forcedDeviceHook) nm = tr[ti].name || (tr[ti].cat && tr[ti].cat.name) || nm; }
+      var dh = deviceHookFor(S.forcedDeviceHook, nm);
+      if(dh) devHk = { label:'💬 단말 훅 · ' + (nm || S.forcedDeviceHook), cls:'device', text: dh, sub:'' };
+    }
+    var primary = null, alts = [];
+    if(myHit){
+      primary = { label:'⭐ 내 필승 멘트', cls:'mine', text: myHit.text, sub: catLabelOf(cat) };
+      if(devHk) alts.push(devHk);
+    } else if(devHk){ primary = devHk; }
+    if(!primary && pack.length) primary = pack[0];
+    for(var pi = 0; pi < pack.length && alts.length < 1; pi++){ if(!primary || pack[pi].text !== primary.text) alts.push(pack[pi]); }
+    if(!primary && S.currentNode && nodeById(S.currentNode)){
+      var n = nodeById(S.currentNode), kb = nodeKickText(n, null);
+      if(kb) primary = { label:'✅ 로직 트리', cls:'approved', text: kb, sub:'' };
+    }
+    box.setAttribute('data-cat', cat || 'default');
+    if(catEl) catEl.textContent = cat ? ('상황 · ' + catLabelOf(cat)) : '상황 대기';
+    if(primary){
+      if(qEl){ qEl.textContent = hookQuote(primary.text); qEl.className = 'hk-quote' + (primary.cls === 'mine' ? ' mine' : ''); }
+      if(srcEl){ srcEl.textContent = primary.label; srcEl.className = 'hk-badge ' + (primary.cls || 'approved'); }
+      if(altEl) altEl.innerHTML = alts.length ? ('<b>다음 멘트</b> ' + esc(hookQuote(alts[0].text)) + (alts[0].sub ? (' <span>' + esc(clipTxt(alts[0].sub, 50)) + '</span>') : '')) : '';
+    } else {
+      if(qEl){ qEl.textContent = '녹음을 시작하면 손님 상황에 맞는 승인 후킹 멘트가 여기 바로 뜹니다.'; qEl.className = 'hk-quote idle'; }
+      if(srcEl){ srcEl.textContent = '대기'; srcEl.className = 'hk-badge'; }
+      if(altEl) altEl.innerHTML = '';
+    }
+    var sig = (cat || 'default') + '|' + (primary ? (primary.cls + ':' + primary.text) : '');
+    if(!opts.silent && sig !== S.lastHookSig){
+      if(primary){
+        logApply('후킹 매칭: ' + (cat ? catLabelOf(cat) : '기본') + ' · ' + clipTxt(sanTx(primary.text), 30) + (myHit ? ' (⭐ 내 필승)' : ''), 'info', sourceLabel(S.reactionSource || 'local'));
+      }
+      S.lastHookSig = sig;
+    } else if(opts.silent){
+      S.lastHookSig = sig;
+    }
+    renderMyHooks();
+  }
+  function detectAndRenderHook(fresh, opts){
+    var p = S.custProfile || emptyProfile();
+    var cat = detectHookCat(fresh, p);
+    if(cat !== S.hookCat){ S.hookCat = cat; }
+    renderHookSlot(opts || {});
+  }
+
+  /* ── 통합 오버레이 갱신 — 발화마다 후킹·기준점·무기·상황 원칙 실시간 교체 ── */
+  function updateCoachOverlays(fresh, opts){
+    opts = opts || {};
+    var p = S.custProfile || emptyProfile();
+    var f = String(fresh || '');
+    if(!opts.keepCritPick) S.critPickId = '';
+    S.hookCat = detectHookCat(f, p);
+    if(S.forcedDeviceHook && p.device && canonicalDeviceKey(p.device) !== S.forcedDeviceHook) S.forcedDeviceHook = '';
+    scanWeapons(f);
+    renderWeaponBar();
+    renderHookSlot({ silent: !!opts.silent });
+    renderCritBadge();
+    if(!($('critPanel') && $('critPanel').classList.contains('hide'))) renderCritPanel();
+    renderPromptHint(f);
+    appendDeviceHookLi();
+  }
+  function appendDeviceHookLi(){
+    if(!S.forcedDeviceHook) return;
+    var pEl = $('instPts'); if(!pEl) return;
+    var nm = '', ck = catalogByKey(S.forcedDeviceHook); if(ck) nm = ck.name;
+    var rows = S.topRows || [];
+    for(var i = 0; i < rows.length; i++){ if(rows[i].key === S.forcedDeviceHook) nm = rows[i].name || (rows[i].cat && rows[i].cat.name) || nm; }
+    var hk = deviceHookFor(S.forcedDeviceHook, nm);
+    if(!hk) return;
+    var olds = pEl.querySelectorAll('.inst-devhook');
+    for(var j = 0; j < olds.length; j++) olds[j].parentNode.removeChild(olds[j]);
+    var li = document.createElement('li');
+    li.className = 'inst-devhook';
+    li.textContent = '💬 ' + (nm || S.forcedDeviceHook) + ' 한 줄 훅 — ' + hk;
+    pEl.appendChild(li);
+  }
+  function applyCoachContext(){
+    S.coachCtxOn = !!(ctxCritAll().length || ctxScriptsAll().length || ctxPK() || ctxWeapons() || ctxTop10().length || ctxCtt() || ctxPromptLinesAll().length);
+    renderWeaponBar();
+    renderCritPanel();
+    renderCritBadge();
+    renderPrincipleLine();
+    S.lastHookSig = '';
+    renderHookSlot({ silent: true });
+    renderPromptHint(S.lastFreshText || '');
+    renderMyHooks();
+    if(S.custProfile) renderTop3();
+  }
+
+  /* v26.29: 승인 후킹 슬롯 버튼 — 먹힌 멘트 저장/삭제 · 기준점 19 패널(카테고리·검색) */
+  (function(){
+    var btn = $('hookSaveBtn'), sb = $('hookSaveBox');
+    if(btn && sb){
+      btn.addEventListener('click', function(){
+        var open = sb.classList.toggle('hide') === false;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open){ renderMyHooks(); var inp = $('hookMentInput'); if(inp) try{ inp.focus(); }catch(e){ } }
+      });
+    }
+    var doBt = $('hookSaveDo');
+    if(doBt) doBt.addEventListener('click', function(){
+      var sel = $('hookCatSel'), inp = $('hookMentInput');
+      var txt = inp ? String(inp.value || '').trim() : '';
+      if(txt.length < 2){ if(inp) try{ inp.focus(); }catch(e){ } return; }
+      var cat = sel && sel.value ? sel.value : (S.hookCat || 'price');
+      var list = loadMyHooks();
+      list.push({ id: 'm' + Date.now() + Math.floor(Math.random() * 1000), cat: cat, text: txt.slice(0, 160), at: Date.now() });
+      saveMyHooks(list);
+      if(inp) inp.value = '';
+      if(sb) sb.classList.add('hide');
+      if(btn) btn.setAttribute('aria-expanded', 'false');
+      S.hookCat = cat;
+      S.lastHookSig = '';
+      logApply('먹힌 멘트 저장: ' + catLabelOf(cat) + ' · ' + clipTxt(sanTx(txt), 30), 'info', '수동');
+      renderHookSlot({ silent: true });
+      renderMyHooks();
+    });
+    var caBt = $('hookSaveCancel');
+    if(caBt) caBt.addEventListener('click', function(){ if(sb) sb.classList.add('hide'); if(btn) btn.setAttribute('aria-expanded', 'false'); });
+    var mine = $('hookMine');
+    if(mine) mine.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.hk-del') : null; if(!b) return;
+      var id = b.getAttribute('data-del');
+      var list = loadMyHooks().filter(function(x){ return String(x.id) !== String(id); });
+      saveMyHooks(list);
+      S.lastHookSig = '';
+      renderHookSlot({ silent: true });
+      renderMyHooks();
+      logApply('먹힌 멘트 삭제', 'neg', '수동');
+    });
+    var ct = $('critToggle'), cp = $('critPanel');
+    if(ct && cp){
+      ct.addEventListener('click', function(){
+        var open = cp.classList.toggle('hide') === false;
+        ct.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open) renderCritPanel();
+      });
+    }
+    var cs = $('critSearch');
+    if(cs) cs.addEventListener('input', function(){ S.critQuery = String(cs.value || ''); renderCritPanel(); });
+    var cc = $('critCats');
+    if(cc) cc.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.cchip') : null; if(!b) return;
+      S.critCat = b.getAttribute('data-ccat') || '';
+      renderCritPanel();
+    });
+    var cl = $('critList');
+    if(cl) cl.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.crit-row') : null; if(!b) return;
+      S.critPickId = b.getAttribute('data-cid') || '';
+      renderCritBadge();
+      renderCritPanel();
+      var list = ctxCritAll();
+      for(var i = 0; i < list.length; i++){ if(String(list[i].id) === String(S.critPickId)){ logApply('기준점 확인: ' + clipTxt(critTitle(list[i]), 34), 'info', '수동'); break; } }
+    });
+  })();
+
   /* ── 힌트 요청/표시 ── */
   function takeHintBlob(cb){
     var hr = S.hintRec;
@@ -3947,15 +4775,21 @@
           return;
         }
         var elapsed = Math.round(elapsedSec());
+        var cmA = coachMetaPayload();   /* v26.29: noSingleAnswer 원칙 + 관련 promptLines 핵심 줄 */
+        var prefA = '';
+        if(cmA.noSingleAnswer && cmA.noSingleAnswer.principle) prefA += '[원칙] 정답 1개 고정 금지 — ' + cmA.noSingleAnswer.principle + ' · 손님 상황 맞춤 짧은 한 줄 응대';
+        if(cmA.promptLines && cmA.promptLines.length) prefA += ' [기준] ' + String(cmA.promptLines[0]).slice(0, 100);
         var ok = postToOpener({
           type: 'AJD_LIVE_HINT_REQ',
           base64: b64,
           mimeType: blob.type || S.mime,
           elapsedSec: elapsed,
           reqId: myId,
-          prevContext: S.prevContext,
+          prevContext: (prefA ? (prefA + ' | ') : '') + String(S.prevContext || '').slice(0, 1080),
           custProfile: profilePayload(),   // v26.23: 누적 고객 상태
-          currentNode: S.currentNode || ''   // v26.23: 로직 트리 현재 노드
+          currentNode: S.currentNode || '',   // v26.23: 로직 트리 현재 노드
+          noSingleAnswer: cmA.noSingleAnswer,
+          promptLines: cmA.promptLines
         });
         if(!ok){
           clearTimeout(S.hintTimer);
@@ -4005,14 +4839,20 @@
         hintStatus('힌트 응답이 아직 오지 않았어요. 잠시 뒤 다시 시도해 주세요.');
       }
     }, 12000);
+    var cmT = coachMetaPayload();   /* v26.29: noSingleAnswer 원칙 + 관련 promptLines 핵심 줄 */
+    var prefT = '';
+    if(cmT.noSingleAnswer && cmT.noSingleAnswer.principle) prefT += '[원칙] 정답 1개 고정 금지 — ' + cmT.noSingleAnswer.principle + ' · 손님 상황 맞춤 짧은 한 줄 응대';
+    if(cmT.promptLines && cmT.promptLines.length) prefT += ' [기준] ' + String(cmT.promptLines[0]).slice(0, 100);
     var ok = postToOpener({
       type: 'AJD_LIVE_HINT_TEXT_REQ',
       transcript: tr,
       elapsedSec: Math.round(elapsedSec()),
       reqId: myId,
-      prevContext: S.prevContext,
+      prevContext: (prefT ? (prefT + ' | ') : '') + String(S.prevContext || '').slice(0, 1080),
       custProfile: profilePayload(),
-      currentNode: S.currentNode || ''
+      currentNode: S.currentNode || '',
+      noSingleAnswer: cmT.noSingleAnswer,
+      promptLines: cmT.promptLines
     });
     if(!ok){
       clearTimeout(S.hintTimer);
@@ -4021,6 +4861,7 @@
     }
   }
   function renderHint(d){
+    renderPrincipleLine();   /* v26.29: noSingleAnswer 원칙을 AI 심화 패널에도 상시 표시 */
     var sum = String(d.summary || '').trim();
     var ment = String(d.nextMent || '').trim();
     var miss = (d.missing && d.missing.length) ? d.missing : [];
@@ -4124,6 +4965,7 @@
       renderTop3();
       renderNextActions();
       renderTracker();
+      applyCoachContext();   /* v26.29: 정본 8종(승인 후킹·기준점·productKnowledge·weapons·top10·carrierTypeTop·promptLines·noSingleAnswer) 연결 */
       if(S.state === 'rec') paintMode();
       paintButtons();
     }
@@ -4239,6 +5081,12 @@
     renderTop3();
     renderNextActions();
     renderTracker();
+    /* v26.29: 대안 전환한 단말의 한 줄 훅을 중열 지금 할 말 + 승인 후킹 슬롯에 함께 올림 */
+    S.forcedDeviceHook = key;
+    renderHookSlot({ silent: true });
+    appendDeviceHookLi();
+    var dhk = deviceHookFor(key, '');
+    if(dhk) logApply('후킹 매칭: 단말 전환 ' + key + ' 한 줄 훅 · ' + clipTxt(sanTx(dhk), 26), 'info', '수동');
   });
   /* v26.24: 권매포인트 역질문 카드 탭 → 질문·답변 큰 글씨 강조 + 선택 기록(칩 로그 경로에 upsell 키) */
   var uqEl = $('upsellQuick');
