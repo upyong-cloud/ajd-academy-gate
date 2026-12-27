@@ -525,6 +525,11 @@
   .hm-no{flex:0 0 auto; font-size:10px; font-weight:900; color:#fff; background:#ea580c; border-radius:5px; padding:0 4px; margin-top:1px}
   .hm-cat{flex:0 0 auto; font-size:10px; font-weight:900; color:#9a3412; background:#ffedd5; border-radius:5px; padding:0 4px; margin-top:1px}
   .hm-tx{min-width:0; color:#1e293b; font-weight:700}
+  /* v26.28: 드롭다운 카테고리 묶음 헤더 */
+  .hm-group{margin-top:6px}
+  .hm-group:first-child{margin-top:2px}
+  .hm-gh{display:flex; align-items:center; gap:6px; background:#fff7ed; border:1px solid #fed7aa; border-radius:7px; padding:3px 7px; font-size:11.5px; font-weight:900; color:#9a3412}
+  .hm-gn{margin-left:auto; font-size:9.5px; font-weight:900; background:#ea580c; color:#fff; border-radius:999px; padding:0 6px}
   .hub-pop-foot{font-size:10px; font-weight:800; color:#64748b; margin-top:6px; border-top:1px solid #e2e8f0; padding-top:4px}
   .trkrow{display:flex; align-items:stretch; gap:6px; margin:0 0 9px}
   .trkrow .tracker{flex:1 1 auto; margin:0; min-width:0}
@@ -587,7 +592,7 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <h1><img class="emblem" src="assets/dapalja-icon-64.png" alt="" width="26" height="26"> 실시간 녹음(베타) <span class="ver">v26.27</span></h1>
+    <h1><img class="emblem" src="assets/dapalja-icon-64.png" alt="" width="26" height="26"> 실시간 녹음(베타) <span class="ver">v26.28</span></h1>
     <span class="reaction-meta" id="reactionMeta" title="반응 처리 시간 · 반영 출처">
       <span class="livebadge">⚡ <b id="liveLat">즉시 매칭</b></span>
       <span class="rm-ms" id="perfMs">⚡ -- ms</span>
@@ -603,9 +608,9 @@
     <div class="hub-menu">
       <button type="button" class="hub-item hub-btn" id="hubMisBtn" aria-haspopup="true" aria-expanded="false" aria-controls="hubMisPop">🛡 오정보 규칙 <b id="hubMisCnt">0</b> <span class="hub-caret">▾</span></button>
       <div class="hub-pop hide" id="hubMisPop" role="region" aria-label="오정보 규칙 1줄 미리보기">
-        <div class="hub-pop-h">🚨 실시간 오정보 규칙 1줄 미리보기 <span class="hub-pop-note">검증 정본 · 2026-07 3사 통합요금제 공식 요금표 · 2026-12 렌탈질의 검증</span></div>
+        <div class="hub-pop-h">🚨 실시간 오정보 규칙 1줄 미리보기 <span class="hub-pop-note">검증 정본 · 3사 공식 공지(온가족할인 2026-07-31 종료·한방에yo 2026-12-01 추가 제한·2026-07 통합요금제·경품고시 제2026-11호) · 2026-12 렌탈질의 검증</span></div>
         <div id="hubMisList" class="hub-mis-list"></div>
-        <div class="hub-pop-foot">말하는 순간 즉시(≤50ms) *주의* 카드로 띄웁니다 — 확인 안 된 숫자는 지어내지 않고 "공식 요금제표 확인 필요"로 표기합니다.</div>
+        <div class="hub-pop-foot">말하는 순간 즉시(≤50ms) *주의* 카드로 띄웁니다 — 부정·정정 문장("신규 가입 불가합니다"·"중복 안 돼요")은 오탐 없이 통과시키는 가드 적용. 확인 안 된 숫자는 지어내지 않고 "공식 요금제표 확인 필요"로 표기합니다.</div>
       </div>
     </div>
   </div>
@@ -2932,11 +2937,17 @@
     el.textContent = (line && String(line).trim()) ? String(line).trim() : '–';
   }
 
-  /* ══════════ v26.27: 실시간 오정보 *주의* 트리거 엔진 — 검증 정본 숫자만 (필수고지 미언급은 오정보로 잡지 않음) ══════════ */
+  /* ══════════ v26.28: 실시간 오정보 *주의* 트리거 엔진 33규칙 — 검증 정본만 (필수고지 미언급은 오정보로 잡지 않음) ══════════ */
   var MIS_HOLD_MS = 10000;       // 오정보 경고 최소 유지 10초 (닫기 가능)
   var MIS_COOLDOWN_MS = 15000;   // 같은 규칙 반복 문구 도배 차단 15초
-  var MIS_NEG_STRONG = /아니(?:에|라|다|고|면|죠|었|야)|아닙|말고|빼고|제외|틀렸|금지|확인\s*필요/;
-  function misHasNeg(s){ return /(?:^|[^가-힣])(?:안\s*(?:돼|됩|되|쓰|주|줍|드|받|하)|못\s*(?:줍|드|하|받|쓰|됩)|없(?:습|는|어|음|다|고|이|으면|지만)?|않(?:습|는|아|음)?|불가)/.test(String(s || '')); }
+  /* v26.28: 부정·정정 가드 강화 — 절 단위 강한 부정 + 같은 절 트리거 밖 부정어(±문맥) */
+  var MIS_NEG_STRONG = /아니(?:에|라|다|고|면|죠|었|야|지|네|나요|라구|라니|랬|던|였)|아닙|아닌|말고|빼고|제외|틀렸|금지|확인\s*필요/;
+  var MIS_NEG_RE = /(?:^|[^가-힣])(?:안\s*(?:돼|됩|되|쓰|씀|주|줍|드|받|하|바뀌|변|내|들|쓸|써|사용|가입|괜찮|나와|나옴|되고|되었|됨|되나)|못\s*(?:줍|드|하|받|쓰|씀|해|합|됩|되|사용|가입)|없(?:습|는|어|음|다|고|이|으면|지만|이요|습니다|어지|어져)?|않(?:습|는|아|음|고|지|은|을|겠)?|불가|불능|종료|단종|폐지|중단|마감|끝났|끝나서|끝나요|끝남)/;
+  function misHasNeg(s){ return MIS_NEG_RE.test(String(s || '')); }
+  /* 트리거 문구를 뺀 같은 절의 나머지에 부정·정정 표현이 있으면 정상 발화로 본다
+     예) "온가족할인 신규 가입 불가하고 요즘가족결합으로 진행합니다" → 오탐 0
+         "번호이동하면 번호 안 바뀌어요" → 오탐 0 / "번호이동하면 번호 못 쓴다" → 발동 */
+  function misNegOutside(t, m){ var rest = m ? String(t).replace(m[0], ' ') : String(t); return MIS_NEG_STRONG.test(rest) || misHasNeg(rest); }
   function misHighData(t){
     var m = t.match(/(\d{2,3})\s*(?:GB|Gb|gb|기가바이트|기가|지비|G(?![A-Za-z]))/);
     if(m && Number(m[1]) >= 100 && Number(m[1]) <= 300) return { txt: m[0], gb: Number(m[1]) };
@@ -2968,7 +2979,7 @@
     return '';
   }
 
-  /* ── 1) 요금제 × 데이터량 불일치 ── */
+  /* ── 1) 요금제 × 데이터·부가 (6) ── */
   function misRuleKt43(t){
     if(!/KT|케이티/i.test(t)) return null;
     var p = t.match(/(?:43\s*(?:K|k)|43,?000\s*원?|4\.3\s*만(?:\s*원)?|4만\s*3\s*천)/);
@@ -3009,8 +3020,192 @@
       ment: '데이터 2배(Y덤)는 만 19~34세 1회선 조건이고, 저가 요금제는 2배여도 100GB가 안 돼요.'
     };
   }
+  /* 1-4: 데이터 무제한 = 테더링·핫스팟 무제한 아님 (요금제별 별도 한도) */
+  function misRuleTethering(t){
+    var m = t.match(/(?:테더링|핫스팟|데이터\s*공유)[^.!?]{0,14}(?:도\s*|까지\s*)?(?:무제한|자유롭게|다\s*써도|다\s*쓸\s*수|제한\s*없|그대로\s*(?:쓸|사용)|같이\s*(?:쓸|사용))/)
+         || t.match(/(?:데이터\s*)?무제한[^.!?]{0,14}(?:테더링|핫스팟)[^.!?]{0,10}(?:무제한|자유|제한\s*없|다\s*써도|다\s*쓸\s*수|그대로|그냥)/);
+    if(!m) return null;
+    if(misHasNeg(t)) return null;
+    if(/(?:한도|별도|제한)[^.!?]{0,6}(?:가\s*)?(?:있|따로|걸려)/.test(t.replace(m[0], ''))) return null;
+    return {
+      wrong: m[0],
+      truth: '데이터 무제한이어도 테더링·공유는 요금제별 별도 한도 — SKT 베스트89 60GB · KT 베이직80 50GB · LG 데이터플랜MAX 70GB (한도 소진 시 KT 최대 200Kbps)',
+      ment: '데이터가 무제한이어도 테더링·핫스팟은 한도가 따로 있어요 — 베스트89 60GB, 베이직80 50GB, 데이터플랜MAX 70GB입니다.'
+    };
+  }
+  /* 1-5: 5G/LTE 요금제 교차 가입 가능 (단말 종류 무관) */
+  function misRuleCrossNet(t){
+    var m = t.match(/(?:LTE|4G)\s*(?:폰|단말|휴대폰|기기)[^.!?]{0,16}(?:5G\s*요금제)?[^.!?]{0,10}(?:못\s*(?:쓰|쓴|씀|사용|가입)|안\s*되|불가|가입\s*할\s*수\s*없)/)
+         || t.match(/5G\s*요금제[^.!?]{0,16}(?:5G\s*(?:폰|단말|기기)[^.!?]{0,10}(?:만|에서만|전용)|(?:LTE|4G)\s*(?:폰|단말|기기)?[^.!?]{0,8}(?:못\s*(?:쓰|쓴|사용)|안\s*되|불가))/)
+         || t.match(/5G\s*요금제(?:를|는)?\s*(?:쓰면|가입하면|쓰시면)[^.!?]{0,14}(?:무조건\s*)?5G\s*(?:만|로만|에서만)/);
+    if(!m) return null;
+    var rest = t.replace(m[0], ' ');
+    if(MIS_NEG_STRONG.test(rest)) return null;
+    if(/(?:무관|상관\s*없|가능\s*(?:합|해|합니)|가능해요|돼요|됩니다|된다|옛날|예전|이제|약관\s*개정)/.test(rest)) return null;
+    return {
+      wrong: m[0],
+      truth: '5G·LTE 요금제는 단말 종류와 무관하게 가입 가능 — SKT 2023-11-23 · KT 2023-12-22 · LG U+ 2024-01-19 약관 개정, 2026-07 3사 통합요금제. 단 5G 서비스는 5G 단말+5G 요금제 모두일 때',
+      ment: 'LTE 폰도 5G 요금제 가입돼요 — 단말 종류와 무관하게 같은 요금제를 쓰고, LTE 폰은 LTE 망으로 연결됩니다.'
+    };
+  }
+  /* 1-6: 부가서비스 당일 해지 (유지기간 조건·할부원금 상승) */
+  function misRuleAddonCancel(t){
+    if(!/(?:부가\s*서비스|부가서비스|부가)/.test(t)) return null;
+    var m = t.match(/(?:부가\s*서비스|부가서비스|부가)[^.!?]{0,18}(?:첫\s*날|첫날|당일|바로|즉시|그날)[^.!?]{0,12}(?:해지|빼|취소|끝내|드롭)/)
+         || t.match(/(?:첫\s*날|첫날|당일|바로|즉시)[^.!?]{0,10}(?:해지|빼도|취소)[^.!?]{0,14}(?:괜찮|상관\s*없|돼요|됩니다|되요|가능|아무)/);
+    if(!m) return null;
+    if(misHasNeg(t)) return null;
+    if(/(?:유지\s*기간|조건|위약금|할부원금|리베이트|불이익|개통\s*계약서|계약\s*조건)/.test(t)) return null;
+    return {
+      wrong: m[0],
+      truth: '부가서비스 유치 추가금은 당월/M+3개월 유지 조건 — 당일 해지 시 리베이트·매장지원금이 줄어 할부원금이 오름. 개통 계약서 유지기간 확인(조건 없는 부가서비스는 언제든 해지 가능)',
+      ment: '부가서비스는 유지기간 조건이 붙어 있을 수 있어요 — 첫날 해지하면 추가 할인·매장지원금이 줄어 할부원금이 올라갈 수 있으니 계약서 조건을 먼저 확인해야 합니다.'
+    };
+  }
 
-  /* ── 2) 유지기간 오안내 (안전 기준 위반) ── */
+  /* ── 2) 결합·구형 상품 (5) ── */
+  /* 2-1: SKT 온가족할인 2026-07-31 신규 가입·회선 추가 종료, 신규는 요즘가족결합 */
+  function misRuleSktOnfamily(t){
+    if(!/(?:SKT|SK텔레콤|SK|에스케이)/i.test(t)) return null;
+    if(!/온가족\s*할인/.test(t)) return null;
+    var m = t.match(/온가족\s*할인[^.!?]{0,16}(?:신규\s*(?:가입|결합|등록)|재\s*가입|회선\s*추가|다시\s*가입)[^.!?]{0,10}(?:가능|가능합|됩니다|되요|된다|하시면|하시고|하면|할\s*수|받을\s*수|열려|해\s*드려|해드려)/)
+         || t.match(/온가족\s*할인[^.!?]{0,8}(?:가입|결합)\s*하시면/)
+         || t.match(/(?:신규\s*(?:가입|결합|등록)|재\s*가입|회선\s*추가)[^.!?]{0,12}온가족\s*할인[^.!?]{0,8}(?:가능|됩니다|돼요|되요|된다)/);
+    if(!m) return null;
+    if(misNegOutside(t, m)) return null;
+    return {
+      wrong: m[0],
+      truth: 'SKT T끼리 온가족할인은 2026-07-31 신규 가입·회선 추가 종료, 8/1부터 재가입 불가 — 기존 가입자만 유지(요금제 변경 가능). 신규는 요즘가족결합(휴대폰만 2회선 6,000·3회선 15,000·4회선 20,000·5회선 24,000원)',
+      ment: '온가족할인은 7월 31일로 신규 가입·회선 추가가 끝났어요 — 지금은 요즘가족결합으로 안내해야 합니다(2회선 6,000원~5회선 24,000원). 기존 가입자는 그대로 유지돼요.'
+    };
+  }
+  /* 2-2: SKT 온가족무료(2016-08-01)·온가족플랜(2022-10-08) 종료 */
+  function misRuleSktOldCombo(t){
+    var m = t.match(/(?:온가족\s*무료|온가족\s*플랜|온가족\s*프리|온가족\s*케이블\s*플랜|한가족\s*할인)[^.!?]{0,18}(?:신규\s*(?:가입|결합|등록)|재\s*가입|회선\s*추가|다시\s*가입|가입\s*(?:가능|하시면|하면|할\s*수)|가입)[^.!?]{0,10}(?:가능|가능합|됩니다|되요|된다|하시면|하면|할\s*수|받을\s*수|열려|해\s*드려|해드려)/)
+         || t.match(/(?:신규\s*(?:가입|결합|등록)|가입\s*가능)[^.!?]{0,14}(?:온가족\s*무료|온가족\s*플랜|온가족\s*프리|한가족\s*할인)/);
+    if(!m) return null;
+    if(misNegOutside(t, m)) return null;
+    return {
+      wrong: m[0],
+      truth: 'SKT 온가족무료(2016-08-01 종료)·온가족플랜(2022-10-08 종료)·온가족프리 등 구형 결합은 신규 가입·회선 추가·재가입 불가 — 기존 가입자만 유지. 현재 신규는 요즘가족결합',
+      ment: '온가족무료·온가족플랜은 신규 가입이 종료된 구형 결합이에요 — 기존 가입자만 유지되고, 신규는 요즘가족결합으로 안내합니다.'
+    };
+  }
+  /* 2-3: KT 뭉치면올레(2019-12 중단)·LG 한방에yo 등 6종(2026-12-01 구성원 추가 제한) */
+  function misRuleKtLgOldCombo(t){
+    var m = t.match(/(?:뭉치면\s*올레|한방에\s*(?:요|yo|홈2?|home2?)|가족무한\s*사랑)[^.!?]{0,18}(?:신규\s*(?:가입|결합|등록)|재\s*가입|회선\s*추가|구성원\s*추가|다시\s*가입|가입|추가)[^.!?]{0,10}(?:가능|가능합|됩니다|되요|된다|하시면|하시고|하면|할\s*수|받을\s*수|열려|해\s*드려|해드려)/i)
+         || t.match(/(?:신규\s*(?:가입|결합|등록)|가입\s*가능|회선\s*추가|구성원\s*추가)[^.!?]{0,14}(?:뭉치면\s*올레|한방에\s*(?:요|yo|홈2?|home2?)|가족무한\s*사랑)/i);
+    if(!m) return null;
+    if(misNegOutside(t, m)) return null;
+    return {
+      wrong: m[0],
+      truth: 'KT 뭉치면올레는 2019-12 이후 신규 가입 중단(총액결합할인 대체) · LG 한방에yo·한방에yo Plus·한방에Home·한방에Home2·가족무한사랑(유무선) 등 6종은 2026-12-01부터 구성원 추가 제한 — 기존 가입자 유지(구성원 줄면 해지·할인 변경 가능)',
+      ment: '뭉치면올레·한방에yo는 구형 결합이에요 — 뭉치면올레는 신규 가입이 끝났고, 한방에요 계열은 12월 1일부터 새 회선 추가가 안 돼요. 지금은 KT 총액결합·LG 참 쉬운 가족결합으로 안내합니다.'
+    };
+  }
+  /* 2-4: 알뜰폰은 3사 휴대폰 가족결합에 원칙적으로 빠짐 */
+  function misRuleMvnoCombo(t){
+    if(!/알뜰\s*폰|알뜰폰|MVNO|엠브이엔오/i.test(t)) return null;
+    var m = t.match(/(?:온가족\s*할인|온가족|패밀리\s*결합|가족\s*결합|요즘\s*가족\s*결합|투게더|결합)[^.!?]{0,14}(?:다\s*되|다\s*돼|다\s*됩니다|가능|됩니다|돼요|되요|된다|결합\s*돼|결합\s*됩니다|같이\s*(?:가능|해)|할\s*수\s*있)/)
+         || t.match(/알뜰\s*폰(?:도|이|은|는)?[^.!?]{0,12}(?:결합|온가족|패밀리)[^.!?]{0,10}(?:다|가능|됩니다|돼요|된다|결합\s*돼)/);
+    if(!m) return null;
+    if(misHasNeg(t)) return null;
+    if(/(?:제휴|별도\s*상품|인터넷\s*결합|참\s*쉬운|440원|1대당|일부\s*요금제|한정|제외|빠져|빠져요)/.test(t)) return null;
+    return {
+      wrong: m[0],
+      truth: '알뜰폰은 3사 휴대폰 가족결합(요즘가족결합·U+투게더 등)에 원칙적으로 빠짐 — LG 참 쉬운 가족결합은 제휴 알뜰폰 1대당 U+ 휴대폰 440원 추가 할인(알뜰폰 요금 할인 아님), 인터넷+알뜰폰 결합은 별도 상품(제휴 사업자·요금제 한정)',
+      ment: '알뜰폰은 통신사 휴대폰 가족결합에 그대로 들어가지 않아요 — 참 쉬운 가족결합은 제휴 알뜰폰만 U+ 휴대폰 440원 추가 할인이고, 인터넷 결합은 별도 상품(제휴 사업자·요금제 한정)입니다.'
+    };
+  }
+  /* 2-5: 가족결합 자격 — 가족 범위·증빙 확인 (지인·구두 불가) */
+  function misRuleComboAnyone(t){
+    var m = t.match(/(?:지인|친구|아무나|누구나|가족이\s*아니어도|가족\s*아니어도|남이)[^.!?]{0,16}(?:가족\s*)?결합[^.!?]{0,10}(?:돼|됩니다|가능|된다|되요|할\s*수|해\s*드려|해드려)/)
+         || t.match(/(?:가족\s*결합|결합)[^.!?]{0,16}(?:지인|친구|아무나|누구나|가족이\s*아니어도)[^.!?]{0,10}(?:돼|됩니다|가능|된다|되요|할\s*수)/)
+         || t.match(/(?:가족관계\s*증명서?|등본|서류|증명)\s*없이[^.!?]{0,12}(?:구두|말로|결합)[^.!?]{0,10}(?:돼|됩니다|가능|된다|되요|할\s*수)?/)
+         || t.match(/(?:구두|말로)(?:만|로)?[^.!?]{0,10}(?:가족\s*)?결합[^.!?]{0,10}(?:돼|됩니다|가능|된다|되요)/)
+         || t.match(/(?:명의|이름)만\s*다르[^.!?]{0,14}(?:결합|돼|가능|됩니다)/);
+    if(!m) return null;
+    if(misNegOutside(t, m)) return null;
+    if(/(?:투게더|U\+|유플러스)[^.!?]{0,10}(?:친구|지인)/.test(t)) return null;   /* U+ 투게더 친구·연인 결합은 정상 안내 */
+    return {
+      wrong: m[0],
+      truth: '가족결합은 약관상 가족 범위(본인·배우자 직계존비속·형제자매·사위·며느리)와 증빙(가족관계증명서·주민등록등본·건강보험증 중 1) 확인 — 구두·명의만으로 불가. 예비부부는 같은 주소 등본(SKT), LG U+ 투게더만 친구·연인 가능(대표자 전액 부담)',
+      ment: '가족결합은 가족관계 증빙(가족관계증명서·주민등록등본·건강보험증)을 확인해요 — 지인·친구는 원칙적으로 불가하고(LG U+ 투게더만 예외), 구두로는 안 됩니다.'
+    };
+  }
+
+  /* ── 3) 지원금·약정 (5) ── */
+  /* 3-1: 공시지원금 + 선택약정 25% 중복 불가 (택1) */
+  function misRuleGongsiSeonyak(t){
+    if(!/(?:공시\s*지원금|공통\s*지원금|공시)/.test(t)) return null;
+    if(!/(?:선택\s*약정|선약)/.test(t)) return null;
+    var m = t.match(/(?:둘\s*다|중복|같이|함께|동시|모두)[^.!?]{0,14}(?:할인|받|적용|됩니다|돼요|되요|된다|가능)/) || t.match(/중복[^.!?]{0,8}(?:할인|적용|가능|됩니다|돼요)/);
+    if(!m) return null;
+    if(misHasNeg(t)) return null;
+    if(/(?:택\s*1|택1|하나만|별개|가족\s*결합)/.test(t)) return null;
+    return {
+      wrong: m[0],
+      truth: '공시지원금(단말기값)과 선택약정 25%(월정액 할인)는 택1 — 중복 불가(KT·SKT·LG U+ 공통). 가족결합은 별개라 중복 가능',
+      ment: '공시지원금과 선택약정 25%는 둘 중 하나만 고르셔야 해요 — 중복은 안 됩니다(공시는 단말기값, 선택약정은 월정액 25% 할인).'
+    };
+  }
+  /* 3-2: 선택약정 25% = 월정액 할인 (단말기값 아님) */
+  function misRuleSeonyakHandset(t){
+    if(!/(?:선택\s*약정|선약|요금\s*할인)/.test(t)) return null;
+    if(!/(?:단말기\s*값|단말기값|기기\s*값|기기값|기계\s*값|기계값|휴대폰\s*값|폰\s*값|할부\s*원금|할부원금)/.test(t)) return null;
+    var m = t.match(/(?:단말기\s*값|단말기값|기기\s*값|기기값|기계\s*값|기계값|휴대폰\s*값|폰\s*값|할부\s*원금|할부원금)[^.!?]{0,14}(?:25\s*(?:%|프로|퍼센트)|반\s*값|할인|빠|깎|빼|내려|줄어)/)
+         || t.match(/(?:25\s*(?:%|프로|퍼센트))[^.!?]{0,14}(?:단말기\s*값|단말기값|기기\s*값|기기값|기계값|휴대폰\s*값|폰\s*값|할부\s*원금|할부원금)[^.!?]{0,10}(?:할인|빠|깎|빼|할인돼|할인됩니다|줄어)/);
+    if(!m) return null;
+    if(misHasNeg(t)) return null;
+    if(/(?:월정액|기본\s*요금|통신\s*요금|요금제\s*월)/.test(t)) return null;
+    return {
+      wrong: m[0],
+      truth: '선택약정 25%는 (월정액 − 기본 요금약정 할인액) × 25% 요금 할인 — 단말기 할부원금·부가서비스는 할인 대상 아님',
+      ment: '선택약정 25%는 단말기값이 아니라 요금제 월정액에서 25% 빠져요 — 할부원금은 그대로입니다.'
+    };
+  }
+  /* 3-3: 약정과 할부는 별개 — 해지해도 남은 할부금 정산, 약정 만료도 할부금 소멸 아님 */
+  function misRuleContractEndVoid(t){
+    var m = t.match(/(?:약정|의무\s*사용\s*기간)[^.!?]{0,10}(?:끝나|만료|종료|지나)[^.!?]{0,16}(?:할부\s*원금|할부원금|할부금|단말기\s*값|단말기값|기기\s*값|기기값)[^.!?]{0,10}(?:사라|없어|0원|면제|다\s*갚|안\s*내|완료|끝)/)
+         || t.match(/(?:해지|해약|번호이동|번이)[^.!?]{0,14}(?:남은\s*)?(?:할부금|할부\s*원금|할부원금|단말기\s*할부)[^.!?]{0,10}(?:사라|없어|면제|0원|안\s*내|의무\s*없|내지\s*않|청구\s*안)/)
+         || t.match(/(?:약정|의무\s*사용\s*기간)[^.!?]{0,10}(?:끝나|만료|종료)[^.!?]{0,12}위약금[^.!?]{0,8}(?:0원|없다|없어요|없는|면제)[^.!?]{0,8}(?:할부|단말)[^.!?]{0,8}(?:없|0원|끝)/);
+    if(!m) return null;
+    if(misNegOutside(t, m)) return null;
+    return {
+      wrong: m[0],
+      truth: '약정(할인 조건)과 할부(단말기값)는 별개 — 약정이 끝나도 30·36개월 할부는 계속 나가고, 해지해도 남은 할부금은 완납하거나 분할로 계속 냄(사라지지 않음). 약정 만료일 다음 날 해지 시 할인반환금 0원',
+      ment: '약정이 끝나면 위약금은 0원이지만 할부원금은 따로예요 — 24개월 약정에 36개월 할부면 12개월 더 나가고, 해지해도 남은 할부금은 정산해야 합니다.'
+    };
+  }
+  /* 3-4: 24개월 약정 중도 해지 → 할인반환금 */
+  function misRuleEarlyExit24(t){
+    var m = t.match(/(?:24\s*개월|2\s*년)[^.!?]{0,10}(?:약정|할부)[^.!?]{0,16}(?:12\s*개월|1\s*년|반\s*만|중간에|절반)[^.!?]{0,14}(?:위약금\s*(?:없이|없는|0원|없고)|그냥|자유롭게|불이익\s*없이)[^.!?]{0,10}(?:해지|바꿔|바꿀|끊|교체)/);
+    if(!m) return null;
+    if(misNegOutside(t, m)) return null;
+    if(/(?:할인\s*반환금|위약금)[^.!?]{0,8}(?:발생|나와|나옴|내야|부과|청구|붙)/.test(t)) return null;
+    return {
+      wrong: m[0],
+      truth: '24개월 선택약정 중도 해지 시 할인반환금 발생 — 1~6개월은 받은 할인 100%, 7~24개월은 받은 할인 × 잔여약정 ÷ (약정기간−180일) (LG U+·KT 공식 기준/2020-02-01 이후 가입자)',
+      ment: '24개월 약정을 12개월 쓰고 해지하면 할인반환금이 나와요 — 받은 할인 × 남은 약정 일수 비율로 정산합니다.'
+    };
+  }
+  /* 3-5: 유심 분리·일시정지 ≠ 해지 */
+  function misRuleUsimStopAuto(t){
+    var m = t.match(/(?:유심|USIM)[^.!?]{0,8}(?:만\s*)?(?:빼|뽑|제거|분리)[^.!?]{0,16}(?:자동|알아서|그냥|저절로)?[^.!?]{0,8}해지/)
+         || t.match(/(?:유심|USIM)[^.!?]{0,8}(?:빼|뽑)[^.!?]{0,16}(?:요금|돈)[^.!?]{0,8}(?:안\s*나|0원|없어|안\s*나와|공짜)/)
+         || t.match(/(?:일시\s*정지|정지)[^.!?]{0,10}(?:하면|시키면|걸면)[^.!?]{0,12}(?:자동\s*(?:으로\s*)?해지|해지\s*(?:돼|됩|되)|요금[^.!?]{0,6}(?:안\s*나|0원|없어|공짜|무료))/);
+    if(!m) return null;
+    /* "요금 안 나와요"는 오정보 문장의 일부라 부정어 검사에서 먼저 걷어낸다 */
+    var t2 = t.replace(/(?:요금|돈)\s*(?:이|은|도)?\s*(?:안\s*나와|안\s*나옴|안\s*나가|안\s*나|0\s*원|없어|공짜|무료)/g, ' ');
+    if(misNegOutside(t2, m)) return null;
+    return {
+      wrong: m[0],
+      truth: '유심 분리·일시정지는 해지가 아님 — SKT 일시정지 월 3,850원(알뜰 4,400원) 부과·약정기간에서 제외, 해지는 별도 신청. 유심만 빼면 요금·약정이 그대로 청구됨',
+      ment: '유심만 빼거나 정지하면 해지가 아니라 일시정지예요 — 일시정지 기본요금(월 3,850원, 알뜰 4,400원)이 나오고 해지는 따로 신청하셔야 합니다.'
+    };
+  }
+
+  /* ── 4) 유지기간 (3) ── */
   function misRuleMaintMobile(t){
     if(!/유지/.test(t)) return null;
     if(/(유선|인터넷|IPTV|TV|티비|브로드밴드)/.test(t) && !/(모바일|핸드폰|휴대폰|휴대전화|단말)/.test(t)) return null;
@@ -3051,7 +3246,7 @@
     };
   }
 
-  /* ── 3) 단말/가입 조건 오안내 ── */
+  /* ── 5) 가입·단말·조건 (5) ── */
   function misRuleNonFace(t){
     if(!/(비대면|택배|전화|온라인|출장|화상)/.test(t)) return null;
     if(!/(개통|가입|신청|접수|처리)/.test(t)) return null;
@@ -3087,8 +3282,64 @@
       ment: '1년 무료 파손보험은 통신사 보험이 아니라 아정당 카카오페이 파손보험(1년·1회·최대 500만원·자부담 10%)이에요 — 통신사 보험은 월 유료입니다.'
     };
   }
+  /* 5-4: 번호이동 = 번호 유지(통신사만 변경) */
+  function misRuleMnpNumber(t){
+    if(!/(?:번호\s*이동|번이)/.test(t)) return null;
+    var m = t.match(/(?:번호\s*이동|번이)[^.!?]{0,12}번호[^.!?]{0,10}(?:바뀌|바뀐|바뀝|변경|새\s*번호|새로\s*(?:받|생|만들)|못\s*(?:쓰|씀|사용)|잃어|포기)/);
+    if(!m) return null;
+    if(misHasNeg(t)) return null;
+    return {
+      wrong: m[0],
+      truth: '번호이동은 쓰던 번호를 그대로 유지한 채 통신사만 바꾸는 것 — 번호가 바뀌는 건 신규가입. 번호이동 후 3개월 내 재이동 제한',
+      ment: '번호이동은 쓰던 번호 그대로 통신사만 옮기는 거예요 — 번호는 안 바뀝니다. 새 번호가 필요하면 신규가입입니다.'
+    };
+  }
+  /* 5-5: 기변·번호이동 우열은 단정 불가 — 조건별 상이 */
+  function misRuleChangeCheaper(t){
+    if(!/(?:기변|기기\s*변경)/.test(t)) return null;
+    if(!/(?:번호\s*이동|번이)/.test(t)) return null;
+    var m = t.match(/(?:기변|기기\s*변경)[^.!?]{0,12}(?:무조건|항상|언제나|확실히|다)\s*(?:번호\s*이동|번이)(?:보다|에\s*비해|보다는)?[^.!?]{0,8}(?:싸|저렴|유리|좋)/)
+         || t.match(/(?:번호\s*이동|번이)[^.!?]{0,12}(?:무조건|항상|언제나)[^.!?]{0,8}(?:기변|기기\s*변경)(?:보다|에\s*비해)[^.!?]{0,8}(?:비싸|비쌈|손해|불리|나쁘)/);
+    if(!m) return null;
+    if(misHasNeg(t)) return null;
+    return {
+      wrong: m[0],
+      truth: '기변·번호이동 우열은 통신사·단말·시점별로 달라 단정 불가 — 번호이동이 지원금이 큰 경우가 많고(지원금 차등 가능), 기변은 결합·약정 승계가 장점. 24개월 총액으로 비교',
+      ment: '기변이 무조건 번이보다 싸다는 건 아니에요 — 번호이동이 지원금이 큰 경우가 많아요. 결합·할부까지 24개월 총액으로 비교해 봐야 합니다.'
+    };
+  }
 
-  /* ── 4) 복지할인 오안내 ── */
+  /* ── 6) 인터넷·유선 (2) ── */
+  /* 6-1: 인터넷 사은품 — 경품고시(평균 ±15%)·1년 유지·환수 */
+  function misRuleInternetGift(t){
+    if(!/인터넷/.test(t)) return null;
+    var m = t.match(/인터넷[^.!?]{0,16}(?:사은품|경품|현금)[^.!?]{0,16}(?:무조건|100\s*만|백\s*만|200\s*만|법정\s*(?:상한|최대)|상한\s*(?:까지|초과))[^.!?]{0,10}(?:현금|지급|드려|드립|줍|가능|확정|됩니다|돼요|받)/)
+         || t.match(/인터넷[^.!?]{0,16}(?:사은품|경품)[^.!?]{0,10}(?:무조건|확정|다\s*주|다\s*드|법정)/)
+         || t.match(/(?:경품\s*고시|경품고시)[^.!?]{0,14}(?:상한|한도)[^.!?]{0,10}(?:까지|초과|넘|더)[^.!?]{0,8}(?:드|지급|현금)/);
+    if(!m) return null;
+    if(misHasNeg(t)) return null;
+    return {
+      wrong: m[0],
+      truth: '인터넷 사은품은 현행 방송미디어통신위원회고시 제2026-11호(2026-05-18 시행) 적용 — 고정 상한 없음, 사업자별 평균 금액 ±15% 이내면 차별 아님으로 판단. 통신사·상품·약정별로 다르고, 받으면 1년 유지·해지 시 경품 위약금(일할)',
+      ment: '인터넷 사은품에 무조건 100만원 같은 정해진 금액은 없어요 — 고시는 사업자 평균 ±15%까지 차별 아님으로 보는 기준이고, 통신사·상품별로 달라요. 받으면 1년 유지 조건과 해지 시 환수가 있습니다.'
+    };
+  }
+  /* 6-2: 인터넷 이전설치비 (평일 3.6만원대·주말 4.5만원대) */
+  function misRuleInternetMoveFree(t){
+    if(!/인터넷/.test(t)) return null;
+    var m = t.match(/인터넷[^.!?]{0,14}(?:이전\s*설치|이전|이사)[^.!?]{0,14}(?:무료|공짜|(?:^|[^0-9,])0\s*원|안\s*받|비용\s*없|면제)/)
+         || t.match(/(?:이전\s*설치|이전설치)[^.!?]{0,10}(?:무료|공짜|(?:^|[^0-9,])0\s*원|안\s*받|면제)/);
+    if(!m) return null;
+    if(misHasNeg(t)) return null;
+    if(/(?:조건|상품|1회|청년|장기|면제\s*조건)/.test(t)) return null;
+    return {
+      wrong: m[0],
+      truth: '인터넷 이전설치비 평일 KT 36,000 · SK브로드밴드·LG U+ 36,300원, 주말·야간 45,000/45,375원 — 약정 승계 시 위약금 없음, 일부 청년·장기 상품만 1회 면제 조건',
+      ment: '인터넷 이전설치가 무료는 아니에요 — 평일 KT 36,000원, SKB·LG U+ 36,300원이고 주말·야간은 4.5만원대입니다. 약정은 그대로 승계돼요.'
+    };
+  }
+
+  /* ── 7) 복지할인 (1) ── */
   function misRuleWelfare(t){
     if(!/(복지\s*할인|기초연금|장애인|차상위|유공자|생계급여|의료급여|수급자|복지\s*요금)/.test(t)) return null;
     var dev = /(단말기|기계값|기기값|폰\s*값|핸드폰\s*값|휴대폰\s*값)[^.!?]{0,12}(할인|50\s*(?:%|프로|퍼센트)|반\s*값|무료|공짜|0원)/.test(t)
@@ -3105,7 +3356,7 @@
     };
   }
 
-  /* ── 5) 렌탈 핵심 오안내 (2026-12 렌탈질의 검증 기준) ── */
+  /* ── 8) 렌탈 (6) (2026-12 렌탈질의 검증 기준) ── */
   function misRuleRentalTerm(t){
     if(!/정수기/.test(t)) return null;
     if(/5\s*년/.test(t)) return null;
@@ -3153,22 +3404,68 @@
       ment: '배수라인 없는 곳엔 얼음정수기 설치가 안 돼요 — 저수조 모델만 가능합니다(예: 코웨이 CHP-7220N).'
     };
   }
+  /* 8-5: 정수기 3개월 방문관리 없음 (자가관리 무상 코디방문 총 2회) */
+  function misRuleRentalVisit3m(t){
+    if(!/(?:정수기|비데|렌탈|코디)/.test(t)) return null;
+    var m = t.match(/(?:3\s*개월|석\s*달)[^.!?]{0,10}(?:마다|에\s*한\s*번|주기로|간격으로|마다\s*한\s*번)?[^.!?]{0,10}(?:방문|관리|코디|점검|케어)/);
+    if(!m) return null;
+    if(misHasNeg(t)) return null;
+    if(/(?:2\s*회|두\s*번|12\s*개월|무상|자가\s*관리|자동)/.test(t)) return null;
+    return {
+      wrong: m[0],
+      truth: '정수기 3개월 방문관리 없음 — 코웨이 자가관리 무상 코디방문은 설치 12개월 후 1회 + 소유권 도래 6개월 전 1회(총 2회, 고객이 1588-5200 신청). 방문관리는 렌탈사·상품 조건 확인',
+      ment: '정수기 3개월마다 방문관리하는 건 없어요 — 자가관리 무상 코디방문은 총 2회(12개월 후 1회, 소유권 6개월 전 1회)이고, 방문관리 조건은 렌탈사·상품마다 확인해야 합니다.'
+    };
+  }
+  /* 8-6: 렌탈 약정만료 ≠ 소유권 이전 */
+  function misRuleRentalOwnership(t){
+    if(!/(?:정수기|비데|렌탈|제품|공기\s*청정기)/.test(t)) return null;
+    var m = t.match(/(?:약정)[^.!?]{0,12}(?:만료|끝나|종료|지나|다\s*되면|다\s*차면)[^.!?]{0,14}(?:소유권|내\s*것|내\s*꺼|소유|이전)[^.!?]{0,10}(?:된다|됩|돼요|돼|됩니다|이전|자동|번|넘어)/);
+    if(!m) return null;
+    if(misHasNeg(t)) return null;
+    if(/(?:계약\s*기간|5\s*년|4\s*년)[^.!?]{0,12}(?:동일|같|일치|종료|끝|만료|별개)/.test(t)) return null;
+    if(/(?:선납|일시납)[^.!?]{0,10}(?:소유권|계약\s*종료)/.test(t)) return null;
+    return {
+      wrong: m[0],
+      truth: '렌탈 약정만료 ≠ 소유권 이전 — 약정과 계약기간은 별개. 계약기간(보통 5년, 청호·쿠쿠 비데 일부 4년)까지 납부하고, 약정=계약기간인 상품만 종료 시 소유권 이전. 선납해도 소유권은 계약종료일',
+      ment: '약정이 끝났다고 바로 내 것이 되는 건 아니에요 — 계약기간(보통 5년)까지 납부해야 하고, 약정과 계약기간이 같은 상품만 종료 시 소유권이 이전됩니다.'
+    };
+  }
 
   var MIS_RULES = [
-    { no:'1-1', id:'plan_kt43_high', cat:'요금제×데이터', preview:'KT 43K + 110GB·무제한 → 최대 21GB (110GB는 베이직110GB 69,000)', test: misRuleKt43 },
-    { no:'1-2', id:'plan_low_high', cat:'요금제×데이터', preview:'33~55K 저가 + 100GB↑·무제한 → 최대 21~24GB, 110GB·무제한은 60~85K부터', test: misRuleLowHigh },
-    { no:'1-3', id:'youth_condition', cat:'요금제×데이터', preview:'청년·Y덤 무조건 110GB·2배 단정 → 만 19~34세 1회선 조건(2배도 저가구간은 100GB 미만)', test: misRuleYouth },
-    { no:'2-1', id:'maint_mobile', cat:'유지기간', preview:'모바일 유지 185·180·150·120·90일·6개월 → 개통일 익일 기준 186일', test: misRuleMaintMobile },
-    { no:'2-2', id:'maint_wired', cat:'유지기간', preview:'유선 유지 270일·9개월 이하 → 개통일 익일 기준 273일', test: misRuleMaintWired },
-    { no:'2-3', id:'maint_both', cat:'유지기간', preview:'유무선 유지 360일·1년 미만 → 개통일 익일 기준 365일', test: misRuleMaintBoth },
-    { no:'3-1', id:'nonface_mobile', cat:'가입·단말', preview:'모바일 비대면·택배·전화 개통 → 대면 방문(신분증)만', test: misRuleNonFace },
-    { no:'3-2', id:'wimyeon', cat:'가입·단말', preview:'위면해지 = 그냥·언제든 해지 → 약관상 면제 사유+증빙서류 확인', test: misRuleWimyeon },
-    { no:'3-3', id:'carrier_insurance', cat:'가입·단말', preview:'통신사 보험 1년 무료 → 통신사 보험은 월 유료, 1년 무료는 카카오페이 파손보험(1년·1회·500만)', test: misRuleCarrierIns },
-    { no:'4-1', id:'welfare_discount', cat:'복지할인', preview:'복지할인 전액 무제한·단말기값 50% → 통신요금만 상한액 감면(기초연금 월 최대 12,100원)', test: misRuleWelfare },
-    { no:'5-1', id:'rental_term', cat:'렌탈', preview:'정수기 최소 계약기간 3년 → 최소 5년(3년 약정도 계약기간 5년)', test: misRuleRentalTerm },
-    { no:'5-2', id:'rental_bidet', cat:'렌탈', preview:'일체형 변기 비데 설치 가능 → 설치 불가(소형변좌는 청호 B350만)', test: misRuleBidetOne },
-    { no:'5-3', id:'rental_marble', cat:'렌탈', preview:'천연대리석 무료 타공 → 특수재질 난공사, 가능 시 10~15만원', test: misRuleMarble },
-    { no:'5-4', id:'rental_ice_nodrain', cat:'렌탈', preview:'배수 없이 얼음정수기 가능 → 얼음·관살균·RO 불가, 저수조 모델만', test: misRuleIceNoDrain }
+    { no:'1-1', id:'plan_kt43_high', cat:'요금제', preview:'KT 43K + 110GB·무제한 → 최대 21GB (110GB는 베이직110GB 69,000)', test: misRuleKt43 },
+    { no:'1-2', id:'plan_low_high', cat:'요금제', preview:'33~55K 저가 + 100GB↑·무제한 → 최대 21~24GB, 110GB·무제한은 60~85K부터', test: misRuleLowHigh },
+    { no:'1-3', id:'youth_condition', cat:'요금제', preview:'청년·Y덤 무조건 110GB·2배 단정 → 만 19~34세 1회선 조건(2배도 저가구간은 100GB 미만)', test: misRuleYouth },
+    { no:'1-4', id:'tethering_limit', cat:'요금제', preview:'데이터 무제한이면 테더링·핫스팟도 무제한 → 별도 한도(베스트89 60GB·베이직80 50GB·데이터플랜MAX 70GB)', test: misRuleTethering },
+    { no:'1-5', id:'net_cross_5g_lte', cat:'요금제', preview:'LTE 폰에 5G 요금제 못 씀·5G 요금제는 5G만 → 단말 무관 가입(2023~24 약관 개정·2026-07 통합)', test: misRuleCrossNet },
+    { no:'1-6', id:'addon_sameday_cancel', cat:'요금제', preview:'부가서비스 첫날 바로 해지 OK → 당월/M+3개월 유지 조건, 해지 시 할부원금 상승', test: misRuleAddonCancel },
+    { no:'2-1', id:'skt_onfamily_new', cat:'결합', preview:'SKT 온가족할인 신규 가입 가능 → 2026-07-31 종료, 신규는 요즘가족결합(2회선 6,000~24,000)', test: misRuleSktOnfamily },
+    { no:'2-2', id:'skt_old_combo', cat:'결합', preview:'SKT 온가족무료·온가족플랜 신규 가입 → 구형 종료(2016·2022), 기존 가입자만 유지', test: misRuleSktOldCombo },
+    { no:'2-3', id:'kt_lg_old_combo', cat:'결합', preview:'KT 뭉치면올레·LG 한방에yo 신규/회선 추가 → 뭉올 2019-12 중단·LG 6종 2026-12-01 구성원 추가 제한', test: misRuleKtLgOldCombo },
+    { no:'2-4', id:'mvno_combo', cat:'결합', preview:'알뜰폰도 3사 온가족·가족결합 다 됨 → 3사 휴대폰 결합 제외(참 쉬운 440원·인터넷 별도 상품)', test: misRuleMvnoCombo },
+    { no:'2-5', id:'combo_anyone', cat:'결합', preview:'지인·친구 결합·구두 가능 → 가족 범위+증빙 확인(가족관계증명서·등본·건강보험증, 투게더만 예외)', test: misRuleComboAnyone },
+    { no:'3-1', id:'gongsi_seonyak_both', cat:'지원금·약정', preview:'공시지원금 + 선택약정 25% 중복 → 택1(중복 불가), 가족결합만 별개 중복', test: misRuleGongsiSeonyak },
+    { no:'3-2', id:'seonyak_handset', cat:'지원금·약정', preview:'선택약정 25% 단말기값에서 할인 → 월정액 25% 할인(할부원금 대상 아님)', test: misRuleSeonyakHandset },
+    { no:'3-3', id:'contract_end_void', cat:'지원금·약정', preview:'약정 끝나면 할부원금 소멸·해지하면 할부금 사라짐 → 약정·할부 별개, 계속 납부', test: misRuleContractEndVoid },
+    { no:'3-4', id:'early_exit_24', cat:'지원금·약정', preview:'24개월 약정 12개월 쓰고 위약금 없이 해지 → 할인반환금 발생(잔여 약정 비례)', test: misRuleEarlyExit24 },
+    { no:'3-5', id:'usim_stop_auto', cat:'지원금·약정', preview:'유심 빼면·정지하면 자동 해지·요금 0원 → 일시정지(월 3,850원)·해지 별도 신청', test: misRuleUsimStopAuto },
+    { no:'4-1', id:'maint_mobile', cat:'유지기간', preview:'모바일 유지 185·180·150·120·90일·6개월 → 개통일 익일 기준 186일', test: misRuleMaintMobile },
+    { no:'4-2', id:'maint_wired', cat:'유지기간', preview:'유선 유지 270일·9개월 이하 → 개통일 익일 기준 273일', test: misRuleMaintWired },
+    { no:'4-3', id:'maint_both', cat:'유지기간', preview:'유무선 유지 360일·1년 미만 → 개통일 익일 기준 365일', test: misRuleMaintBoth },
+    { no:'5-1', id:'nonface_mobile', cat:'가입·조건', preview:'모바일 비대면·택배·전화 개통 → 대면 방문(신분증)만', test: misRuleNonFace },
+    { no:'5-2', id:'wimyeon', cat:'가입·조건', preview:'위면해지 = 그냥·언제든 해지 → 약관상 면제 사유+증빙서류 확인', test: misRuleWimyeon },
+    { no:'5-3', id:'carrier_insurance', cat:'가입·조건', preview:'통신사 보험 1년 무료 → 통신사 보험은 월 유료, 1년 무료는 카카오페이 파손보험(1년·1회·500만)', test: misRuleCarrierIns },
+    { no:'5-4', id:'mnp_number_change', cat:'가입·조건', preview:'번호이동하면 번호 바뀜·못 씀 → 번호 그대로 유지, 통신사만 변경', test: misRuleMnpNumber },
+    { no:'5-5', id:'change_always_cheaper', cat:'가입·조건', preview:'기변은 무조건 번이보다 싸다 → 통신사·단말·시점별 상이, 24개월 총액 비교', test: misRuleChangeCheaper },
+    { no:'6-1', id:'internet_gift_100', cat:'인터넷·유선', preview:'인터넷 사은품 무조건 현금 100만원 → 고시 평균 ±15% 기준·상품별 상이, 1년 유지·환수', test: misRuleInternetGift },
+    { no:'6-2', id:'internet_move_free', cat:'인터넷·유선', preview:'인터넷 이전설치 무료 → 평일 KT 36,000·SKB·LG 36,300(주말 4.5만)', test: misRuleInternetMoveFree },
+    { no:'7-1', id:'welfare_discount', cat:'복지할인', preview:'복지할인 전액 무제한·단말기값 50% → 통신요금만 상한액 감면(기초연금 월 최대 12,100원)', test: misRuleWelfare },
+    { no:'8-1', id:'rental_term', cat:'렌탈', preview:'정수기 최소 계약기간 3년 → 최소 5년(3년 약정도 계약기간 5년)', test: misRuleRentalTerm },
+    { no:'8-2', id:'rental_bidet', cat:'렌탈', preview:'일체형 변기 비데 설치 가능 → 설치 불가(소형변좌는 청호 B350만)', test: misRuleBidetOne },
+    { no:'8-3', id:'rental_marble', cat:'렌탈', preview:'천연대리석 무료 타공 → 특수재질 난공사, 가능 시 10~15만원', test: misRuleMarble },
+    { no:'8-4', id:'rental_ice_nodrain', cat:'렌탈', preview:'배수 없이 얼음정수기 가능 → 얼음·관살균·RO 불가, 저수조 모델만', test: misRuleIceNoDrain },
+    { no:'8-5', id:'rental_visit_3month', cat:'렌탈', preview:'정수기 3개월마다 방문관리 → 없음(자가관리 무상 코디방문 총 2회)', test: misRuleRentalVisit3m },
+    { no:'8-6', id:'rental_ownership_expiry', cat:'렌탈', preview:'약정 만료 = 소유권 이전 → 약정·계약기간 별개, 계약기간(보통 5년)까지 납부', test: misRuleRentalOwnership }
   ];
 
   function resetMisinfo(){
@@ -3195,7 +3492,7 @@
     var el = $('misLog'); if(!el) return;
     var items = (S.mis && S.mis.items) || [];
     var h = '';
-    for(var i = 0; i < items.length && i < 20; i++){
+    for(var i = 0; i < items.length && i < 40; i++){   // v26.28: 누적 목록 표시 40행
       var it = items[i], d = new Date(it.t);
       h += '<div class="mis-log-row" data-mis="' + esc(it.id) + '"><span class="ml-t">' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()) + '</span>'
         + '<span class="ml-cat">' + esc(it.cat) + '</span>'
@@ -3269,7 +3566,7 @@
     }
     if(out.length){
       for(var oi = 0; oi < out.length; oi++) S.mis.items.unshift(out[oi]);
-      if(S.mis.items.length > 30) S.mis.items.length = 30;
+      if(S.mis.items.length > 60) S.mis.items.length = 60;   // v26.28: 규칙 33개 누적 대비 상한 확대
       var ms = Math.max(0, Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0));
       S.mis.lastMs = ms;
       showMisinfo(out[0], ms);
@@ -3279,12 +3576,28 @@
     }
     return out;
   }
+  var MIS_CAT_ORDER = ['요금제', '결합', '지원금·약정', '유지기간', '가입·조건', '인터넷·유선', '복지할인', '렌탈'];
+  /* v26.28: 오정보 규칙 드롭다운을 카테고리별 묶음(헤더+개수)으로 렌더 — 숫자·목록은 MIS_RULES 배열에서 자동 */
   function renderHubMisRules(){
     var box = $('hubMisList'); if(!box) return;
-    var h = '';
+    var groups = {}, keys = [];
     for(var i = 0; i < MIS_RULES.length; i++){
       var r = MIS_RULES[i];
-      h += '<div class="hm-row" data-rule="' + esc(r.id) + '"><span class="hm-no">' + esc(r.no) + '</span><span class="hm-cat">' + esc(r.cat) + '</span><span class="hm-tx">' + esc(r.preview) + '</span></div>';
+      if(!groups[r.cat]){ groups[r.cat] = []; keys.push(r.cat); }
+      groups[r.cat].push(r);
+    }
+    var cats = [];
+    for(var oi = 0; oi < MIS_CAT_ORDER.length; oi++){ if(groups[MIS_CAT_ORDER[oi]]) cats.push(MIS_CAT_ORDER[oi]); }
+    for(var ki = 0; ki < keys.length; ki++){ if(cats.indexOf(keys[ki]) < 0) cats.push(keys[ki]); }
+    var h = '';
+    for(var ci = 0; ci < cats.length; ci++){
+      var cat = cats[ci], rs = groups[cat];
+      h += '<div class="hm-group" data-cat="' + esc(cat) + '"><div class="hm-gh"><b>' + esc(cat) + '</b><span class="hm-gn">' + rs.length + '개</span></div>';
+      for(var j = 0; j < rs.length; j++){
+        var rr = rs[j];
+        h += '<div class="hm-row" data-rule="' + esc(rr.id) + '" data-cat="' + esc(rr.cat) + '"><span class="hm-no">' + esc(rr.no) + '</span><span class="hm-tx">' + esc(rr.preview) + '</span></div>';
+      }
+      h += '</div>';
     }
     box.innerHTML = h;
     var c = $('hubMisCnt'); if(c) c.textContent = String(MIS_RULES.length);
