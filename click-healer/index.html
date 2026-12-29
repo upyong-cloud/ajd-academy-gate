@@ -2546,6 +2546,9 @@
     </aside>
   <div class="container" id="mainContainer">
     <div class="top-accent"></div>
+    <!-- v26.35: 🏠 홈 — 상단 고정(PC·모바일 공통) · history.back 없이 딸깍이 메인(견적 변환 첫 화면) 복귀 -->
+    <button type="button" id="cwFixHomeBtn" onclick="cwGoHome()" aria-label="딸깍이 홈으로" title="홈 — 딸깍이 메인(견적 변환 첫 화면)으로 즉시 복귀">🏠 홈</button>
+    <style>#cwFixHomeBtn{position:fixed; top:10px; right:12px; z-index:2147483000; display:inline-flex; align-items:center; gap:4px; padding:8px 13px; border-radius:999px; border:1.5px solid #0b6d68; background:#ffffff; color:#0b6d68; font-weight:900; font-size:13px; line-height:1; font-family:inherit; cursor:pointer; box-shadow:0 4px 14px rgba(11,37,69,.20); white-space:nowrap; max-width:calc(100vw - 20px)} #cwFixHomeBtn:hover{background:#e9fbf7} #cwFixHomeBtn:active{transform:scale(.97)} @media(max-width:520px){#cwFixHomeBtn{top:8px; right:8px; padding:7px 11px; font-size:12.5px}}</style>
     <div class="cw-appbar">
       <div class="cw-brand">
         <img class="cw-logoimg" id="cwLogoImg" src="./icon.png" alt="딸깍 힐러" onerror="this.style.display='none'" />
@@ -2553,12 +2556,13 @@
           <span class="cw-brandname">아정당 딸깍 힐러</span>
           <span class="cw-brandsub">아정당 딸깍 힐러 · 유·무선 문자견적</span>
         </span>
-        <span class="cw-version" id="cwVersion">v38 · 2026-12-25 13:40</span>
+        <span class="cw-version" id="cwVersion">v38.1 · 2026-12-30 00:30</span>
         <span class="cw-levelchip" id="cwLevelChip" title="권한 레벨 — Lv.1 무선·유선 / Lv.2 +렌탈 / Lv.3 +보유 재고 / Lv.4 +알뜰(MCC) / Lv.5 +온·오프 비딩(셀프가입 비딩)·전체 지점 재고">Lv.5</span>
       </div>
       <div class="cw-user">
         <span class="cw-chip" id="cwMyUsage" style="display:none">이번 달 0건</span>
         <span class="cw-chip" id="cwChip">확인 중…</span>
+        <button type="button" class="cw-navbtn cw-homebtn" id="cwHomeBtn" onclick="cwGoHome()" title="홈 — 딸깍이 메인(견적 변환 첫 화면 · 스크롤 최상단)으로 즉시 복귀">🏠 홈</button>
         <button type="button" class="cw-navbtn cw-guidebtn" onclick="cwOpenGuide()">📖 사용설명서</button>
         <button type="button" class="cw-navbtn cw-teal" id="cwAdminBtn" style="display:none" onclick="cwOpenAdmin()">🔧 관리자</button>
       </div>
@@ -5363,6 +5367,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   // ---------- v8: 탭 전환 (딸깍 힐러 상단 모드 탭) ----------
+  /* v26.35: 🏠 홈 — 뒤로가기 없이 딸깍이 메인(견적 변환 첫 화면 · 무선 모드 · 스크롤 최상단)으로 즉시 복귀 */
+  function cwGoHome(){
+    try{ if(typeof window.cwRentalExit === 'function') window.cwRentalExit(); }catch(e0){}
+    try{ var spm = window.switchProductMode || (typeof switchProductMode === 'function' ? switchProductMode : null); if(spm) spm('wireless', true); }catch(e1){}
+    try{
+      var mods = ['cwReviewModal', 'cwAdminModal', 'cwGuideModal', 'cwMonkeyModal'];
+      for(var mi = 0; mi < mods.length; mi++){
+        var el = document.getElementById(mods[mi]);
+        if(!el) continue;
+        try{ if(typeof window.cwClose === 'function') window.cwClose(mods[mi]); else el.style.display = 'none'; }catch(x1){ el.style.display = 'none'; }
+      }
+    }catch(e2){}
+    try{ if(typeof window.cwMonkeyClose === 'function') window.cwMonkeyClose(); }catch(e3){}
+    try{ if(typeof window.closeImgbbKeyModal === 'function') window.closeImgbbKeyModal(); }catch(e4){}
+    try{ var sb = document.getElementById('cwSpotList'); if(sb && sb.hidden === false) sb.setAttribute('hidden', ''); }catch(e5){}
+    try{ window.scrollTo(0, 0); }catch(e6){ try{ window.scrollTo({ top: 0, behavior: 'auto' }); }catch(e6b){} }
+    try{ document.documentElement.scrollTop = 0; if(document.body) document.body.scrollTop = 0; }catch(e7){}
+    try{ var st = document.getElementById('status'); if(st) st.textContent = '🏠 홈 — 딸깍이 메인(견적 변환 첫 화면)으로 돌아왔습니다'; }catch(e8){}
+  }
+  window.cwGoHome = cwGoHome;
+
   function cwRentalEnter(){
     const mc = document.getElementById('mainContainer');
     if (!mc) return;
