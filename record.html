@@ -805,6 +805,119 @@
     .grid[data-prod="internet"] .mtabs, .grid[data-prod="rental"] .mtabs{display:none}
   }
 
+  /* ══ v26.32: 무선·인터넷 정책 현황표 (렌탈 스펙 카드처럼 한눈에 펼쳐 보기 · 렌탈 탭은 미개입) ══ */
+  .wppanel{margin:0; padding:8px 10px 7px; border:2px solid #1d4ed8; border-radius:14px; background:linear-gradient(180deg,#eff6ff 0%,#ffffff 38%); min-width:0}
+  .wppanel.hide{display:none}
+  .wp-head{display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-bottom:4px}
+  .wp-title{font-size:13px; font-weight:900; color:#1e3a8a}
+  .wp-badge{font-size:9.5px; font-weight:900; border:1px solid #bfdbfe; background:#fff; color:#1e40af; border-radius:999px; padding:1px 7px; white-space:normal; line-height:1.4}
+  .wp-badge.live{background:#ecfdf5; border-color:#6ee7b7; color:#065f46}
+  .wp-badge.pub{background:#fff7ed; border-color:#fdba74; color:#9a3412}
+  .wp-strip{display:flex; gap:4px; flex-wrap:wrap; margin:2px 0 5px}
+  .wp-strip span{font-size:10px; font-weight:800; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:2px 6px; line-height:1.4; word-break:keep-all; min-width:0}
+  .wp-strip span i{font-style:normal; font-weight:900; color:#1e40af; margin-right:3px}
+  .wp-strip span em{font-style:normal; color:#64748b; font-weight:700}
+  .wp-filters{display:flex; flex-direction:column; gap:3px; margin:3px 0 4px}
+  .wp-frow{display:flex; gap:3px; flex-wrap:wrap; align-items:center; min-width:0}
+  .wp-flab{font-size:10px; font-weight:900; color:#475569; flex:0 0 auto; min-width:42px}
+  .wp-fbtn{border:1px solid #cbd5e1; background:#fff; color:#334155; border-radius:999px; padding:2px 7px; font-size:10px; font-weight:900; cursor:pointer; font-family:inherit; white-space:nowrap}
+  .wp-fbtn.on{background:#1d4ed8; border-color:#1d4ed8; color:#fff}
+  .wp-frow input[type="text"]{flex:1 1 140px; min-width:0; border:1px solid #cbd5e1; border-radius:7px; padding:4px 6px; font-size:11px; font-family:inherit}
+  .wp-cnt{font-size:10px; font-weight:900; color:#64748b; margin:2px 0}
+  .wp-list{max-height:340px; overflow:auto; margin-top:2px; border-top:1px solid #dbeafe}
+  .wp-card{border-bottom:1px dashed #dbeafe; padding:5px 2px; line-height:1.35; min-width:0}
+  .wp-top{display:flex; gap:3px; align-items:center; flex-wrap:wrap}
+  .wp-top b{font-size:11.5px; font-weight:900; color:#0f172a}
+  .wp-tag{font-size:9px; font-weight:900; border-radius:5px; padding:0 4px; white-space:nowrap}
+  .wp-tag.src{background:#fef3c7; color:#92400e}
+  .wp-tag.code{background:#f1f5f9; color:#475569}
+  .wp-tag.car{background:#e0e7ff; color:#3730a3}
+  .wp-tag.car.c-SK{background:#fee2e2; color:#991b1b}
+  .wp-tag.car.c-KT{background:#fee2e2; color:#991b1b}
+  .wp-tag.car.c-LG{background:#fce7f3; color:#9d174d}
+  .wp-tag.j{background:#ecfeff; color:#0e7490}
+  .wp-tag.tier{background:#e0f2fe; color:#0369a1}
+  .wp-tag.tyg{background:#dcfce7; color:#166534}
+  .wp-tag.tys{background:#e0f2fe; color:#0369a1}
+  .wp-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 5px; margin-top:4px}
+  .wp-cell{min-width:0; background:#fff; border:1px solid #e2e8f0; border-radius:7px; padding:2px 5px}
+  .wp-cell span{display:block; font-size:9px; font-weight:900; color:#64748b; line-height:1.25}
+  .wp-cell b{display:block; font-size:11.5px; font-weight:900; color:#0f172a; line-height:1.3; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+  .wp-cell.hot{border-color:#fcd34d; background:#fffbeb}
+  .wp-cell.hot b{color:#92400e}
+  .wp-cell.na{background:#f8fafc}
+  .wp-cell b.na{font-size:10px; color:#64748b; font-weight:800}
+  .wp-cell small{display:block; font-size:9px; font-weight:700; color:#64748b; line-height:1.3}
+  .wp-foot{font-size:9.5px; font-weight:800; color:#64748b; margin-top:2px}
+  .wp-empty{font-size:11px; font-weight:800; color:#64748b; padding:8px 2px}
+  .wp-crit{margin-top:7px; border-top:1px solid #dbeafe; padding-top:5px}
+  .wp-crit-h{font-size:11.5px; font-weight:900; color:#1e3a8a}
+  .wp-crit-h span{font-size:9.5px; font-weight:800; color:#64748b; margin-left:4px}
+  .wp-crit-list{max-height:220px; overflow:auto; margin-top:3px}
+  .wp-crit-item{border-bottom:1px dashed #e2e8f0; padding:4px 1px; font-size:10.5px; line-height:1.4; word-break:keep-all}
+  .wp-crit-item b{display:block; font-size:11px; font-weight:900; color:#0f172a}
+  .wp-crit-item span{display:inline-block; font-size:9px; font-weight:900; color:#0369a1; background:#e0f2fe; border-radius:5px; padding:0 4px; margin-right:3px}
+  .wp-crit-item em{font-style:normal; font-weight:700; color:#334155}
+  .wp-note{font-size:9.5px; font-weight:800; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:7px; padding:3px 6px; margin-top:5px; line-height:1.4}
+  .wp-man{display:flex; gap:4px; flex-wrap:wrap; margin-top:3px}
+  .wp-man span{font-size:9.5px; font-weight:800; color:#334155; background:#fff; border:1px solid #e2e8f0; border-radius:6px; padding:1px 5px}
+  .wp-man span b{font-weight:900; color:#1e3a8a}
+  #psInternetOnly{margin-top:7px; border:1.5px solid #0e7490; border-radius:11px; background:#ecfeff; padding:7px 8px 6px; min-width:0}
+  .ip-head{display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-bottom:4px}
+  .ip-title{font-size:13px; font-weight:900; color:#155e75}
+  .ip-badge{font-size:9.5px; font-weight:900; border:1px solid #a5f3fc; background:#fff; color:#0e7490; border-radius:999px; padding:1px 7px; white-space:normal; line-height:1.4}
+  .ip-badge.pub{background:#ecfdf5; border-color:#6ee7b7; color:#065f46}
+  .ip-tabs{display:flex; gap:3px; flex-wrap:wrap; margin:2px 0 4px}
+  .ip-car{border:1.5px solid #67e8f9; background:#fff; color:#0e7490; border-radius:999px; padding:3px 9px; font-size:10.5px; font-weight:900; cursor:pointer; font-family:inherit; white-space:nowrap}
+  .ip-car.on{background:#0e7490; border-color:#0e7490; color:#fff}
+  .ip-tvrow{display:flex; align-items:center; gap:4px; margin:2px 0 5px; min-width:0}
+  .ip-tvrow select{flex:1 1 150px; min-width:0; max-width:100%; border:1px solid #cbd5e1; border-radius:7px; padding:3px 5px; font-size:10.5px; font-weight:800; font-family:inherit; background:#fff; color:#0f172a}
+  .ip-sec-h{font-size:11.5px; font-weight:900; color:#155e75; margin:7px 0 3px; line-height:1.35}
+  .ip-sec-h span{font-size:9.5px; font-weight:800; color:#64748b; margin-left:3px}
+  .ip-block{border:1px solid #a5f3fc; border-radius:9px; background:#fff; padding:4px 5px; margin-bottom:4px; min-width:0}
+  .ip-bh{display:flex; gap:4px; align-items:baseline; flex-wrap:wrap; margin-bottom:2px}
+  .ip-bh b{font-size:11.5px; font-weight:900; color:#0f172a}
+  .ip-bcombo{font-size:9.5px; font-weight:900; color:#0e7490; background:#cffafe; border-radius:5px; padding:0 4px}
+  .ip-btv{font-size:9.5px; font-weight:800; color:#92400e; margin-left:auto; word-break:keep-all}
+  .ip-tbl{display:flex; flex-direction:column; gap:1px; min-width:0}
+  .ip-tr{display:grid; gap:2px; align-items:stretch; min-width:0}
+  .ip-tr.t-main3{grid-template-columns:1.45fr repeat(3,minmax(0,1fr))}
+  .ip-tr.t-main4{grid-template-columns:1.3fr repeat(4,minmax(0,1fr))}
+  .ip-tr.t-rate5{grid-template-columns:0.6fr 1fr 1fr 1fr 1fr}
+  .ip-tr.t-rate3{grid-template-columns:1fr 1fr 1fr}
+  .ip-tr.t-tv5{grid-template-columns:0.9fr 0.95fr 0.65fr 0.85fr 0.85fr}
+  .ip-tr.t-c3{grid-template-columns:1.1fr 1fr 1fr}
+  .ip-tr.t-c4{grid-template-columns:1.1fr 1fr 1fr 1fr}
+  .ip-tr > span{min-width:0; font-size:9.5px; line-height:1.25; padding:2px 3px; overflow-wrap:anywhere}
+  .ip-th > span{font-weight:900; color:#0e7490; background:#ecfeff; border-radius:5px; text-align:center}
+  .ip-th > span:first-child{text-align:left}
+  .ip-tl{font-weight:900; color:#0f172a; word-break:keep-all}
+  .ip-tc{text-align:right; font-variant-numeric:tabular-nums}
+  .ip-tc b{display:block; font-size:10.5px; font-weight:900; color:#0f172a}
+  .ip-tc i{display:block; font-style:normal; font-size:8.5px; font-weight:800; color:#b45309}
+  .ip-tc i.dim{color:#94a3b8}
+  .t-main4 .ip-tc b{font-size:10px}
+  .ip-legend{font-size:9px; font-weight:700; color:#475569; margin:1px 0 2px; line-height:1.4}
+  .ip-combo-line{font-size:9.5px; font-weight:800; color:#334155; line-height:1.4; margin-bottom:2px}
+  .ip-sub{font-size:9.5px; font-weight:900; color:#0e7490; margin:3px 0 1px}
+  .ip-strip{display:flex; gap:4px; flex-wrap:wrap; margin:6px 0 3px}
+  .ip-strip span{font-size:9.5px; font-weight:800; color:#334155; background:#fff; border:1px solid #a5f3fc; border-radius:7px; padding:2px 6px; line-height:1.4; word-break:keep-all; min-width:0}
+  .ip-strip span i{font-style:normal; font-weight:900; color:#0e7490; margin-right:3px}
+  .ip-strip span em{font-style:normal; color:#64748b; font-weight:700}
+  .ip-caution{margin-top:5px; border:1px dashed #f59e0b; border-radius:8px; background:#fffbeb; padding:4px 7px}
+  .ip-caution b{font-size:10.5px; font-weight:900; color:#92400e}
+  .ip-caution ul{margin:3px 0 0; padding-left:14px; font-size:9.5px; font-weight:700; color:#78350f; line-height:1.45}
+  .ip-caution li{margin:1px 0; word-break:keep-all}
+  .ip-footnote{margin-top:4px; font-size:10px; font-weight:900; color:#475569; border-top:1px solid #bae6fd; padding-top:3px; line-height:1.4}
+  .ip-empty{font-size:11px; font-weight:800; color:#64748b; padding:6px 2px}
+  @media (max-width:767px){
+    .wppanel{padding:7px 8px 6px}
+    .wp-title,.ip-title{font-size:12px}
+    .ip-tr > span{padding:2px 2px}
+    .ip-tc b{font-size:10px}
+    .t-main4 .ip-tc b{font-size:9.5px}
+  }
+
 </style>
 </head>
 <body>
@@ -988,6 +1101,8 @@
         <div class="ps-flow" id="psFlow" aria-label="상담 로직 단계"></div>
         <div class="ps-chips" id="psChips" aria-label="원탭 즉발화 칩"></div>
         <div class="ps-card" id="psCard" aria-live="polite"></div>
+        <!-- v26.32: 인터넷·유선 전용 — 월요금 세팅표(정책 현황표). 렌탈 탭에서는 숨김(미개입) -->
+        <div id="psInternetOnly" style="display:none"></div>
         <div id="psRentalOnly" style="display:none">
           <div class="rs-bar"><input type="text" id="rsQ" placeholder="검색: 아이콘 · 무배수 · 조리수 · TOTA · 제로100" aria-label="렌탈 모델 검색"></div>
           <div class="rs-f" id="rsCats" aria-label="품목 필터"></div>
@@ -1046,6 +1161,9 @@
         <div class="wbar hide" id="weaponBar" aria-label="4무·4대 무기"></div>
         <span class="sr-only" id="radarKick"></span>
       </div>
+
+      <!-- v26.32: 무선 정책 현황표 (무선 활성 시에만 표시 · 렌탈 탭은 미개입) -->
+      <section class="wppanel hide" id="wirelessPolicy" aria-label="무선 정책 현황표"></section>
 
       <section class="panel napanel" aria-label="다음 대응">
         <div class="ph">🎯 지금 놓치면 안 되는 다음 대응 <span class="ph-sub">미안내 → 완료 자동 체크</span></div>
@@ -1211,6 +1329,9 @@
     rentalFilter: { cat: '', brand: '', tag: '', q: '' },
     internetCtx: { speed: '', tv: false, tvProv: '', tvTier: '', fam: 0, combo: false, ktSum: 0, lgTier: 0, lgTierKnown: false, together: false },
     offer: null, xbridge: null,
+    /* v26.32: 무선·인터넷 정책 현황표 필터 상태 */
+    wirelessPolicy: { carrier: '', join: '', type: '', q: '', critCat: '' },
+    internetPolicy: { carrier: 'all', allTv: 'none', tvPick: { SK: '', KT: '', LG: '' } },
     pip: { win: null, doc: null, on: false, kind: '', syncs: 0, lastSyncAt: 0, lastMs: 0, tick: 0 },
     /* v26.30: opener origin 확인(P0-4) · 쿨다운 안내 유지 시각(P0-6) */
     openerOrigin: '', hintNoticeUntil: 0
@@ -4974,6 +5095,7 @@
     if(!S.pip) S.pip = { win: null, doc: null, on: false, kind: '', syncs: 0, lastSyncAt: 0, lastMs: 0 };
     if(S.marginOverride === undefined) S.marginOverride = null;
     if(S.subsidyPref === undefined) S.subsidyPref = '';
+    wpEnsure();
     S.activeSkill = (S.prodMode === 'auto') ? (S.autoSkill || 'wireless') : S.prodMode;
   }
   function currentActiveSkill(){ return (S.prodMode === 'auto') ? (S.autoSkill || 'wireless') : S.prodMode; }
@@ -5618,6 +5740,7 @@
     navEnsure();
     var box = $('prodSkill'); if(!box) return;
     var sk = currentActiveSkill();
+    renderWirelessPolicy(sk);   /* v26.32: 무선 정책 현황표 — 무선 활성 시에만 표시(렌탈은 미개입) */
     if(sk === 'wireless'){ box.classList.add('hide'); box.setAttribute('data-skill', ''); return; }
     box.classList.remove('hide');
     box.setAttribute('data-skill', sk);
@@ -5625,8 +5748,8 @@
     if(tag){ tag.textContent = S.prodMode === 'auto' ? '자동 감지' : '🔒 수동 잠금'; tag.className = 'ps-tag' + (S.prodMode === 'auto' ? '' : ' lock'); }
     var rs = $('psRentalOnly'); if(rs) rs.style.display = (sk === 'rental') ? '' : 'none';
     var inp = $('psInternetOnly'); if(inp) inp.style.display = (sk === 'internet') ? '' : 'none';
-    if(sk === 'internet') renderInternetSkill();
-    else renderRentalSkill();
+    if(sk === 'internet'){ renderInternetSkill(); renderInternetPolicy(); }   /* v26.32: 인터넷·유선 월요금 세팅표(정책 현황표) */
+    else { renderRentalSkill(); }   /* 렌탈 탭은 기존 그대로(정책조회(시트)/전산 확인 필요) */
   }
   function cardHtml(c){
     if(!c) return '';
@@ -5778,6 +5901,562 @@
     renderRentalList();
   }
 
+  /* ══════════ v26.32: 무선 · 인터넷·유선 정책 현황표 패널 (렌탈 스펙 카드처럼 화면에서 바로 펼쳐 보기 — 렌탈 탭은 미개입) ══════════ */
+  var WP_MAINT_DEFAULT = { mobile: 186, wired: 273, combo: 365 };
+  var WP_CAR_ORDER = ['SK', 'KT', 'LG'];
+  var WP_CAR_LABEL = { SK: 'SKT', KT: 'KT', LG: 'LG U+' };
+  var WP_TV_ORDER = { SK: ['이코노미', '스탠다드', 'All'], KT: ['베이직', '라이트', '에센스'], LG: ['실속형', '기본형', '고급형', '프리미엄'] };
+  var WP_TV_DEFAULT = { SK: '스탠다드', KT: '에센스', LG: '기본형' };
+
+  function wpEnsure(){
+    if(!S.wirelessPolicy) S.wirelessPolicy = { carrier: '', join: '', type: '', q: '', critCat: '' };
+    if(!S.internetPolicy) S.internetPolicy = { carrier: 'all', allTv: 'none', tvPick: { SK: '', KT: '', LG: '' } };
+    if(!S.internetPolicy.tvPick) S.internetPolicy.tvPick = { SK: '', KT: '', LG: '' };
+    if(!S.internetPolicy.carrier) S.internetPolicy.carrier = 'all';
+  }
+  function wpMan(n){ n = Number(n) || 0; return (n % 10000 === 0) ? ((n / 10000) + '만') : fmtWon(n); }
+  function wpNorm(s){ return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase(); }
+  function wpJoinKr(j){
+    var s = String(j == null ? '' : j).toUpperCase();
+    if(s === 'MNP') return '번호이동';
+    if(s === '기변') return '기기변경';
+    if(s.indexOf('신규') === 0) return '신규';
+    return String(j == null ? '' : j);
+  }
+  function wpHas(s, q){ if(!q) return true; return wpNorm(s).indexOf(q) >= 0; }
+  function wpChips(attr, cur, opts){
+    var h = '';
+    for(var i = 0; i < opts.length; i++){
+      var o = opts[i];
+      h += '<button type="button" class="wp-fbtn' + (String(cur == null ? '' : cur) === String(o.v) ? ' on' : '') + '" ' + attr + '="' + esc(o.v) + '">' + esc(o.l) + '</button>';
+    }
+    return h;
+  }
+  function wpCfgOn(){
+    var cfg = S.chipCfg;
+    var mt = cfg && cfg.matdoriTiers;
+    return !!(mt && ((mt.tiers && mt.tiers.length) || (cfg.top10 && cfg.top10.length)));
+  }
+
+  /* ── 공개 정본(공식 출고가·공시지원금) 조회 ── */
+  function wpPubLookup(model, carrier, join, type){
+    var rows = (PUBLIC_MAT && PUBLIC_MAT.rows) || [];
+    var nm = wpNorm(model), c = String(carrier || ''), j = String(join || ''), i, r, loose = null;
+    for(i = 0; i < rows.length; i++){
+      r = rows[i] || {};
+      if(r.carrier !== c || r.join !== j || r.type !== type) continue;
+      if(wpNorm(r.model) === nm) return { msrp: Number(r.msrp) || 0, official: Number(r.official) || 0 };
+      if(!loose && wpNorm(r.model).indexOf(nm) === 0) loose = r;
+    }
+    return loose ? { msrp: Number(loose.msrp) || 0, official: Number(loose.official) || 0 } : null;
+  }
+
+  /* ── 무선: 사내 인증 창(AJD_LIVE_HINT_CFG) 수신 시 — matdoriTiers + top10 실시간 정책 행 ── */
+  function wpInternalRows(){
+    var cfg = S.chipCfg || {}, mt = cfg.matdoriTiers || {}, out = [], seen = {}, i, j;
+    var baseMargin = Number(mt.marginBasis) || 270000;
+    var tiers = mt.tiers || [];
+    for(i = 0; i < tiers.length; i++){
+      var tg = tiers[i] || {}, items = tg.items || [];
+      for(j = 0; j < items.length; j++){
+        var it = items[j] || {};
+        var msrp = Number(it.msrp) || 0, ex0 = Number(it.extraDiscount) || 0, pr0 = Number(it.principal) || 0;
+        var off = (it.type === '공시') ? Math.max(0, msrp - ex0 - pr0) : null;
+        seen[wpNorm(it.model) + '|' + it.carrier + '|' + it.join + '|' + it.type] = 1;
+        out.push({ src: '맛돌이 ' + (tg.tier || ''), model: it.model, carrier: it.carrier, join: it.join, type: it.type, planTier: it.planTier,
+          msrp: msrp, official: off, payout: Number(it.policyPayout) || 0, extra: ex0, principal: pr0,
+          margin: Number(it.margin) || baseMargin, guide: Number(it.guideMargin) || 0, stock: it.stockHint || '' });
+      }
+    }
+    var t10 = cfg.top10 || [];
+    for(i = 0; i < t10.length; i++){
+      var e = t10[i] || {};
+      var k2 = wpNorm(e.model) + '|' + e.carrier + '|' + e.join + '|' + e.type;
+      if(seen[k2]) continue;
+      seen[k2] = 1;
+      var pub = wpPubLookup(e.model, e.carrier, e.join, e.type);
+      out.push({ src: 'TOP10 #' + e.rank, model: e.model, carrier: e.carrier, join: e.join, type: e.type, planTier: e.tier,
+        msrp: pub ? pub.msrp : 0, official: (e.type === '공시' && pub ? pub.official : null), payout: Number(e.payout) || 0,
+        extra: Number(e.extra) || 0, principal: Number(e.principal) || 0,
+        margin: baseMargin, guide: (Number(e.guide) || 0) * 10000, stock: e.stock || '' });
+    }
+    return out;
+  }
+  function wpFilterInternal(rows, f){
+    var q = String(f.q || '').replace(/\s+/g, '').toLowerCase(), out = [], i;
+    for(i = 0; i < rows.length; i++){
+      var r = rows[i];
+      if(f.carrier && r.carrier !== f.carrier) continue;
+      if(f.join && wpJoinKr(r.join) !== f.join) continue;
+      if(f.type && r.type !== f.type) continue;
+      if(q && !wpHas(r.model + ' ' + r.carrier + ' ' + r.type + ' ' + r.planTier + ' ' + r.src, q)) continue;
+      out.push(r);
+    }
+    return out;
+  }
+  function wpInternalCardHtml(r, mBasis, dt){
+    var fee = feeForTier(r.planTier) || 0;
+    var h = '<div class="wp-card" data-rowtype="' + esc(r.type) + '">';
+    h += '<div class="wp-top"><b>' + esc(r.model) + '</b>'
+      + '<span class="wp-tag src">' + esc(r.src) + '</span>'
+      + '<span class="wp-tag car c-' + esc(r.carrier) + '">' + esc(WP_CAR_LABEL[r.carrier] || r.carrier) + '</span>'
+      + '<span class="wp-tag j">' + esc(wpJoinKr(r.join)) + '</span>'
+      + (r.type === '공시' ? '<span class="wp-tag tyg">공시</span>' : '<span class="wp-tag tys">선약</span>')
+      + '<span class="wp-tag tier">' + esc(r.planTier || '') + '</span></div>';
+    h += '<div class="wp-grid">';
+    h += '<div class="wp-cell"><span>출고가</span><b>' + (r.msrp ? (fmtWon(r.msrp) + '원') : '—') + '</b></div>';
+    if(r.type === '공시') h += '<div class="wp-cell"><span>공시지원금 · ' + esc(r.planTier || '') + '</span><b>' + (r.official != null ? (fmtWon(r.official) + '원') : '확인 필요') + '</b></div>';
+    else h += '<div class="wp-cell"><span>선약 25% · ' + esc(r.planTier || '') + '</span><b>' + (fee ? ('월 ' + fmtWon(fee) + '→' + fmtWon(Math.round(fee * 0.75)) + '원') : '요금제 확인 필요') + '</b></div>';
+    h += '<div class="wp-cell"><span>정책 리베이트</span><b>' + fmtWon(r.payout) + '원</b></div>';
+    h += '<div class="wp-cell hot"><span>매장지원금(추가지원금)</span><b>' + fmtWon(r.extra) + '원</b></div>';
+    h += '<div class="wp-cell"><span>할부원금</span><b>' + fmtWon(r.principal) + '원</b></div>';
+    h += '<div class="wp-cell"><span>마진 기준</span><b>' + esc(wpMan(r.margin || mBasis)) + ' 기준' + (r.guide ? (' · 가이드 ' + esc(wpMan(r.guide))) : '') + '</b></div>';
+    h += '</div>';
+    h += '<div class="wp-foot">기준일 ' + esc(dt || '—') + (r.stock ? (' · 재고 ' + esc(r.stock)) : '') + (r.type === '선약' ? (' · 24개월 요금할인 ' + (fee ? (fmtWon(fee * 6) + '원') : '—')) : '') + '</div>';
+    h += '</div>';
+    return h;
+  }
+  function wpInternalListHtml(rows, mBasis, dt){
+    if(!rows.length) return '<div class="wp-empty">조건에 맞는 정책 행이 없습니다 — 필터를 넓혀 보세요.</div>';
+    var h = '';
+    for(var i = 0; i < rows.length; i++) h += wpInternalCardHtml(rows[i], mBasis, dt);
+    return h;
+  }
+
+  /* ── 무선: 단독 창 — 공개 정본(공식 출고가·공시지원금)만 (모델 · 통신사 · 가입유형 조합 카드) ── */
+  function wpPublicGroups(){
+    var rows = (PUBLIC_MAT && PUBLIC_MAT.rows) || [], out = [], map = {}, i;
+    for(i = 0; i < rows.length; i++){
+      var r = rows[i] || {};
+      var k = wpNorm(r.model) + '|' + r.carrier + '|' + r.join;
+      var g = map[k];
+      if(!g){ g = { model: r.model, code: r.code || '', carrier: r.carrier, join: r.join, msrp: Number(r.msrp) || 0, official: 0, officialTier: '', sy: [], syKeys: {} }; map[k] = g; out.push(g); }
+      if(r.type === '공시'){ g.official = Number(r.official) || 0; g.officialTier = r.planTier || ''; }
+      else if(r.type === '선약'){
+        var sk = r.planTier + '|' + r.monthlyFee;
+        if(!g.syKeys[sk]){ g.syKeys[sk] = 1; g.sy.push({ tier: r.planTier, fee: Number(r.monthlyFee) || 0 }); }
+      }
+    }
+    for(i = 0; i < out.length; i++){ out[i].sy.sort(function(a, b){ return b.fee - a.fee; }); }
+    return out;
+  }
+  function wpFilterPublic(groups, f){
+    var q = String(f.q || '').replace(/\s+/g, '').toLowerCase(), out = [], i;
+    for(i = 0; i < groups.length; i++){
+      var g = groups[i];
+      if(f.carrier && g.carrier !== f.carrier) continue;
+      if(f.join && wpJoinKr(g.join) !== f.join) continue;
+      if(f.type === '공시' && !g.official) continue;
+      if(f.type === '선약' && !g.sy.length) continue;
+      if(q && !wpHas(g.model + ' ' + g.code + ' ' + g.carrier, q)) continue;
+      out.push(g);
+    }
+    return out;
+  }
+  function wpPublicCardHtml(g){
+    var h = '<div class="wp-card pub">';
+    h += '<div class="wp-top"><b>' + esc(g.model) + '</b>'
+      + (g.code ? ('<span class="wp-tag code">' + esc(g.code) + '</span>') : '')
+      + '<span class="wp-tag car c-' + esc(g.carrier) + '">' + esc(WP_CAR_LABEL[g.carrier] || g.carrier) + '</span>'
+      + '<span class="wp-tag j">' + esc(wpJoinKr(g.join)) + '</span></div>';
+    h += '<div class="wp-grid">';
+    h += '<div class="wp-cell"><span>출고가(공식)</span><b>' + fmtWon(g.msrp) + '원</b></div>';
+    if(g.official) h += '<div class="wp-cell"><span>공시지원금 · ' + esc(g.officialTier) + '</span><b>' + fmtWon(g.official) + '원</b><small>요금제 구간 ' + esc(g.officialTier) + ' · 시작 월정액 ' + fmtWon(feeForTier(g.officialTier)) + '원</small></div>';
+    else h += '<div class="wp-cell"><span>공시지원금</span><b class="na">공시 없음(선약만)</b></div>';
+    if(g.sy.length){
+      var parts = [], j;
+      for(j = 0; j < g.sy.length && j < 3; j++) parts.push(g.sy[j].tier + ' 월 ' + fmtWon(Math.round(g.sy[j].fee * 0.25)) + '원↓');
+      h += '<div class="wp-cell"><span>선약 25% 요금할인(요금제 구간별)</span><b>' + esc(parts.join(' · ')) + (g.sy.length > 3 ? (' 외 ' + (g.sy.length - 3) + '구간') : '') + '</b><small>24개월 요금할인 ' + fmtWon(g.sy[0].fee * 6) + '원(' + esc(g.sy[0].tier) + ') = 월정액 × 0.25 × 24</small></div>';
+    }
+    h += '<div class="wp-cell na"><span>정책 리베이트</span><b class="na">사내 인증 창 연결 시 표시</b></div>';
+    h += '<div class="wp-cell na"><span>매장지원금(추가지원금)</span><b class="na">사내 인증 창 연결 시 표시</b></div>';
+    h += '</div></div>';
+    return h;
+  }
+  function wpPublicListHtml(groups){
+    if(!(PUBLIC_MAT && (PUBLIC_MAT.rows || []).length)) return '<div class="wp-empty">⏳ 공개 정본(공식 출고가·공시지원금)을 불러오는 중입니다 — 실패하면 상단 🔄 새로고침</div>';
+    if(!groups.length) return '<div class="wp-empty">조건에 맞는 모델이 없습니다 — 필터를 넓혀 보세요.</div>';
+    var h = '';
+    for(var i = 0; i < groups.length; i++) h += wpPublicCardHtml(groups[i]);
+    return h;
+  }
+  function wpPublicTierTable(){
+    var b = (PUBLIC_MAT && PUBLIC_MAT.monthlyFeeBasis) || FEE_FALLBACK;
+    var ks = objKeys(b), h = '<div class="wp-crit"><div class="wp-crit-h">💠 요금제 구간 · 시작 월정액 <span>' + esc((PUBLIC_MAT && PUBLIC_MAT.monthlyFeeNote) || '') + '</span></div><div class="wp-man">';
+    for(var i = 0; i < ks.length; i++) h += '<span><b>' + esc(ks[i]) + '</b> ' + fmtWon(b[ks[i]]) + '원</span>';
+    h += '</div></div>';
+    return h;
+  }
+  function wpCritHtml(f){
+    var c = PUBLIC_COACH, list = (c && c.criteriaSummary) || [];
+    if(!list.length) return '';
+    var cats = [''], i;
+    for(i = 0; i < list.length; i++){ if(cats.indexOf(list[i].category) < 0) cats.push(list[i].category); }
+    var opts = [];
+    for(i = 0; i < cats.length; i++) opts.push({ v: cats[i], l: cats[i] || '전체' });
+    var h = '<div class="wp-crit"><div class="wp-crit-h">📏 공개 기준점 정책표 <span>' + list.length + '건 · ' + esc(c.asOf || '') + '</span></div>';
+    h += '<div class="wp-frow">' + wpChips('data-wcr', f.critCat || '', opts) + '</div><div class="wp-crit-list">';
+    var n = 0;
+    for(i = 0; i < list.length; i++){
+      var it = list[i];
+      if(f.critCat && it.category !== f.critCat) continue;
+      n++;
+      h += '<div class="wp-crit-item"><b><span>' + esc(it.category || '') + '</span>' + esc(it.title || '') + '</b>' + (it.situation ? ('<em>상황</em> ' + esc(it.situation) + ' · ') : '') + esc(it.line || '') + '</div>';
+    }
+    if(!n) h += '<div class="wp-empty">조건에 맞는 기준점이 없습니다.</div>';
+    h += '</div></div>';
+    return h;
+  }
+
+  function renderWirelessPolicy(sk){
+    var box = $('wirelessPolicy'); if(!box) return;
+    if(!sk) sk = currentActiveSkill();
+    var show = (sk === 'wireless');
+    box.classList.toggle('hide', !show);
+    if(!show) return;
+    wpEnsure();
+    var cfg = S.chipCfg || {}, mt = cfg.matdoriTiers || {};
+    var internal = wpCfgOn();
+    var f = S.wirelessPolicy;
+    var sig = [
+      internal ? 'in' : 'pub', mt.version || '', mt.builtAt || '', cfg.asOf || '',
+      PUBLIC_MAT ? ((PUBLIC_MAT.rows || []).length + '@' + (PUBLIC_MAT.asOf || '')) : 'nom',
+      PUBLIC_COACH ? (PUBLIC_COACH.asOf || '') : 'noc',
+      f.carrier, f.join, f.type, f.q, f.critCat
+    ].join('|');
+    if(box.getAttribute('data-sig') === sig) return;
+    box.setAttribute('data-sig', sig);
+    box.setAttribute('data-mode', internal ? 'internal' : 'public');
+    var h = '';
+    var filterHtml = '<div class="wp-filters">'
+      + '<div class="wp-frow"><span class="wp-flab">통신사</span>' + wpChips('data-wpc', f.carrier, [{v:'',l:'전체'},{v:'SK',l:'SKT'},{v:'KT',l:'KT'},{v:'LG',l:'LG U+'}]) + '</div>'
+      + '<div class="wp-frow"><span class="wp-flab">가입유형</span>' + wpChips('data-wpj', f.join, [{v:'',l:'전체'},{v:'번호이동',l:'번호이동'},{v:'기기변경',l:'기기변경'}]) + '</div>'
+      + '<div class="wp-frow"><span class="wp-flab">공시/선약</span>' + wpChips('data-wpt', f.type, [{v:'',l:'전체'},{v:'공시',l:'공시'},{v:'선약',l:'선약'}]) + '</div>'
+      + '<div class="wp-frow"><span class="wp-flab">검색</span><input type="text" id="wpQ" value="' + esc(f.q || '') + '" placeholder="모델명 · 코드 · 통신사 (예: 갤럭시 S26 · 아이폰 18 · SM-S942N)" aria-label="무선 정책 모델 검색"></div>'
+      + '</div>';
+
+    if(internal){
+      var rows = wpInternalRows();
+      var fr = wpFilterInternal(rows, f);
+      var dt = mt.builtAt || cfg.asOf || '';
+      var mb = Number(mt.marginBasis) || 270000;
+      var ret = (cfg.weapons && cfg.weapons.retention) || {};
+      var flw = ret.floorWon || ((INT_DATA && INT_DATA.tariffs && INT_DATA.tariffs.floor) || {});
+      h += '<div class="wp-head"><b class="wp-title">📱 무선 정책 현황표</b>'
+        + '<span class="wp-badge live">✅ 사내 인증 창 연결됨 · 실시간 정책</span>'
+        + '<span class="wp-badge">기준일 ' + esc(dt || '—') + '</span>'
+        + (mt.version ? '<span class="wp-badge">정본 ' + esc(mt.version) + '</span>' : '')
+        + '<span class="wp-badge">마진 기준 ' + esc(wpMan(mb)) + '</span></div>';
+      h += '<div class="wp-strip">'
+        + '<span><i>유지기간</i> 모바일 ' + (Number(ret.mobile) || WP_MAINT_DEFAULT.mobile) + '일 · 유선 ' + (Number(ret.wired) || WP_MAINT_DEFAULT.wired) + '일 · 유무선 ' + (Number(ret.combo) || WP_MAINT_DEFAULT.combo) + '일 <em>(개통일 익일 기준)</em></span>'
+        + (flw && flw.SK ? ('<span><i>하한선</i> SK ' + fmtWon(flw.SK) + ' · KT ' + fmtWon(flw.KT) + ' · LG ' + fmtWon(flw.LG) + '</span>') : '')
+        + (cfg.weapons && cfg.weapons.fourNo ? ('<span><i>부가</i> ' + esc(cfg.weapons.fourNo.join(' · ')) + ' (4무 원칙)</span>') : '')
+        + (mt.stockAsOf ? ('<span><i>재고</i> ' + esc(mt.stockAsOf) + ' · ' + esc(mt.stockLabel || '') + '</span>') : '')
+        + (mt.policyRound ? ('<span><i>정책 회차</i> ' + esc(mt.policyRound) + '</span>') : '')
+        + '</div>';
+      h += filterHtml;
+      h += '<div class="wp-cnt" id="wpCnt">' + fr.length + ' / ' + rows.length + '행 · 맛돌이 tiers + TOP10 (사내 인증 창 실시간 정책)</div>';
+      h += '<div class="wp-list" id="wpList">' + wpInternalListHtml(fr, mb, dt) + '</div>';
+      h += '<div class="wp-note">사내 인증 창으로 받은 최신 정책(matdoriTiers · top10 · 마진 ' + esc(wpMan(mb)) + ' 기준 · 기준일 ' + esc(dt || '—') + ') — 확인용 표이며 고객 앞에서는 마진·정책·슈킹 표현을 쓰지 않습니다.</div>';
+    } else {
+      var groups = wpPublicGroups();
+      var frp = wpFilterPublic(groups, f);
+      var hasPub = !!(PUBLIC_MAT && (PUBLIC_MAT.rows || []).length);
+      var dtp = (PUBLIC_MAT && PUBLIC_MAT.asOf) || '';
+      h += '<div class="wp-head"><b class="wp-title">📱 무선 정책 현황표</b>'
+        + '<span class="wp-badge pub">🔓 공개 정본 기준 · 공식 출고가·공시지원금만</span>'
+        + '<span class="wp-badge">기준일 ' + esc(dtp || '—') + '</span>'
+        + (PUBLIC_COACH ? '<span class="wp-badge">기준점 ' + ((PUBLIC_COACH.criteriaSummary || []).length) + ' · 규칙 ' + ((PUBLIC_COACH.misRuleSummary || []).length) + '</span>' : '')
+        + '</div>';
+      h += '<div class="wp-strip"><span><i>유지기간</i> 모바일 ' + WP_MAINT_DEFAULT.mobile + '일 · 유선 ' + WP_MAINT_DEFAULT.wired + '일 · 유무선 ' + WP_MAINT_DEFAULT.combo + '일 <em>(개통일 익일 기준)</em></span>'
+        + '<span><i>요금제 구간</i> 110이상 · 100이상 · 90이상 · 80이상 · 60이상 · 43이상 · 33이상 (시작 월정액 기준)</span></div>';
+      h += filterHtml;
+      h += '<div class="wp-cnt" id="wpCnt">' + (hasPub ? (frp.length + ' / ' + groups.length + '개 조합 (중복 제거 · 원본 ' + ((PUBLIC_MAT && PUBLIC_MAT.rows) ? PUBLIC_MAT.rows.length : 0) + '행)') : '⏳ 공개 정본 로딩 중') + '</div>';
+      h += '<div class="wp-list" id="wpList">' + wpPublicListHtml(frp) + '</div>';
+      h += wpPublicTierTable();
+      h += wpCritHtml(f);
+      h += '<div class="wp-note">정책 리베이트·매장지원금·재고는 공개 데이터에 넣지 않습니다 — 사내 인증 창(사관학교) 연결 시 이 표가 사내 실시간 정책표로 바뀝니다. 공개 데이터에는 공식 출고가·공시지원금만 담습니다.</div>';
+    }
+    box.innerHTML = h;
+  }
+
+  /* 무선 정책 검색 입력 → 목록·카운트만 갱신(입력 포커스 유지) */
+  function wpRenderList(){
+    wpEnsure();
+    var listEl = $('wpList'), cntEl = $('wpCnt'); if(!listEl) return;
+    var f = S.wirelessPolicy, cfg = S.chipCfg || {}, mt = cfg.matdoriTiers || {};
+    if(wpCfgOn()){
+      var rows = wpInternalRows(), fr = wpFilterInternal(rows, f);
+      listEl.innerHTML = wpInternalListHtml(fr, Number(mt.marginBasis) || 270000, mt.builtAt || cfg.asOf || '');
+      if(cntEl) cntEl.textContent = fr.length + ' / ' + rows.length + '행 · 맛돌이 tiers + TOP10 (사내 인증 창 실시간 정책)';
+    } else {
+      var groups = wpPublicGroups(), frp = wpFilterPublic(groups, f);
+      listEl.innerHTML = wpPublicListHtml(frp);
+      if(cntEl) cntEl.textContent = (PUBLIC_MAT && (PUBLIC_MAT.rows || []).length) ? (frp.length + ' / ' + groups.length + '개 조합 (중복 제거 · 원본 ' + PUBLIC_MAT.rows.length + '행)') : '⏳ 공개 정본 로딩 중';
+    }
+  }
+
+  /* ══════════ 인터넷·유선 — 월요금 세팅표 (3사 × 속도 × TV 유무 × 결합 구간별 실 월 납부액 · 통신사 탭 필터) ══════════ */
+  function ipTariffs(){ return (INT_DATA && INT_DATA.tariffs) || null; }
+  function ipTvTiers(car){
+    var T = ipTariffs(), cd = T && T.carriers ? T.carriers[car] : null;
+    if(!cd || !cd.tv) return [];
+    var out = [], ord = WP_TV_ORDER[car] || [], i, k;
+    for(i = 0; i < ord.length; i++){ if(cd.tv[ord[i]]) out.push(ord[i]); }
+    for(k in cd.tv){ if(out.indexOf(k) < 0) out.push(k); }
+    return out;
+  }
+  function ipTvOf(car){
+    wpEnsure();
+    var p = S.internetPolicy;
+    if(p.carrier === 'all') return (p.allTv === 'default') ? (WP_TV_DEFAULT[car] || '') : '';
+    return p.tvPick[car] || '';
+  }
+  /* 이 컴퓨터의 고객제안가(computeInternetOffer)와 같은 식으로 실 월 납부액(인터넷+TV)과 휴대폰 청구서 할인을 계산 */
+  function ipCalcCell(car, cd, speed, tvTier, row){
+    var base = Number(cd.internet && cd.internet[speed]) || 0;
+    if(!base && speed === '200M' && cd.internet) base = Number(cd.internet['100M']) || 0;
+    var tvFee = 0, settop = 0;
+    if(tvTier && cd.tv && cd.tv[tvTier]){ tvFee = Number(cd.tv[tvTier].combo) || 0; settop = Number(cd.settop) || 0; }
+    var baseFee = base + tvFee + settop;
+    var intlD = 0, iptvD = 0, phoneD = 0;
+    if(car === 'SK'){
+      if(row.kind === 'sk'){
+        intlD = Number(cd.intl && cd.intl[speed]) || 0;
+        phoneD = Number(cd.phoneWithNet && cd.phoneWithNet[String(Math.min(row.n, 5))]) || 0;
+        if(speed === '100M' && phoneD > (Number(cd.intl100Cap) || 0)) phoneD = Number(cd.intl100Cap) || 0;
+        if(tvTier) iptvD = Number(cd.iptv) || 0;
+      }
+    } else if(car === 'KT'){
+      if(row.kind === 'kt'){
+        var t = (cd.totalCombo || [])[row.idx] || { d: 0, slim: 0 };
+        if(speed === '100M'){ phoneD = Number(t.slim) || 0; intlD = Number(cd.intlAdd) || 0; }
+        else { phoneD = Math.max(0, (Number(t.d) || 0) - 5500); intlD = 5500 + (Number(cd.intlAdd) || 0); }
+      } else if(tvTier){
+        intlD = Number(cd.intlAdd) || 0;
+      }
+    } else if(car === 'LG'){
+      if(row.kind === 'lgc'){
+        var per = (cd.champPhone[String(Math.min(row.lines, 10))] || [0, 0, 0])[row.seg] || 0;
+        phoneD = per * Math.min(row.lines, 10);
+        intlD = Number(cd.champIntl && cd.champIntl[speed]) || 0;
+      } else if(row.kind === 'lgt'){
+        var cnt = Math.min(row.n, 5);
+        phoneD = (Number(cd.together && cd.together[String(cnt)]) || 0) * row.n;
+        if(speed !== '100M' && speed !== '200M') intlD = Number(cd.togetherIntl) || 0;
+      }
+    }
+    var pay = Math.max(0, baseFee - intlD - iptvD);
+    return { pay: pay, phoneD: phoneD, intlD: intlD, iptvD: iptvD, baseFee: baseFee };
+  }
+  function ipRowDefs(car, cd){
+    var rows = [], i, j, s, a, b;
+    if(car === 'SK'){
+      rows.push({ key: 'none', label: '결합 없음', kind: 'none' });
+      var ns = [1, 2, 3, 4], nk = { 1: '1인', 2: '2인', 3: '3인', 4: '4·5인' };
+      for(i = 0; i < ns.length; i++) rows.push({ key: 'sk' + ns[i], label: '요즘가족결합 ' + nk[ns[i]], kind: 'sk', n: ns[i] });
+    } else if(car === 'KT'){
+      rows.push({ key: 'none', label: '결합 없음', kind: 'none' });
+      var tc = cd.totalCombo || [];
+      for(j = 0; j < tc.length; j++) rows.push({ key: 'kt' + j, label: '총액결합 ' + (tc[j].label || ''), kind: 'kt', idx: j });
+    } else {
+      rows.push({ key: 'none', label: '결합 없음', kind: 'none' });
+      var segs = ['69,000 미만', '69,000~88,000', '88,000 이상'], lns = [2, 3, 4];
+      for(a = 0; a < lns.length; a++) for(s = 0; s < 3; s++) rows.push({ key: 'lgc' + lns[a] + '_' + s, label: '참 쉬운 ' + (lns[a] === 4 ? '4~10대' : (lns[a] + '대')) + ' · ' + segs[s], kind: 'lgc', lines: lns[a], seg: s });
+      var ts = [2, 3, 4];
+      for(b = 0; b < ts.length; b++) rows.push({ key: 'lgt' + ts[b], label: 'U+투게더 ' + (ts[b] === 4 ? '4~5인' : (ts[b] + '인')), kind: 'lgt', n: ts[b] });
+    }
+    return rows;
+  }
+  function ipTableForCarrier(car, cd, tvTier){
+    var speeds = (car === 'LG') ? ['100M', '200M', '500M', '1G'] : ['100M', '500M', '1G'];
+    var rows = ipRowDefs(car, cd);
+    var cls = 'ip-tr ' + (speeds.length === 4 ? 't-main4' : 't-main3');
+    var h = '<div class="ip-block" data-car="' + esc(car) + '">';
+    h += '<div class="ip-bh"><b>' + esc(cd.name || car) + '</b><span class="ip-bcombo">' + esc(cd.comboName || '') + '</span>'
+      + '<span class="ip-btv">' + (tvTier && cd.tv && cd.tv[tvTier] ? ('TV ' + esc(tvTier) + ' ' + fmtWon(cd.tv[tvTier].combo) + '원 + 셋톱 ' + fmtWon(cd.settop) + '원') : 'TV 없음') + '</span></div>';
+    h += '<div class="ip-tbl"><div class="' + cls + ' ip-th"><span>결합 구간</span>';
+    for(var s = 0; s < speeds.length; s++) h += '<span>' + speeds[s] + '</span>';
+    h += '</div>';
+    for(var r = 0; r < rows.length; r++){
+      var row = rows[r];
+      h += '<div class="' + cls + '"><span class="ip-tl">' + esc(row.label) + '</span>';
+      for(var k = 0; k < speeds.length; k++){
+        var c = ipCalcCell(car, cd, speeds[k], tvTier, row);
+        h += '<span class="ip-tc"><b>' + fmtWon(c.pay) + '원</b>' + (c.phoneD ? ('<i>폰 −' + fmtWon(c.phoneD) + '</i>') : '<i class="dim">폰 −</i>') + '</span>';
+      }
+      h += '</div>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+  function ipBasicTable(T, only){
+    var cols = [], i, s, c;
+    for(i = 0; i < WP_CAR_ORDER.length; i++){ if(!only || only === WP_CAR_ORDER[i]) cols.push(WP_CAR_ORDER[i]); }
+    var sp = ['100M', '200M', '500M', '1G'];
+    var cls = cols.length === 3 ? 't-rate5' : 't-rate3';
+    var h = '<div class="ip-block"><div class="ip-tbl"><div class="ip-tr ' + cls + ' ip-th"><span>속도</span><span>3사 단독(모뎀)</span>';
+    for(c = 0; c < cols.length; c++) h += '<span>' + esc(WP_CAR_LABEL[cols[c]]) + '</span>';
+    h += '</div>';
+    for(s = 0; s < sp.length; s++){
+      var speed = sp[s];
+      var commonV = speed === '100M' ? T.common.m100 : (speed === '500M' ? T.common.m500 : (speed === '1G' ? T.common.m1g : 0));
+      var any = !!commonV;
+      for(c = 0; c < cols.length; c++){ var cd0 = T.carriers[cols[c]]; if(cd0 && cd0.internet && cd0.internet[speed]) any = true; }
+      if(!any) continue;
+      h += '<div class="ip-tr ' + cls + '"><span class="ip-tl"><b>' + speed + '</b></span><span class="ip-tc">' + (commonV ? ('<b>' + fmtWon(commonV) + '원</b>') : '<i class="dim">—</i>') + '</span>';
+      for(c = 0; c < cols.length; c++){
+        var cd = T.carriers[cols[c]], v = (cd && cd.internet && cd.internet[speed]) ? Number(cd.internet[speed]) : 0;
+        h += '<span class="ip-tc">' + (v ? ('<b>' + fmtWon(v) + '원</b>') : '<i class="dim">—</i>') + '</span>';
+      }
+      h += '</div>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+  function ipTvTable(T, only){
+    var h = '<div class="ip-block"><div class="ip-tbl"><div class="ip-tr t-tv5 ip-th"><span>통신사</span><span>TV 요금제</span><span>단독</span><span>결합가</span><span>셋톱</span></div>';
+    for(var i = 0; i < WP_CAR_ORDER.length; i++){
+      var car = WP_CAR_ORDER[i];
+      if(only && only !== car) continue;
+      var cd = T.carriers[car]; if(!cd || !cd.tv) continue;
+      var tiers = ipTvTiers(car);
+      for(var t = 0; t < tiers.length; t++){
+        var o = cd.tv[tiers[t]] || {};
+        h += '<div class="ip-tr t-tv5"><span class="ip-tl">' + esc(cd.name || car) + '</span><span>' + esc(tiers[t]) + '</span><span class="ip-tc"><i>' + fmtWon(o.alone) + '원</i></span><span class="ip-tc"><b>' + fmtWon(o.combo) + '원</b></span><span class="ip-tc"><i>' + esc(cd.settopLabel || (fmtWon(cd.settop) + '원')) + '</i></span></div>';
+      }
+    }
+    h += '</div><div class="ip-combo-line">TV 결합 할인은 TV 요금(결합가)에 반영 · 셋톱 임대료를 견적에 함께 · SKT IPTV 할인 ' + fmtWon(T.carriers.SK ? T.carriers.SK.iptv : 0) + '원 · KT 셋톱 ' + esc((T.carriers.KT && T.carriers.KT.settopLabel) || '3,300~4,400') + ' · LG U+ U+tv 결합 ' + fmtWon(T.carriers.LG ? T.carriers.LG.tvCombo : 0) + '원(500M↑·동시 적용 가입 시 확인)</div></div>';
+    return h;
+  }
+  function ipComboTables(T, only){
+    var h = '', i;
+    for(i = 0; i < WP_CAR_ORDER.length; i++){
+      var car = WP_CAR_ORDER[i];
+      if(only && only !== car) continue;
+      var cd = T.carriers[car]; if(!cd) continue;
+      h += '<div class="ip-block"><div class="ip-bh"><b>' + esc(cd.name) + '</b><span class="ip-bcombo">' + esc(cd.comboName || '') + '</span></div>';
+      if(car === 'SK'){
+        h += '<div class="ip-combo-line">인터넷 할인 — 100M ' + fmtWon(cd.intl['100M']) + '원 · 500M ' + fmtWon(cd.intl['500M']) + '원 · 1G ' + fmtWon(cd.intl['1G']) + '원 · IPTV ' + fmtWon(cd.iptv) + '원 (인터넷 결합 시)</div>';
+        h += '<div class="ip-tbl"><div class="ip-tr t-c3 ip-th"><span>휴대폰 회선</span><span>인터넷 결합 시</span><span>휴대폰만 결합</span></div>';
+        for(var n = 1; n <= 5; n++){
+          var wn = cd.phoneWithNet[String(n)], po = cd.phoneOnly[String(n)];
+          h += '<div class="ip-tr t-c3"><span class="ip-tl">' + n + '인</span><span class="ip-tc"><b>' + (wn ? (fmtWon(wn) + '원') : '—') + '</b></span><span class="ip-tc"><b>' + (po ? (fmtWon(po) + '원') : '—') + '</b></span></div>';
+        }
+        h += '</div>';
+        h += '<div class="ip-combo-line">광랜 100M 결합 시 휴대폰 할인 합계 최대 ' + fmtWon(cd.intl100Cap) + '원 · 가족 범위: ' + esc(cd.familyScope || '') + ' · ' + esc(cd.scope || '') + '</div>';
+      } else if(car === 'KT'){
+        h += '<div class="ip-tbl"><div class="ip-tr t-c4 ip-th"><span>모바일 월정액 합계</span><span>500M·1G 총 할인</span><span>100M 슬림</span><span>휴대폰 몫</span></div>';
+        var tc = cd.totalCombo || [];
+        for(var k = 0; k < tc.length; k++){
+          var t = tc[k] || {};
+          h += '<div class="ip-tr t-c4"><span class="ip-tl">' + esc(t.label) + '</span><span class="ip-tc"><b>' + fmtWon(t.d) + '원</b></span><span class="ip-tc"><b>' + fmtWon(t.slim) + '원</b></span><span class="ip-tc"><b>' + fmtWon(Math.max(0, (Number(t.d) || 0) - 5500)) + '원</b></span></div>';
+        }
+        h += '</div>';
+        h += '<div class="ip-combo-line">인터넷 ' + fmtWon(cd.intlAdd) + '원 추가 — 인터넷+TV 또는 인터넷+모바일 결합 시 · 총 할인 = 인터넷 몫 5,500 + 휴대폰 몫 · 100M 슬림은 인터넷 몫 분리 전 값</div>';
+        if(cd.premium) h += '<div class="ip-combo-line">프리미엄 가족결합: ' + esc(cd.premium) + '</div>';
+        h += '<div class="ip-combo-line">가족 범위: ' + esc(cd.familyScope || '') + ' · ' + esc(cd.scope || '') + '</div>';
+      } else {
+        h += '<div class="ip-combo-line">인터넷 할인 — 100·200M ' + fmtWon(cd.champIntl['100M']) + '원 · 500M ' + fmtWon(cd.champIntl['500M']) + '원 · 1G ' + fmtWon(cd.champIntl['1G']) + '원 · U+tv 결합 ' + fmtWon(cd.tvCombo) + '원(500M↑·동시 적용 가입 시 확인)</div>';
+        h += '<div class="ip-sub">참 쉬운 가족 결합 — 회선당 할인 (요금제 구간은 약정할인 적용 후 월정액 기준)</div>';
+        h += '<div class="ip-tbl"><div class="ip-tr t-c4 ip-th"><span>회선 수</span><span>69,000 미만</span><span>69,000~88,000</span><span>88,000 이상</span></div>';
+        var lns = [2, 3, 4];
+        for(var a = 0; a < lns.length; a++){
+          var arr = cd.champPhone[String(lns[a])] || [0, 0, 0];
+          h += '<div class="ip-tr t-c4"><span class="ip-tl">' + (lns[a] === 4 ? '4~10대' : (lns[a] + '대')) + '</span><span class="ip-tc"><b>' + fmtWon(arr[0]) + '원</b></span><span class="ip-tc"><b>' + fmtWon(arr[1]) + '원</b></span><span class="ip-tc"><b>' + fmtWon(arr[2]) + '원</b></span></div>';
+        }
+        h += '</div>';
+        h += '<div class="ip-sub">U+투게더 결합 — 회선당 할인 (대상 무제한 요금제)</div>';
+        h += '<div class="ip-tbl"><div class="ip-tr t-c4 ip-th"><span>회선 수</span><span>2인</span><span>3인</span><span>4~5인</span></div><div class="ip-tr t-c4"><span class="ip-tl">회선당</span><span class="ip-tc"><b>' + fmtWon(cd.together['2']) + '원</b></span><span class="ip-tc"><b>' + fmtWon(cd.together['3']) + '원</b></span><span class="ip-tc"><b>' + fmtWon(cd.together['4']) + '원</b></span></div></div>';
+        h += '<div class="ip-combo-line">U+투게더 500M↑ 인터넷 ' + fmtWon(cd.togetherIntl) + '원 · ' + esc(cd.togetherNote || '') + (cd.familyData ? (' · ' + esc(cd.familyData)) : '') + '</div>';
+        h += '<div class="ip-combo-line">가족 범위: ' + esc(cd.familyScope || '') + ' · ' + esc(cd.scope || '') + '</div>';
+      }
+      h += '</div>';
+    }
+    return h;
+  }
+  function ipNotes(d){
+    var T = d.tariffs || {}, m = T.maint || {}, fl = T.floor || {};
+    var h = '<div class="ip-strip">'
+      + '<span><i>유지기간</i> 유선 ' + (Number(m.wired) || 273) + '일 · 유무선(인터넷+모바일) ' + (Number(m.combo) || 365) + '일 · 모바일만 ' + (Number(m.mobile) || 186) + '일 <em>(개통일 익일 기준)</em></span>'
+      + '<span><i>하한선</i> SK ' + fmtWon(fl.SK) + '원 · KT ' + fmtWon(fl.KT) + '원 · LG ' + fmtWon(fl.LG) + '원</span>'
+      + '</div>';
+    var ex = d.misses || [], i;
+    h += '<div class="ip-caution"><b>⚠️ 주의사항</b><ul>';
+    for(i = 0; i < ex.length; i++) h += '<li>' + esc(ex[i]) + '</li>';
+    h += '<li>출동비(설치비) 1회 — 인터넷 단독 3만 6천 원 안팎 · 인터넷+TV 동시 설치 3만 4천 원 안팎(가입 시점 확인) · 이전설치비 평일 KT 36,000원 · SKB·LG U+ 36,300원(주말·야간 4.5만 원대)</li>';
+    if(d.note) h += '<li>' + esc(d.note) + '</li>';
+    h += '</ul></div>';
+    h += '<div class="ip-footnote">사은품·현금·출동비는 당일 정책지/전산 확인 필요</div>';
+    return h;
+  }
+  function ipSignature(){
+    wpEnsure();
+    var p = S.internetPolicy;
+    return [INT_DATA ? (String(INT_DATA.asOf || '') + ':' + ((INT_DATA.cards || []).length)) : 'nodata', p.carrier, p.allTv, p.tvPick.SK, p.tvPick.KT, p.tvPick.LG].join('|');
+  }
+  function renderInternetPolicy(force){
+    var box = $('psInternetOnly'); if(!box) return;
+    wpEnsure();
+    var sig = ipSignature();
+    if(!force && box.getAttribute('data-sig') === sig) return;
+    box.setAttribute('data-sig', sig);
+    var d = INT_DATA;
+    if(!d || !d.tariffs || !d.tariffs.carriers){
+      box.innerHTML = '<div class="ip-empty">⏳ 인터넷·유선 정본을 불러오는 중입니다… (실패 시 상단 🔄 새로고침)</div>';
+      return;
+    }
+    var T = d.tariffs, p = S.internetPolicy;
+    var view = p.carrier || 'all';
+    var hasAll = (view === 'all');
+    var i, c, cd;
+    var h = '';
+    h += '<div class="ip-head"><b class="ip-title">📊 인터넷·유선 월요금 세팅표</b><span class="ip-badge pub">공개 정본 기준 · ' + esc(d.asOf || '') + '</span><span class="ip-badge">3년 약정 · 부가세 포함</span></div>';
+    h += '<div class="ip-tabs" id="ipCarTabs" role="tablist" aria-label="통신사 탭 필터">';
+    h += '<button type="button" class="ip-car' + (hasAll ? ' on' : '') + '" data-ipc="all" role="tab" aria-selected="' + (hasAll ? 'true' : 'false') + '">3사 전체 비교</button>';
+    for(i = 0; i < WP_CAR_ORDER.length; i++){
+      c = WP_CAR_ORDER[i];
+      h += '<button type="button" class="ip-car' + (view === c ? ' on' : '') + '" data-ipc="' + c + '" role="tab" aria-selected="' + (view === c ? 'true' : 'false') + '">' + esc(WP_CAR_LABEL[c]) + '</button>';
+    }
+    h += '</div>';
+    h += '<div class="ip-tvrow"><label class="wp-flab" for="ipTvSel">TV</label><select id="ipTvSel" aria-label="TV 포함 여부·TV 요금제 선택">';
+    if(hasAll){
+      h += '<option value="none"' + (p.allTv === 'default' ? '' : ' selected') + '>TV 없음</option>';
+      h += '<option value="default"' + (p.allTv === 'default' ? ' selected' : '') + '>TV 포함 (대표: SKT 스탠다드 · KT 에센스 · LG U+ 기본형)</option>';
+    } else {
+      cd = T.carriers[view];
+      var cur = p.tvPick[view] || '';
+      h += '<option value="none"' + (cur ? '' : ' selected') + '>TV 없음</option>';
+      var tl = ipTvTiers(view);
+      for(i = 0; i < tl.length; i++){
+        var tvv = (cd.tv || {})[tl[i]] || {};
+        h += '<option value="' + esc(tl[i]) + '"' + (cur === tl[i] ? ' selected' : '') + '>' + esc(tl[i]) + ' — 결합 ' + fmtWon(tvv.combo) + '원 (단독 ' + fmtWon(tvv.alone) + ') + 셋톱 ' + fmtWon(cd.settop) + '</option>';
+      }
+    }
+    h += '</select></div>';
+
+    h += '<div class="ip-sec-h">🏷 월요금 세팅표 <span>행 = 결합 구간 · 열 = 속도 — 표 안 숫자가 인터넷+TV 실 월 납부액</span></div>';
+    for(i = 0; i < WP_CAR_ORDER.length; i++){
+      c = WP_CAR_ORDER[i];
+      if(!hasAll && view !== c) continue;
+      cd = T.carriers[c]; if(!cd) continue;
+      h += ipTableForCarrier(c, cd, ipTvOf(c));
+    }
+    h += '<div class="ip-legend">숫자 = 인터넷+TV 실 월 납부액(셋톱 포함 · 3년 약정·부가세 포함) · <b>폰 −N</b> = 휴대폰 청구서에서 추가로 빠지는 결합 할인(휴대폰 요금은 별도) · 같은 할인을 두 번 빼지 않음</div>';
+
+    h += '<div class="ip-sec-h">💵 속도별 3년 요금표 <span>인터넷 단독(모뎀)은 3사 같은 값 · 오른쪽은 와이파이 포함 3년 요금</span></div>';
+    h += ipBasicTable(T, hasAll ? '' : view);
+
+    h += '<div class="ip-sec-h">📺 TV·셋톱 요금표 <span>단독 → 인터넷 결합가 · 셋톱 임대료는 견적에 함께</span></div>';
+    h += ipTvTable(T, hasAll ? '' : view);
+
+    h += '<div class="ip-sec-h">🔗 유무선 결합 할인표 <span>요즘가족결합 · 총액결합 · 참 쉬운 가족결합 · U+투게더</span></div>';
+    h += ipComboTables(T, hasAll ? '' : view);
+
+    h += ipNotes(d);
+    box.innerHTML = h;
+  }
+
   /* ── 크로스셀링 브릿지 ── */
   var XB_TXT = {
     internet: '집 인터넷·TV는 어디 쓰세요? 같은 통신사로 묶으면 매달 내려가는 결합이 있어요. 안 하셔도 개통 조건은 똑같아요.',
@@ -5871,6 +6550,8 @@
       LIVE.loading = false; LIVE.fetchedAt = Date.now();
       renderLiveBar('done');
       if(INT_DATA || RENTAL_DATA){ renderProdBar(); renderProdSkill(); }
+      renderWirelessPolicy(currentActiveSkill());   /* v26.32: 공개 정본 로드 후 무선 정책 현황표 갱신 */
+      if(currentActiveSkill() === 'internet') renderInternetPolicy();
       computeAndRenderOffer();
       pipSync();
       if(manual) msg('🔄 공개 정본을 다시 불러왔습니다 (' + new Date(LIVE.fetchedAt).toLocaleTimeString('ko-KR') + ')', 'info2');
@@ -6167,6 +6848,8 @@
     S.prodFlow = { internet: 'people', rental: 'need' };
     S.subsidyPref = '';
     S.xbridge = null; S.offer = null;
+    S.wirelessPolicy = { carrier: '', join: '', type: '', q: '', critCat: '' };   /* v26.32: 정책 현황표 필터 초기화 */
+    S.internetPolicy = { carrier: 'all', allTv: 'none', tvPick: { SK: '', KT: '', LG: '' } };
     paintXbridge();
     renderProdBar(); renderProdSkill(); computeAndRenderOffer(); pipSync();
   }
@@ -6222,6 +6905,41 @@
     });
     var rsq = $('rsQ');
     if(rsq) rsq.addEventListener('input', function(){ S.rentalFilter.q = String(rsq.value || ''); renderRentalList(); computeAndRenderOffer(); pipSync(); });
+    /* v26.32: 인터넷·유선 월요금 세팅표 — 통신사 탭 필터 · TV 선택 */
+    if(ps) ps.addEventListener('click', function(e){
+      var tg = e.target && e.target.closest ? e.target.closest('.ip-car') : null; if(!tg) return;
+      wpEnsure();
+      S.internetPolicy.carrier = tg.getAttribute('data-ipc') || 'all';
+      var ib = $('psInternetOnly'); if(ib) ib.removeAttribute('data-sig');
+      renderInternetPolicy(true);
+    });
+    if(ps) ps.addEventListener('change', function(e){
+      var tg = e.target; if(!tg || tg.id !== 'ipTvSel') return;
+      wpEnsure();
+      var v = String(tg.value || 'none'), car = S.internetPolicy.carrier || 'all';
+      if(car === 'all') S.internetPolicy.allTv = (v === 'default') ? 'default' : 'none';
+      else S.internetPolicy.tvPick[car] = (v === 'none') ? '' : v;
+      renderInternetPolicy(true);
+    });
+    /* v26.32: 무선 정책 현황표 — 필터·검색 */
+    var wpp = $('wirelessPolicy');
+    if(wpp){
+      wpp.addEventListener('click', function(e){
+        var tg = e.target && e.target.closest ? e.target.closest('[data-wpc],[data-wpj],[data-wpt],[data-wcr]') : null; if(!tg) return;
+        wpEnsure();
+        if(tg.hasAttribute('data-wpc')) S.wirelessPolicy.carrier = tg.getAttribute('data-wpc') || '';
+        else if(tg.hasAttribute('data-wpj')) S.wirelessPolicy.join = tg.getAttribute('data-wpj') || '';
+        else if(tg.hasAttribute('data-wpt')) S.wirelessPolicy.type = tg.getAttribute('data-wpt') || '';
+        else if(tg.hasAttribute('data-wcr')) S.wirelessPolicy.critCat = tg.getAttribute('data-wcr') || '';
+        var wb = $('wirelessPolicy'); if(wb) wb.removeAttribute('data-sig');
+        renderWirelessPolicy(currentActiveSkill());
+      });
+      wpp.addEventListener('input', function(e){
+        var inp = e.target; if(!inp || inp.id !== 'wpQ') return;
+        wpEnsure(); S.wirelessPolicy.q = String(inp.value || '');
+        wpRenderList();
+      });
+    }
     var xb = $('xBridge');
     if(xb) xb.addEventListener('click', function(e){
       var tg = e.target; if(!tg || !tg.closest) return;
