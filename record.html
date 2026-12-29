@@ -575,6 +575,35 @@
   .applylog .al-row.mis{background:#fee2e2; border-color:#f87171; color:#991b1b}
   .applylog .al-row.mis .al-src{background:#fecaca; color:#991b1b}
   @keyframes misCardIn{0%{opacity:.3; transform:scale(.98)} 100%{opacity:1; transform:none}}
+  /* ══ v26.33: 실시간 오정보 경보 깜빡임(3.6초) → 빨간 테두리 유지 · 짧은 좌우 흔들기 · PiP 미러 · 경보 옵션 토글 ══ */
+  @keyframes misBannerFlash{0%,100%{background:#fef2f2; border-color:#dc2626; box-shadow:0 0 0 3px rgba(220,38,38,.18)} 50%{background:#fecaca; border-color:#ef4444; box-shadow:0 0 0 7px rgba(239,68,68,.6), 0 0 22px rgba(239,68,68,.6)}}
+  @keyframes misAlertFlash{0%,100%{border-color:#dc2626; box-shadow:0 0 0 3px rgba(220,38,38,.2)} 50%{border-color:#ff1f1f; box-shadow:0 0 0 7px rgba(239,68,68,.6), 0 0 22px rgba(239,68,68,.55)}}
+  @keyframes misinfoShake{0%,100%{transform:translateX(0)} 12%{transform:translateX(-8px)} 26%{transform:translateX(8px)} 40%{transform:translateX(-6px)} 54%{transform:translateX(6px)} 68%{transform:translateX(-4px)} 82%{transform:translateX(3px)} 92%{transform:translateX(-1px)}}
+  .mis-banner.mis-alert{position:sticky; top:0; z-index:65; border:3px solid #dc2626; background:#fee2e2; box-shadow:0 0 0 3px rgba(220,38,38,.22), 0 8px 22px rgba(220,38,38,.25)}
+  .mis-banner.mis-flash{animation:misBannerFlash .45s ease-in-out 8}
+  .mis-banner.mis-flash.misinfo-shake{animation:misBannerFlash .45s ease-in-out 8, misinfoShake .62s ease-in-out 1}
+  .mis-card.mis-alert{border:3px solid #dc2626}
+  .mis-card.mis-flash{animation:misAlertFlash .45s ease-in-out 8}
+  .mis-card.mis-flash.misinfo-shake{animation:misAlertFlash .45s ease-in-out 8, misinfoShake .62s ease-in-out 1}
+  .instbox.mis-alert{border-color:#dc2626; box-shadow:0 0 0 3px rgba(220,38,38,.22), 0 2px 10px rgba(220,38,38,.2)}
+  .instbox.mis-flash{animation:misAlertFlash .45s ease-in-out 8}
+  .instbox.mis-flash.misinfo-shake{animation:misAlertFlash .45s ease-in-out 8, misinfoShake .62s ease-in-out 1}
+  .misb-n{font-size:10px; font-weight:900; color:#fff; background:#b91c1c; border-radius:999px; padding:1px 7px}
+  .misb-n.hide{display:none}
+  .misb-sum{font-size:12px; font-weight:900; color:#991b1b; margin-top:3px; line-height:1.4}
+  .misb-ment{font-size:16.5px; font-weight:900; color:#7f1d1d; background:#fff; border:2px solid #fca5a5; border-radius:9px; padding:6px 9px; margin-top:5px; line-height:1.38; letter-spacing:-.2px; word-break:keep-all}
+  .misb-ment .mis-lab{display:block; color:#b91c1c; font-size:10.5px; font-weight:900; margin-bottom:1px}
+  .misb-foot{display:flex; align-items:center; gap:6px; margin-top:6px; flex-wrap:wrap}
+  .misb-ok{border:0; background:#dc2626; color:#fff; border-radius:999px; padding:4px 12px; font-size:11.5px; font-weight:900; cursor:pointer; font-family:inherit}
+  .misb-ok:hover{background:#b91c1c}
+  .misb-hint{font-size:9.5px; font-weight:800; color:#991b1b; opacity:.85}
+  .hub-item.hub-opt{background:#fff; border-color:#fca5a5; color:#991b1b}
+  .hub-item.hub-opt[aria-pressed="true"]{background:#dc2626; border-color:#b91c1c; color:#fff}
+  .hub-item.hub-opt b{font-size:10.5px; font-weight:900}
+  @media (prefers-reduced-motion: reduce){
+    .mis-flash, .mis-flash.misinfo-shake, .misinfo-shake{animation:none !important}
+    .mis-badge, .mis-badge.pulse{animation:none !important}
+  }
   @media (max-width:767px){
     .hub{gap:4px; margin-bottom:6px; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:1px}
     .hub-item{font-size:10px; padding:3px 7px; flex:0 0 auto}
@@ -585,6 +614,10 @@
     .misb-h b{font-size:12px}
     .misb-line{font-size:11px}
     .mis-ment{font-size:10.5px}
+    .misb-ment{font-size:13.5px; padding:5px 7px}
+    .misb-ok{padding:5px 10px}
+    .misb-hint{display:none}
+    .mis-banner.mis-alert{top:0}
   }
 
   /* ══ v26.29: 사관학교 정본 8종 실시간 연결 — 승인 후킹 · 기준점 19 · 무기 바 · 단말 훅 ══ */
@@ -946,6 +979,9 @@
     </div>
     <span class="hub-item hub-single" id="hubSingleBadge" title="이 창(record.html) 하나만 보시면 됩니다 — 상품 모드 전환·고객제안가·오정보 경고·후킹 멘트가 모두 이 창에서 실시간으로 바뀝니다">🪟 이 창 하나만 보시면 됩니다</span>
     <button type="button" class="hub-item hub-pip" id="hubPipBtn" aria-pressed="false" title="항상위 미니창 OFF — 누르면 OS 최상위 고정 미니창(Document Picture-in-Picture, Chrome·Edge 116+)을 켭니다">📌 항상위 미니창 <b id="hubPipState">OFF</b></button>
+    <!-- v26.33: 경보 옵션 토글 — 기본값 무음 시각 경보(시각 ON · 효과음/진동 OFF) -->
+    <button type="button" class="hub-item hub-opt" id="hubAlertVisBtn" aria-pressed="true" title="오정보 감지 시 상단 경보 배너 깜빡임·빨간 테두리·짧은 흔들기 ON/OFF (기본 ON)">🚨 경보 시각 <b id="hubAlertVisState">ON</b></button>
+    <button type="button" class="hub-item hub-opt" id="hubAlertSndBtn" aria-pressed="false" title="오정보 감지 시 짧은 비프음 1회 + 진동 ON/OFF (기본 OFF — 고객 앞에서 들리지 않게 무음 시각 경보)">🔊 효과음/진동 <b id="hubAlertSndState">OFF</b></button>
   </div>
 
   <!-- v26.31: 아정당 전상품 상담 모드 탭 + 실시간 정본 로드 상태 -->
@@ -967,10 +1003,12 @@
   </div>
   <div class="lbstages" id="lbStages" aria-label="데이터별 로딩 상태"></div>
 
-  <!-- v26.27: 상단 강조 오정보 배너 (10초 유지 · 닫기 가능) -->
+  <!-- v26.33: 상단 고정 실시간 오정보 경보 배너 — 빨간 깜빡임(3.6초) → 빨간 테두리 유지 · 감지 요약 + 정정 멘트 1줄 확대 + [확인(닫기)] · 짧은 좌우 흔들기 -->
   <div class="mis-banner hide" id="misBanner" role="alert" aria-live="assertive">
-    <div class="misb-h"><b>🚨 오정보 주의</b><span class="misb-cat" id="misBannerCat"></span><button type="button" class="misb-x" id="misBannerClose" aria-label="오정보 배너 닫기">✕</button></div>
-    <div class="misb-line" id="misBannerLine"></div>
+    <div class="misb-h"><b>🚨 오정보 주의</b><span class="misb-cat" id="misBannerCat"></span><span class="misb-n hide" id="misBannerN"></span><button type="button" class="misb-x" id="misBannerClose" aria-label="오정보 배너 닫기">✕</button></div>
+    <div class="misb-sum" id="misBannerLine"></div>
+    <div class="misb-ment" id="misBannerMent"><span class="mis-lab">🗣 바로 고쳐 말할 정정 멘트</span><span id="misBannerMentTx"></span></div>
+    <div class="misb-foot"><button type="button" class="misb-ok" id="misBannerOk">✓ 확인(닫기)</button><span class="misb-hint" id="misBannerHint">10초 뒤 자동 해제 · 새 오정보 감지 시 다시 점멸</span></div>
   </div>
 
   <!-- v26.26: 컴팩트 6단계 상담 트래커 (1줄) + v26.27 붉은 펄스 배지 -->
@@ -1321,6 +1359,8 @@
     reactionSource: 'local', reqTimes: {}, lastHintReqAt: 0, mtab: 'say',
     /* v26.27: 오정보 *주의* 트리거 상태 */
     mis: null,
+    /* v26.33: 오정보 경보 옵션 — 시각 경보 ON(기본) · 효과음/진동 OFF(기본, 무음 시각 경보) */
+    misAlert: { vis: true, snd: false },
     /* v26.29: 정본 8종 실시간 연결 상태 */
     hookCat: '', lastHookSig: '', critPickId: '', critCat: '', critQuery: '', forcedDeviceHook: '', weaponLit: {}, coachCtxOn: false,
     /* v26.31: 전상품 상담네비 상태 — 상품 모드 · 무클릭 고객제안가 · 항상위 미니창 */
@@ -3459,6 +3499,98 @@
   /* ══════════ v26.28: 실시간 오정보 *주의* 트리거 엔진 33규칙 — 검증 정본만 (필수고지 미언급은 오정보로 잡지 않음) ══════════ */
   var MIS_HOLD_MS = 10000;       // 오정보 경고 최소 유지 10초 (닫기 가능)
   var MIS_COOLDOWN_MS = 15000;   // 같은 규칙 반복 문구 도배 차단 15초
+  /* ══ v26.33: 실시간 오정보 경보 깜빡임·짧은 흔들기·효과음 — 경보 상태/옵션 ══ */
+  var MIS_FLASH_MS = 3600;       // 3.6초 강하게 깜빡임 → 이후 빨간 테두리 유지
+  var MIS_SHAKE_MS = 700;        // 감지 순간 0.62초 좌우 흔들기 1세트
+  var LS_MIS_ALERT = 'ajd_live_mis_alert_v1';
+  var _misAudioCtx = null;
+  function misAlertLoad(){
+    var o = { vis: true, snd: false };
+    try{
+      if(window.localStorage){
+        var raw = localStorage.getItem(LS_MIS_ALERT);
+        if(raw){ var d = JSON.parse(raw); if(d && typeof d === 'object'){ o.vis = d.vis !== false; o.snd = d.snd === true; } }
+      }
+    }catch(e){ }
+    S.misAlert = o;
+  }
+  function misAlertSave(){
+    try{ if(window.localStorage) localStorage.setItem(LS_MIS_ALERT, JSON.stringify({ vis: !!(S.misAlert && S.misAlert.vis), snd: !!(S.misAlert && S.misAlert.snd) })); }catch(e){ }
+  }
+  function misAlertUi(){
+    var o = S.misAlert || { vis: true, snd: false };
+    var vb = $('hubAlertVisBtn'), vs = $('hubAlertVisState');
+    if(vb){ vb.setAttribute('aria-pressed', o.vis ? 'true' : 'false'); }
+    if(vs) vs.textContent = o.vis ? 'ON' : 'OFF';
+    var sb = $('hubAlertSndBtn'), ss = $('hubAlertSndState');
+    if(sb){ sb.setAttribute('aria-pressed', o.snd ? 'true' : 'false'); }
+    if(ss) ss.textContent = o.snd ? 'ON' : 'OFF';
+  }
+  function misAlertBeep(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      if(!_misAudioCtx) _misAudioCtx = new AC();
+      var ctx = _misAudioCtx;
+      if(ctx.state === 'suspended' && ctx.resume){ try{ ctx.resume(); }catch(e0){ } }
+      var t0 = ctx.currentTime;
+      var osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = 'square'; osc.frequency.setValueAtTime(880, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.18, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(t0); osc.stop(t0 + 0.2);
+      if(S.mis) S.mis.beeps = (S.mis.beeps || 0) + 1;
+    }catch(e){ }
+    try{ if(navigator.vibrate){ navigator.vibrate([120, 60, 120]); if(S.mis) S.mis.vibrates = (S.mis.vibrates || 0) + 1; } }catch(e2){ }
+  }
+  function misAlertEls(){
+    var out = [], ids = ['misBanner', 'instantBox', 'misCard'];
+    for(var i = 0; i < ids.length; i++){ var el = $(ids[i]); if(el) out.push(el); }
+    return out;
+  }
+  function misAlertClear(){
+    var els = misAlertEls();
+    for(var i = 0; i < els.length; i++) els[i].classList.remove('mis-alert', 'mis-flash', 'misinfo-shake');
+    if(S.mis){
+      if(S.mis.flashTimer){ clearTimeout(S.mis.flashTimer); S.mis.flashTimer = 0; }
+      if(S.mis.shakeTimer){ clearTimeout(S.mis.shakeTimer); S.mis.shakeTimer = 0; }
+      S.mis.flashAt = 0; S.mis.shakeAt = 0;
+    }
+  }
+  /* 새 오정보 감지 — 배너·지금 할 말 카드·*주의* 카드에 빨간 깜빡임(3.6초) + 짧은 흔들기(0.62초 1세트) → 빨간 테두리 유지 */
+  function misAlertFire(item){
+    if(!S.mis) return;
+    var o = S.misAlert || { vis: true, snd: false };
+    S.mis.shakeAt = Date.now();
+    S.mis.seq = (S.mis.seq || 0) + 1;
+    if(o.snd) misAlertBeep();
+    if(!o.vis){ S.mis.flashAt = 0; return; }   /* 경보 시각 OFF — 무음·무점멸, *주의* 카드만 표시 */
+    S.mis.flashAt = Date.now();
+    var els = misAlertEls();
+    for(var i = 0; i < els.length; i++){
+      var el = els[i];
+      el.classList.remove('mis-flash', 'misinfo-shake');
+      el.classList.add('mis-alert');
+      void el.offsetWidth;   /* 재감지 시 깜빡임·흔들기 처음부터 다시 */
+      el.classList.add('mis-flash');
+      el.classList.add('misinfo-shake');
+    }
+    if(S.mis.flashTimer) clearTimeout(S.mis.flashTimer);
+    S.mis.flashTimer = setTimeout(function(){
+      var es = misAlertEls();
+      for(var j = 0; j < es.length; j++) es[j].classList.remove('mis-flash');
+      if(S.mis){ S.mis.flashTimer = 0; S.mis.flashAt = 0; }
+      pipSync();
+    }, MIS_FLASH_MS);
+    if(S.mis.shakeTimer) clearTimeout(S.mis.shakeTimer);
+    S.mis.shakeTimer = setTimeout(function(){
+      var es = misAlertEls();
+      for(var j = 0; j < es.length; j++) es[j].classList.remove('misinfo-shake');
+      if(S.mis){ S.mis.shakeTimer = 0; S.mis.shakeAt = 0; }
+      pipSync();
+    }, MIS_SHAKE_MS);
+  }
   /* v26.28: 부정·정정 가드 강화 — 절 단위 강한 부정 + 같은 절 트리거 밖 부정어(±문맥) */
   var MIS_NEG_STRONG = /아니(?:에|라|다|고|면|죠|었|야|지|네|나요|라구|라니|랬|던|였)|아닙|아닌|말고|빼고|제외|틀렸|금지|확인\s*필요/;
   var MIS_NEG_RE = /(?:^|[^가-힣])(?:안\s*(?:돼|됩|되|쓰|씀|주|줍|드|받|하|바뀌|변|내|들|쓸|써|사용|가입|괜찮|나와|나옴|되고|되었|됨|되나)|못\s*(?:줍|드|하|받|쓰|씀|해|합|됩|되|사용|가입)|없(?:습|는|어|음|다|고|이|으면|지만|이요|습니다|어지|어져)?|않(?:습|는|아|음|고|지|은|을|겠)?|불가|불능|종료|단종|폐지|중단|마감|끝났|끝나서|끝나요|끝남)/;
@@ -3594,32 +3726,34 @@
     if(misNegOutside(t, m)) return null;
     return {
       wrong: m[0],
-      truth: 'SKT T끼리 온가족할인은 2026-07-31 신규 가입·회선 추가 종료, 8/1부터 재가입 불가 — 기존 가입자만 유지(요금제 변경 가능). 신규는 요즘가족결합(휴대폰만 2회선 6,000·3회선 15,000·4회선 20,000·5회선 24,000원)',
-      ment: '온가족할인은 7월 31일로 신규 가입·회선 추가가 끝났어요 — 지금은 요즘가족결합으로 안내해야 합니다(2회선 6,000원~5회선 24,000원). 기존 가입자는 그대로 유지돼요.'
+      truth: 'SKT T끼리 온가족할인은 2026-07-31 신규 가입·회선 추가 종료, 8/1부터 재가입 불가 — 기존 가입자는 절대 건드리지 말고 유지(위험도 MAX, 회선 추가 불가·요금제 변경 시 할인율 변동 안내 · 5G 30년 이상 30%·구 순액요금제 30년 이상 50%). 신규는 요즘가족결합(휴대폰만 2회선 6,000·3회선 15,000·4회선 20,000·5회선 24,000원)',
+      ment: '온가족할인은 7월 31일로 신규 가입·회선 추가가 끝났어요 — 지금은 요즘가족결합으로 안내해야 합니다(2회선 6,000원~5회선 24,000원). 기존 가입자는 ※위험도 MAX — 절대 건드리지 말고 유지, 요금제 변경 시 할인율 변동 안내(30년 이상 30%·구 순액 50%)가 필요합니다.'
     };
   }
   /* 2-2: SKT 온가족무료(2016-08-01)·온가족플랜(2022-10-08) 종료 */
   function misRuleSktOldCombo(t){
-    var m = t.match(/(?:온가족\s*무료|온가족\s*플랜|온가족\s*프리|온가족\s*케이블\s*플랜|한가족\s*할인)[^.!?]{0,18}(?:신규\s*(?:가입|결합|등록)|재\s*가입|회선\s*추가|다시\s*가입|가입\s*(?:가능|하시면|하면|할\s*수)|가입)[^.!?]{0,10}(?:가능|가능합|됩니다|되요|된다|하시면|하면|할\s*수|받을\s*수|열려|해\s*드려|해드려)/)
-         || t.match(/(?:신규\s*(?:가입|결합|등록)|가입\s*가능)[^.!?]{0,14}(?:온가족\s*무료|온가족\s*플랜|온가족\s*프리|한가족\s*할인)/);
+    var m = t.match(/(?:온가족\s*무료|온가족\s*플랜|온가족\s*프리|온가족\s*케이블\s*플랜|한가족\s*할인)[^.!?]{0,18}(?:신규\s*(?:가입|결합|등록)|재\s*가입|회선\s*추가|구성원\s*추가|다시\s*가입|가입\s*(?:가능|하시면|하면|할\s*수)|가입)[^.!?]{0,10}(?:가능|가능합|됩니다|되요|된다|하시면|하면|할\s*수|받을\s*수|열려|해\s*드려|해드려)/)
+         || t.match(/(?:신규\s*(?:가입|결합|등록)|가입\s*가능|회선\s*추가|구성원\s*추가)[^.!?]{0,14}(?:온가족\s*무료|온가족\s*플랜|온가족\s*프리|한가족\s*할인)/);
     if(!m) return null;
     if(misNegOutside(t, m)) return null;
+    if(/(?:불가|안\s*(?:돼|됩|되는)|못\s*(?:해|합|한)|종료|중단|제한|없어요|없습니다)/.test(t)) return null;   /* v26.33: "신규 가입 불가" 같은 정정 발화 제외 */
     return {
       wrong: m[0],
-      truth: 'SKT 온가족무료(2016-08-01 종료)·온가족플랜(2022-10-08 종료)·온가족프리 등 구형 결합은 신규 가입·회선 추가·재가입 불가 — 기존 가입자만 유지. 현재 신규는 요즘가족결합',
-      ment: '온가족무료·온가족플랜은 신규 가입이 종료된 구형 결합이에요 — 기존 가입자만 유지되고, 신규는 요즘가족결합으로 안내합니다.'
+      truth: 'SKT 온가족무료(2016-08-01 종료)·온가족플랜(2022-10-08 종료)·온가족프리 등 구형 결합은 신규 가입·구성원 추가·회선 추가·재가입 불가 — 기존 가입자만 유지. 현재 신규는 요즘가족결합',
+      ment: '온가족무료·온가족플랜·온가족프리는 신규 가입과 구성원 추가가 종료된 구형 결합이에요 — 기존 가입자만 유지되고, 신규는 요즘가족결합으로 안내합니다.'
     };
   }
   /* 2-3: KT 뭉치면올레(2019-12 중단)·LG 한방에yo 등 6종(2026-12-01 구성원 추가 제한) */
   function misRuleKtLgOldCombo(t){
-    var m = t.match(/(?:뭉치면\s*올레|한방에\s*(?:요|yo|홈2?|home2?)|가족무한\s*사랑)[^.!?]{0,18}(?:신규\s*(?:가입|결합|등록)|재\s*가입|회선\s*추가|구성원\s*추가|다시\s*가입|가입|추가)[^.!?]{0,10}(?:가능|가능합|됩니다|되요|된다|하시면|하시고|하면|할\s*수|받을\s*수|열려|해\s*드려|해드려)/i)
-         || t.match(/(?:신규\s*(?:가입|결합|등록)|가입\s*가능|회선\s*추가|구성원\s*추가)[^.!?]{0,14}(?:뭉치면\s*올레|한방에\s*(?:요|yo|홈2?|home2?)|가족무한\s*사랑)/i);
+    var m = t.match(/(?:뭉치면\s*올레|한방에\s*(?:요|yo|홈2?|home2?)|가족무한\s*사랑(?!\s*클럽))[^.!?]{0,18}(?:신규\s*(?:가입|결합|등록)|재\s*가입|회선\s*추가|구성원\s*추가|다시\s*가입|가입|추가)[^.!?]{0,10}(?:가능|가능합|됩니다|되요|된다|하시면|하시고|하면|할\s*수|받을\s*수|열려|해\s*드려|해드려)/i)
+         || t.match(/(?:신규\s*(?:가입|결합|등록)|가입\s*가능|회선\s*추가|구성원\s*추가)[^.!?]{0,14}(?:뭉치면\s*올레|한방에\s*(?:요|yo|홈2?|home2?)|가족무한\s*사랑(?!\s*클럽))/i);
     if(!m) return null;
     if(misNegOutside(t, m)) return null;
+    if(/(?:불가|안\s*(?:돼|됩|되는)|못\s*(?:해|합|한)|종료|중단|제한|없어요|없습니다)/.test(t)) return null;   /* v26.33: "신규가입 불가이고 구성원 추가만 가능" 같은 정정 발화 제외 */
     return {
       wrong: m[0],
-      truth: 'KT 뭉치면올레는 2019-12 이후 신규 가입 중단(총액결합할인 대체) · LG 한방에yo·한방에yo Plus·한방에Home·한방에Home2·가족무한사랑(유무선) 등 6종은 2026-12-01부터 구성원 추가 제한 — 기존 가입자 유지(구성원 줄면 해지·할인 변경 가능)',
-      ment: '뭉치면올레·한방에yo는 구형 결합이에요 — 뭉치면올레는 신규 가입이 끝났고, 한방에요 계열은 12월 1일부터 새 회선 추가가 안 돼요. 지금은 KT 총액결합·LG 참 쉬운 가족결합으로 안내합니다.'
+      truth: 'KT 인터넷뭉치면올레·LTE뭉치면올레는 둘 다 신규가입·구성원 추가 불가 · LG 한방에YO·한방에HOME은 신규가입 불가·기존 구성원 추가는 가능 · LG 가족무한사랑(유무선)은 신규가입 불가·구성원 추가는 2026-12-01부터 불가(무무선은 최대 4회선 결합 가능) · 구 가족무한사랑클럽(Club Plus)은 신규가입 불가·2026년 12월부터 구성원 추가·탈퇴자 재가입 불가',
+      ment: '뭉치면올레(인터넷·LTE)·한방에YO·한방에HOME·가족무한사랑(유무선)은 신규가입이 안 돼요 — 한방에YO·HOME은 기존 구성원 추가만 가능하고, 가족무한사랑 유무선은 2026년 12월(2026-12-01)부터 구성원 추가도 안 됩니다(무무선은 최대 4회선 가능). 지금은 KT 총액결합·LG 참 쉬운 가족결합으로 안내합니다.'
     };
   }
   /* 2-4: 알뜰폰은 3사 휴대폰 가족결합에 원칙적으로 빠짐 */
@@ -3646,10 +3780,14 @@
     if(!m) return null;
     if(misNegOutside(t, m)) return null;
     if(/(?:투게더|U\+|유플러스)[^.!?]{0,10}(?:친구|지인)/.test(t)) return null;   /* U+ 투게더 친구·연인 결합은 정상 안내 */
+    /* v26.33: 공식 대조 — 같은 주소 동거인 1명(예비부부 포함)은 SKT 요즘가족결합만 주민등록표등본으로 가능, 통신사별 정밀 판정은 2-7 규칙에서 */
+    if(/(?:같이\s*살|같은\s*주소|같은\s*집|한\s*집|동거인?|룸메|주소\s*같|예비\s*부부)/.test(t)) return null;
+    /* v26.33: "명의만 다르면 결합"도 가족·증빙 문맥이 있으면 정상 안내(가족은 명의 달라도 가능) — 가족 언급 없는 '명의만' 단정만 잡는다 */
+    if(/명의|이름/.test(m[0]) && /(?:가족|가족관계|증빙|등본|증명서)/.test(t)) return null;
     return {
       wrong: m[0],
-      truth: '가족결합은 약관상 가족 범위(본인·배우자 직계존비속·형제자매·사위·며느리)와 증빙(가족관계증명서·주민등록등본·건강보험증 중 1) 확인 — 구두·명의만으로 불가. 예비부부는 같은 주소 등본(SKT), LG U+ 투게더만 친구·연인 가능(대표자 전액 부담)',
-      ment: '가족결합은 가족관계 증빙(가족관계증명서·주민등록등본·건강보험증)을 확인해요 — 지인·친구는 원칙적으로 불가하고(LG U+ 투게더만 예외), 구두로는 안 됩니다.'
+      truth: '가족결합은 약관상 가족 범위(본인·배우자 직계존비속·형제자매·사위·며느리)와 증빙(가족관계증명서·주민등록등본·건강보험증 중 1) 확인 — 구두·명의만으로 불가. 같이 살지 않는 친구·지인은 불가, 같은 주소 동거인 1명(예비부부 포함)은 SKT 요즘가족결합만 주민등록표등본으로 가능, LG U+ 투게더만 친구·연인 가능(대표자 전액 부담)',
+      ment: '가족결합은 가족관계 증빙(가족관계증명서·주민등록등본·건강보험증)을 확인해요 — 같이 살지 않는 친구·지인은 불가하고(같은 주소 동거인 1명은 SKT만, LG U+ 투게더는 친구·연인 예외), 구두로는 안 됩니다.'
     };
   }
 
@@ -3989,7 +4127,10 @@
 
   function resetMisinfo(){
     if(S.mis && S.mis.timer){ clearTimeout(S.mis.timer); }
-    S.mis = { items: [], cooldown: {}, timer: 0, holdUntil: 0, lastMs: 0, active: null };
+    if(S.mis && S.mis.flashTimer){ clearTimeout(S.mis.flashTimer); }
+    if(S.mis && S.mis.shakeTimer){ clearTimeout(S.mis.shakeTimer); }
+    S.mis = { items: [], cooldown: {}, timer: 0, holdUntil: 0, lastMs: 0, active: null, flashAt: 0, shakeAt: 0, flashTimer: 0, shakeTimer: 0, seq: 0, beeps: 0, vibrates: 0 };
+    misAlertClear();
     var card = $('misCard'); if(card) card.classList.add('hide');
     var ban = $('misBanner'); if(ban) ban.classList.add('hide');
     var cell = $('rcCaution'); if(cell) cell.classList.remove('has-mis');
@@ -4001,6 +4142,7 @@
   }
   function hideMisinfoCard(){
     if(S.mis && S.mis.timer){ clearTimeout(S.mis.timer); S.mis.timer = 0; }
+    misAlertClear();   /* v26.33: 경보 깜빡임·흔들기·빨간 강조 해제(확인(닫기) 또는 10초 자동) */
     var card = $('misCard'); if(card) card.classList.add('hide');
     var ban = $('misBanner'); if(ban) ban.classList.add('hide');
     var cell = $('rcCaution'); if(cell) cell.classList.remove('has-mis');
@@ -4045,13 +4187,17 @@
     var ban = $('misBanner');
     if(ban){
       var bc = $('misBannerCat'); if(bc) bc.textContent = item.cat;
-      var bl = $('misBannerLine'); if(bl) bl.innerHTML = '<b>❌ ' + esc(item.wrong) + '</b> → 🗣 정정 멘트: ' + esc(item.ment);
+      var bl = $('misBannerLine'); if(bl) bl.innerHTML = '<b>❌ ' + esc(item.wrong) + '</b>';
+      var btx = $('misBannerMentTx'); if(btx) btx.textContent = item.ment;
+      var bn = $('misBannerN'); if(bn){ bn.textContent = '누적 ' + n + '건'; bn.classList.remove('hide'); }
       ban.classList.remove('hide');
+      if((S.misAlert || {}).vis === false) ban.classList.add('hide');   /* v26.33: 경보 시각 OFF */
     }
     if(S.mis.timer){ clearTimeout(S.mis.timer); }
     S.mis.timer = setTimeout(function(){ hideMisinfoCard(); }, MIS_HOLD_MS);
     S.mis.holdUntil = Date.now() + MIS_HOLD_MS;
     renderMisLog();
+    misAlertFire(item);   /* v26.33: 깜빡임(3.6초)→빨간 테두리 유지 · 짧은 흔들기 · 효과음/진동 ON 시 1회 비프 */
     pipSync();   /* v26.31: 항상위 미니창에 오정보 배너 즉시 미러링 */
   }
   function toggleMisLog(){
@@ -4098,6 +4244,22 @@
           if(now - ((S.mis.cooldown && S.mis.cooldown[er.id]) || 0) < MIS_COOLDOWN_MS) continue;
           S.mis.cooldown[er.id] = now;
           out.push({ t: now, id: er.id, no: er.no, cat: er.c, wrong: eh.wrong || '', truth: eh.truth || '', ment: eh.ment || '' });
+        }
+      }
+      /* v26.33: 결합 명의자·동거인·구결합 정밀 규칙 — 공식 안내·정희수 님 결합 자료(2026-12-29) 대조, 같은 절에서 이미 걸렸으면 생략 */
+      if(!clauseHit){
+        for(var ki = 0; ki < COMBO_MIS.length; ki++){
+          var kr = COMBO_MIS[ki];
+          if(seen[kr.id]) continue;
+          var kh = null;
+          try{ kh = kr.test(cl); }catch(e3){ kh = null; }
+          if(!kh) continue;
+          seen[kr.id] = 1;
+          if(now - ((S.mis.cooldown && S.mis.cooldown[kr.id]) || 0) < MIS_COOLDOWN_MS) continue;
+          S.mis.cooldown[kr.id] = now;
+          out.push({ t: now, id: kr.id, no: kr.no, cat: kr.c, wrong: kh.wrong || '', truth: kh.truth || '', ment: kh.ment || '' });
+          clauseHit = true;
+          break;
         }
       }
     }
@@ -6630,7 +6792,14 @@
     + '#pmHook{font-size:11.5px;font-weight:900;color:#fde68a;line-height:1.35}'
     + '.pichips{display:flex;gap:3px;flex-wrap:wrap}'
     + '.pichips span{font-size:9.5px;font-weight:900;background:#1e293b;border:1px solid #475569;color:#cbd5e1;border-radius:999px;padding:1px 6px}'
-    + '.pifoot{font-size:9px;font-weight:800;color:#64748b;line-height:1.3}';
+    + '.pifoot{font-size:9px;font-weight:800;color:#64748b;line-height:1.3}'
+    /* v26.33: PiP 경보 깜빡임·흔들기 미러링 */
+    + '@keyframes misinfoShake{0%,100%{transform:translateX(0)} 12%{transform:translateX(-6px)} 26%{transform:translateX(6px)} 40%{transform:translateX(-4px)} 54%{transform:translateX(4px)} 68%{transform:translateX(-2px)} 82%{transform:translateX(2px)} 92%{transform:translateX(-1px)}}'
+    + '@keyframes misPipFlash{0%,100%{background:#7f1d1d;border-color:#f87171;box-shadow:0 0 0 2px rgba(248,113,113,.25)} 50%{background:#dc2626;border-color:#fff;box-shadow:0 0 0 5px rgba(239,68,68,.7)}}'
+    + '.pimis.mis-alert{border:3px solid #ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.55)}'
+    + '.pimis.mis-flash{animation:misPipFlash .45s ease-in-out 8}'
+    + '.pipwrap.misinfo-shake{animation:misinfoShake .62s ease-in-out 1}'
+    + '@media (prefers-reduced-motion: reduce){.pimis.mis-flash{animation:none !important} .pipwrap.misinfo-shake{animation:none !important}}';
   var PIP_BODY = '<div class="pipwrap">'
     + '<div class="piph"><b>🎙 상담네비</b><span id="pmMode" class="pimode">—</span><button type="button" id="pmOff" title="미니창을 닫고 원창으로 복귀">OFF · 원창 복귀</button></div>'
     + '<div id="pmMis" class="pimis hide"><div class="pimis-h">🚨 오정보 주의</div><div id="pmMisWrong" class="piwrong"></div><div id="pmMisMent" class="piment"></div></div>'
@@ -6655,6 +6824,10 @@
     var misCard = $('misCard');
     var misActive = null;
     if(S.mis && S.mis.active && Date.now() < (S.mis.holdUntil || 0) && misCard && !misCard.classList.contains('hide')) misActive = S.mis.active;
+    var misVis = (S.misAlert || {}).vis !== false;   /* v26.33: 경보 시각 OFF면 PiP 경보 배너도 숨김 */
+    var misNow = Date.now();
+    var misFlash = !!(misActive && misVis && S.mis.flashAt && (misNow - S.mis.flashAt) < MIS_FLASH_MS);
+    var misShake = !!(misActive && misVis && S.mis.shakeAt && (misNow - S.mis.shakeAt) < MIS_SHAKE_MS);
     var sk = currentActiveSkill();
     var kick = '', hook = '';
     if(sk === 'wireless'){
@@ -6679,7 +6852,8 @@
     for(var c = 0; c < chipEls.length; c++){ if(!chipEls[c].classList.contains('hide')){ var v = chipEls[c].getAttribute('data-v') || ''; if(v) chips.push(v); } }
     return {
       mode: (SKILL_LABEL[sk] || sk) + (S.prodMode === 'auto' ? ' · 자동' : ' · 잠금'),
-      misOn: !!misActive, misWrong: misActive ? (misActive.wrong || '') : '', misMent: misActive ? (misActive.ment || '') : '',
+      misOn: !!(misActive && misVis), misAlert: !!(misActive && misVis), misFlash: misFlash, misShake: misShake, misSeq: (S.mis && S.mis.seq) || 0,
+      misWrong: misActive ? (misActive.wrong || '') : '', misMent: misActive ? (misActive.ment || '') : '',
       lab1: o.heroLab1 || '고객제안가', val1: o.heroVal1 || '—', lab2: o.heroLab2 || '추가지원금', val2: o.heroVal2 || '—',
       cond: o.cond || '', ment: o.ment || '', basis: o.basis || '', lines: o.lines || [],
       temp: S.temp || 'green', radarUp: up, radarAns: (S.currentNode ? (S.currentNode + ' ' + (nodeById(S.currentNode) ? (nodeById(S.currentNode).title || '') : '')) : '–'), radarCau: cau, radarNeed: needs.length ? needs.join(' · ') : '–',
@@ -6690,7 +6864,17 @@
   function paintPip(doc, sn){
     pipSet(doc, 'pmMode', sn.mode);
     var mis = doc.getElementById('pmMis');
-    if(mis){ if(sn.misOn) mis.classList.remove('hide'); else mis.classList.add('hide'); }
+    if(mis){
+      if(sn.misOn) mis.classList.remove('hide'); else mis.classList.add('hide');
+      mis.classList.toggle('mis-alert', !!sn.misAlert);
+      mis.classList.toggle('mis-flash', !!sn.misFlash);
+    }
+    var pwrap = doc.querySelector ? doc.querySelector('.pipwrap') : null;
+    if(pwrap){
+      if(sn.misShake && !pwrap.classList.contains('misinfo-shake')){ pwrap.classList.remove('misinfo-shake'); void pwrap.offsetWidth; pwrap.classList.add('misinfo-shake'); }
+      else if(!sn.misShake && pwrap.classList.contains('misinfo-shake')) pwrap.classList.remove('misinfo-shake');
+      pwrap.setAttribute('data-mis-seq', String(sn.misSeq || 0));
+    }
     pipSet(doc, 'pmMisWrong', sn.misWrong);
     pipSet(doc, 'pmMisMent', sn.misMent);
     pipSet(doc, 'pmLab1', sn.lab1);
@@ -6973,8 +7157,13 @@
     pipText: function(){ try{ return (S.pip && S.pip.doc && S.pip.doc.body) ? S.pip.doc.body.innerText : ''; }catch(e){ return ''; } },
     pipNode: function(id){ try{ if(!S.pip || !S.pip.doc) return null; var el = S.pip.doc.getElementById(id); if(!el) return null; if(el.classList.contains('hide')) return null; return el.innerText || el.textContent || ''; }catch(e){ return null; } },
     extMis: function(t){ var o = []; for(var i = 0; i < MIS_EXT_RULES.length; i++){ var r = MIS_EXT_RULES[i]; var h = null; try{ h = r.test(String(t || '')); }catch(e){ h = null; } if(h) o.push({ id: r.id, no: r.no, wrong: h.wrong || '' }); } return o; },
+    comboMis: function(t){ var o = []; for(var i = 0; i < COMBO_MIS.length; i++){ var r = COMBO_MIS[i]; var h = null; try{ h = r.test(String(t || '')); }catch(e){ h = null; } if(h) o.push({ id: r.id, no: r.no, wrong: h.wrong || '', truth: h.truth || '', ment: h.ment || '' }); } return o; },
+    ruleHit: function(id, t){ for(var i = 0; i < MIS_RULES.length; i++){ if(MIS_RULES[i].id === id){ try{ var h = MIS_RULES[i].test(String(t || '')); return h ? { id: id, no: MIS_RULES[i].no, wrong: h.wrong || '', truth: h.truth || '', ment: h.ment || '' } : null; }catch(e){ return null; } } } return null; },
+    misAlert: function(){ return { vis: !!(S.misAlert && S.misAlert.vis), snd: !!(S.misAlert && S.misAlert.snd), flashAt: (S.mis && S.mis.flashAt) || 0, shakeAt: (S.mis && S.mis.shakeAt) || 0, beeps: (S.mis && S.mis.beeps) || 0, vibrates: (S.mis && S.mis.vibrates) || 0, seq: (S.mis && S.mis.seq) || 0 }; },
     mis: function(){ return S.mis ? { active: S.mis.active ? { id: S.mis.active.id, wrong: S.mis.active.wrong, ment: S.mis.active.ment } : null, count: (S.mis.items || []).length, holdUntil: S.mis.holdUntil } : null; },
     pipClick: function(id){ try{ if(S.pip && S.pip.doc){ var el = S.pip.doc.getElementById(id); if(el){ el.click(); return true; } } }catch(e){ } return false; },
+    pipClass: function(id){ try{ if(!S.pip || !S.pip.doc) return null; var el = S.pip.doc.getElementById(id); return el ? String(el.className) : null; }catch(e){ return null; } },
+    pipWrapClass: function(){ try{ if(!S.pip || !S.pip.doc) return null; var el = S.pip.doc.querySelector('.pipwrap'); return el ? String(el.className) : null; }catch(e){ return null; } },
     pipWinClose: function(){ try{ if(S.pip && S.pip.win) S.pip.win.close(); }catch(e){ } },
     live: function(){ return { ok: LIVE.ok, err: LIVE.err, warn: LIVE.warn, fetchedAt: LIVE.fetchedAt, internet: !!INT_DATA, rental: !!RENTAL_DATA, matdori: !!PUBLIC_MAT, coach: !!PUBLIC_COACH }; },
     data: function(){ return { int: INT_DATA, rental: RENTAL_DATA, mat: PUBLIC_MAT, coach: PUBLIC_COACH }; },
@@ -7176,6 +7365,236 @@
       } }
   ];
   var MIS_EXT_RULES = INT_MIS.concat(RENT_MIS);
+
+  /* ══════════ v26.33: 결합 명의자·동거인·구결합/신규결합 정밀 규칙 (2-6 ~ 2-17)
+     공식 안내 대조(SKT B world FAQ·T world 상품원장 / KT 약관 고시 / LG U+ FAQ) + 정희수 님 결합 자료(3사 15장, 2026-12-29).
+     기존 54규칙은 그대로 두고, 2-2·2-3과 중복되는 신규가입·구성원 추가 문장은 보강된 2-2·2-3이 처리한다. ══════════ */
+  function misComboCarrier(t){
+    if(/(?:SKT|SK텔레콤|SK\s*텔레콤|SK\s*브로드밴드|SKB|에스케이|\bSK\b)/i.test(t)) return 'SK';
+    if(/(?:KT|케이티|olleh|올레)/i.test(t)) return 'KT';
+    if(/(?:LG|U\+|유플러스|엘지|헬로비전)/i.test(t)) return 'LG';
+    return '';
+  }
+  var COMBO_MIS = [
+    { no: '2-6', id: 'combo_name_diff_never', c: '결합',
+      preview: '"인터넷·휴대폰 명의자 같아야 / 명의자가 다르면 결합 불가" 단정 → KT·LG는 가족 명의면 가능, SKT는 같은 명의 휴대폰 1회선 필수·가족 휴대폰은 명의 달라도 추가·동거인 1명은 등본',
+      test: function(t){
+        if(!/명의|이름/.test(t)) return null;
+        var m = t.match(/(?:인터넷|유선|IPTV|TV|티비)[^.!?]{0,14}명의(?:자|주)?[^.!?]{0,16}(?:휴대폰|핸드폰|폰|모바일)[^.!?]{0,10}명의(?:자|주)?[^.!?]{0,12}(?:같아야|동일해야|똑같아야|일치해야|같은\s*(?:사람|분|명의)|동일인)/)
+             || t.match(/(?:명의(?:자|주)?|이름)(?:가|이|랑|은|는|만|도)?\s*(?:다르|틀리|달라|다를)[^.!?]{0,18}(?:결합|묶)[^.!?]{0,12}(?:안\s*(?:돼|됩|되|되요|됨|된다|되나|되는)|불가|못\s*(?:해|합|한|해요|씀|쓴|쓸)|어렵|힘들)/)
+             || t.match(/(?:명의(?:자|주)?|이름)(?:가|이|랑|은|는|만|도)?\s*(?:다르|틀리|달라)[^.!?]{0,12}(?:무조건|절대|전부|아예|다)\s*(?:안\s*(?:돼|됩|되)|불가|못\s*해)/);
+        if(!m) return null;
+        var rest = t.replace(m[0], ' ');
+        if(MIS_NEG_STRONG.test(rest)) return null;
+        /* 정상 안내(명의가 달라도 가족이면 가능)는 오탐 제외 */
+        if(/(?:달라도|다르더라도|틀려도)[^.!?]{0,16}(?:가족|동거인)[^.!?]{0,16}(?:가능|돼|됩니다|되요|됨|할\s*수)/.test(t)) return null;
+        if(/(?:가족|가족관계|동거인|등본|증명서)[^.!?]{0,16}명의(?:가|이|만)?\s*(?:달라도|다르더라도|틀려도)[^.!?]{0,14}(?:가능|돼|됩니다|되요|추가|결합)/.test(t)) return null;
+        var c = misComboCarrier(t);
+        var claimSame = /(?:같아야|동일해야|똑같아야|일치해야|같은\s*(?:사람|분|명의)|동일인)/.test(m[0]);
+        if(claimSame && c === 'SK' && !/(?:가족|모두|전부|무조건|다\s*(?:안|불가))/.test(t)) return null;   /* SKT는 같은 명의 휴대폰 1회선이 실제 필수 — 정상 안내 */
+        /* SKT의 '명의 다르면 1:1 결합 불가'는 사실 — 가족·동거인·무조건 단정이 없으면 정상 안내 */
+        if(!claimSame && c === 'SK' && !/(?:가족|동거인|무조건|절대|전부|아예|다\s*(?:안|불가)|본인\s*명의|회선)/.test(t)) return null;
+        var truth, ment;
+        if(c === 'SK'){
+          truth = 'SKT 요즘가족결합: 인터넷과 같은 명의의 휴대폰 1회선이 필수 — 명의가 다른 휴대폰·인터넷 1:1만으로는 불가. 단 가족관계증명서로 입증되는 가족 휴대폰은 명의가 달라도 추가 가능, 같은 주소 동거인 1명(예비부부 포함)은 주민등록표등본으로 가능. 인터넷 명의자는 SK 휴대폰 필수·본인 명의 1회선만 결합';
+          ment = 'SKT 요즘가족결합은 인터넷과 같은 명의의 휴대폰 1회선이 필수라 명의가 다른 1:1 결합은 불가하지만, 가족관계증명서로 입증되는 가족 휴대폰은 명의가 달라도 추가 가능하고 같은 주소 동거인 1명(주민등록표등본)도 됩니다.';
+        } else if(c === 'KT'){
+          truth = 'KT 총액결합할인: 인터넷 명의자 기준으로 모바일 명의자가 동일인이거나 가족관계(본인·배우자 직계존비속·형제자매·며느리·사위)면 명의가 달라도 결합 가능 — 일반 동거인 불가, 예비부부는 신혼미리결합(청첩장·예식장 계약서·등본 동거인 표기). KT는 인터넷 명의자가 KT 미사용 가능·본인 명의 2회선까지 결합';
+          ment = 'KT 총액결합할인은 인터넷 명의자 기준으로 모바일이 동일인 또는 가족관계면 명의가 달라도 결합 가능해요(일반 동거인 불가, 예비부부는 신혼미리결합). KT는 인터넷 명의자가 KT를 안 써도 되고 본인 명의 2회선까지 됩니다.';
+        } else if(c === 'LG'){
+          truth = 'LG U+ 참 쉬운 가족결합: 가족 대표자의 가족 명의면 휴대폰·인터넷 명의가 달라도 결합 가능(가족관계 서류 제출) — 가족 대표자의 배우자·직계존비속·형제자매·사위·며느리·배우자의 부모·형제자매. LG U+는 인터넷 명의자 U+ 미사용 가능·본인 명의 다회선 결합 가능';
+          ment = 'LG U+ 참 쉬운 가족결합은 가족 대표자의 가족 명의면 명의가 달라도 결합 가능해요(가족관계 서류 제출). 인터넷 명의자가 U+를 안 써도 되고 본인 명의 다회선도 됩니다.';
+        } else {
+          truth = '명의가 달라도 가족이면 결합되는 경우가 있음 — KT 총액결합은 인터넷 명의자 기준 가족관계면 명의 달라도 가능, LG U+ 참 쉬운 가족결합은 가족 대표의 가족 명의면 가능, SKT 요즘가족결합은 같은 명의 휴대폰 1회선이 필수이고 가족 휴대폰은 명의가 달라도 추가·동거인 1명은 등본으로 가능';
+          ment = '명의가 달라도 가족이면 결합되는 경우가 있어요 — KT 총액결합·LG U+ 참 쉬운 가족결합은 가족 명의면 가능하고, SKT 요즘가족결합은 같은 명의 휴대폰 1회선이 필수에 가족 휴대폰은 명의가 달라도 추가됩니다.';
+        }
+        return { wrong: m[0], truth: truth, ment: ment };
+      } },
+    { no: '2-7', id: 'combo_together_any', c: '결합',
+      preview: '"친구·지인·동거인도 같이 살면 결합" → 같은 주소 동거인 1명은 SKT 요즘가족결합만(주민등록표등본) · KT·LG 불가 · 같이 살지 않는 친구·지인 불가',
+      test: function(t){
+        if(!/(?:친구|지인|동거인|동거|룸메|함께\s*살|같이\s*살|같은\s*집|한\s*집|같은\s*주소|주소\s*같)/.test(t)) return null;
+        if(!/(?:결합|묶)/.test(t)) return null;
+        if(/투게더/.test(t) && /(?:친구|지인|연인)/.test(t)) return null;   /* LG U+ 투게더 친구·연인은 정상 안내 */
+        var m = t.match(/(?:친구|지인|동거인|동거|룸메|함께\s*살|같이\s*살|같은\s*집|한\s*집|같은\s*주소)[^.!?]{0,22}(?:결합|묶)[^.!?]{0,12}(?:돼|됩니다|되요|된다|가능|할\s*수|해\s*드려|해드려|가능해요)/)
+             || t.match(/(?:결합|묶)[^.!?]{0,14}(?:친구|지인|동거인|같이\s*살|같은\s*주소)[^.!?]{0,12}(?:돼|됩니다|되요|된다|가능|할\s*수)/);
+        if(!m) return null;
+        var rest = t.replace(m[0], ' ');
+        if(MIS_NEG_STRONG.test(rest)) return null;
+        if(/(?:안\s*(?:돼|됩|되)|불가|못\s*(?:해|합|한)|안\s*된다)/.test(t)) return null;   /* "동거인은 불가" 같은 올바른 부정 안내 제외 */
+        var c = misComboCarrier(t);
+        var live = /(?:같이\s*살|같은\s*주소|같은\s*집|한\s*집|동거인?|룸메|주소\s*같|예비\s*부부)/.test(t);
+        if(live){
+          if(c === 'SK') return null;   /* SKT 요즘가족결합은 같은 주소 동거인 1명(예비부부 포함) 주민등록표등본으로 가능 */
+          if(c === 'KT') return { wrong: m[0],
+            truth: 'KT 총액결합할인은 일반 동거인(같이 사는 친구 포함) 불가 — 인터넷 명의자 기준 가족관계만. 예비부부만 신혼미리결합(종이 청첩장·예식장 계약서·주민등록등본 동거인 표기)으로 가능',
+            ment: 'KT 총액결합은 같이 사는 동거인·친구는 안 돼요 — 가족관계만 가능하고, 예비부부만 신혼미리결합(청첩장·예식장 계약서·등본 동거인 표기)으로 됩니다.' };
+          if(c === 'LG') return { wrong: m[0],
+            truth: 'LG U+ 참 쉬운 가족결합은 가족 대표자의 배우자·직계존비속·형제자매·사위·며느리·배우자의 부모·형제자매만 — 동거인·친구 불가(LG U+ 투게더 결합만 친구·연인 가능)',
+            ment: 'LG U+ 참 쉬운 가족결합은 가족 명의만 돼요 — 동거인·친구는 불가합니다(U+ 투게더 결합만 친구·연인 예외).' };
+          return { wrong: m[0],
+            truth: '같은 주소 동거인 1명(예비부부 포함)은 SKT 요즘가족결합만 주민등록표등본(동거인 표기)으로 가능 — KT 총액결합은 일반 동거인 불가(예비부부는 신혼미리결합), LG U+ 참 쉬운 가족결합은 동거인 불가(U+ 투게더는 친구·연인 예외). 같이 살지 않는 친구·지인은 어느 통신사도 불가',
+            ment: '같은 주소 동거인 1명은 SKT 요즘가족결합만 주민등록표등본으로 가능해요 — KT·LG 참 쉬운 가족결합은 동거인 불가(예비부부 KT 신혼미리결합·LG U+ 투게더는 예외)이고, 같이 살지 않는 친구·지인은 어느 통신사도 안 됩니다.' };
+        }
+        return { wrong: m[0],
+          truth: '같이 살지 않는 친구·지인은 가족결합 불가 — 가족관계증명서상 가족만 가능. 같은 주소 동거인 1명(예비부부 포함)은 SKT 요즘가족결합만 주민등록표등본으로 가능, LG U+ 투게더만 친구·연인 가능',
+          ment: '같이 살지 않는 친구·지인은 가족결합이 안 돼요 — 가족관계증명서상 가족만 가능하고, 같은 주소 동거인 1명은 SKT 요즘가족결합만(주민등록표등본), LG U+ 투게더는 친구·연인 예외입니다.' };
+      } },
+    { no: '2-8', id: 'kt_old_rate_max', c: '결합',
+      preview: '위험도 MAX — KT 구결합(정률형할인) 건드려도/회선 추가해도 됨 → 회선 추가 불가, 절대 유지(LTE 회선당 10%·5인 50%, 5G 5인 30%)',
+      test: function(t){
+        if(!/(?:구\s*결합|정률형)/.test(t)) return null;
+        if(/(?:SKT|SK|LG|U\+|유플러스)/i.test(t) && !/(?:KT|케이티)/.test(t)) return null;
+        if(!/(?:회선\s*추가|추가|변경|바꿔|바꾸|건드려|건들여|건드리|해지|전환|옮겨|낮춰|낮추)/.test(t)) return null;
+        if(!/(?:돼|되요|됩니다|된다|가능|괜찮|해도|하셔도|할\s*수|문제\s*없)/.test(t)) return null;
+        if(/(?:불가|안\s*(?:돼|됩|되는)|못\s*(?:해|합|한)|절대\s*(?:건들|유지|네버)|위험도|없어요|없습니다)/.test(t)) return null;
+        if(MIS_NEG_STRONG.test(t)) return null;
+        var m = t.match(/(?:구\s*결합|정률형(?:\s*할인)?)[^.!?]{0,26}(?:회선\s*추가|추가|변경|바꿔|바꾸|건드려|건들여|건드리|해지|전환|옮겨)/);
+        return { wrong: (m ? m[0] : t.slice(0, 60)),
+          truth: '위험도 MAX — KT 구결합(정률형할인)은 회선 추가 불가·절대 건드리지 말고 유지. LTE 회선당 10% 추가할인(5인 50%), 5G 5인 기준 최대 30%(1인 10%, 회선당 5% 추가할인)',
+          ment: '⚠️ 위험도 MAX — KT 구결합(정률형할인)은 회선 추가가 안 돼요. 절대 건드리지 말고 그대로 유지하셔서 LTE 5인 50%·5G 5인 30% 할인을 그대로 받게 하셔야 합니다.' };
+      } },
+    { no: '2-9', id: 'kt_premium_change', c: '결합',
+      preview: '초기 프리미엄 결합(데이터ON비디오 69,000) 요금제 변경해도 됨 → 25% 할인 복구 불가, 변경 전 반드시 안내',
+      test: function(t){
+        if(!/(?:프리미엄\s*(?:가족|싱글)?\s*결합|데이터\s*ON\s*비디오|데이터온\s*비디오|69,?000)/i.test(t)) return null;
+        if(!/(?:요금제|플랜)[^.!?]{0,10}(?:변경|바꿔|바꾸|낮춰|낮추|올려|올리|상향|하향)/.test(t)) return null;
+        if(!/(?:돼|되요|됩니다|된다|가능|괜찮|해도|하셔도|할\s*수)/.test(t)) return null;
+        if(/(?:복구\s*불가|복구불가|복구\s*안|불가|안\s*(?:돼|됩|되는)|못\s*(?:해|합|한)|변동\s*안내|주의|필수\s*안내|없어요|없습니다)/.test(t)) return null;
+        if(MIS_NEG_STRONG.test(t)) return null;
+        var m = t.match(/(?:프리미엄\s*(?:가족|싱글)?\s*결합|데이터\s*ON\s*비디오|데이터온\s*비디오)[^.!?]{0,26}(?:요금제|플랜)[^.!?]{0,10}(?:변경|바꿔|바꾸|낮춰|낮추|올려|올리|상향|하향)[^.!?]{0,12}(?:돼|되요|됩니다|된다|가능|괜찮|해도|하셔도|할\s*수)/)
+             || t.match(/(?:요금제|플랜)[^.!?]{0,10}(?:변경|바꿔|바꾸)[^.!?]{0,16}(?:프리미엄\s*(?:가족|싱글)?\s*결합|데이터\s*ON\s*비디오)[^.!?]{0,14}(?:돼|됩니다|된다|가능|괜찮|해도)/);
+        return { wrong: (m ? m[0] : t.slice(0, 60)),
+          truth: '초기 프리미엄 결합은 데이터ON비디오 69,000원 요금제도 25% 할인 가능(유지 고객 존재) — 요금제 변경 시 25% 할인 복구 불가, 변경 전 반드시 고객 안내',
+          ment: '초기 프리미엄 결합은 데이터ON비디오 69,000원으로도 25% 할인을 받는 경우가 있어요 — 요금제를 바꾸면 25% 할인이 복구 불가하니 변경 전에 꼭 안내해야 합니다.' };
+      } },
+    { no: '2-10', id: 'kt_wireless_m1', c: '결합',
+      preview: 'KT 무선할인 M+1 넘겨도 바로 할인 → 가입월 다음 달(M+1) 이내 결합해야 할인 · 이후 결합은 할인 불가',
+      test: function(t){
+        if(!/(?:무선\s*할인|무선할인)/.test(t)) return null;
+        if(!/(?:M\s*\+\s*1|엠\s*플러스\s*1|익월|다음\s*달|한\s*달|1\s*개월)/i.test(t)) return null;
+        if(!/(?:넘겨|넘기|지나|경과|지난|후|이후)/.test(t)) return null;
+        if(!/(?:돼|되요|됩니다|된다|가능|괜찮|할인|해도)/.test(t)) return null;
+        if(/(?:할인\s*불가|할인\s*안|불가|안\s*(?:돼|됩|되는)|못\s*(?:해|합|한)|이내|필수|없어요|없습니다)/.test(t)) return null;
+        if(MIS_NEG_STRONG.test(t)) return null;
+        return { wrong: t.slice(0, 60),
+          truth: 'KT 무선할인은 가입월의 다음 달(M+1) 이내 결합해야 할인 — 이후 결합은 가능하나 할인 불가(추후 재약정·기변 시 할인 가능). 우리가족·친구사이·Y끼리 등 결합조건 확인',
+          ment: 'KT 무선할인은 가입월 다음 달(M+1) 안에 결합하셔야 할인이 돼요 — 넘기면 결합은 되지만 할인은 없습니다(추후 재약정·기변 시 할인 가능).' };
+      } },
+    { no: '2-11', id: 'skt_onfamily_keep_max', c: '결합',
+      preview: '위험도 MAX — SKT 온가족할인 건드려도/회선 추가해도 됨 → 회선 추가 불가, 절대 유지(30년 이상 30%·구 순액 50%, 요금제 변경 시 할인율 변동 안내)',
+      test: function(t){
+        if(!/온가족\s*할인/.test(t)) return null;
+        if(!/(?:건드려|건들여|건드리|회선\s*추가|추가|변경|바꿔|바꾸|해지|전환|옮겨|낮춰|낮추)/.test(t)) return null;
+        if(!/(?:돼|되요|됩니다|된다|가능|괜찮|해도|하셔도|할\s*수|문제\s*없)/.test(t)) return null;
+        if(/(?:불가|안\s*(?:돼|됩|되는)|못\s*(?:해|합|한)|절대\s*(?:건들|유지|네버)|위험도|변동\s*안내|없어요|없습니다|유지\s*(?:됩니다|되요|돼요|돼|된다)|그대로\s*유지)/.test(t)) return null;
+        if(MIS_NEG_STRONG.test(t)) return null;
+        var m = t.match(/온가족\s*할인[^.!?]{0,26}(?:건드려|건들여|건드리|회선\s*추가|추가|변경|바꿔|바꾸|해지|전환|옮겨)[^.!?]{0,14}(?:돼|되요|됩니다|된다|가능|괜찮|해도|하셔도|할\s*수)/)
+             || t.match(/(?:건드려|건들여|회선\s*추가|변경|바꿔)[^.!?]{0,12}(?:돼|되요|됩니다|된다|가능|괜찮|해도)[^.!?]{0,14}온가족\s*할인/);
+        return { wrong: (m ? m[0] : t.slice(0, 60)),
+          truth: '위험도 MAX — SKT 온가족할인은 회선 추가 불가·절대 건드리지 말고 유지(5G 30년 이상 30%·구 순액요금제 30년 이상 50%). 요금제 변경 시 할인율 변동을 반드시 안내. 신규 가입은 2026-07-31 종료',
+          ment: '⚠️ 위험도 MAX — SKT 온가족할인은 회선 추가가 안 되고 절대 건드리면 안 돼요(30년 이상 30%, 구 순액은 50%). 요금제를 바꾸면 할인율이 달라지니 변경 전 꼭 안내하세요.' };
+      } },
+    { no: '2-12', id: 'skt_breakup_notice', c: '결합',
+      preview: 'SKT [결합해지] 문자 = 그냥 놔둬도 됨/결합 해지됨 → 해지가 아닌 회선 1개 이탈임을 고객에게 필수 안내(VOC 주의)',
+      test: function(t){
+        if(!/결합\s*해지/.test(t)) return null;
+        if(/(?:KT|LG|U\+|유플러스)/i.test(t) && !/(?:SKT|SK|에스케이)/i.test(t)) return null;
+        if(!/(?:문자|문구|알림|왔|온다|오면|온\s*거)/.test(t)) return null;
+        var m = t.match(/결합\s*해지[^.!?]{0,18}(?:문자|문구|알림)[^.!?]{0,22}(?:그냥|놔두|놓아두|무시|신경\s*(?:안|쓰지)|괜찮|상관\s*없|해지된|다\s*해지|전체\s*해지|해지\s*됐|해지\s*다|끝난)/)
+             || t.match(/(?:그냥|놔두|놓아두|무시)[^.!?]{0,12}결합\s*해지/);
+        if(!m) return null;
+        if(/(?:해지가\s*아니|해지된\s*게\s*아니|회선\s*1|회선만|회선\s*이탈|필수\s*안내|VOC|빠진)/.test(t)) return null;
+        if(MIS_NEG_STRONG.test(t)) return null;
+        return { wrong: m[0],
+          truth: 'SKT는 결합 구성원 1명만 빠져도 [결합해지] 문구로 문자가 발송되지만 실제 해지가 아니라 회선 1개만 빠진 것 — 고객에게 해지가 아닌 회선 이탈임을 필수 안내(VOC 주의)',
+          ment: 'SKT [결합해지] 문자는 해지가 아니라 구성원 1명이 빠진 거예요 — 그냥 놔두면 오해하니, 결합 해지가 아니라 회선만 빠진 거라고 고객님께 꼭 안내해 주세요(VOC 주의).' };
+      } },
+    { no: '2-13', id: 'lg_together_teen', c: '결합',
+      preview: 'LG U+ 투게더 결합 청소년 추가할인 가능 → 2026년 12월부터 불가 · 투게더는 85,000원 이상만 유지·하향 시 해제',
+      test: function(t){
+        if(!/투게더/.test(t)) return null;
+        if(!/청소년/.test(t)) return null;
+        if(!/(?:할인|추가\s*할인|혜택)[^.!?]{0,12}(?:가능|돼|됩니다|되요|받을|받|유지|된다)/.test(t)) return null;
+        if(/(?:불가|안\s*(?:돼|됩|되는)|못\s*(?:해|합|한)|종료|폐지|없어|없습니다|제외)/.test(t)) return null;
+        if(MIS_NEG_STRONG.test(t)) return null;
+        return { wrong: t.slice(0, 60),
+          truth: 'LG U+ 투게더 결합 청소년 추가할인은 2026년 12월부터 불가 — 투게더 결합은 85,000원 이상 요금제 구성원만 유지, 요금제 하향 시 해당 회선 결합 해제',
+          ment: 'LG U+ 투게더 결합 청소년 추가할인은 2026년 12월부터 없어졌어요 — 투게더는 85,000원 이상 요금제만 유지되고, 요금제를 내리면 해당 회선 결합이 해제됩니다.' };
+      } },
+    { no: '2-14', id: 'lg_family_infinite_longterm_max', c: '결합',
+      preview: '위험도 MAX — 가무사 무무선 장기고객할인(15~29년 11,000원·30년+ 22,000원) 건드려도 됨 → 절대 건들지 말 것',
+      test: function(t){
+        if(!/(?:가무사|가족무한\s*사랑)/.test(t)) return null;
+        if(!/(?:무무선|장기\s*(?:고객)?\s*할인|장기할인|15\s*년|30\s*년)/.test(t)) return null;
+        if(!/(?:건드려|건들여|건드리|바꿔|바꾸|변경|해지|전환|옮겨|끊|낮춰|낮추|추가)/.test(t)) return null;
+        if(!/(?:돼|되요|됩니다|된다|가능|괜찮|해도|하셔도|할\s*수|문제\s*없)/.test(t)) return null;
+        if(/(?:불가|안\s*(?:돼|됩|되는)|못\s*(?:해|합|한)|절대\s*(?:건들|유지|네버)|위험도|없어요|없습니다|종료)/.test(t)) return null;
+        if(MIS_NEG_STRONG.test(t)) return null;
+        return { wrong: t.slice(0, 60),
+          truth: '위험도 MAX — 가무사(가족무한사랑) 무무선은 장기고객할인이 추가 적용(15~29년 월 11,000원·30년 이상 월 22,000원) — 장기할인 받는 고객은 절대 건들지 말 것',
+          ment: '⚠️ 위험도 MAX — 가무사 무무선 장기고객할인(15~29년 월 11,000원·30년 이상 월 22,000원)은 절대 건들지 마세요. 해지·변경하면 장기할인을 잃습니다.' };
+      } },
+    { no: '2-15', id: 'lg_clubplus_max', c: '결합',
+      preview: '위험도 MAX — 구 가족무한사랑클럽(Club Plus) 신규·26년 12월 이후 추가/재가입 가능 → 신규·추가·탈퇴자 재가입 불가, 절대 유지',
+      test: function(t){
+        if(!/(?:가족무한\s*사랑\s*클럽|가무사\s*클럽|클럽\s*플러스|Club\s*Plus|구\s*클럽)/i.test(t)) return null;
+        if(!/(?:신규|가입|추가|재가입|탈퇴|해지|건드려|건들여|변경|바꿔)/.test(t)) return null;
+        if(!/(?:가능|돼|됩니다|되요|된다|괜찮|해도|하셔도|할\s*수|문제\s*없)/.test(t)) return null;
+        if(/(?:불가|안\s*(?:돼|됩|되는)|못\s*(?:해|합|한)|절대\s*(?:건들|유지)|위험도)/.test(t)) return null;
+        if(MIS_NEG_STRONG.test(t)) return null;
+        return { wrong: t.slice(0, 60),
+          truth: '위험도 MAX — 구 가족무한사랑클럽(Club Plus)은 신규가입 불가, 2026년 12월부터 결합 구성원 추가·탈퇴 구성원 재가입 불가 (인터넷 없이 모바일 최대 5회선·회선 수 할인: 2회선 5,500 / 3회선 9,900 / 4회선 15,400 / 5회선 27,500원). 절대 유지',
+          ment: '⚠️ 위험도 MAX — 구 가족무한사랑클럽(Club Plus)은 신규가입도 안 되고, 2026년 12월부터는 구성원 추가·탈퇴자 재가입도 안 돼요. 절대 건드리지 말고 유지하셔야 합니다.' };
+      } },
+    { no: '2-16', id: 'combo_base_condition', c: '결합',
+      preview: 'KT·SKT·LG 기본 조건 혼동(인터넷 명의자 휴대폰 필수 여부·본인 명의 회선 수) → KT·LG는 인터넷 명의자 미사용 가능, SKT는 SK 휴대폰 필수·본인 명의 1회선만, KT 본인 명의 2회선·LG 다회선',
+      test: function(t){
+        if(!/(?:인터넷\s*명의자|본인\s*명의|1\s*회선만|2\s*회선까지|다회선)/.test(t)) return null;
+        if(!/(?:결합|묶)/.test(t)) return null;
+        var c = misComboCarrier(t), m = null, ment = '', truth = '';
+        if(c === 'KT'){
+          m = t.match(/(?:인터넷\s*명의자)[^.!?]{0,22}KT\s*(?:휴대폰|폰|요금제)?[^.!?]{0,8}(?:써야|사용해야|쓰고|사용하고|이용해야|있어야)/)
+           || t.match(/(?:KT|케이티)[^.!?]{0,22}본인\s*명의[^.!?]{0,10}(?:1\s*회선(?:만|까지)|한\s*회선(?:만|까지))/);
+          if(m){
+            truth = 'KT 기본 조건: 인터넷 명의자가 KT 휴대폰을 사용하지 않아도 결합 가능 + 본인 명의 2회선까지 결합 가능 — 인터넷 명의자 기준 모바일 명의자가 동일인 또는 가족관계면 가능';
+            ment = 'KT는 인터넷 명의자가 KT 휴대폰을 안 써도 결합되고, 본인 명의 2회선까지 결합돼요 — 인터넷 명의자 기준으로 본인 또는 가족관계면 됩니다.';
+          }
+        } else if(c === 'SK'){
+          m = t.match(/(?:인터넷\s*명의자)[^.!?]{0,22}SK\s*(?:휴대폰|폰|요금제)?[^.!?]{0,10}(?:안\s*써|사용\s*안|없어도|없이|미사용)|(?:인터넷\s*명의자)[^.!?]{0,22}SK를\s*안\s*쓰/)
+           || t.match(/(?:SKT|SK|에스케이)[^.!?]{0,24}본인\s*명의[^.!?]{0,12}(?:2\s*회선|여러\s*회선|다회선|두\s*회선)[^.!?]{0,10}(?:가능|돼|됩니다|결합)/);
+          if(m){
+            truth = 'SKT 기본 조건: 인터넷 명의자가 SK 휴대폰을 사용해야 결합 가능(인터넷 명의자가 번호이동하면 결합 해지) + 본인 명의 1회선만 결합 가능';
+            ment = 'SKT는 인터넷 명의자가 SK 휴대폰을 써야 결합되고 본인 명의 1회선만 결합돼요 — 인터넷 명의자가 번호이동하면 결합이 해지됩니다.';
+          }
+        } else if(c === 'LG'){
+          m = t.match(/(?:인터넷\s*명의자)[^.!?]{0,22}(?:LG|U\+|유플러스)\s*(?:휴대폰|폰|요금제)?[^.!?]{0,10}(?:써야|사용해야|쓰고|이용해야|있어야)/)
+           || t.match(/(?:LG|U\+|유플러스)[^.!?]{0,24}본인\s*명의[^.!?]{0,12}(?:1\s*회선(?:만|까지)|한\s*회선(?:만|까지))/);
+          if(m){
+            truth = 'LG U+ 기본 조건: 인터넷 명의자가 U+ 휴대폰을 사용하지 않아도 결합 가능 + 본인 명의 다회선 결합 가능';
+            ment = 'LG U+는 인터넷 명의자가 U+ 휴대폰을 안 써도 결합되고, 본인 명의 다회선도 결합돼요.';
+          }
+        }
+        if(!m) return null;
+        var rest = t.replace(m[0], ' ');
+        if(MIS_NEG_STRONG.test(rest)) return null;
+        if(/(?:안\s*(?:돼|됩|되는)|불가|못\s*(?:해|합|한))/.test(rest)) return null;
+        return { wrong: m[0], truth: truth, ment: ment };
+      } },
+    { no: '2-17', id: 'lg_family_infinite_new', c: '결합',
+      preview: 'LG 가무사(유무선) 신규가입·26년 12월 이후 구성원 추가 가능 → 신규가입 불가, 구성원 추가도 2026년 12월부터 불가(무무선은 최대 4회선 가능)',
+      test: function(t){
+        if(!/(?:가무사|가족무한\s*사랑)/.test(t)) return null;
+        if(/클럽|Club\s*Plus/i.test(t)) return null;
+        if(!/(?:유무선|신규|가입|추가|재가입|해지)/.test(t)) return null;
+        if(!/(?:가능|돼|됩니다|되요|된다|괜찮|해도|하셔도|할\s*수)/.test(t)) return null;
+        if(/(?:불가|안\s*(?:돼|됩|되는)|못\s*(?:해|합|한)|없어요|없습니다|종료)/.test(t)) return null;
+        if(MIS_NEG_STRONG.test(t)) return null;
+        return { wrong: t.slice(0, 60),
+          truth: 'LG 가족무한사랑(유무선)은 신규가입 불가, 구성원 추가도 2026년 12월부터 불가 — 가족무한사랑 무무선은 결합 가능(최대 4회선, 균등할인 또는 지정회선 할인)',
+          ment: 'LG 가족무한사랑(유무선)은 신규가입이 안 되고 2026년 12월부터 구성원 추가도 안 돼요 — 무무선은 최대 4회선까지 결합 가능합니다. 신규는 참 쉬운 가족결합으로 안내하세요.' };
+      } }
+  ];
 
   /* ── 힌트 요청/표시 ── */
   function takeHintBlob(cb){
@@ -7532,7 +7951,35 @@
     });
     var mc = $('misClose'); if(mc) mc.addEventListener('click', hideMisinfoCard);
     var mbc = $('misBannerClose'); if(mbc) mbc.addEventListener('click', hideMisinfoCard);
+    var mok = $('misBannerOk'); if(mok) mok.addEventListener('click', hideMisinfoCard);   /* v26.33: [확인(닫기)] 누르면 해당 건 경보 해제 */
     var mlt = $('misLogToggle'); if(mlt) mlt.addEventListener('click', toggleMisLog);
+    /* v26.33: 경보 옵션 토글 — 🚨 경보 시각 ON/OFF(기본 ON) · 🔊 효과음/진동 ON/OFF(기본 OFF) */
+    var avb = $('hubAlertVisBtn');
+    if(avb) avb.addEventListener('click', function(){
+      if(!S.misAlert) S.misAlert = { vis: true, snd: false };
+      S.misAlert.vis = !S.misAlert.vis;
+      misAlertSave(); misAlertUi();
+      var ban = $('misBanner');
+      if(S.misAlert.vis){
+        if(S.mis && S.mis.active && Date.now() < (S.mis.holdUntil || 0)){
+          if(ban){ ban.classList.remove('hide'); }
+          misAlertFire(S.mis.active);
+        }
+      } else {
+        misAlertClear();
+        if(ban) ban.classList.add('hide');
+      }
+      logApply('오정보 경보 시각 ' + (S.misAlert.vis ? 'ON' : 'OFF'), 'info', '수동');
+      pipSync();
+    });
+    var asb = $('hubAlertSndBtn');
+    if(asb) asb.addEventListener('click', function(){
+      if(!S.misAlert) S.misAlert = { vis: true, snd: false };
+      S.misAlert.snd = !S.misAlert.snd;
+      misAlertSave(); misAlertUi();
+      if(S.misAlert.snd) misAlertBeep();   /* ON 시 미리 듣기 1회 */
+      logApply('오정보 효과음/진동 ' + (S.misAlert.snd ? 'ON' : 'OFF'), 'info', '수동');
+    });
   })();
   /* v26.26: 손님 조건 칩 ✕ 해제 → 해당 슬롯 초기화 + 15초 자동 재감지 차단 + 즉시 재계산 */
   var custRowEl = $('custRow');
@@ -7636,6 +8083,7 @@
   function init(){
     showFormat();
     renderHubMisRules();   // v26.27: 허브 오정보 규칙 1줄 미리보기 목록
+    misAlertLoad(); misAlertUi();   // v26.33: 경보 옵션 복원(기본 무음 시각 경보 — 시각 ON · 효과음/진동 OFF)
     var ts = $('timerSub'); if(ts) ts.textContent = '마이크 앞 대화를 듣고 말하는 순간 0.1초 반응 · AI 심화 보강';
     hintStatus('녹음을 시작하면 자막(지원 브라우저)은 말하는 순간 0.1초 안에 바로 반응하고, AI 심화는 문장이 끝나면 2.5초 뒤 조용히 보강됩니다. 오디오 모드는 ' + HINT_EVERY_SEC + '초마다 힌트가 옵니다.');
     resetProfileState(); paintCustChips(false);
