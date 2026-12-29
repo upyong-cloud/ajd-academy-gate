@@ -5670,12 +5670,12 @@
     }
     if($('psChips')) $('psChips').innerHTML = ch;
     var card = cardById(d.cards, cur) || cardById(d.cards, curFlow) || d.cards[0];
-    var step = null;
-    for(i = 0; i < d.flow.length; i++){ if(d.flow[i].id === curFlow) step = d.flow[i]; }
+    var step = null, stepIdx = 0;
+    for(i = 0; i < d.flow.length; i++){ if(d.flow[i].id === curFlow){ step = d.flow[i]; stepIdx = i; } }
     var cardBox = $('psCard');
     if(cardBox){
       var hh = '';
-      if(step && step.tip) hh += '<div class="ps-step-tip">🧭 ' + (i + 1) + '단계 · ' + esc(step.title) + ' — ' + esc(step.tip) + '</div>';
+      if(step && step.tip) hh += '<div class="ps-step-tip">🧭 ' + (stepIdx + 1) + '단계 · ' + esc(step.title) + ' — ' + esc(step.tip) + '</div>';
       hh += cardHtml(card);
       cardBox.innerHTML = hh;
     }
@@ -5762,12 +5762,12 @@
     }
     if($('psChips')) $('psChips').innerHTML = ch;
     var card = cardById(d.cards, cur) || d.cards[0];
-    var step = null;
-    for(i = 0; i < d.flow.length; i++){ if(d.flow[i].id === curFlow) step = d.flow[i]; }
+    var step = null, stepIdx = 0;
+    for(i = 0; i < d.flow.length; i++){ if(d.flow[i].id === curFlow){ step = d.flow[i]; stepIdx = i; } }
     var cardBox = $('psCard');
     if(cardBox){
       var hh = '';
-      if(step && step.tip) hh += '<div class="ps-step-tip">🧭 ' + (i) + '단계 · ' + esc(step.title) + ' — ' + esc(step.tip) + '</div>';
+      if(step && step.tip) hh += '<div class="ps-step-tip">🧭 ' + (stepIdx + 1) + '단계 · ' + esc(step.title) + ' — ' + esc(step.tip) + '</div>';
       hh += cardHtml(card);
       cardBox.innerHTML = hh;
     }
