@@ -1050,10 +1050,10 @@
   .s27-recover button{height:34px; padding:0 12px; border-radius:10px; border:1px solid #F59E0B; background:#fff; font-size:13px; font-weight:800; color:#92400E}
   .s27-stage{flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; padding:4px 18px 0; min-height:0}
   .s27-cardwrap{position:relative; display:flex; flex-direction:column}
-  .s27-card{display:none; background:#fff; border:1px solid #E2E8F0; border-radius:22px; padding:24px 26px 20px; min-height:392px; box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .s27-card{display:none; background:#fff; border:1px solid #E2E8F0; border-radius:22px; padding:20px 24px 14px; min-height:392px; box-shadow:0 1px 2px rgba(15,23,42,.04)}
   .s27-card.on{display:flex; flex-direction:column}
   .s27-card.s27-alert{border-color:#FECACA; background:#FFFDFD}
-  .s27-ctop{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px}
+  .s27-ctop{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px}
   .s27-kicker{font-size:15px; font-weight:800; color:#1E40AF; letter-spacing:-.01em}
   .s27-counter{font-size:14px; font-weight:700; color:#64748B; font-variant-numeric:tabular-nums}
   .s27-headline{font-size:30px; line-height:1.36; font-weight:800; letter-spacing:-.025em; margin:0; color:#0F172A}
@@ -1061,7 +1061,7 @@
   .s27-points{list-style:none; margin:18px 0 0; padding:0}
   .s27-points li{position:relative; padding-left:20px; margin:9px 0; font-size:18px; line-height:1.5; color:#334155; font-weight:500}
   .s27-points li::before{content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border-radius:50%; background:#CBD5E1}
-  .s27-basis{margin-top:auto; padding-top:14px; font-size:13.5px; color:#64748B; font-weight:600; display:flex; align-items:center; gap:8px}
+  .s27-basis{margin-top:auto; padding-top:8px; font-size:13.5px; color:#64748B; font-weight:600; display:flex; align-items:center; gap:8px}
   .s27-basis::before{content:""; width:14px; height:2px; background:#CBD5E1; border-radius:2px; flex:0 0 auto}
   .s27-prices{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 16px}
   .s27-price{border:1px solid #E2E8F0; border-radius:16px; padding:13px 16px; background:#FAFBFD; min-width:0}
@@ -1072,7 +1072,7 @@
   .s27-pval.sm{font-size:26px}
   .s27-pval.xs{font-size:19px; line-height:1.3}
   .s27-pval.xxs{font-size:15px; line-height:1.3; letter-spacing:-.01em}
-  .s27-bars{display:flex; flex-direction:column; gap:10px; margin:4px 0 0}
+  .s27-bars{display:flex; flex-direction:column; gap:8px; margin:4px 0 0}
   .s27-bar{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) auto; align-items:center; gap:10px}
   .s27-bk{font-size:15px; font-weight:700; color:#334155}
   .s27-track{display:block; height:12px; border-radius:999px; background:#EEF1F5; overflow:hidden}
@@ -1172,6 +1172,59 @@
   }
   @media (prefers-reduced-motion: reduce){ .s27-advtg .chev{transition:none} }
 
+  /* ═════════════ v27.1 — 카드 2 다크 요약 헤더 · 마진/결합 칩+슬라이더 · 견적/CRM 복사 ═════════════ */
+  .s27-dark{background:#111827; color:#fff; border-radius:16px; padding:10px 16px 9px; margin:0 0 10px; min-width:0}
+  .s27-dlab{font-size:13px; font-weight:700; color:#94A3B8; letter-spacing:-.01em}
+  .s27-dval{font-size:32px; line-height:1.12; font-weight:800; letter-spacing:-.03em; margin-top:2px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; color:#fff}
+  .s27-dval.sm{font-size:26px}
+  .s27-dval.xs{font-size:21px; line-height:1.25}
+  .s27-dval.xxs{font-size:16px; line-height:1.3; letter-spacing:-.01em}
+  .s27-dsub{font-size:13px; font-weight:700; color:#86EFAC; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .s27-dsub.pub{color:#CBD5E1}
+  .s27-dcond{font-size:12.5px; font-weight:600; color:#CBD5E1; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .s27-ctl{display:flex; flex-direction:column; gap:7px; margin:0 0 10px; min-width:0}
+  .s27-chips{display:flex; gap:6px; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:1px}
+  .s27-chips::-webkit-scrollbar{display:none}
+  .s27-chip{flex:0 0 auto; height:34px; padding:0 12px; border-radius:999px; border:1px solid #E2E8F0; background:#fff; font-size:13.5px; font-weight:800; color:#334155; white-space:nowrap}
+  .s27-chip.on{background:#EEF3FF; border-color:#1E40AF; color:#1E40AF}
+  .s27-chip[aria-disabled="true"]{opacity:.7}
+  .s27-cnote{flex:0 0 auto; align-self:center; font-size:12.5px; font-weight:600; color:#64748B; white-space:nowrap}
+  .s27-slide{display:flex; align-items:center; gap:9px; min-width:0}
+  .s27-slab{font-size:13px; font-weight:800; color:#334155; white-space:nowrap}
+  .s27-range{flex:1 1 auto; min-width:0; height:26px; margin:0; accent-color:#1E40AF}
+  .s27-sval{font-size:13.5px; font-weight:800; color:#1E40AF; white-space:nowrap; font-variant-numeric:tabular-nums; min-width:48px; text-align:right}
+  .s27-gline{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding-top:2px; font-size:13px; font-weight:700; color:#334155; min-width:0}
+  .s27-gline span{flex:0 0 auto}
+  .s27-gline b{font-size:17px; font-weight:800; color:#0F172A; white-space:nowrap}
+  .s27-gnote{font-size:12.5px; line-height:1.4; color:#64748B; font-weight:600}
+  .s27-copyrow{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
+  .s27-cbtn{height:42px; border:0; border-radius:12px; font-size:15px; font-weight:800; letter-spacing:-.01em; color:#fff}
+  .s27-cbtn.quote{background:#DC2626}
+  .s27-cbtn.crm{background:#111827}
+  .s27-cbtn:active{filter:brightness(.92)}
+  .s27-cbtn:disabled{opacity:.4; cursor:default}
+  @media (max-width:600px){
+    .s27-dark{padding:10px 14px 9px; border-radius:14px; margin-bottom:9px}
+    .s27-dlab{font-size:12.5px}
+    .s27-dval{font-size:30px}
+    .s27-dval.sm{font-size:24px}
+    .s27-dval.xs{font-size:19px}
+    .s27-dval.xxs{font-size:15px}
+    .s27-dsub{font-size:12.5px}
+    .s27-dcond{font-size:12.5px}
+    .s27-chip{height:32px; padding:0 11px; font-size:13px}
+    .s27-ctl{gap:6px; margin-bottom:8px}
+    .s27-slab{font-size:12.5px}
+    .s27-sval{font-size:13px; min-width:42px}
+    .s27-range{height:24px}
+    .s27-gline{font-size:12.5px}
+    .s27-gline b{font-size:15.5px}
+    .s27-gnote{font-size:12.5px}
+    .s27-note{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+    .s27-copyrow{margin-top:10px}
+    .s27-cbtn{height:42px; font-size:14.5px}
+  }
+
 </style>
 </head>
 <body class="mode-simple">
@@ -1182,7 +1235,7 @@
     <div class="s27-brand">
       <span class="s27-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 7.5v9M19 7.5v9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
       <span class="s27-bn">상담네비</span>
-      <span class="s27-bv">v27.0</span>
+      <span class="s27-bv">v27.1</span>
     </div>
     <button type="button" class="s27-sig" id="s27Sig" data-state="idle" title="녹음 신호등 — 잘 들려요 / 작아요 / 끊김 (마이크 입력 레벨 실시간)">
       <span class="s27-sigdot" aria-hidden="true"></span><span id="s27SigTx">대기</span>
@@ -1264,7 +1317,7 @@
 
 <div class="wrap">
   <div class="top">
-    <h1><img class="emblem" src="assets/dapalja-icon-64.png" alt="" width="26" height="26"> 실시간 녹음(베타) <span class="ver">v27.0</span></h1>
+    <h1><img class="emblem" src="assets/dapalja-icon-64.png" alt="" width="26" height="26"> 실시간 녹음(베타) <span class="ver">v27.1</span></h1>
     <span class="reaction-meta" id="reactionMeta" title="반응 처리 시간 · 반영 출처">
       <span class="livebadge">⚡ <b id="liveLat">즉시 매칭</b></span>
       <span class="rm-ms" id="perfMs">⚡ -- ms</span>
@@ -6271,7 +6324,7 @@
     return mkOffer('wireless', { status: 'ok', heroLab1: '고객제안가 · 할부원금', heroVal1: won(ev.principal), heroLab2: '추가지원금(매장지원금)', heroVal2: won(extra),
       cond: mainRow.model + ' · ' + mainRow.carrier + ' · ' + mainRow.join + ' · ' + mainRow.type + ' · ' + mainRow.tier + ' (' + (mainRow.srcShort || '정본') + ')',
       lines: lines, ment: ment, note: note, alt: alt, basis: basis,
-      deal: { model: mainRow.model, carrier: mainRow.carrier, join: mainRow.join, type: mainRow.type, tier: mainRow.tier, msrp: msrp, official: ev.official, payout: payout, extra: extra, margin: M, principal: ev.principal, w1: deal.w1, w2: deal.w2, inst: deal.inst, m1: deal.w1 + deal.inst, m2: deal.w2 + deal.inst, total: deal.total } });
+      deal: { model: mainRow.model, carrier: mainRow.carrier, join: mainRow.join, type: mainRow.type, tier: mainRow.tier, msrp: msrp, official: ev.official, payout: payout, extra: extra, margin: M, principal: ev.principal, w1: deal.w1, w2: deal.w2, inst: deal.inst, m1: deal.w1 + deal.inst, m2: deal.w2 + deal.inst, total: deal.total, stock: mainRow.stock || '', src: mainRow.srcShort || '', srcVer: ((S.chipCfg && S.chipCfg.matdoriTiers && S.chipCfg.matdoriTiers.version) || ''), guide: mainRow.guideMargin || 0 } });
   }
 
   /* 공개 정본(공식 출고가·공시지원금)만 있을 때: ①·② 줄까지 정직하게 표시, ③~⑥은 사내 인증 창 대기 */
@@ -9203,65 +9256,398 @@
       + '<div class="s27-basis">' + esc(basis) + '</div>';
   }
 
-  /* 카드 2 — 금액 · 핵심 비교 (실제 고객제안가 · 추가지원금 · 3줄 막대 도식 / 공개 정본만 있으면 정직 안내) */
+  /* 카드 2 — 금액 · 핵심 비교 (v27.1: 다크 요약 헤더 · 마진/결합 칩+슬라이더 · 견적/CRM 복사) */
+  function s27Man(v){ v = Number(v) || 0; return (v % 10000 === 0) ? ((v / 10000) + '만') : fmtWon(v); }
+  function s27IntInternal(){
+    try{
+      var mt = S.chipCfg && S.chipCfg.matdoriTiers;
+      return !!(mt && ((mt.tiers && mt.tiers.length) || (S.chipCfg.top10 && S.chipCfg.top10.length)));
+    }catch(e){ return false; }
+  }
+  function s27IntMarginVal(){ var v = Number(S.s27IntMargin); return (isFinite(v) && v >= 0) ? v : 300000; }
+  function s27MarginChipsHtml(){
+    var cur = (S.marginOverride === null || S.marginOverride === undefined) ? null : Number(S.marginOverride);
+    var base = marginBase();
+    var list = [{ v: '200000', l: '20만' }, { v: 'base', l: (base / 10000) + '만' }, { v: '300000', l: '30만' }];
+    var h = '';
+    for(var i = 0; i < list.length; i++){
+      var it = list[i], on = (it.v === 'base') ? (cur === null || cur === base) : (cur === Number(it.v));
+      h += '<button type="button" class="s27-chip' + (on ? ' on' : '') + '" data-s27chip="margin" data-v="' + it.v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(it.l) + '</button>';
+    }
+    return h;
+  }
+  function s27IntChipsHtml(){
+    var car = (S.custProfile && S.custProfile.carrier) || '';
+    var cx = S.internetCtx || {};
+    var list = [{ v: 'none', l: '결합 안 함', on: !cx.combo }];
+    if(car === 'SK') list.push({ v: 'combo', l: '요즘가족결합', on: !!cx.combo });
+    else if(car === 'KT') list.push({ v: 'combo', l: '총액결합', on: !!cx.combo });
+    else if(car === 'LG'){
+      list.push({ v: 'combo', l: '참 쉬운 가족결합', on: !!(cx.combo && !cx.together) });
+      list.push({ v: 'together', l: 'U+투게더', on: !!(cx.combo && cx.together) });
+    }
+    var h = '';
+    for(var i = 0; i < list.length; i++){
+      var it = list[i];
+      h += '<button type="button" class="s27-chip' + (it.on ? ' on' : '') + '" data-s27chip="intcombo" data-v="' + it.v + '" aria-pressed="' + (it.on ? 'true' : 'false') + '">' + esc(it.l) + '</button>';
+    }
+    if(!car) h += '<span class="s27-cnote">통신사가 감지되면 결합 칩이 열립니다</span>';
+    return h;
+  }
+  function s27IntComboLabel(cx){
+    cx = cx || {};
+    if(!cx.combo) return '결합 안 함';
+    var car = (S.custProfile && S.custProfile.carrier) || '';
+    if(car === 'SK') return '요즘가족결합';
+    if(car === 'KT') return '총액결합';
+    if(car === 'LG') return cx.together ? 'U+투게더' : '참 쉬운 가족결합';
+    return '결합';
+  }
   function s27MoneyHtml(prod){
     var o = S.offer;
-    var head = '', p1lab = '', p1 = '', p2lab = '', p2 = '', body = '', total = '', note = '', basis = '';
+    var dlab = '', dval = '', dsub = '', dsubCls = '', dcond = '';
+    var ctl = '', body = '', total = '', note = '', basis = '';
+    var hasCtl = false;
     if(o){
-      head = s27Clip(s27Clean(o.cond || '') || s27ProdName(prod), 90);
-      p1lab = s27Clean(o.heroLab1 || '고객제안가'); p1 = String(o.heroVal1 || '—');
-      p2lab = s27Clean(o.heroLab2 || '추가지원금'); p2 = String(o.heroVal2 || '—');
+      dlab = s27Clean(o.heroLab1 || '고객제안가'); dval = String(o.heroVal1 || '—');
+      dcond = s27Clip(s27Clean(o.cond || '') || s27ProdName(prod), 90);
       var d = o.deal;
       if(o.mode === 'wireless' && d && Number(d.total) > 0){
         var fee24 = Math.max(0, (Number(d.total) || 0) - (Number(d.principal) || 0));
-        body = s27BarsHtml([
+        dsub = '추가지원금 ' + won(d.extra) + ' · 마진 ' + s27Man(d.margin);
+        body = '<div id="s27Bars">' + s27BarsHtml([
           { k: '할부금', v: Number(d.principal) || 0, t: won(d.principal) },
           { k: '요금 24개월', v: fee24, t: won(fee24) },
           { k: '부가서비스', v: 0, t: '0원' }
-        ]);
+        ]) + '</div>';
         total = '24개월 총액 <span>' + won(d.total) + '</span> · 4무 순수 조건';
-        note = o.alt ? s27Clip(s27Clean(o.alt), 96) : '';
+        note = o.alt ? s27Clip(s27Clean(o.alt), 84) : '';
         basis = o.basis || '';
+        if(s27IntInternal()) hasCtl = true;
       } else if(o.mode === 'internet' && d){
         var baseFee = (Number(d.base) || 0) + (Number(d.tvFee) || 0) + (Number(d.settop) || 0);
         var disc = Number(d.totalDisc) || 0;
-        body = s27BarsHtml([
+        if(disc > 0){ dsub = '결합할인 월 ' + won(disc); }
+        else { dsub = '공식 요금표 기준 · 사은품·현금은 당일 정책지 확인'; dsubCls = ' pub'; }
+        body = '<div id="s27Bars">' + s27BarsHtml([
           { k: '월 기본요금', v: baseFee, t: won(baseFee) },
           { k: '결합할인', v: disc, t: (disc > 0 ? ('−' + won(disc)) : '미감지') },
           { k: '실 월 납부액', v: Number(d.payNow) || 0, t: won(d.payNow) }
-        ]);
+        ]) + '</div>';
         total = Number(d.total36) > 0 ? ('36개월 총액 <span>' + won(d.total36) + '</span> · 3년 약정') : '';
         note = Number(d.total24) > 0 ? ('24개월 비교 ' + won(d.total24)) : '';
         basis = o.basis || '';
+        hasCtl = true;
       } else if(o.mode === 'rental' && o.status !== 'wait'){
         var sp = s27OfferSpecs(o, 4, /^(모델·코드|월 렌탈료)$/);
-        body = sp.length ? s27SpecsHtml(sp) : '';
+        dsub = '공식 스펙 기준 · 월 렌탈료·사은품은 정책조회 확인'; dsubCls = ' pub';
+        body = sp.length ? ('<div id="s27Bars">' + s27SpecsHtml(sp) + '</div>') : '';
         note = o.ment ? s27Clip(s27Clean(o.ment), 100) : '';
         basis = o.basis || '';
       } else {
         var sp2 = (o.mode === 'wireless') ? s27OfferSpecs(o, 4, /^(출고가|공시지원금|선약 25%)$/) : s27OfferSpecs(o, 4, null);
-        body = sp2.length ? s27SpecsHtml(sp2) : '';
+        if(s27IntInternal()){ dsub = '사내 정책 연결 · ' + (o.status === 'none' ? '당일 정책지/전산 확인' : '기종·통신사 감지 대기'); }
+        else { dsub = '공시 기준 · 사내 인증 시 실판매가'; dsubCls = ' pub'; }
+        body = sp2.length ? ('<div id="s27Bars">' + s27SpecsHtml(sp2) + '</div>') : '';
         total = '사내 인증 창 연결 시 실판매가 표시';
         note = o.ment ? s27Clip(s27Clean(o.ment), 96) : '';
         basis = o.basis || '공개 정본 기준';
+        if(o.mode === 'wireless' && s27IntInternal()) hasCtl = true;
       }
     } else {
-      head = s27ProdName(prod) + ' · 통신사·기종이 감지되면 금액이 자동으로 계산됩니다';
-      p1lab = '고객제안가 · 할부원금'; p1 = '—'; p2lab = '추가지원금'; p2 = '—';
-      body = s27BarsHtml([{ k: '할부금', v: 0, t: '—' }, { k: '요금 24개월', v: 0, t: '—' }, { k: '부가서비스', v: 0, t: '0원' }]);
+      dlab = '고객제안가 · 할부원금'; dval = '—';
+      dsub = '공시 기준 · 사내 인증 시 실판매가'; dsubCls = ' pub';
+      dcond = s27ProdName(prod) + ' · 통신사·기종이 감지되면 금액이 자동으로 계산됩니다';
+      body = '<div id="s27Bars">' + s27BarsHtml([{ k: '할부금', v: 0, t: '—' }, { k: '요금 24개월', v: 0, t: '—' }, { k: '부가서비스', v: 0, t: '0원' }]) + '</div>';
       total = '사내 인증 창 연결 시 실판매가 표시';
       basis = '공개 정본 기준';
+      if(s27IntInternal()) hasCtl = true;
     }
+    if(hasCtl){
+      var chips = '', slide = '', extra = '';
+      if(o && o.mode === 'internet'){
+        chips = s27IntChipsHtml();
+        var im = s27IntMarginVal();
+        slide = '<span class="s27-slab">목표 매출</span>'
+          + '<input type="range" class="s27-range" id="s27IntMarginRange" data-s27role="intmargin" min="0" max="350000" step="10000" value="' + im + '" aria-label="목표 매출(마진) 조절">'
+          + '<span class="s27-sval" id="s27IntMarginVal">' + esc(s27Man(im)) + '</span>';
+        extra = '<div class="s27-gline"><span>현금 사은품</span><b id="s27IntGift">정책지 확인</b></div>'
+          + '<div class="s27-gnote" id="s27IntGiftNote">' + esc('인터넷 리베이트는 공개 정본에 없어요 — 당일 정책지에서 확인 후 목표 매출 ' + s27Man(im) + '을 빼고 안내합니다') + '</div>';
+      } else {
+        chips = s27MarginChipsHtml();
+        var eff = effectiveMargin();
+        slide = '<span class="s27-slab">마진</span>'
+          + '<input type="range" class="s27-range" id="s27MarginRange" data-s27role="margin" min="0" max="350000" step="10000" value="' + eff + '" aria-label="마진 기준 조절">'
+          + '<span class="s27-sval" id="s27MarginOut">' + esc(s27Man(eff)) + '</span>';
+      }
+      ctl = '<div class="s27-ctl" id="s27Ctl">'
+        + '<div class="s27-chips" id="s27Chips" role="group" aria-label="' + (o && o.mode === 'internet' ? '결합 선택' : '마진 기준') + '">' + chips + '</div>'
+        + '<div class="s27-slide" id="s27Slide">' + slide + '</div>'
+        + extra
+        + '</div>';
+    }
+    var qtxt = s27BuildQuote(prod);
+    var copy = '<div class="s27-copyrow">'
+      + '<button type="button" class="s27-cbtn quote" data-s27copy="quote"' + (qtxt ? '' : ' disabled') + '>견적 복사</button>'
+      + '<button type="button" class="s27-cbtn crm" data-s27copy="crm">CRM 이력 복사</button>'
+      + '</div>';
     return s27CardHead('금액 · 핵심 비교', 1)
-      + '<h2 class="s27-headline s27-mhead">' + esc(head) + '</h2>'
-      + '<div class="s27-prices">'
-      + '<div class="s27-price"><div class="s27-plab">' + esc(p1lab) + '</div><div class="s27-pval' + s27PCls(p1) + '">' + esc(p1) + '</div></div>'
-      + '<div class="s27-price alt"><div class="s27-plab">' + esc(p2lab) + '</div><div class="s27-pval' + s27PCls(p2) + '">' + esc(p2) + '</div></div>'
+      + '<div class="s27-dark" id="s27Dark">'
+      + '<div class="s27-dlab" id="s27DarkLab">' + esc(dlab) + '</div>'
+      + '<div class="s27-dval' + s27PCls(dval) + '" id="s27DarkVal">' + esc(dval) + '</div>'
+      + (dsub ? '<div class="s27-dsub' + dsubCls + '" id="s27DarkSub">' + esc(dsub) + '</div>' : '')
+      + (dcond ? '<div class="s27-dcond" id="s27DarkCond">' + esc(dcond) + '</div>' : '')
       + '</div>'
-      + body
+      + ctl
+      + '<div id="s27Dyn">' + body
       + (total ? '<div class="s27-total">' + total + '</div>' : '')
       + (note ? '<div class="s27-note">' + esc(note) + '</div>' : '')
-      + '<div class="s27-basis">' + esc(basis) + '</div>';
+      + '</div>'
+      + copy
+      + '<div class="s27-basis" id="s27Basis1">' + esc(basis) + '</div>';
+  }
+
+  /* ── v27.1: 견적 복사(고객용 · 내부 숫자 0 · 느낌표 0) / CRM 이력 복사(직원용) ── */
+  function s27Today(){
+    var d = new Date(); function p(n){ return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function s27NoBang(s){ return String(s == null ? '' : s).replace(/[!！]+/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); }
+  function s27QuoteWireless(o){
+    var d = o && o.deal;
+    if(d){
+      var fee = feeForTier(d.tier) || 0;
+      var L = [];
+      L.push('[아정당 ' + d.carrier + ' ' + d.model + ' 견적]');
+      L.push('');
+      L.push('· 상품: ' + d.model + ' (' + d.carrier + ' ' + d.join + ' · ' + (d.type === '공시' ? '공시지원금' : '선택약정') + ')');
+      L.push('· 요금제: ' + d.tier + (fee ? (' (월 ' + fmtWon(fee) + '원)') : ''));
+      if(d.type === '공시' && d.official != null) L.push('· 공시지원금: ' + fmtWon(d.official) + '원');
+      if(d.type === '선약' && fee) L.push('· 선택약정 할인: 월 ' + fmtWon(Math.round(fee * 0.75)) + '원 (요금 25% 할인)');
+      L.push('· 추가지원금: ' + fmtWon(d.extra) + '원');
+      L.push('· 할부원금: ' + fmtWon(d.principal) + '원' + (d.inst ? (' (24개월 할부 시 월 ' + fmtWon(d.inst) + '원)') : ''));
+      if(d.m1) L.push('· 월 납부액: 1~6개월 ' + fmtWon(d.m1) + '원 / 7~24개월 ' + fmtWon(d.m2) + '원');
+      if(d.total) L.push('· 24개월 총액: ' + fmtWon(d.total) + '원');
+      L.push('· 약정: 24개월 · 할부이자 별도');
+      L.push('· 사은품: 당일 기준 별도 안내');
+      L.push('· 기준일: ' + s27Today());
+      return s27NoBang(L.join('\n'));
+    }
+    if(o && o.status === 'partial'){
+      var P = ['[아정당 무선 견적]', ''];
+      var cnd = s27Clean(o.cond || '');
+      if(cnd) P.push('· 상품: ' + cnd);
+      var ls = o.lines || [];
+      for(var i = 0; i < ls.length; i++){
+        var k = String(ls[i].k || '').replace(/^[①②③④⑤⑥]\s*/, ''), v = s27Clean(ls[i].v || '');
+        if(/^출고가$/.test(k) && v) P.push('· 출고가: ' + v);
+        else if(/^공시지원금$/.test(k) && v) P.push('· 공시지원금: ' + v);
+        else if(/^선약 25%$/.test(k) && v) P.push('· 선택약정: ' + v);
+      }
+      P.push('· 추가지원금·할부원금: 상담 시 확인');
+      P.push('· 약정: 24개월');
+      P.push('· 사은품: 당일 기준 별도 안내');
+      P.push('· 기준일: ' + s27Today());
+      return s27NoBang(P.join('\n'));
+    }
+    return '';
+  }
+  function s27QuoteInternet(o){
+    var d = o && o.deal; if(!d) return '';
+    var T = INT_DATA && INT_DATA.tariffs;
+    var cd = (d.carrier && T && T.carriers) ? T.carriers[d.carrier] : null;
+    var cx = S.internetCtx || {};
+    var cname = cd ? (cd.name || d.carrier) : (d.carrier || '인터넷');
+    var L = [];
+    L.push('[아정당 ' + cname + ' 인터넷 견적]');
+    L.push('');
+    var prodTxt = cname + ' ' + d.speed;
+    if(cx.tv) prodTxt += ' + TV' + (cx.tvTier ? (' ' + cx.tvTier) : '') + ' (셋톱 포함)';
+    else prodTxt += ' · TV 없음';
+    L.push('· 상품: ' + prodTxt);
+    L.push('· 결합: ' + s27IntComboLabel(cx) + (cx.combo && cx.fam ? (' (' + cx.fam + '회선)') : ''));
+    L.push('· 월 납부액: ' + fmtWon(d.payNow) + '원');
+    if(Number(d.totalDisc) > 0){
+      L.push('· 결합할인: 월 ' + fmtWon(d.totalDisc) + '원' + (Number(d.phoneD) > 0 ? (' (휴대폰 청구서 추가 할인 ' + fmtWon(d.phoneD) + '원 별도)') : ''));
+    }
+    L.push('· 36개월 총액: ' + fmtWon(d.total36) + '원');
+    L.push('· 24개월 비교: ' + fmtWon(d.total24) + '원');
+    L.push('· 약정: 36개월(3년) · 부가세 포함 · 출동비 별도');
+    L.push('· 사은품: 가입 시점 확인');
+    L.push('· 기준일: ' + s27Today());
+    return s27NoBang(L.join('\n'));
+  }
+  function s27QuoteRental(o){
+    if(!o || o.status === 'wait') return '';
+    var L = ['[아정당 렌탈 견적]', ''];
+    var cnd = s27Clean(o.cond || '');
+    if(cnd) L.push('· 상품: ' + cnd);
+    var ls = o.lines || [], n = 0;
+    for(var i = 0; i < ls.length && n < 4; i++){
+      var k = String(ls[i].k || '').replace(/^[①②③④⑤⑥]\s*/, ''), v = s27Clean(ls[i].v || ''), x = s27Clean(ls[i].x || '');
+      if(/^(모델·코드|방식·기능|크기\(W×D×H\)|설치 조건)$/.test(k) && (v || x)){
+        L.push('· ' + k.replace(/\(.*$/, '') + ': ' + (v || x)); n++;
+      }
+    }
+    L.push('· 월 렌탈료·사은품: 상담 시 확인');
+    L.push('· 기준일: ' + s27Today());
+    return s27NoBang(L.join('\n'));
+  }
+  function s27BuildQuote(prod){
+    var o = S.offer; if(!o) return '';
+    if(o.mode === 'internet') return s27QuoteInternet(o);
+    if(o.mode === 'rental') return s27QuoteRental(o);
+    return s27QuoteWireless(o);
+  }
+  function s27CrmNotes(prod){
+    var parts = [];
+    if(isRiskMax()) parts.push('위험도 MAX — 번이·회선추가 금지');
+    var p = S.custProfile || {};
+    var ex = [], keys = ['tier', 'pref', 'combo', 'welfare', 'dataGb', 'budget', 'payType', 'intent'];
+    for(var i = 0; i < keys.length; i++){ var v = p[keys[i]]; if(v) ex.push(PROFILE_LABELS[keys[i]] + ' ' + v); }
+    if(p.objections && p.objections.length) ex.push('반대 ' + p.objections.join('/'));
+    if(ex.length) parts.push('고객조건 ' + ex.join(' · '));
+    var o = S.offer || {};
+    if(o.mode === 'wireless' && o.deal && o.deal.stock) parts.push('재고 ' + o.deal.stock);
+    try{ if(S.mis && S.mis.items && S.mis.items.length) parts.push('오정보 경고 ' + S.mis.items.length + '건'); }catch(e){ }
+    return parts.length ? parts.join(' · ') : '—';
+  }
+  function s27CrmText(prod){
+    var o = S.offer || {};
+    prod = o.mode || prod || 'wireless';
+    var L = ['[상담네비 CRM 이력 · ' + s27ProdName(prod) + ']'];
+    if(o.mode === 'wireless' && o.deal){
+      var d = o.deal;
+      L.push('통신사: ' + d.carrier);
+      L.push('상부/조건: ' + d.model + ' · ' + d.join + ' · ' + d.type + ' · ' + d.tier + (d.src ? (' · ' + d.src + (d.srcVer ? (' ' + d.srcVer) : '')) : ''));
+      L.push('정책/마진: 정책 ' + fmtWon(d.payout) + '원 · 마진 ' + fmtWon(d.margin) + '원(' + marginPresetLabel(S.marginOverride) + ') · 추가지원금 ' + fmtWon(d.extra) + '원');
+      L.push('할부원금: ' + fmtWon(d.principal) + '원 · 월 ' + fmtWon(d.m1) + '원/' + fmtWon(d.m2) + '원 · 24개월 총액 ' + fmtWon(d.total) + '원');
+      L.push('특이사항: ' + s27CrmNotes(prod));
+    } else if(o.mode === 'internet' && o.deal){
+      var di = o.deal, cx = S.internetCtx || {};
+      var T = INT_DATA && INT_DATA.tariffs, cd = (di.carrier && T && T.carriers) ? T.carriers[di.carrier] : null;
+      L.push('통신사: ' + (cd ? (cd.name || di.carrier) : (di.carrier || '—')));
+      L.push('상부/조건: ' + di.speed + ' · ' + (cx.tv ? ('TV ' + (cx.tvTier || '')) : 'TV 없음') + ' · ' + (cx.combo ? ('결합 ' + s27IntComboLabel(cx)) : '결합 안 함') + (cx.combo && cx.fam ? (' ' + cx.fam + '회선') : ''));
+      L.push('정책/마진: 인터넷 리베이트 미수신(공개 정본) · 목표 매출 ' + s27Man(s27IntMarginVal()) + ' · 현금 사은품 정책지 확인');
+      L.push('월 납부액: ' + fmtWon(di.payNow) + '원 · 결합할인 ' + fmtWon(di.totalDisc) + '원 · 36개월 총액 ' + fmtWon(di.total36) + '원');
+      L.push('특이사항: ' + s27CrmNotes(prod));
+    } else if(o.mode === 'rental'){
+      L.push('통신사: —');
+      L.push('상부/조건: ' + (s27Clean(o.cond || '') || '미감지'));
+      L.push('정책/마진: 렌탈 정책 비공개 · 월 렌탈료·사은품 당일 정책조회 확인');
+      L.push('특이사항: ' + s27CrmNotes(prod));
+    } else {
+      var p = S.custProfile || {};
+      L.push('통신사: ' + (p.carrier || '—'));
+      L.push('상부/조건: ' + (s27Clean(o.cond || '') || '미감지') + (p.joinType ? (' · ' + p.joinType) : '') + (p.device ? (' · ' + p.device) : ''));
+      L.push('정책/마진: ' + (o.status === 'partial' ? '공개 정본만(출고가·공시)' : '정책 미수신') + ' · 마진 ' + s27Man(effectiveMargin()) + (S.marginOverride === null ? ' (정본)' : ' (수동)'));
+      L.push('특이사항: ' + s27CrmNotes(prod));
+    }
+    L.push('');
+    L.push('매장접수일: ' + s27Today());
+    L.push('개통예정일:');
+    L.push('OSS해지일:');
+    return L.join('\n');
+  }
+  function s27BuildCopy(kind){
+    if(kind === 'crm') return s27CrmText(currentActiveSkill());
+    return s27BuildQuote(currentActiveSkill());
+  }
+  function s27Clipboard(text, done){
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var ok = false; try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+        try{ document.body.removeChild(ta); }catch(e1){ }
+        done(ok);
+      }catch(e2){ done(false); }
+    }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+      } else fallback();
+    }catch(e3){ fallback(); }
+  }
+  function s27Copy(kind){
+    var isQ = kind !== 'crm';
+    var txt = s27BuildCopy(isQ ? 'quote' : 'crm');
+    if(!txt){
+      s27Toast(isQ ? ('견적 복사 실패 — ' + (currentActiveSkill() === 'internet' ? '통신사·속도를 먼저 확인해 주세요' : '기종·통신사를 먼저 확인해 주세요')) : 'CRM 이력 복사 실패 — 상담 정보가 아직 없어요', 'err');
+      return false;
+    }
+    s27.lastCopy = { kind: isQ ? 'quote' : 'crm', text: txt, at: Date.now() };
+    s27Clipboard(txt, function(ok){
+      if(ok) s27Toast(isQ ? '견적 복사 완료' : 'CRM 이력 복사 완료', '');
+      else s27Toast((isQ ? '견적' : 'CRM 이력') + ' 복사 실패 — 브라우저가 클립보드를 막았어요', 'err');
+    });
+    return true;
+  }
+  function s27SetMargin(v){
+    var nv = (v === 'base' || v === null || v === undefined) ? null : Number(v);
+    if(nv !== null && nv === marginBase()) nv = null;
+    if(S.marginOverride === nv) return;
+    S.marginOverride = nv;
+    logApply('마진 기준 변경: ' + marginPresetLabel(S.marginOverride) + ' → 추가지원금·할부원금 재계산', 'info', '수동');
+    computeAndRenderOffer(); pipSync();
+    s27Sync(true);
+  }
+  function s27IntCombo(kind){
+    var cx = S.internetCtx;
+    if(!cx) cx = S.internetCtx = { speed: '', tv: false, tvProv: '', tvTier: '', fam: 0, combo: false, ktSum: 0, lgTier: 0, lgTierKnown: false, together: false };
+    if(kind === 'none'){ cx.combo = false; cx.together = false; }
+    else if(kind === 'combo'){
+      cx.combo = true; cx.together = false;
+      if(!cx.fam) cx.fam = 1;
+    } else if(kind === 'together'){
+      cx.combo = true; cx.together = true;
+      if(!cx.fam || cx.fam < 2) cx.fam = 2;
+    }
+    logApply('인터넷 결합 변경: ' + s27IntComboLabel(cx) + ' → 월 납부액 재계산', 'info', '수동');
+    computeAndRenderOffer(); pipSync();
+    s27Sync(true);
+  }
+  function s27DragLock(){
+    try{ var a = document.activeElement; return !!(a && a.id && /^s27(Margin|IntMargin)Range$/.test(a.id)); }catch(e){ return false; }
+  }
+  function s27GiftNoteTx(v){ return '인터넷 리베이트는 공개 정본에 없어요 — 당일 정책지에서 확인 후 목표 매출 ' + s27Man(v) + '을 빼고 안내합니다'; }
+  function s27RefreshMoneyLive(){
+    if(!s27IsSimple()) return;
+    var card = $('s27Card1'); if(!card || !card.classList.contains('on')) return;
+    var prod = currentActiveSkill();
+    var html = s27MoneyHtml(prod);
+    var tmp = document.createElement('div'); tmp.innerHTML = html;
+    var ids = ['s27Dark', 's27Chips', 's27Dyn', 's27Basis1'];
+    for(var i = 0; i < ids.length; i++){
+      var cur = $(ids[i]), nw = tmp.querySelector('#' + ids[i]);
+      if(cur && nw && cur.outerHTML !== nw.outerHTML) cur.outerHTML = nw.outerHTML;
+    }
+    var eff = effectiveMargin();
+    var mr = $('s27MarginRange');
+    if(mr && prod === 'wireless'){ var nv = String(eff); if(mr.value !== nv) mr.value = nv; }
+    var mv = $('s27MarginOut'); if(mv){ var t = s27Man(eff); if(mv.textContent !== t) mv.textContent = t; }
+    var im = $('s27IntMarginRange');
+    if(im && prod === 'internet'){ var nv2 = String(s27IntMarginVal()); if(im.value !== nv2) im.value = nv2; }
+    var iv = $('s27IntMarginVal'); if(iv && prod === 'internet'){ var t2 = s27Man(s27IntMarginVal()); if(iv.textContent !== t2) iv.textContent = t2; }
+    var gn = $('s27IntGiftNote'); if(gn && prod === 'internet'){ var t3 = s27GiftNoteTx(s27IntMarginVal()); if(gn.textContent !== t3) gn.textContent = t3; }
+    s27.html[1] = html;
+  }
+  function s27OnRange(el, done){
+    var role = el.getAttribute('data-s27role'), v = Number(el.value) || 0;
+    if(role === 'margin'){
+      var nv = (v === marginBase()) ? null : v;
+      if(S.marginOverride !== nv){
+        S.marginOverride = nv;
+        computeAndRenderOffer(); pipSync();
+      }
+      if(done){ logApply('마진 기준 변경: ' + marginPresetLabel(S.marginOverride) + ' → 추가지원금·할부원금 재계산', 'info', '수동'); s27Sync(true); }
+      else s27RefreshMoneyLive();
+    } else if(role === 'intmargin'){
+      S.s27IntMargin = v;
+      if(done) s27Sync(true);
+      else s27RefreshMoneyLive();
+    }
   }
 
   /* 카드 3 — 꼭 체크할 1가지 / 오정보 경보 (위험도 MAX · 오정보 규칙 · 금어 주의 · 다음 대응 · 기준점 주의줄) */
@@ -9314,8 +9700,9 @@
       + '<div class="s27-basis">' + esc(basis) + '</div>';
   }
 
-  function s27PaintCard(i, html, alert){
+  function s27PaintCard(i, html, alert, force){
     var el = $('s27Card' + i); if(!el) return;
+    if(i === 1 && !force && s27DragLock()) return;   /* v27.1: 슬라이더 드래그 중 카드 2 재렌더 보류 */
     if(s27.html[i] !== html){ el.innerHTML = html; s27.html[i] = html; }
     el.classList.toggle('s27-alert', !!alert);
   }
@@ -9354,9 +9741,9 @@
     var prod = currentActiveSkill ? currentActiveSkill() : 'wireless';
     if(s27.prod !== prod){ s27.prod = prod; s27Go(0); }
     s27SyncTabs(prod);
-    s27PaintCard(0, s27SayHtml(prod), false);
-    s27PaintCard(1, s27MoneyHtml(prod), false);
-    s27PaintCard(2, s27CheckHtml(prod), !!s27MisActive());
+    s27PaintCard(0, s27SayHtml(prod), false, true);
+    s27PaintCard(1, s27MoneyHtml(prod), false, !!force);
+    s27PaintCard(2, s27CheckHtml(prod), !!s27MisActive(), true);
     s27SyncRecover();
     s27AdvSummary();
     s27MirrorMsg();
@@ -9564,7 +9951,7 @@
     var w = $('s27Wrap');
     if(w){
       var x0 = null;
-      w.addEventListener('touchstart', function(e){ try{ x0 = e.touches[0].clientX; }catch(err){ x0 = null; } }, { passive: true });
+      w.addEventListener('touchstart', function(e){ try{ if(e.target && e.target.closest && e.target.closest('input,.s27-ctl')){ x0 = null; return; } x0 = e.touches[0].clientX; }catch(err){ x0 = null; } }, { passive: true });
       w.addEventListener('touchend', function(e){
         if(x0 == null) return;
         var dx = 0; try{ dx = e.changedTouches[0].clientX - x0; }catch(err){ }
@@ -9572,7 +9959,31 @@
         if(Math.abs(dx) < 40) return;
         if(dx < 0) s27Next(); else s27Prev();
       }, { passive: true });
-      w.addEventListener('click', function(e){ if(e.target && e.target.closest && e.target.closest('button')) return; s27Next(); });
+      w.addEventListener('click', function(e){ if(e.target && e.target.closest && e.target.closest('button,input,select,textarea,a,label,.s27-ctl')) return; s27Next(); });
+    }
+    /* v27.1: 카드 2 옵션 칩 · 슬라이더 · 견적/CRM 복사 (이벤트 위임 — 재렌더에도 유지) */
+    var s27app = $('s27App');
+    if(s27app){
+      s27app.addEventListener('click', function(e){
+        var t = e.target; if(!t || !t.closest) return;
+        var chip = t.closest('.s27-chip');
+        if(chip && !chip.disabled && chip.getAttribute('aria-disabled') !== 'true'){
+          var role = chip.getAttribute('data-s27chip'), v = chip.getAttribute('data-v');
+          if(role === 'margin') s27SetMargin(v);
+          else if(role === 'intcombo') s27IntCombo(v);
+          return;
+        }
+        var cb = t.closest('.s27-cbtn');
+        if(cb && !cb.disabled){ s27Copy(cb.getAttribute('data-s27copy') === 'crm' ? 'crm' : 'quote'); }
+      });
+      s27app.addEventListener('input', function(e){
+        var el = e.target; if(!el || el.tagName !== 'INPUT' || el.type !== 'range' || !el.getAttribute('data-s27role')) return;
+        s27OnRange(el, false);
+      });
+      s27app.addEventListener('change', function(e){
+        var el = e.target; if(!el || el.tagName !== 'INPUT' || el.type !== 'range' || !el.getAttribute('data-s27role')) return;
+        s27OnRange(el, true);
+      });
     }
     document.addEventListener('keydown', function(e){
       if(!s27IsSimple()) return;
@@ -9612,8 +10023,10 @@
   try{
     if(window.__AJD_NAV__) window.__AJD_NAV__.s27 = function(){
       return { mode: s27IsSimple() ? 'simple' : 'detail', card: s27.card, sig: S27_SIG.state, factCount: S27_FACTS.entries.length, lastFact: S.s27Fact || null,
-        sttAlive: !!S.sttAlive, recentFinal: S.recentFinal || '', hintMode: S.hintMode };
+        sttAlive: !!S.sttAlive, recentFinal: S.recentFinal || '', hintMode: S.hintMode,
+        intMargin: s27IntMarginVal(), lastCopy: s27.lastCopy ? { kind: s27.lastCopy.kind, at: s27.lastCopy.at } : null };
     };
+    if(window.__AJD_NAV__) window.__AJD_NAV__.s27CopyText = function(kind){ return s27BuildCopy(kind || 'quote'); };
   }catch(eN){ }
 
   /* ── 초기화 ── */
