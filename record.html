@@ -1014,12 +1014,257 @@
     .rc-spec-row span{flex-basis:76px}
   }
 
+  /* ═════════════ v27.0 — 단순/디테일 모드 (단순 = 카드뉴스 3장 · 디테일 = 기존 3열 전체) ═════════════ */
+  body.mode-simple{background:#F4F6F9; font-size:16px}
+  body.mode-simple .wrap{display:none !important}
+  body.mode-detail #s27App{display:none !important}
+  #s27App{max-width:780px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column; background:#F4F6F9; color:#0F172A;
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+    line-height:1.5; word-break:keep-all; -webkit-font-smoothing:antialiased}
+  #s27App *{box-sizing:border-box}
+  #s27App button{font-family:inherit; cursor:pointer}
+  .s27-top{display:flex; align-items:center; gap:8px; padding:12px 18px 8px}
+  .s27-brand{display:flex; align-items:center; gap:8px; margin-right:auto; min-width:0}
+  .s27-mark{width:30px; height:30px; border-radius:9px; background:#1E40AF; display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+  .s27-mark svg{width:17px; height:17px}
+  .s27-bn{font-size:17px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+  .s27-bv{font-size:13px; color:#64748B; font-weight:700; white-space:nowrap}
+  .s27-sig{display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 12px; border:1px solid #E2E8F0; border-radius:999px; background:#fff; font-size:14px; font-weight:700; color:#334155; white-space:nowrap}
+  .s27-sigdot{width:11px; height:11px; border-radius:50%; background:#94A3B8; flex:0 0 auto}
+  .s27-sig[data-state="ok"]{border-color:#BBF7D0; background:#ECFDF3; color:#15803D}
+  .s27-sig[data-state="ok"] .s27-sigdot{background:#15803D}
+  .s27-sig[data-state="low"]{border-color:#FED7AA; background:#FFF7ED; color:#B45309}
+  .s27-sig[data-state="low"] .s27-sigdot{background:#D97706}
+  .s27-sig[data-state="off"]{border-color:#FECACA; background:#FEF2F2; color:#B91C1C}
+  .s27-sig[data-state="off"] .s27-sigdot{background:#B91C1C}
+  .s27-home{height:40px; padding:0 13px; border:1px solid #E2E8F0; border-radius:999px; background:#fff; font-size:14px; font-weight:800; color:#334155; white-space:nowrap}
+  .s27-seg{display:flex; background:#E8ECF2; border-radius:999px; padding:3px; gap:2px; flex:0 0 auto}
+  .s27-segb{border:0; background:transparent; border-radius:999px; padding:7px 13px; font-size:14px; font-weight:700; color:#64748B; white-space:nowrap}
+  .s27-segb.on{background:#fff; color:#1E40AF; box-shadow:0 1px 2px rgba(15,23,42,.08)}
+  .s27-prod{display:flex; gap:6px; padding:0 18px 6px}
+  .s27-ptab{flex:1 1 0; height:38px; border:1px solid #E2E8F0; border-radius:12px; background:#fff; font-size:14.5px; font-weight:800; color:#64748B}
+  .s27-ptab.on{background:#EEF3FF; border-color:#BFD3FB; color:#1E40AF}
+  .s27-recover{margin:4px 18px 0; padding:9px 12px; border:1px solid #FDE68A; background:#FFFBEB; border-radius:12px; font-size:13.5px; color:#92400E; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .s27-recover.hide{display:none}
+  .s27-recover b{font-weight:800}
+  .s27-recover button{height:34px; padding:0 12px; border-radius:10px; border:1px solid #F59E0B; background:#fff; font-size:13px; font-weight:800; color:#92400E}
+  .s27-stage{flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; padding:4px 18px 0; min-height:0}
+  .s27-cardwrap{position:relative; display:flex; flex-direction:column}
+  .s27-card{display:none; background:#fff; border:1px solid #E2E8F0; border-radius:22px; padding:24px 26px 20px; min-height:392px; box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .s27-card.on{display:flex; flex-direction:column}
+  .s27-card.s27-alert{border-color:#FECACA; background:#FFFDFD}
+  .s27-ctop{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px}
+  .s27-kicker{font-size:15px; font-weight:800; color:#1E40AF; letter-spacing:-.01em}
+  .s27-counter{font-size:14px; font-weight:700; color:#64748B; font-variant-numeric:tabular-nums}
+  .s27-headline{font-size:30px; line-height:1.36; font-weight:800; letter-spacing:-.025em; margin:0; color:#0F172A}
+  .s27-mhead{font-size:22px; line-height:1.35; letter-spacing:-.02em}
+  .s27-points{list-style:none; margin:18px 0 0; padding:0}
+  .s27-points li{position:relative; padding-left:20px; margin:9px 0; font-size:18px; line-height:1.5; color:#334155; font-weight:500}
+  .s27-points li::before{content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border-radius:50%; background:#CBD5E1}
+  .s27-basis{margin-top:auto; padding-top:14px; font-size:13.5px; color:#64748B; font-weight:600; display:flex; align-items:center; gap:8px}
+  .s27-basis::before{content:""; width:14px; height:2px; background:#CBD5E1; border-radius:2px; flex:0 0 auto}
+  .s27-prices{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 16px}
+  .s27-price{border:1px solid #E2E8F0; border-radius:16px; padding:13px 16px; background:#FAFBFD; min-width:0}
+  .s27-price.alt{background:#EEF3FF; border-color:#D6E0FB}
+  .s27-plab{font-size:13.5px; color:#64748B; font-weight:700}
+  .s27-pval{font-size:36px; line-height:1.15; font-weight:800; letter-spacing:-.03em; margin-top:2px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+  .s27-price.alt .s27-pval{color:#1E40AF}
+  .s27-pval.sm{font-size:26px}
+  .s27-pval.xs{font-size:19px; line-height:1.3}
+  .s27-pval.xxs{font-size:15px; line-height:1.3; letter-spacing:-.01em}
+  .s27-bars{display:flex; flex-direction:column; gap:10px; margin:4px 0 0}
+  .s27-bar{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) auto; align-items:center; gap:10px}
+  .s27-bk{font-size:15px; font-weight:700; color:#334155}
+  .s27-track{display:block; height:12px; border-radius:999px; background:#EEF1F5; overflow:hidden}
+  .s27-fill{display:block; height:100%; border-radius:999px; background:#1E40AF}
+  .s27-bar.zero .s27-fill{background:#CBD5E1}
+  .s27-bt{font-size:15px; font-weight:800; color:#0F172A; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .s27-total{margin-top:14px; padding-top:12px; border-top:1px solid #E2E8F0; font-size:18px; font-weight:800; letter-spacing:-.01em}
+  .s27-total span{color:#1E40AF}
+  .s27-note{font-size:13px; color:#64748B; margin-top:6px; font-weight:600}
+  .s27-specs{margin:2px 0 0; display:grid; grid-template-columns:1fr; gap:0}
+  .s27-spec{display:grid; grid-template-columns:104px 1fr; gap:10px; padding:8px 0; border-top:1px solid #E2E8F0; font-size:15.5px}
+  .s27-spec:first-child{border-top:0}
+  .s27-spec dt{color:#64748B; font-weight:700; margin:0}
+  .s27-spec dd{margin:0; font-weight:600; color:#334155; overflow-wrap:anywhere}
+  .s27-alerttag{display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:800; color:#B91C1C; margin-bottom:4px}
+  .s27-alerttag i{width:9px; height:9px; border-radius:50%; background:#B91C1C; display:inline-block}
+  .s27-alhead{font-size:27px; margin-top:4px}
+  .s27-ment{margin-top:16px; padding:14px 16px; border-left:4px solid #B91C1C; background:#FEF2F2; border-radius:0 14px 14px 0}
+  .s27-ment.s27-soft{border-left-color:#1E40AF; background:#EEF3FF}
+  .s27-mentlab{font-size:13px; font-weight:800; color:#B91C1C; margin-bottom:4px}
+  .s27-ment.s27-soft .s27-mentlab{color:#1E40AF}
+  .s27-menttx{font-size:18px; font-weight:700; line-height:1.5; color:#0F172A}
+  .s27-truth{font-size:13.5px; color:#64748B; margin-top:8px; font-weight:600}
+  .s27-nav{display:flex; align-items:center; justify-content:center; gap:14px; padding:12px 0 4px}
+  .s27-dotb{width:8px; height:8px; border-radius:50%; background:#CBD5E1; border:0; padding:0}
+  .s27-dotb.on{width:22px; border-radius:999px; background:#1E40AF}
+  .s27-arrow{width:40px; height:40px; border-radius:50%; border:1px solid #E2E8F0; background:#fff; color:#334155; font-size:18px; font-weight:800; line-height:1}
+  .s27-arrow:disabled{opacity:.35; cursor:default}
+  .s27-adv{margin:0 18px; border-top:1px solid #E2E8F0}
+  .s27-advtg{width:100%; display:flex; align-items:center; justify-content:center; gap:8px; padding:11px 0; border:0; background:transparent; font-size:14.5px; font-weight:700; color:#64748B}
+  .s27-advtg .chev{display:inline-block; transition:transform .15s ease}
+  .s27-advtg[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .s27-advbody{display:none; padding:2px 0 12px}
+  .s27-advbody.open{display:block}
+  .s27-advnote{font-size:13.5px; color:#64748B; margin:0 0 10px; line-height:1.5}
+  .s27-advgrid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px}
+  .s27-advbtn{display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:12px; background:#fff; text-align:left}
+  .s27-advbtn b{font-size:14.5px; font-weight:800; color:#0F172A}
+  .s27-advbtn em{font-style:normal; font-size:12.5px; color:#64748B; font-weight:600}
+  .s27-advdetail{width:100%; height:46px; border:0; border-radius:12px; background:#1E40AF; color:#fff; font-size:15px; font-weight:800; margin-bottom:8px}
+  .s27-advrow{display:flex; gap:8px}
+  .s27-advrow button{flex:1 1 0; height:42px; border:1px solid #CBD5E1; border-radius:12px; background:#fff; font-size:14px; font-weight:800; color:#334155}
+  .s27-bottom{position:sticky; bottom:0; z-index:5; display:flex; align-items:center; gap:10px; padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px)); background:#F4F6F9}
+  .s27-rec{flex:1 1 auto; height:58px; border:0; border-radius:18px; background:#1E40AF; color:#fff; font-size:19px; font-weight:800; letter-spacing:-.01em; display:inline-flex; align-items:center; justify-content:center; gap:10px}
+  .s27-rec svg{width:22px; height:22px}
+  .s27-rec.rec{background:#B91C1C}
+  .s27-rec:disabled{opacity:.5}
+  .s27-nextbig{flex:0 0 auto; height:58px; padding:0 20px; border:1px solid #CBD5E1; border-radius:18px; background:#fff; color:#0F172A; font-size:16.5px; font-weight:800; white-space:nowrap}
+  .s27-pause{display:none; flex:0 0 auto; width:58px; height:58px; border-radius:18px; border:1px solid #CBD5E1; background:#fff; color:#334155; align-items:center; justify-content:center}
+  .s27-pause.on{display:inline-flex}
+  .s27-toast{position:fixed; left:50%; transform:translateX(-50%); bottom:92px; z-index:50; max-width:min(92vw,560px); padding:11px 16px; border-radius:12px; background:#0F172A; color:#fff; font-size:14.5px; font-weight:700; line-height:1.45; box-shadow:0 6px 20px rgba(15,23,42,.22); display:none; text-align:center}
+  .s27-toast.on{display:block}
+  .s27-toast.err{background:#B91C1C}
+  .s27-flash{outline:3px solid #1D4ED8 !important; outline-offset:2px}
+  @media (max-width:600px){
+    .s27-top{padding:10px 12px 6px; gap:6px; flex-wrap:wrap; row-gap:8px}
+    .s27-bv{display:none}
+    .s27-bn{font-size:16px}
+    .s27-mark{width:28px; height:28px}
+    .s27-brand{flex:1 1 auto}
+    .s27-sig{height:36px; padding:0 10px; font-size:13px; gap:6px}
+    .s27-home{height:36px; padding:0 10px; font-size:13px}
+    .s27-seg{padding:2px}
+    .s27-segb{padding:6px 11px; font-size:13px}
+    .s27-prod{padding:0 12px 4px; gap:5px}
+    .s27-ptab{height:36px; font-size:14px}
+    .s27-recover{margin:2px 12px 0; font-size:13px}
+    .s27-stage{padding:2px 12px 0; justify-content:stretch}
+    .s27-cardwrap{flex:1 1 auto}
+    .s27-card{padding:18px 18px 14px; min-height:0; border-radius:18px}
+    .s27-card.on{flex:1 1 auto}
+    .s27-headline{font-size:25px; line-height:1.36}
+    .s27-mhead{font-size:18px}
+    .s27-alhead{font-size:22px}
+    .s27-points{margin-top:12px}
+    .s27-points li{font-size:16px}
+    .s27-prices{gap:8px; margin:10px 0 10px}
+    .s27-price{padding:10px 12px; border-radius:14px}
+    .s27-pval{font-size:27px}
+    .s27-pval.sm{font-size:20px}
+    .s27-pval.xs{font-size:16px}
+    .s27-pval.xxs{font-size:13px}
+    .s27-plab{font-size:12.5px}
+    .s27-bar{grid-template-columns:minmax(0,1fr) minmax(0,.72fr) auto; gap:8px}
+    .s27-bk,.s27-bt{font-size:13.5px}
+    .s27-total{font-size:16px; margin-top:10px; padding-top:10px}
+    .s27-spec{font-size:14px; grid-template-columns:84px 1fr; padding:6px 0}
+    .s27-ment{margin-top:12px; padding:11px 12px}
+    .s27-menttx{font-size:16px}
+    .s27-adv{margin:0 12px}
+    .s27-bottom{padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px)); gap:8px}
+    .s27-rec{height:54px; font-size:18px; border-radius:16px}
+    .s27-nextbig{height:54px; padding:0 14px; font-size:15px; border-radius:16px}
+    .s27-pause{width:54px; height:54px; border-radius:16px}
+    .s27-nav{padding:8px 0 2px}
+    .s27-arrow{width:36px; height:36px}
+  }
+  @media (prefers-reduced-motion: reduce){ .s27-advtg .chev{transition:none} }
+
 </style>
 </head>
-<body>
+<body class="mode-simple">
+<script>try{(function(){var q=location.search.match(/[?&]ui=(simple|detail)/);var m=q?q[1]:localStorage.getItem('ajd_navi_ui_mode');document.body.className=(m==='detail')?'mode-detail':'mode-simple';})();}catch(e){document.body.className='mode-simple';}</script>
+<!-- ═══════════════ v27.0 단순 모드 (카드뉴스 3장) — 디테일 모드에서는 숨김 ═══════════════ -->
+<div id="s27App" aria-label="상담네비 단순 모드">
+  <header class="s27-top">
+    <div class="s27-brand">
+      <span class="s27-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 7.5v9M19 7.5v9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      <span class="s27-bn">상담네비</span>
+      <span class="s27-bv">v27.0</span>
+    </div>
+    <button type="button" class="s27-sig" id="s27Sig" data-state="idle" title="녹음 신호등 — 잘 들려요 / 작아요 / 끊김 (마이크 입력 레벨 실시간)">
+      <span class="s27-sigdot" aria-hidden="true"></span><span id="s27SigTx">대기</span>
+    </button>
+    <button type="button" class="s27-home" id="s27Home" title="처음 화면으로">🏠 홈</button>
+    <div class="s27-seg" role="tablist" aria-label="화면 모드">
+      <button type="button" class="s27-segb on" id="s27ModeSimple" role="tab" aria-selected="true" title="카드 3장만 보이는 초보자용 화면">단순</button>
+      <button type="button" class="s27-segb" id="s27ModeDetail" role="tab" aria-selected="false" title="기존 3열 전체 화면 — 정책표·세일즈 훅 61건·렌탈 178종·오정보 규칙 67건">디테일</button>
+    </div>
+  </header>
+
+  <div class="s27-prod" role="tablist" id="s27Tabs" aria-label="상품 탭">
+    <button type="button" class="s27-ptab on" data-s27pm="wireless" role="tab" aria-selected="true">무선</button>
+    <button type="button" class="s27-ptab" data-s27pm="internet" role="tab" aria-selected="false">인터넷</button>
+    <button type="button" class="s27-ptab" data-s27pm="rental" role="tab" aria-selected="false">렌탈</button>
+  </div>
+
+  <div class="s27-recover hide" id="s27Recover" role="status">
+    <b>백업</b><span id="s27RecoverTx">이전 녹음 백업이 남아 있어요</span>
+    <button type="button" id="s27RecoverDl">복구 파일 받기</button>
+    <button type="button" id="s27RecoverDel">삭제</button>
+  </div>
+
+  <main class="s27-stage" aria-live="polite">
+    <div class="s27-cardwrap" id="s27Wrap">
+      <article class="s27-card on" id="s27Card0" aria-label="카드 1 지금 읽을 한 줄"></article>
+      <article class="s27-card" id="s27Card1" aria-label="카드 2 금액·핵심 비교"></article>
+      <article class="s27-card" id="s27Card2" aria-label="카드 3 꼭 체크·경보"></article>
+    </div>
+    <div class="s27-nav" aria-label="카드 이동">
+      <button type="button" class="s27-arrow" id="s27Prev" aria-label="이전 카드" disabled>‹</button>
+      <button type="button" class="s27-dotb on" data-go="0" aria-label="카드 1"></button>
+      <button type="button" class="s27-dotb" data-go="1" aria-label="카드 2"></button>
+      <button type="button" class="s27-dotb" data-go="2" aria-label="카드 3"></button>
+      <button type="button" class="s27-arrow" id="s27Next" aria-label="다음 카드">›</button>
+    </div>
+  </main>
+
+  <section class="s27-adv" aria-label="고급 도구">
+    <button type="button" class="s27-advtg" id="s27AdvTg" aria-expanded="false" aria-controls="s27AdvBody">
+      <span id="s27AdvTgTx">고급 도구 보기</span><span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="s27-advbody" id="s27AdvBody">
+      <p class="s27-advnote" id="s27AdvNote">기존 상담네비의 모든 도구는 디테일 모드에 그대로 있습니다. 아래 항목을 누르면 디테일 모드로 전환해 그 도구를 바로 펼칩니다.</p>
+      <div class="s27-advgrid" id="s27AdvList">
+        <button type="button" class="s27-advbtn" data-goto="wirelessPolicy" data-prod="wireless"><b>무선 정책 현황표</b><em>정책 전체 표</em></button>
+        <button type="button" class="s27-advbtn" data-goto="prodSkill" data-prod="internet"><b>인터넷·유선 세팅표</b><em>3사 × 속도 × TV</em></button>
+        <button type="button" class="s27-advbtn" data-goto="rentalCatalog178" data-prod="rental"><b>렌탈 178종 카드</b><em>17개 브랜드</em></button>
+        <button type="button" class="s27-advbtn" data-goto="salesHookPanel"><b>세일즈 훅 61건</b><em>검색·필터</em></button>
+        <button type="button" class="s27-advbtn" data-goto="instantBox"><b>후킹 멘트·기준점</b><em>기준점 35</em></button>
+        <button type="button" class="s27-advbtn" data-goto="logicTree"><b>로직 트리</b><em>12노드</em></button>
+        <button type="button" class="s27-advbtn" data-goto="aiDeep"><b>AI 심화 응용</b><em>요약·빠진 점</em></button>
+        <button type="button" class="s27-advbtn" data-goto="radar4"><b>4칸 레이더 · 주의</b><em>권매·주의·니즈</em></button>
+        <button type="button" class="s27-advbtn" data-goto="nextActions"><b>다음 대응 체크</b><em>미안내 자동 체크</em></button>
+        <button type="button" class="s27-advbtn" data-goto="matdoriTiers"><b>단말 추천 TOP 3</b><em>재고·정책 매칭</em></button>
+        <button type="button" class="s27-advbtn" data-goto="custRow"><b>손님 조건·정정</b><em>13칩</em></button>
+        <button type="button" class="s27-advbtn" data-goto="recPanel"><b>녹음·백업·연결</b><em>상태·복구</em></button>
+        <button type="button" class="s27-advbtn" data-act="pip"><b>항상위 미니창</b><em>PiP ON/OFF</em></button>
+        <button type="button" class="s27-advbtn" data-goto="applyLog"><b>실시간 적용 로그</b><em>최근 5건</em></button>
+      </div>
+      <button type="button" class="s27-advdetail" id="s27AdvDetail">디테일 모드로 전환 — 모든 도구 100%</button>
+      <div class="s27-advrow">
+        <button type="button" id="s27AdvHint">지금 코칭 힌트 받기</button>
+        <button type="button" id="s27AdvDl">로컬 파일 백업</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="s27-bottom">
+    <button type="button" class="s27-pause" id="s27Pause" aria-label="일시정지"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <button type="button" class="s27-rec" id="s27Rec">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 1 1-6 0V6a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span id="s27RecTx">녹음 시작</span>
+    </button>
+    <button type="button" class="s27-nextbig" id="s27NextBig">다음 카드 →</button>
+  </div>
+  <div class="s27-toast" id="s27Toast" role="status" aria-live="polite"></div>
+</div>
+
 <div class="wrap">
   <div class="top">
-    <h1><img class="emblem" src="assets/dapalja-icon-64.png" alt="" width="26" height="26"> 실시간 녹음(베타) <span class="ver">v26.36</span></h1>
+    <h1><img class="emblem" src="assets/dapalja-icon-64.png" alt="" width="26" height="26"> 실시간 녹음(베타) <span class="ver">v27.0</span></h1>
     <span class="reaction-meta" id="reactionMeta" title="반응 처리 시간 · 반영 출처">
       <span class="livebadge">⚡ <b id="liveLat">즉시 매칭</b></span>
       <span class="rm-ms" id="perfMs">⚡ -- ms</span>
@@ -1397,7 +1642,7 @@
 
   <div class="recbox hide" id="recoverBox">
     <b>💾 이전 녹음 백업이 남아 있습니다</b>
-    <div style="margin-top:3px; font-size:11.5px; color:#64748b">녹음은 <b>10초마다</b> 이 브라우저(IndexedDB)에 자동 저장됩니다 — 창이 닫히거나 끊겨도 <b>최대 10초 전까지</b> 여기서 복구할 수 있어요.</div>
+    <div style="margin-top:3px; font-size:11.5px; color:#64748b">녹음은 <b>5초마다</b> 이 브라우저(IndexedDB)에 자동 저장됩니다 — 창이 닫히거나 끊겨도 <b>최대 5초 전까지</b> 여기서 복구할 수 있어요.</div>
     <div id="recoverInfo" style="margin-top:4px"></div>
     <div class="rb-b">
       <button id="btnRecoverDl">📥 복구 파일 다운로드</button>
@@ -1417,7 +1662,7 @@
 
   <div class="foot">
     이 창은 사관학교 앱의 [🎙️ 녹음 창 열기]로 여는 것이 원래 사용법입니다.<br>
-    마이크 권한을 허용해야 하며, 녹음은 이 브라우저(IndexedDB)에 10초마다 자동 백업됩니다(창이 닫혀도 최대 10초 전까지 복구 안내).<br>
+    마이크 권한을 허용해야 하며, 녹음은 이 브라우저(IndexedDB)에 5초마다 자동 백업됩니다(창이 닫혀도 최대 5초 전까지 복구 안내).<br>
     녹음 파일은 [⏹️ 종료]를 누르면 사관학교로 바로 전송되고, 실패하면 로컬 다운로드로 백업할 수 있습니다.
   </div>
 </div>
@@ -1426,10 +1671,12 @@
 (function(){
   'use strict';
   var HINT_EVERY_SEC = 20;         // v26.24: 오디오 폴백 모드 힌트 주기
-  var AI_DEBOUNCE_MS = 2500;       // v26.24: isFinal 문장 확정 뒤 AI 심화 디바운스
-  var AI_COOLDOWN_MS = 5000;       // v26.24: AI 심화 최소 쿨다운
+  var AI_DEBOUNCE_MS = 1200;       // v27.0: 2.5초 → 1.2초 (isFinal 문장 확정 뒤 AI 심화 디바운스)
+  var AI_COOLDOWN_MS = 4000;       // v27.0: 5초 → 4초 (AI 심화 최소 쿨다운)
   var INSTANT_HOLD_MS = 1500;      // v26.24: 즉발 카드 최소 유지(플리커 방지)
-  var BK_TIMESLICE_MS = 10000;     // 10초마다 조각 → IndexedDB 자동 백업
+  var BK_TIMESLICE_MS = 5000;      // v27.0: 10초 → 5초마다 조각 → IndexedDB 자동 백업(최대 유실 5초)
+  var STT_RESTART_MS = 80;         // v27.0: onend 재시작 지연 250ms → 80ms (발화 유실 최소화)
+  var STT_RECENT_WIN = 240;        // v27.0: 최근 확정 발화 슬라이딩 윈도우(중복 제거)
   var MAX_BYTES = 25 * 1024 * 1024;
   var DB_NAME = 'ajd_live_rec_db', DB_STORE = 'chunks', LS_SID = 'ajd_live_rec_sid';
   var S = {
@@ -1475,7 +1722,9 @@
     openerOrigin: '', hintNoticeUntil: 0,
     /* v26.34: 🔥 세일즈 훅 자동 매칭 · 렌탈 178종 카탈로그 필터 */
     salesHook: { matchedId: '', pickedId: '', filter: 'all', open: false, autoHit: '', lastLogId: '' },
-    catalogFilter: { brand: '', cat: '', q: '' }
+    catalogFilter: { brand: '', cat: '', q: '' },
+    /* v27.0: 단순/디테일 · 신호등 · STT 중복제거/복구 · 로컬 팩트 즉답 */
+    s27Fact: null, recentFinal: '', recentFinalAt: 0, sttNetCount: 0, sttMiscCount: 0, sttAlive: false, sttRestartTimer: 0, sttRestarts: []
   };
 
   function $(id){ return document.getElementById(id); }
@@ -1539,9 +1788,9 @@
     var hs = $('hubMainState'); if(hs) hs.textContent = op ? '복귀' : '이동';
   }
   function paintBackup(){
-    if(!S.bkCount){ $('bkStatus').textContent = '아직 없음 — 녹음을 시작하면 10초마다 자동 저장됩니다'; return; }
+    if(!S.bkCount){ $('bkStatus').textContent = '아직 없음 — 녹음을 시작하면 5초마다 자동 저장됩니다'; return; }
     var t = new Date(S.lastBkAt || Date.now());
-    $('bkStatus').textContent = S.bkCount + '조각 저장됨 (10초마다 자동 · 마지막 ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) + ':' + pad2(t.getSeconds()) + ' · ' + fmtBytes(totalSize(S.chunks)) + ')';
+    $('bkStatus').textContent = S.bkCount + '조각 저장됨 (5초마다 자동 · 마지막 ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) + ':' + pad2(t.getSeconds()) + ' · ' + fmtBytes(totalSize(S.chunks)) + ')';
   }
   /* v26.20: 전송 단계 표시 (1 전송 → 2 접수 → 3 분석 → 4 리포트) */
   function setSendStep(n, foot){
@@ -1651,21 +1900,37 @@
   }
   function checkRecover(){
     dbAll().then(function(all){
-      if(!all || !all.length){ $('recoverBox').classList.add('hide'); return; }
-      all.sort(function(a, b){ return (a.seq || 0) - (b.seq || 0); });
-      var lastSid = all[all.length - 1].session;
-      var mine = all.filter(function(c){ return c.session === lastSid && c.blob; });
-      if(!mine.length){ $('recoverBox').classList.add('hide'); return; }
+      if(!all || !all.length){ $('recoverBox').classList.add('hide'); S.recover = null; return; }
+      /* v27.0: 세션별로 묶어 '이전 세션' 백업만 안내한다 — 새 세션 시작이 이전 백업을 지우지 않는다 */
+      var groups = {}, order = [];
+      for(var gi = 0; gi < all.length; gi++){
+        var gc = all[gi]; if(!gc || !gc.blob) continue;
+        var gsid = gc.session || '';
+        if(!groups[gsid]){ groups[gsid] = { sid: gsid, chunks: [], first: gc.at || 0, last: gc.at || 0 }; order.push(gsid); }
+        groups[gsid].chunks.push(gc);
+        if((gc.at || 0) < groups[gsid].first) groups[gsid].first = gc.at || 0;
+        if((gc.at || 0) > groups[gsid].last) groups[gsid].last = gc.at || 0;
+      }
+      var nowT = Date.now(), best = null, expired = [];
+      for(var oi = 0; oi < order.length; oi++){
+        var g = groups[order[oi]];
+        if(g.sid === S.sessionId) continue;                                          /* 지금 녹음 중인 세션은 제외 */
+        if(g.last && (nowT - g.last) > 30 * 24 * 3600 * 1000){ expired.push(g.sid); continue; }   /* 30일 지난 백업 정리 */
+        if(!best || g.last > best.last) best = g;
+      }
+      for(var ei = 0; ei < expired.length; ei++){ try{ dbClearSession(expired[ei]); }catch(eE){ } }
+      if(!best || !best.chunks.length){ $('recoverBox').classList.add('hide'); S.recover = null; return; }
+      best.chunks.sort(function(a, b){ return (a.seq || 0) - (b.seq || 0); });
+      var mine = best.chunks;
       var mime = mine[0].mime || 'audio/webm';
       var ext = mine[0].ext || (/mp4/.test(mime) ? 'm4a' : 'webm');
-      var firstAt = mine[0].at || 0;
-      var lastAt = mine[mine.length - 1].at || 0;
+      var lastAt = best.last;
       var blob = new Blob(mine.map(function(c){ return c.blob; }), { type: mime });
-      S.recover = { blob: blob, ext: ext, session: lastSid };
+      S.recover = { blob: blob, ext: ext, session: best.sid };
       var d = new Date(lastAt || Date.now());
-      $('recoverInfo').textContent = '조각 ' + mine.length + '개 · ' + fmtBytes(blob.size)
+      $('recoverInfo').textContent = '이전 세션 백업 · 조각 ' + mine.length + '개 · ' + fmtBytes(blob.size)
         + ' · 마지막 저장 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds())
-        + ' — 10초마다 자동 저장된 조각입니다. [📥 복구 파일 다운로드]로 내려받아 올리거나, 이어서 새로 녹음하세요.';
+        + ' — 5초마다 자동 저장된 조각입니다. [📥 복구 파일 다운로드]로 내려받아 올리거나, 이어서 새로 녹음하세요.';
       $('recoverBox').classList.remove('hide');
     }).catch(function(){ });
   }
@@ -1706,6 +1971,7 @@
       var sum = 0;
       for(var i = 0; i < S.data.length; i++){ var v = (S.data[i] - 128) / 128; sum += v * v; }
       var rms = Math.sqrt(sum / S.data.length);
+      s27SigSample(rms);   /* v27.0: 입력 레벨 RMS → 초보자용 마이크 신호등(잘 들려요/작아요/끊김) */
       var pct = Math.min(100, Math.round(rms * 320));
       $('meterBar').style.width = pct + '%';
       var lv = $('micLevel'); if(lv) lv.textContent = pct + '%';
@@ -1737,6 +2003,8 @@
     S.rafId = 0;
     try{ if(S.audioCtx && S.audioCtx.close) S.audioCtx.close(); }catch(e2){ }
     S.audioCtx = null; S.analyser = null;
+    S27_SIG.loudSince = 0; S27_SIG.quietSince = 0;
+    if(S27_SIG.state !== 'idle'){ S27_SIG.state = 'idle'; s27PaintSig(); }
     $('meterBar').style.width = '0%';
     var lv = $('micLevel'); if(lv) lv.textContent = '0%';
     var st = $('micState'); if(st && S.state !== 'rec'){ st.textContent = '마이크 대기 — 녹음을 시작하면 입력 레벨이 움직입니다'; st.className = 'micstate'; }
@@ -1744,7 +2012,9 @@
 
   /* ── WakeLock: 화면 꺼짐 방지 ── */
   function onVis(){
-    if(document.visibilityState === 'visible' && S.state === 'rec' && !S.wakeLockOn) requestWakeLock();
+    if(document.visibilityState !== 'visible') return;
+    if(S.state === 'rec' && !S.wakeLockOn) requestWakeLock();
+    s27OnVisible();   /* v27.0: 탭 전환·절전 복귀 시 죽은 STT 자동 재시작 + 상태 안내 */
   }
   function requestWakeLock(){
     try{
@@ -1845,7 +2115,8 @@
       $('fmtStatus').textContent = S.mime + ' · 32kbps 저소음 캡처(에코·잡음 제거 · 자동 게인)';
       S.sessionId = 'lr' + Date.now();
       try{ localStorage.setItem(LS_SID, S.sessionId); }catch(e){ }
-      try{ dbClearAll().then(function(){ /* 새 세션 시작 — 이전 백업 정리 */ }); }catch(e2){ }
+      /* v27.0: 새 세션 시작 시 이전 백업을 지우지 않는다(dbClearAll 제거) — 이전 미전송 백업은 복구 배너로 안내 */
+      S.recover = null; try{ checkRecover(); }catch(eR){ }
       S.chunks = []; S.hintChunks = []; S.seq = 0; S.bkCount = 0; S.lastBkAt = 0;
       S.prevContext = ''; S.hintHistory = [];
       S.chipPick = ''; S.lastHintId = ''; S.lastHintSource = '';
@@ -2033,6 +2304,7 @@
       });
       paintButtons();
       if(ok){
+        try{ dbClearSession(S.sessionId).then(function(){ try{ checkRecover(); }catch(eR2){ } }); }catch(eD){ }   /* v27.0: 전송 성공한 세션 백업만 정리 — 미전송 이전 세션 백업은 보존 */
         msg('✅ 사관학교로 전송했습니다 (' + fmtBytes(blob.size) + '). 본 화면에서 AI 코칭 분석이 시작됩니다 — 이 창은 닫아도 됩니다. (로컬 백업은 아래 버튼으로 언제든 저장할 수 있어요)', 'ok');
         setSendStep(2, '사관학교로 보냈습니다. 사관학교가 받으면 ② 접수 → ③ AI 분석으로 넘어갑니다…');
       } else {
@@ -4685,6 +4957,12 @@
       if(transcriptText().length < 8) return;
       var wait = AI_COOLDOWN_MS - (Date.now() - (S.lastAiReqAt || 0));
       if(wait > 0){ S.aiDebounceTimer = setTimeout(fire, wait); return; }
+      /* v27.0: AI 힌트 호출 전 로컬 정본/팩트 매칭 — 즉시 답할 수 있는 질문은 LLM 호출 생략(카드 즉시 갱신) */
+      var freshQ = String(S.lastFreshText || '');
+      if(s27FactQuestion(freshQ)){
+        var fh = s27FactLookup(freshQ);
+        if(fh){ s27ApplyFact(fh); return; }
+      }
       requestTextHint(false, true);
     };
     S.aiDebounceTimer = setTimeout(fire, AI_DEBOUNCE_MS);
@@ -4697,13 +4975,36 @@
     if(t.length > 400) t = t.slice(-400);   // 최근 150~400자만 전송
     return t;
   }
+  function sttDedupeFinal(fin){
+    /* v27.0: 최근 확정 발화 슬라이딩 윈도우 — STT 무중단 재시작으로 겹쳐 들어온 같은 문장 제거 */
+    var f = String(fin || '').replace(/\s+/g, ' ').trim();
+    if(!f) return '';
+    var now = Date.now();
+    var recent = (now - (S.recentFinalAt || 0) <= 20000) ? String(S.recentFinal || '') : '';
+    if(recent){
+      var tail = recent.slice(-STT_RECENT_WIN);
+      if(tail.indexOf(f) >= 0) return '';                     /* 직전과 같은 확정 문장 — 버림 */
+      var maxK = Math.min(tail.length, f.length, 60), k = 0;
+      for(k = maxK; k >= 2; k--){ if(tail.slice(-k) === f.slice(0, k)) break; }
+      if(k >= 2){
+        var rest = f.slice(k).replace(/^[\s,.;:!?]+/, '').trim();
+        if(rest.length < 2) return '';                        /* 겹침만 다시 온 조각 — 버림 */
+        f = rest;
+      }
+    }
+    S.recentFinal = (recent + ' ' + f).replace(/\s+/g, ' ').trim().slice(-STT_RECENT_WIN * 2);
+    S.recentFinalAt = now;
+    return f;
+  }
   function startSTT(){
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if(!SR) return false;
     try{
       var r = new SR();
       r.lang = 'ko-KR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+      r.onstart = function(){ if(S.stt === r) S.sttAlive = true; };
       r.onresult = function(e){
+        S.sttAlive = true; S.sttFailCount = 0; S.sttNetCount = 0; S.sttMiscCount = 0;   /* v27.0: 정상 발화가 들어오면 오류 카운터 리셋 */
         var inter = '', fin = '', finText = '';
         try{
           for(var i = e.resultIndex; i < e.results.length; i++){
@@ -4712,7 +5013,11 @@
             if(res.isFinal){ fin += (' ' + tx); finText += (' ' + tx); } else inter += tx;
           }
         }catch(err){ }
-        if(fin){ S.sttFinal = ((S.sttFinal || '') + fin).replace(/\s+/g, ' ').trim().slice(-1600); }
+        if(fin){
+          var cleanFin = sttDedupeFinal(fin);
+          if(!cleanFin){ fin = ''; finText = ''; }   /* v27.0: 재시작 겹침 중복 확정 발화는 버림 */
+          else { fin = cleanFin; finText = cleanFin; S.sttFinal = ((S.sttFinal || '') + ' ' + cleanFin).replace(/\s+/g, ' ').trim().slice(-1600); }
+        }
         S.sttInterim = String(inter || '').replace(/\s+/g, ' ').slice(-240);
         if(!fin && !inter) return;
         S.sttHeardOnce = true;
@@ -4724,33 +5029,56 @@
         paintCustChips(true);
         runInstantEngine({ isFinal: !!fin, freshText: freshSeg });
         paintMode();
-        /* v26.24: isFinal 문장 확정 → 2.5초 디바운스(최소 쿨다운 5초) 뒤 AI 심화를 백그라운드에서 조용히 보강 */
+        /* v26.24: isFinal 문장 확정 → 1.2초(v27.0) 디바운스(최소 쿨다운 4초) 뒤 AI 심화를 백그라운드에서 조용히 보강 */
         if(fin) scheduleAiDeepening();
       };
       r.onerror = function(e){
         var er = (e && e.error) || '';
-        S.sttFailCount = (S.sttFailCount || 0) + 1;
-        if(er === 'not-allowed' || er === 'service-not-allowed' || er === 'audio-capture' || er === 'language-not-supported' || S.sttFailCount >= 3){
-          fallbackToAudio(er || '인식 오류');
+        /* v27.0: no-speech(그냥 조용함)·aborted(재시작 중 중단)는 정상 — 실패 카운트에서 제외(자막 모드 영구 강등 방지) */
+        if(er === 'no-speech' || er === 'aborted'){ return; }
+        if(er === 'not-allowed' || er === 'service-not-allowed' || er === 'audio-capture' || er === 'language-not-supported'){
+          fallbackToAudio(er || '인식 오류'); return;
         }
+        if(er === 'network'){
+          S.sttNetCount = (S.sttNetCount || 0) + 1; S27_SIG.sttBadAt = Date.now();
+          if(S.sttNetCount >= 3){ fallbackToAudio('network'); }   /* 일시 network 1~2회는 재시작으로 회복 */
+          return;
+        }
+        S.sttMiscCount = (S.sttMiscCount || 0) + 1; S27_SIG.sttBadAt = Date.now();
+        if(S.sttMiscCount >= 5){ fallbackToAudio(er || '인식 오류'); }
       };
       r.onend = function(){
-        if(S.sttOn && S.state === 'rec' && S.stt === r){ setTimeout(function(){ try{ if(S.sttOn && S.state === 'rec' && S.stt === r) r.start(); }catch(e2){ } }, 250); }
+        if(S.stt === r) S.sttAlive = false;
+        if(S.sttOn && S.state === 'rec' && S.stt === r){
+          /* v27.0: 80ms 무중단 재시작 + 8초 안 재시작 폭주(4회↑)는 '끊김' 신호로 */
+          var nowR = Date.now();
+          S.sttRestarts = (S.sttRestarts || []).filter(function(t){ return nowR - t < 8000; });
+          S.sttRestarts.push(nowR);
+          if(S.sttRestarts.length >= 4){ S27_SIG.sttBadAt = nowR; }
+          if(S.sttRestartTimer) clearTimeout(S.sttRestartTimer);
+          S.sttRestartTimer = setTimeout(function(){
+            S.sttRestartTimer = 0;
+            try{ if(S.sttOn && S.state === 'rec' && S.stt === r){ r.start(); S.sttAlive = true; } }catch(e2){ }
+          }, STT_RESTART_MS);
+        }
       };
+      if(S.sttRestartTimer){ clearTimeout(S.sttRestartTimer); S.sttRestartTimer = 0; }
       r.start();
-      S.stt = r; S.sttOn = true;
+      S.stt = r; S.sttOn = true; S.sttAlive = true;
       return true;
-    }catch(e3){ S.stt = null; S.sttOn = false; return false; }
+    }catch(e3){ S.stt = null; S.sttOn = false; S.sttAlive = false; return false; }
   }
-  function stopSTT(){
-    S.sttOn = false;
+    function stopSTT(){
+    S.sttOn = false; S.sttAlive = false;
+    if(S.sttRestartTimer){ clearTimeout(S.sttRestartTimer); S.sttRestartTimer = 0; }
     try{ if(S.stt && S.stt.abort) S.stt.abort(); }catch(e){ }
     S.stt = null;
   }
   function fallbackToAudio(reason){
     if(S.hintMode === 'audio' && !S.sttOn) return;
     S.hintMode = 'audio';
-    S.sttOn = false;
+    S.sttOn = false; S.sttAlive = false;
+    if(S.sttRestartTimer){ clearTimeout(S.sttRestartTimer); S.sttRestartTimer = 0; }
     try{ if(S.stt && S.stt.abort) S.stt.abort(); }catch(e){ }
     S.stt = null;
     S.lastHintAt = Date.now();
@@ -8691,12 +9019,602 @@
     if(!busy) return;
     var m = S.sending
       ? '녹음을 사관학교로 전송하는 중입니다. 지금 닫으면 자동 전송이 끊깁니다. 정말 닫을까요?'
-      : '녹음이 진행 중입니다. 지금 닫으면 녹음이 중단됩니다(10초마다 저장된 백업 조각은 남습니다). 정말 닫을까요?';
+      : '녹음이 진행 중입니다. 지금 닫으면 녹음이 중단됩니다(5초마다 저장된 백업 조각은 남습니다). 정말 닫을까요?';
     try{ e.preventDefault(); e.returnValue = m; return m; }catch(err){ return m; }
   });
   window.addEventListener('pagehide', function(){
     try{ postToOpener({ type: 'AJD_LIVE_REC_CLOSED' }); }catch(e){ }
   });
+
+  /* ══════════════════ v27.0 — 단순/디테일 모드(카드뉴스 3장) · 신호등 · STT 무중단/중복제거 · 로컬 팩트 즉답 ══════════════════ */
+  var S27_LS_MODE = 'ajd_navi_ui_mode';
+  var S27_DB_OK = 0.0126;          // −38dBFS ≈ rms 0.0126 — 이 이상 2초 유지면 '잘 들려요'
+  var S27_FACT_SKIP_SCORE = 14;    // 로컬 팩트 즉답으로 LLM 을 생략할 최소 점수
+  var S27_SIG = { state: 'idle', loudSince: 0, quietSince: 0, lastLoudAt: 0, sttBadAt: 0, sampleAt: 0 };
+  var S27_FACTS = { built: false, entries: [], at: 0 };
+  var S27_GUIDE = {
+    wireless: { head: '손님이 말씀하시는 순간, 여기에 지금 읽을 한 줄이 바로 뜹니다.',
+      points: ['유지 사유 · 결합 확인 → 4무 기준점 → 24개월 총액 순서로 안내', '아래 파란 [녹음 시작] 버튼 하나만 누르면 됩니다'],
+      basis: '기준점 35 · 세일즈 훅 61건 · 로컬 즉시 매칭 대기' },
+    internet: { head: '“지금 댁 인터넷·TV는 어디 쓰시고, 한 달에 얼마 내고 계세요? 약정은 언제 끝나세요?”',
+      points: ['인터넷 단독 100M 22,000 · 500M 33,000 · 1G 38,500 — 3사 같은 값', '차이는 TV·셋톱·결합에서 나옵니다 → 총액으로 비교'],
+      basis: '기준점 · 이용 인원·유형 첫 질문' },
+    rental: { head: '“지금 렌탈료 얼마 내고 계세요? 바꾸실 생각 있으시면 지금 내는 것과 월 요금만 비교해 드릴게요. 없으셔도 괜찮아요.”',
+      points: ['첫 질문은 배수라인 — 없으면 얼음·관 살균·자동잔수 제품은 설치 불가', '무배수 가능: 코웨이 아이콘 정수기 3(CHP-7220N) · 청호 TOTA MAX'],
+      basis: '기준점 · 정수기 비교 첫 질문' }
+  };
+  var S27_CHECK = {
+    wireless: { head: '유지 사유와 결합을 먼저 확인하세요',
+      ment: '“고객님이 KT를 꼭 유지하셔야 하는 이유가 있으세요? 인터넷·가족결합·멤버십 중에 걸려 있는 게요.” — 확인 뒤 번이 총액과 나란히 비교',
+      basis: '기준점 · 기변 상담 — 유지 사유 선확인' },
+    internet: { head: '인터넷·TV 현재 요금과 약정 만료일을 먼저 확인',
+      ment: '“지금 댁 인터넷·TV는 어디 쓰시고 한 달에 얼마 내세요? 약정은 언제 끝나세요?”',
+      basis: '기준점 · 이용 인원·유형 첫 질문' },
+    rental: { head: '배수(수도·배수관)부터 확인 — 없으면 얼음·관살균·자동잔수 불가',
+      ment: '“설치하실 곳에 배수라인이 있으세요? 없으면 얼음정수기·관 살균·자동잔수 제품은 설치가 안 돼요.”',
+      basis: '기준점 · 렌탈 설치 조건' }
+  };
+  var s27 = { card: 0, adv: false, html: ['', '', ''], prod: '', lastMsg: '', poll: 0, pending: false, toastT: 0 };
+
+  function s27IsSimple(){ return document.body.classList.contains('mode-simple'); }
+  function s27Clip(s, n){ s = String(s == null ? '' : s); return s.length > n ? (s.slice(0, n - 1) + '…') : s; }
+  function s27Clean(s){ return String(s == null ? '' : s).replace(/^[\s\u2190-\u2BFF\uFE0F\u2600-\u27BF\uD800-\uDFFF]+/, '').trim(); }
+  function s27Toast(text, kind){
+    var el = $('s27Toast'); if(!el || !text) return;
+    el.textContent = text;
+    el.className = 's27-toast on' + (kind === 'err' ? ' err' : '');
+    if(s27.toastT) clearTimeout(s27.toastT);
+    s27.toastT = setTimeout(function(){ el.className = 's27-toast'; }, kind === 'err' ? 5200 : 2600);
+  }
+
+  /* ── 모드 전환 (단순 ↔ 디테일) — DOM·상태·녹음 세션 그대로, CSS 클래스만 바꾼다 ── */
+  function s27SetMode(mode, opts){
+    opts = opts || {};
+    mode = (mode === 'detail') ? 'detail' : 'simple';
+    document.body.classList.remove('mode-simple', 'mode-detail');
+    document.body.classList.add('mode-' + mode);
+    try{ localStorage.setItem(S27_LS_MODE, mode); }catch(e){ }
+    var bs = $('s27ModeSimple'), bd = $('s27ModeDetail');
+    if(bs){ bs.classList.toggle('on', mode === 'simple'); bs.setAttribute('aria-selected', mode === 'simple' ? 'true' : 'false'); }
+    if(bd){ bd.classList.toggle('on', mode === 'detail'); bd.setAttribute('aria-selected', mode === 'detail' ? 'true' : 'false'); }
+    if(mode === 'simple'){
+      s27Sync(true); s27PaintRec();
+      try{ window.scrollTo(0, 0); }catch(e2){ }
+    }
+    if(!opts.silent) s27Toast(mode === 'simple' ? '단순 모드 — 카드 3장만 보입니다' : '디테일 모드 — 모든 도구가 열렸습니다', '');
+  }
+  function s27GotoDetail(id){
+    s27SetMode('detail', { silent: true });
+    if(!id) return;
+    setTimeout(function(){
+      var el = $(id); if(!el) return;
+      try{ el.scrollIntoView({ block: 'center', behavior: 'auto' }); }catch(e){ try{ el.scrollIntoView(); }catch(e0){ } }
+      try{ el.classList.add('s27-flash'); setTimeout(function(){ el.classList.remove('s27-flash'); }, 1600); }catch(e2){ }
+    }, 40);
+  }
+
+  /* ── 녹음 신호등 (Web Audio RMS — −38dBFS 2초↑ 잘 들려요 / 2초↓ 작아요 / 6초 무입력·STT 이상 끊김) ── */
+  function s27SigSet(st){
+    if(S27_SIG.state === st) return;
+    S27_SIG.state = st;
+    s27PaintSig();
+  }
+  function s27SigSample(rms){
+    var now = Date.now();
+    if(now - S27_SIG.sampleAt < 250) return;
+    S27_SIG.sampleAt = now;
+    if(S.state !== 'rec'){
+      S27_SIG.loudSince = 0; S27_SIG.quietSince = 0;
+      if(S27_SIG.state !== 'idle'){ S27_SIG.state = 'idle'; s27PaintSig(); }
+      return;
+    }
+    var loud = rms >= S27_DB_OK;
+    if(loud){ S27_SIG.lastLoudAt = now; if(!S27_SIG.loudSince) S27_SIG.loudSince = now; S27_SIG.quietSince = 0; }
+    else { if(!S27_SIG.quietSince) S27_SIG.quietSince = now; S27_SIG.loudSince = 0; }
+    var silentFor = now - (S27_SIG.lastLoudAt || S.startedAt || now);
+    var st = S27_SIG.state === 'idle' ? 'low' : S27_SIG.state;
+    if(now - (S27_SIG.sttBadAt || 0) < 5000 || silentFor >= 6000) st = 'off';
+    else if(S27_SIG.loudSince && now - S27_SIG.loudSince >= 2000) st = 'ok';
+    else if(S27_SIG.quietSince && now - S27_SIG.quietSince >= 2000) st = 'low';
+    s27SigSet(st);
+  }
+  function s27PaintSig(){
+    var el = $('s27Sig'); if(!el) return;
+    var st = (S.state === 'rec') ? S27_SIG.state : 'idle';
+    var prev = el.getAttribute('data-state') || '';
+    if(prev !== st) el.setAttribute('data-state', st);
+    var tx = $('s27SigTx'); if(!tx) return;
+    var label = st === 'ok' ? '잘 들려요' : (st === 'low' ? '작아요' : (st === 'off' ? '끊김' : (S.state === 'pause' ? '일시정지' : '대기')));
+    var tm = (S.state === 'rec' && $('timer')) ? (String($('timer').textContent || '') + ' · ') : '';
+    var out = tm + label;
+    if(tx.textContent !== out) tx.textContent = out;
+  }
+
+  /* ── 카드 3장 렌더 ── */
+  function s27CardHead(kicker, idx){
+    return '<div class="s27-ctop"><span class="s27-kicker">' + esc(kicker) + '</span><span class="s27-counter">' + (idx + 1) + ' / 3</span></div>';
+  }
+  function s27ProdName(prod){ return prod === 'internet' ? '인터넷·유선' : (prod === 'rental' ? '렌탈' : '무선'); }
+  function s27PCls(txt){ var l = String(txt == null ? '' : txt).length; return l <= 6 ? '' : (l <= 9 ? ' sm' : (l <= 12 ? ' xs' : ' xxs')); }
+  function s27BarsHtml(bars){
+    var max = 0, i;
+    for(i = 0; i < bars.length; i++){ if(bars[i].v > max) max = bars[i].v; }
+    var h = '<div class="s27-bars">';
+    for(i = 0; i < bars.length; i++){
+      var b = bars[i], pct = max ? Math.max(b.v ? 6 : 0, Math.round(b.v / max * 100)) : 0;
+      h += '<div class="s27-bar' + (b.v ? '' : ' zero') + '"><span class="s27-bk">' + esc(b.k) + '</span>'
+        + '<span class="s27-track"><span class="s27-fill" style="width:' + pct + '%"></span></span>'
+        + '<span class="s27-bt">' + esc(b.t) + '</span></div>';
+    }
+    return h + '</div>';
+  }
+  function s27SpecsHtml(rows){
+    var h = '<dl class="s27-specs">';
+    for(var i = 0; i < rows.length; i++) h += '<div class="s27-spec"><dt>' + esc(rows[i][0]) + '</dt><dd>' + esc(rows[i][1]) + '</dd></div>';
+    return h + '</dl>';
+  }
+  function s27OfferSpecs(o, n, skipRe){
+    var out = [], ls = (o && o.lines) || [];
+    for(var i = 0; i < ls.length && out.length < n; i++){
+      var k = String(ls[i].k || '').replace(/^[①②③④⑤⑥]\s*/, '');
+      if(skipRe && skipRe.test(k)) continue;
+      var v = String(ls[i].v || '').trim(), x = String(ls[i].x || '').trim();
+      out.push([k, s27Clip(s27Clean(v || x || '—'), 48)]);
+    }
+    return out;
+  }
+
+  /* 카드 1 — 지금 읽을 한 줄 (실시간 엔진 · 승인 후킹 · 로컬 팩트 즉답) */
+  function s27SayHtml(prod){
+    var box = $('instantBox');
+    var kick = ($('instKick') && $('instKick').textContent || '').replace(/\s+/g, ' ').trim();
+    var pts = [];
+    var pl = $('instPts');
+    if(pl){ var li = pl.querySelectorAll('li'); for(var i = 0; i < li.length && pts.length < 2; i++){ var t = (li[i].textContent || '').replace(/\s+/g, ' ').trim(); if(t) pts.push(t); } }
+    var qEl = $('hookQuote');
+    var quote = (qEl && !qEl.classList.contains('idle')) ? (qEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    var hsrc = $('hookSrc') ? ($('hookSrc').textContent || '').trim() : '';
+    var hcat = $('hookCat') ? ($('hookCat').textContent || '').trim() : '';
+    var nodes = $('instNodes') ? ($('instNodes').textContent || '').replace(/\s+/g, ' ').trim() : '';
+    var fact = (S.s27Fact && (Date.now() - (S.s27Fact.at || 0) < 15000)) ? S.s27Fact : null;
+    var idle = !box || box.classList.contains('idle');
+    var head = '', points = [], basis = '';
+    if(fact){
+      head = fact.line || fact.title || '';
+      if(fact.sub) points.push(fact.sub);
+      if(pts.length && points.length < 2 && points.indexOf(pts[0]) < 0) points.push(pts[0]);
+      basis = '로컬 정본 즉답 · ' + (fact.title || '') + ' · LLM 호출 생략';
+    } else if(!idle && kick){
+      head = s27Clean(kick);
+      if(quote && quote !== kick && points.length < 2) points.push('후킹 — ' + s27Clean(quote));
+      for(var p = 0; p < pts.length && points.length < 2; p++){ if(points.indexOf(pts[p]) < 0) points.push(pts[p]); }
+      basis = [nodes && nodes !== '대기' ? ('로직 · ' + nodes) : '', (hsrc && hsrc !== '대기') ? ('후킹 출처 · ' + hsrc) : ''].filter(Boolean).join(' · ') || '로컬 즉시 매칭 · 50ms 이내';
+    } else if(quote){
+      head = s27Clean(quote);
+      for(var p2 = 0; p2 < pts.length && points.length < 2; p2++) points.push(pts[p2]);
+      basis = [(hcat && hcat !== '상황 대기') ? hcat : '', hsrc && hsrc !== '대기' ? ('출처 · ' + hsrc) : ''].filter(Boolean).join(' · ') || '승인 후킹';
+    } else {
+      var d = S27_GUIDE[prod] || S27_GUIDE.wireless;
+      head = d.head; points = d.points.slice(); basis = d.basis;
+    }
+    return s27CardHead('지금 읽을 한 줄', 0)
+      + '<h2 class="s27-headline">' + esc(head) + '</h2>'
+      + (points.length ? '<ul class="s27-points">' + points.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '')
+      + '<div class="s27-basis">' + esc(basis) + '</div>';
+  }
+
+  /* 카드 2 — 금액 · 핵심 비교 (실제 고객제안가 · 추가지원금 · 3줄 막대 도식 / 공개 정본만 있으면 정직 안내) */
+  function s27MoneyHtml(prod){
+    var o = S.offer;
+    var head = '', p1lab = '', p1 = '', p2lab = '', p2 = '', body = '', total = '', note = '', basis = '';
+    if(o){
+      head = s27Clip(s27Clean(o.cond || '') || s27ProdName(prod), 90);
+      p1lab = s27Clean(o.heroLab1 || '고객제안가'); p1 = String(o.heroVal1 || '—');
+      p2lab = s27Clean(o.heroLab2 || '추가지원금'); p2 = String(o.heroVal2 || '—');
+      var d = o.deal;
+      if(o.mode === 'wireless' && d && Number(d.total) > 0){
+        var fee24 = Math.max(0, (Number(d.total) || 0) - (Number(d.principal) || 0));
+        body = s27BarsHtml([
+          { k: '할부금', v: Number(d.principal) || 0, t: won(d.principal) },
+          { k: '요금 24개월', v: fee24, t: won(fee24) },
+          { k: '부가서비스', v: 0, t: '0원' }
+        ]);
+        total = '24개월 총액 <span>' + won(d.total) + '</span> · 4무 순수 조건';
+        note = o.alt ? s27Clip(s27Clean(o.alt), 96) : '';
+        basis = o.basis || '';
+      } else if(o.mode === 'internet' && d){
+        var baseFee = (Number(d.base) || 0) + (Number(d.tvFee) || 0) + (Number(d.settop) || 0);
+        var disc = Number(d.totalDisc) || 0;
+        body = s27BarsHtml([
+          { k: '월 기본요금', v: baseFee, t: won(baseFee) },
+          { k: '결합할인', v: disc, t: (disc > 0 ? ('−' + won(disc)) : '미감지') },
+          { k: '실 월 납부액', v: Number(d.payNow) || 0, t: won(d.payNow) }
+        ]);
+        total = Number(d.total36) > 0 ? ('36개월 총액 <span>' + won(d.total36) + '</span> · 3년 약정') : '';
+        note = Number(d.total24) > 0 ? ('24개월 비교 ' + won(d.total24)) : '';
+        basis = o.basis || '';
+      } else if(o.mode === 'rental' && o.status !== 'wait'){
+        var sp = s27OfferSpecs(o, 4, /^(모델·코드|월 렌탈료)$/);
+        body = sp.length ? s27SpecsHtml(sp) : '';
+        note = o.ment ? s27Clip(s27Clean(o.ment), 100) : '';
+        basis = o.basis || '';
+      } else {
+        var sp2 = (o.mode === 'wireless') ? s27OfferSpecs(o, 4, /^(출고가|공시지원금|선약 25%)$/) : s27OfferSpecs(o, 4, null);
+        body = sp2.length ? s27SpecsHtml(sp2) : '';
+        total = '사내 인증 창 연결 시 실판매가 표시';
+        note = o.ment ? s27Clip(s27Clean(o.ment), 96) : '';
+        basis = o.basis || '공개 정본 기준';
+      }
+    } else {
+      head = s27ProdName(prod) + ' · 통신사·기종이 감지되면 금액이 자동으로 계산됩니다';
+      p1lab = '고객제안가 · 할부원금'; p1 = '—'; p2lab = '추가지원금'; p2 = '—';
+      body = s27BarsHtml([{ k: '할부금', v: 0, t: '—' }, { k: '요금 24개월', v: 0, t: '—' }, { k: '부가서비스', v: 0, t: '0원' }]);
+      total = '사내 인증 창 연결 시 실판매가 표시';
+      basis = '공개 정본 기준';
+    }
+    return s27CardHead('금액 · 핵심 비교', 1)
+      + '<h2 class="s27-headline s27-mhead">' + esc(head) + '</h2>'
+      + '<div class="s27-prices">'
+      + '<div class="s27-price"><div class="s27-plab">' + esc(p1lab) + '</div><div class="s27-pval' + s27PCls(p1) + '">' + esc(p1) + '</div></div>'
+      + '<div class="s27-price alt"><div class="s27-plab">' + esc(p2lab) + '</div><div class="s27-pval' + s27PCls(p2) + '">' + esc(p2) + '</div></div>'
+      + '</div>'
+      + body
+      + (total ? '<div class="s27-total">' + total + '</div>' : '')
+      + (note ? '<div class="s27-note">' + esc(note) + '</div>' : '')
+      + '<div class="s27-basis">' + esc(basis) + '</div>';
+  }
+
+  /* 카드 3 — 꼭 체크할 1가지 / 오정보 경보 (위험도 MAX · 오정보 규칙 · 금어 주의 · 다음 대응 · 기준점 주의줄) */
+  function s27MisActive(){
+    return (S.mis && S.mis.active && (S.mis.holdUntil || 0) > Date.now() && (S.misAlert || {}).vis !== false) ? S.mis.active : null;
+  }
+  function s27CheckHtml(prod){
+    var mis = s27MisActive();
+    if(mis){
+      var max = isRiskMax();
+      return s27CardHead('꼭 체크 · 경보', 2)
+        + '<div class="s27-alerttag"><i></i>' + esc((max ? '위험도 MAX' : '오정보 경고') + (mis.cat ? (' · ' + mis.cat) : '')) + '</div>'
+        + '<h2 class="s27-headline s27-alhead">' + esc(s27Clean(mis.wrong || '')) + '</h2>'
+        + '<div class="s27-ment"><div class="s27-mentlab">이 말 그대로 읽으세요</div><div class="s27-menttx">' + esc(mis.ment || '') + '</div></div>'
+        + (mis.truth ? '<div class="s27-truth">정본 — ' + esc(s27Clip(mis.truth, 110)) + '</div>' : '')
+        + '<div class="s27-basis">' + esc('오정보 경고' + (mis.no ? (' · 규칙 ' + mis.no) : '') + ' · 검증 정본') + '</div>';
+    }
+    var caut = '';
+    var ca = document.querySelector('#cautionAlerts .caut-alert');
+    if(ca) caut = (ca.textContent || '').replace(/\s+/g, ' ').trim();
+    var na = (S.activeActions || [])[0];
+    var cl = $('cautionLine') ? ($('cautionLine').textContent || '').replace(/\s+/g, ' ').trim() : '';
+    if(cl === '–') cl = '';
+    if(isRiskMax()){
+      var rkHead = s27Clean(riskMaxNote());
+      var rkMent = caut ? caut.replace(/^⛔\s*/, '').replace('→', '—') : '번이·회선 추가를 권하지 말고 같은 통신사 기변(유지) 견적만 제시하세요.';
+      return s27CardHead('꼭 체크 · 위험도 MAX', 2)
+        + '<div class="s27-alerttag"><i></i>위험도 MAX</div>'
+        + '<h2 class="s27-headline s27-alhead">' + esc(rkHead) + '</h2>'
+        + '<div class="s27-ment"><div class="s27-mentlab">이 말 그대로 읽으세요</div><div class="s27-menttx">' + esc(rkMent) + '</div></div>'
+        + '<div class="s27-basis">세일즈 훅 SH-04 · 위험도 MAX 잠금</div>';
+    }
+    var head = '', ment = '', basis = '';
+    if(caut){
+      var parts = caut.split('→');
+      head = s27Clean(parts[0] || ''); ment = (parts[1] || '').trim();
+      basis = '금어·주의 규칙 · 방금 발화에서 감지';
+    } else if(na && !na.done && na.rule){
+      head = String(na.rule.title || ''); ment = String(na.rule.detail || '');
+      basis = '다음 대응 체크리스트 · 미안내 1순위';
+    } else if(cl){
+      head = cl; basis = '기준점 · 이번 상담 주의 줄';
+    } else {
+      var g = S27_CHECK[prod] || S27_CHECK.wireless;
+      head = g.head; ment = g.ment; basis = g.basis;
+    }
+    return s27CardHead('꼭 체크할 1가지', 2)
+      + '<h2 class="s27-headline">' + esc(head) + '</h2>'
+      + (ment ? '<div class="s27-ment s27-soft"><div class="s27-mentlab">이렇게 안내하세요</div><div class="s27-menttx">' + esc(ment) + '</div></div>' : '')
+      + '<div class="s27-basis">' + esc(basis) + '</div>';
+  }
+
+  function s27PaintCard(i, html, alert){
+    var el = $('s27Card' + i); if(!el) return;
+    if(s27.html[i] !== html){ el.innerHTML = html; s27.html[i] = html; }
+    el.classList.toggle('s27-alert', !!alert);
+  }
+  function s27SyncTabs(prod){
+    var bs = document.querySelectorAll('#s27Tabs .s27-ptab');
+    for(var i = 0; i < bs.length; i++){
+      var on = bs[i].getAttribute('data-s27pm') === prod;
+      bs[i].classList.toggle('on', on); bs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+  function s27SyncRecover(){
+    var rb = $('recoverBox'), bn = $('s27Recover'); if(!bn) return;
+    var show = !!(rb && !rb.classList.contains('hide') && S.recover && S.recover.blob);
+    bn.classList.toggle('hide', !show);
+    if(show){
+      var info = $('recoverInfo') ? String($('recoverInfo').textContent || '') : '';
+      var tx = $('s27RecoverTx');
+      if(tx){ var o = '이전 녹음 백업이 남아 있어요 — ' + s27Clip(info.split('—')[0] || '', 56); if(tx.textContent !== o) tx.textContent = o; }
+    }
+  }
+  function s27MirrorMsg(){
+    var mb = $('msgBox'); if(!mb) return;
+    var t = (mb.textContent || '').trim();
+    if(mb.classList.contains('hide') || !t){ s27.lastMsg = ''; return; }
+    if(t !== s27.lastMsg){ s27.lastMsg = t; s27Toast(t, /err/.test(mb.className) ? 'err' : ''); }
+  }
+  function s27AdvSummary(){
+    var el = $('s27AdvNote'); if(!el) return;
+    var b = $('lbBasis') ? String($('lbBasis').textContent || '') : '';
+    var c = $('connStatus') ? String($('connStatus').textContent || '') : '';
+    var txt = [b, c].filter(Boolean).join(' · ');
+    if(txt && el.textContent !== txt) el.textContent = txt;
+  }
+  function s27Sync(force){
+    if(!s27IsSimple()) return;
+    var prod = currentActiveSkill ? currentActiveSkill() : 'wireless';
+    if(s27.prod !== prod){ s27.prod = prod; s27Go(0); }
+    s27SyncTabs(prod);
+    s27PaintCard(0, s27SayHtml(prod), false);
+    s27PaintCard(1, s27MoneyHtml(prod), false);
+    s27PaintCard(2, s27CheckHtml(prod), !!s27MisActive());
+    s27SyncRecover();
+    s27AdvSummary();
+    s27MirrorMsg();
+    s27PaintRec();
+  }
+  function s27Go(i){
+    if(i < 0) i = 0; if(i > 2) i = 2;
+    s27.card = i;
+    for(var k = 0; k < 3; k++){ var c = $('s27Card' + k); if(c) c.classList.toggle('on', k === i); }
+    var ds = document.querySelectorAll('#s27App .s27-dotb');
+    for(var j = 0; j < ds.length; j++) ds[j].classList.toggle('on', Number(ds[j].getAttribute('data-go')) === i);
+    var p = $('s27Prev'), n = $('s27Next'), nb = $('s27NextBig');
+    if(p) p.disabled = (i === 0);
+    if(n) n.disabled = (i === 2);
+    if(nb) nb.textContent = (i === 2) ? '처음 카드로' : '다음 카드 →';
+  }
+  function s27Next(){ s27Go(s27.card === 2 ? 0 : s27.card + 1); }
+  function s27Prev(){ s27Go(s27.card - 1); }
+
+  /* ── 하단 큰 버튼 상태 ── */
+  function s27PaintRec(){
+    var b = $('s27Rec'), lab = $('s27RecTx'), pb = $('s27Pause');
+    if(!b) return;
+    var st = S.state;
+    var rec = (st === 'rec' || st === 'pause' || st === 'starting');
+    if(b.classList.contains('rec') !== rec) b.classList.toggle('rec', rec);
+    var want = rec ? '녹음 종료' : (st === 'done' ? '새로 녹음 시작' : '녹음 시작');
+    if(lab && lab.textContent !== want) lab.textContent = want;
+    var dis = (st === 'starting' || st === 'stopping' || !!S.sending);
+    if(b.disabled !== dis) b.disabled = dis;
+    if(pb){
+      var pon = (st === 'rec' || st === 'pause');
+      if(pb.classList.contains('on') !== pon) pb.classList.toggle('on', pon);
+      pb.setAttribute('aria-label', st === 'pause' ? '재개' : '일시정지');
+    }
+    s27PaintSig();
+  }
+
+  /* ── 탭 복귀·절전 복구: 녹음 중인데 STT 가 죽어 있으면 자동 재시작 ── */
+  function s27OnVisible(){
+    if(S.state === 'rec' && S.hintMode === 'text'){
+      var alive = !!(S.sttAlive && S.stt);
+      if(!alive){
+        if(S.sttRestartTimer){ clearTimeout(S.sttRestartTimer); S.sttRestartTimer = 0; }
+        var ok = startSTT();
+        if(ok){
+          hintStatus('탭 복귀 — 자막 인식을 다시 연결했습니다. 계속 말씀하시면 바로 반응합니다.');
+          logApply('탭 전환·절전 복귀: 자막(STT) 자동 재시작', 'info', '로컬');
+          s27Toast('화면 복귀 — 자막 인식을 자동으로 다시 연결했어요', '');
+        }
+      }
+    }
+    if(s27IsSimple()){ s27Sync(true); s27PaintRec(); }
+  }
+
+  /* ── 로컬 팩트 인덱스(nav_facts 스타일) — 즉시 답할 수 있는 질문은 LLM 호출을 생략한다 ── */
+  function s27FactNorm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+  function s27BuildFacts(){
+    var E = [];
+    try{
+      var hk = shItems();
+      for(var i = 0; i < hk.length; i++){
+        var h = hk[i]; if(!h || !h.kws || !h.kws.length) continue;
+        E.push({ src: '세일즈 훅', id: String(h.id || ''), title: (h.id || '') + ' ' + (h.topic || ''), kws: h.kws, line: String(h.hook || ''),
+          sub: h.bridgeTip ? ('팁 — ' + String(h.bridgeTip)) : '' });
+      }
+    }catch(e){ }
+    try{
+      var cs = (PUBLIC_COACH && PUBLIC_COACH.criteriaSummary) || [];
+      for(var c = 0; c < cs.length; c++){
+        var r = cs[c] || {}, ttl = String(r.title || '');
+        var tags = String(r.tags || '').split(/[,\/\s]+/).filter(function(x){ return x && x.length >= 2; });
+        var words = ttl.split(/[\s·—()]+/).filter(function(x){ return x && x.length >= 2; });
+        E.push({ src: '기준점', id: String(r.id || ('C' + (c + 1))), title: s27Clip(ttl, 44), kws: tags.concat(words),
+          line: s27Clip(s27Clean(r.line || ttl), 160), sub: r.situation ? ('상황 — ' + String(r.situation)) : '' });
+      }
+    }catch(e2){ }
+    try{
+      if(INT_DATA && INT_DATA.cards){
+        for(var a = 0; a < INT_DATA.cards.length; a++){
+          var ic = INT_DATA.cards[a] || {};
+          var kwI = String(ic.chip || '').split(/[\s·]+/).concat(String(ic.title || '').split(/[\s·—]+/)).filter(function(x){ return x && x.length >= 2; });
+          E.push({ src: '인터넷 스킬', id: String(ic.id || ''), title: String(ic.title || ic.chip || ''), kws: kwI,
+            line: String(ic.kick || ic.ment || ''), sub: (ic.points && ic.points.length) ? String(ic.points[0]) : '' });
+        }
+      }
+    }catch(e3){ }
+    try{
+      if(RENTAL_DATA && RENTAL_DATA.cards){
+        for(var b = 0; b < RENTAL_DATA.cards.length; b++){
+          var rc = RENTAL_DATA.cards[b] || {};
+          var kwR = String(rc.chip || '').split(/[\s·]+/).concat(String(rc.title || '').split(/[\s·—]+/)).filter(function(x){ return x && x.length >= 2; });
+          E.push({ src: '렌탈 스킬', id: String(rc.id || ''), title: String(rc.title || rc.chip || ''), kws: kwR,
+            line: String(rc.kick || ''), sub: (rc.points && rc.points.length) ? String(rc.points[0]) : '' });
+        }
+      }
+      if(RENTAL_DATA && RENTAL_DATA.models){
+        for(var m = 0; m < RENTAL_DATA.models.length; m++){
+          var rm = RENTAL_DATA.models[m] || {};
+          var kwM = [rm.n, rm.c, rm.b, rm.k].concat(rm.t || []).filter(function(x){ return x && String(x).length >= 2; });
+          E.push({ src: '렌탈 모델', id: String(rm.c || ''), title: String(rm.b || '') + ' ' + String(rm.n || ''), kws: kwM,
+            line: String(rm.h || (String(rm.n || '') + ' — ' + String(rm.f || ''))),
+            sub: ['방식 ' + String(rm.f || ''), '크기 ' + String(rm.s || ''), rm.d ? s27Clip(String(rm.d), 80) : ''].filter(Boolean).join(' · ') });
+        }
+      }
+    }catch(e4){ }
+    try{
+      if(RENTAL_CATALOG && RENTAL_CATALOG.items){
+        for(var t = 0; t < RENTAL_CATALOG.items.length; t++){
+          var ci = RENTAL_CATALOG.items[t] || {};
+          var kwC = [ci.name, ci.modelCode, ci.brand].concat(ci.strengths || []).filter(function(x){ return x && String(x).length >= 2; });
+          E.push({ src: '렌탈 178', id: String(ci.id || ''), title: String(ci.brand || '') + ' ' + String(ci.name || ''), kws: kwC,
+            line: String(ci.oneLinePitch || ci.name || ''), sub: (ci.strengths || []).join(' · ') });
+        }
+      }
+    }catch(e5){ }
+    S27_FACTS.entries = E; S27_FACTS.built = true; S27_FACTS.at = Date.now(); S27_FACTS.liveAt = LIVE.fetchedAt;
+  }
+  function s27FactQuestion(fresh){
+    var t = String(fresh || '');
+    if(t.length < 4) return false;
+    return /[?？]|(?:얼마|몇|뭐|무엇|어떻|어때|알려|추천|비교|가능|되나|돼요|되요|인가요|인가|맞나요|맞죠|있나요|있어요|주세요|싶어요|문의|궁금|는데|거든요|이에요|이죠|예요)/.test(t);
+  }
+  function s27FactLookup(text){
+    var t = s27FactNorm(text); if(t.length < 4) return null;
+    if(!S27_FACTS.built || S27_FACTS.liveAt !== LIVE.fetchedAt) s27BuildFacts();   /* 공개 정본 새로 로드되면 인덱스 재구축 */
+    var list = S27_FACTS.entries, best = null, bestSc = 0, bestHits = 0;
+    for(var i = 0; i < list.length; i++){
+      var e = list[i], kws = e.kws || [], sc = 0, hits = 0, seen = {};
+      for(var k = 0; k < kws.length; k++){
+        var kw = s27FactNorm(kws[k]); if(kw.length < 2 || seen[kw]) continue; seen[kw] = 1;
+        if(t.indexOf(kw) >= 0){ sc += 2 + Math.min(kw.length, 8); hits++; }
+      }
+      if(sc > bestSc){ bestSc = sc; best = e; bestHits = hits; }
+    }
+    if(!best || bestHits < 2 || bestSc < S27_FACT_SKIP_SCORE) return null;
+    return { src: best.src, id: best.id, title: best.title, line: best.line, sub: best.sub, score: bestSc, hits: bestHits };
+  }
+  function s27ApplyFact(hit){
+    S.s27Fact = { at: Date.now(), src: hit.src, id: hit.id, title: hit.title, line: hit.line, sub: hit.sub || '' };
+    logApply('로컬 정본 즉답 (' + hit.src + ' · ' + hit.id + ') — LLM 호출 생략', 'info', '로컬 정답');
+    s27Sync(true);
+  }
+
+  /* ── 이벤트 바인딩 ── */
+  function s27Bind(){
+    var rec = $('s27Rec'); if(rec) rec.addEventListener('click', function(){
+      if(S.state === 'rec' || S.state === 'pause'){ $('btnStop').click(); }
+      else { $('btnStart').click(); }
+    });
+    var pb = $('s27Pause'); if(pb) pb.addEventListener('click', function(){ $('btnPause').click(); });
+    var nb = $('s27NextBig'); if(nb) nb.addEventListener('click', s27Next);
+    var pv = $('s27Prev'); if(pv) pv.addEventListener('click', s27Prev);
+    var nx = $('s27Next'); if(nx) nx.addEventListener('click', s27Next);
+    var ds = document.querySelectorAll('#s27App .s27-dotb');
+    for(var i = 0; i < ds.length; i++){
+      (function(b){ b.addEventListener('click', function(){ s27Go(Number(b.getAttribute('data-go'))); }); })(ds[i]);
+    }
+    var ms = $('s27ModeSimple'); if(ms) ms.addEventListener('click', function(){ if(!s27IsSimple()) s27SetMode('simple'); });
+    var md = $('s27ModeDetail'); if(md) md.addEventListener('click', function(){ if(s27IsSimple()) s27SetMode('detail'); });
+    var hm = $('s27Home'); if(hm) hm.addEventListener('click', function(){
+      S.prodMode = 'auto'; navEnsure(); S.activeSkill = currentActiveSkill();
+      try{ if(S.mis && (S.mis.active || (S.mis.holdUntil || 0) > Date.now())){ hideMisinfoCard(); S.mis.active = null; } }catch(eH){ }
+      renderProdBar(); renderProdSkill(); computeAndRenderOffer(); pipSync();
+      s27Go(0); s27Sync(true);
+      try{ window.scrollTo(0, 0); }catch(e2){ }
+      s27Toast('🏠 홈 — 통합 자동 모드 처음 카드로 돌아왔어요', '');
+    });
+    var tabs = $('s27Tabs');
+    if(tabs) tabs.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.s27-ptab') : null; if(!b) return;
+      var pm = b.getAttribute('data-s27pm') || 'wireless';
+      var lb = document.querySelector('#prodTabs .prodmode[data-pmode="' + pm + '"]');
+      if(lb) lb.click();
+      s27Sync(true);
+    });
+    var at = $('s27AdvTg'), ab = $('s27AdvBody'), atx = $('s27AdvTgTx');
+    if(at && ab) at.addEventListener('click', function(){
+      var open = at.getAttribute('aria-expanded') !== 'true';
+      at.setAttribute('aria-expanded', open ? 'true' : 'false');
+      ab.classList.toggle('open', open);
+      if(atx) atx.textContent = open ? '고급 도구 접기' : '고급 도구 보기';
+      if(open) s27AdvSummary();
+    });
+    var al = $('s27AdvList');
+    if(al) al.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.s27-advbtn') : null; if(!b) return;
+      var act = b.getAttribute('data-act');
+      if(act === 'pip'){
+        var pb2 = $('hubPipBtn'); if(pb2) pb2.click();
+        s27Toast('항상위 미니창 ' + (($('hubPipState') && $('hubPipState').textContent) || '—'), '');
+        return;
+      }
+      var want = b.getAttribute('data-prod');
+      if(want && currentActiveSkill() !== want){ var lb2 = document.querySelector('#prodTabs .prodmode[data-pmode="' + want + '"]'); if(lb2) lb2.click(); }
+      s27GotoDetail(b.getAttribute('data-goto') || '');
+    });
+    var ad = $('s27AdvDetail'); if(ad) ad.addEventListener('click', function(){ s27SetMode('detail'); });
+    var ah = $('s27AdvHint'); if(ah) ah.addEventListener('click', function(){ var b3 = $('btnHint'); if(b3) b3.click(); s27Toast('코칭 힌트를 요청했습니다 — 결과는 AI 심화·카드에 반영됩니다', ''); });
+    var adl = $('s27AdvDl'); if(adl) adl.addEventListener('click', function(){ $('btnDl').click(); });
+    var rdl = $('s27RecoverDl'); if(rdl) rdl.addEventListener('click', function(){
+      if(S.recover && S.recover.blob) downloadBlob(S.recover.blob, makeFileName(S.recover.ext));
+    });
+    var rdel = $('s27RecoverDel'); if(rdel) rdel.addEventListener('click', function(){ $('btnRecoverDel').click(); });
+    var w = $('s27Wrap');
+    if(w){
+      var x0 = null;
+      w.addEventListener('touchstart', function(e){ try{ x0 = e.touches[0].clientX; }catch(err){ x0 = null; } }, { passive: true });
+      w.addEventListener('touchend', function(e){
+        if(x0 == null) return;
+        var dx = 0; try{ dx = e.changedTouches[0].clientX - x0; }catch(err){ }
+        x0 = null;
+        if(Math.abs(dx) < 40) return;
+        if(dx < 0) s27Next(); else s27Prev();
+      }, { passive: true });
+      w.addEventListener('click', function(e){ if(e.target && e.target.closest && e.target.closest('button')) return; s27Next(); });
+    }
+    document.addEventListener('keydown', function(e){
+      if(!s27IsSimple()) return;
+      var t = e.target || {}, tag = String(t.tagName || '').toUpperCase();
+      if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t.isContentEditable) return;
+      if(e.key === 'ArrowRight') s27Next();
+      else if(e.key === 'ArrowLeft') s27Prev();
+    });
+  }
+  function s27Observe(){
+    if(typeof MutationObserver === 'undefined') return;
+    var ids = ['instantBox', 'offerCard', 'misBanner', 'misCard', 'nextActions', 'cautionAlerts', 'cautionLine', 'hookBox', 'prodTabs', 'aiDeep', 'msgBox', 'recoverBox', 'statePill', 'lbBasis'];
+    var mo = new MutationObserver(function(){
+      if(s27.pending) return;
+      s27.pending = true;
+      var run = function(){ s27.pending = false; if(s27IsSimple()) s27Sync(false); };
+      if(window.requestAnimationFrame) window.requestAnimationFrame(run); else setTimeout(run, 16);
+    });
+    for(var i = 0; i < ids.length; i++){
+      var el = $(ids[i]); if(el) mo.observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'data-status', 'data-prod', 'data-cat'] });
+    }
+  }
+  function s27Boot(){
+    s27Bind();
+    s27Observe();
+    try{ if(!S.visBound){ S.visBound = true; document.addEventListener('visibilitychange', onVis); } }catch(eV){ }   /* v27.0: WakeLock 미지원·거부 환경에서도 탭 복귀 복구가 돌게 항상 바인딩 */
+    var q = ''; try{ q = (location.search.match(/[?&]ui=(simple|detail)/) || [])[1] || ''; }catch(e){ }
+    var m = q; if(!m){ try{ m = localStorage.getItem(S27_LS_MODE) || ''; }catch(e2){ } }
+    s27SetMode(m === 'detail' ? 'detail' : 'simple', { silent: true });
+    if(s27.poll) clearInterval(s27.poll);
+    s27.poll = setInterval(function(){
+      if(!s27IsSimple()) return;
+      s27Sync(false); s27PaintRec();
+    }, 400);
+    s27Sync(true); s27PaintRec();
+  }
+  try{
+    if(window.__AJD_NAV__) window.__AJD_NAV__.s27 = function(){
+      return { mode: s27IsSimple() ? 'simple' : 'detail', card: s27.card, sig: S27_SIG.state, factCount: S27_FACTS.entries.length, lastFact: S.s27Fact || null,
+        sttAlive: !!S.sttAlive, recentFinal: S.recentFinal || '', hintMode: S.hintMode };
+    };
+  }catch(eN){ }
 
   /* ── 초기화 ── */
   function init(){
@@ -8728,6 +9646,7 @@
         if(p && p.state === 'denied') msg('마이크 권한이 차단되어 있습니다. 주소창 왼쪽 자물쇠 → 마이크 → 허용으로 바꿔 주세요.', 'err');
       }).catch(function(){ });
     }catch(e){ }
+    s27Boot();   /* v27.0: 단순/디테일 모드·카드 3장·신호등 초기화(init 이후) */
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
