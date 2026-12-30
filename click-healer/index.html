@@ -7951,7 +7951,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      · 담당자: 슬롯 id 고정 매핑 v1→ssy · v2→hjh · v3→hyb · v4→kdw · v5→lhg (그 밖의 담당자는 서버 meta.code 로)
      · 지점: 천호점→ch · 강남점→gn · 유형: mobile→m · internet→i
      · 최종 형식: …/v/?id={id}&m={code}&t={m|i}&b={ch|gn} (한글 0글자 · %XX 0글자) */
-  var VIP_STAFF_CODES = { v1: 'ssy', v2: 'hjh', v3: 'hyb', v4: 'kdw', v5: 'lhg' };
+  var VIP_STAFF_CODES = { v1: 'ssy', v2: 'hjh', v3: 'hyb', v4: 'kdw', v5: 'lhg', v6: 'jhs' };
   var VIP_BRANCH_CODES = { '천호점': 'ch', '강남점': 'gn' };
   var VIP_BRANCH_LINKS = {
     '천호점': { daangnUrl: 'https://www.daangn.com/kr/local-profile/se4k4h6cq4ow/?referrer=share', googleUrl: 'https://search.google.com/local/writereview?placeid=ChIJUzD7bhClfDURWT3S0bUFTIo' },
@@ -7974,7 +7974,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { id: 'v2', name: '담당자 2', role: '매니저', branch: '강남점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: VIP_BRANCH_LINKS['강남점'].daangnUrl, googleUrl: VIP_BRANCH_LINKS['강남점'].googleUrl },
     { id: 'v3', name: '담당자 3', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: VIP_BRANCH_LINKS['천호점'].daangnUrl, googleUrl: VIP_BRANCH_LINKS['천호점'].googleUrl },
     { id: 'v4', name: '담당자 4', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: VIP_BRANCH_LINKS['천호점'].daangnUrl, googleUrl: VIP_BRANCH_LINKS['천호점'].googleUrl },
-    { id: 'v5', name: '담당자 5', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: VIP_BRANCH_LINKS['천호점'].daangnUrl, googleUrl: VIP_BRANCH_LINKS['천호점'].googleUrl }
+    { id: 'v5', name: '담당자 5', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: VIP_BRANCH_LINKS['천호점'].daangnUrl, googleUrl: VIP_BRANCH_LINKS['천호점'].googleUrl },
+    { id: 'v6', name: '담당자 6', role: '매니저', branch: '천호점', ready: false, faceUrl: '', letterUrl: '', daangnUrl: VIP_BRANCH_LINKS['천호점'].daangnUrl, googleUrl: VIP_BRANCH_LINKS['천호점'].googleUrl }
   ];
   window.VIP_STAFF_SLOTS = VIP_STAFF_SLOTS;
   window.VIP_LETTER_BASE_URL = VIP_LETTER_BASE_URL;
@@ -8002,6 +8003,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         daangnUrl: m.daangnUrl || b.daangnUrl || '',
         googleUrl: m.googleUrl || b.googleUrl || ''
       };
+    }).filter(function (s) {
+      /* v40: v6 슬롯은 서버 getVipSupporterMeta 응답에 이름이 있을 때만 노출 — 서버 배포 전에는 보이지 않는다 */
+      return s.id !== 'v6' || !!byId['v6'];
     });
   }
   function findSlot(id) {
