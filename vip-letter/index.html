@@ -771,7 +771,9 @@
     "이종환": { name: "이종환", role: "매니저", branch: "강남점", letter: "letter_leejonghwan.png" },
     "함유비": { name: "함유비", role: "매니저", branch: "천호점", face: "face_hamyubi.jpg", letter: "letter_hamyubi.png", phone: "010-8378-3504" },
     "김동욱": { name: "김동욱", role: "매니저", branch: "천호점", face: "face_kimdongwook.jpg", letter: "letter_kimdongwook.png", phone: "010-2471-3503" },
-    "이호기": { name: "이호기", role: "매니저", branch: "천호점", face: "face_leehogi.jpg", letter: "letter_leehogi.png", phone: "010-8421-3504" }
+    "이호기": { name: "이호기", role: "매니저", branch: "천호점", face: "face_leehogi.jpg", letter: "letter_leehogi.png", phone: "010-8421-3504" },
+    /* 정희수(천호점) — 사진(face_jeongheesu.jpg)·손글씨(letter_jeongheesu.png) 파일이 아직 없으면 onerror → 신상용 기본 폴백(깨진 이미지 0). 파일과 phone을 넣으면 즉시 활성화된다. */
+    "정희수": { name: "정희수", role: "매니저", branch: "천호점", face: "face_jeongheesu.jpg", letter: "letter_jeongheesu.png" }
   };
   const DEFAULT_STAFF = "신상용";
 
@@ -822,7 +824,7 @@
 
   /* 주소 파라미터: ?id={계약번호}&m={담당자|영문코드}&type|t={mobile|internet|m|i}&b={천호점|강남점|ch|gn} */
   const STAFF_CODES = {
-    ssy: "신상용", kdw: "김동욱", lhg: "이호기", hyb: "함유비", hjh: "허재호", ljh: "이종환"
+    ssy: "신상용", kdw: "김동욱", lhg: "이호기", hyb: "함유비", hjh: "허재호", ljh: "이종환", jhs: "정희수"
   };
   const BRANCH_CODES = { ch: "천호점", gn: "강남점" };
   const query = new URLSearchParams(window.location.search);
@@ -1084,15 +1086,30 @@
     });
   }
 
+  /* 이미지 자산이 아직 없는 담당자(파일 미수령)는 404 대신 기본 폴백으로 한 번 바꿔 끼운다. 폴백도 실패하면 숨김. */
+  function setImgWithFallback(img, src, fallback) {
+    if (!img) return;
+    if (img.getAttribute("data-want") === src) return;
+    img.setAttribute("data-want", src);
+    img.dataset.fb = "";
+    img.style.visibility = "";
+    img.onerror = function () {
+      if (img.dataset.fb === "1") { img.style.visibility = "hidden"; return; }
+      img.dataset.fb = "1";
+      img.src = fallback;
+    };
+    img.setAttribute("src", src);
+  }
+
   function applyStaff() {
     const roleLabel = staff.name + " " + staff.role;
     const avatarImg = document.getElementById("avatarImg");
     const faceSrc = staff.face || DEFAULT_FACE;
     const letterSrc = staff.letter || DEFAULT_LETTER;
-    if (avatarImg.getAttribute("src") !== faceSrc) avatarImg.setAttribute("src", faceSrc);
+    setImgWithFallback(avatarImg, faceSrc, DEFAULT_FACE);
     avatarImg.alt = roleLabel;
     const letterImg = document.getElementById("letterImg");
-    if (letterImg.getAttribute("src") !== letterSrc) letterImg.setAttribute("src", letterSrc);
+    setImgWithFallback(letterImg, letterSrc, DEFAULT_LETTER);
     letterImg.alt = staff.name + " 자필 감사 편지";
     document.getElementById("greetingTitle").textContent = "안녕하세요, 고객님의 든든한 파트너 \u201C" + staff.name + "\u201D입니다.";
     document.getElementById("serialLabel").textContent = "담당 " + roleLabel;
