@@ -1225,6 +1225,65 @@
     .s27-cbtn{height:42px; font-size:14.5px}
   }
 
+  /* ══════════ v27.2: 전체 기종 시트(정책지 전 단말기 — 무선 전 기종 + 유선 인터넷·IPTV) ══════════ */
+  body.am-open{overflow:hidden}
+  .amsheet{position:fixed; inset:0; z-index:12000; background:rgba(15,23,42,.55); display:none; align-items:stretch; justify-content:center}
+  .amsheet.on{display:flex}
+  .amwrap{width:100%; max-width:880px; height:100%; background:#F4F6F9; display:flex; flex-direction:column; min-height:0}
+  @media (min-width:720px){ .amsheet{align-items:center; padding:16px} .amwrap{height:94vh; border-radius:18px; box-shadow:0 24px 60px rgba(15,23,42,.32)} }
+  .amhead{display:flex; align-items:center; gap:8px; padding:12px 14px 9px; background:#fff; border-bottom:1px solid #E2E8F0; flex:0 0 auto}
+  .amhead b{font-size:18px; font-weight:900; color:#0F172A; letter-spacing:-.02em; white-space:nowrap}
+  .amsub{font-size:12.5px; font-weight:700; color:#64748B; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .amx{margin-left:auto; flex:0 0 auto; width:38px; height:38px; border-radius:999px; border:1px solid #E2E8F0; background:#fff; font-size:15px; font-weight:900; color:#334155}
+  .amfilters{flex:0 0 auto; padding:9px 14px 8px; background:#fff; border-bottom:1px solid #E2E8F0; display:flex; flex-direction:column; gap:6px}
+  .amrow{display:flex; gap:6px; flex-wrap:wrap}
+  .amfb{flex:0 0 auto; height:34px; padding:0 12px; border-radius:999px; border:1px solid #E2E8F0; background:#fff; font-size:13.5px; font-weight:800; color:#334155; white-space:nowrap}
+  .amfb.on{background:#EEF3FF; border-color:#1E40AF; color:#1E40AF}
+  .amfb.soft{height:30px; padding:0 10px; font-size:12.5px; color:#64748B}
+  .amfb.soft.on{color:#1E40AF}
+  .amsearch{display:flex; gap:6px; align-items:center}
+  .amsearch input{flex:1 1 auto; min-width:0; height:42px; border:1.5px solid #CBD5E1; border-radius:12px; padding:0 12px; font-size:15.5px; font-weight:700; color:#0F172A; background:#fff}
+  .amsearch input:focus{outline:2px solid #93C5FD; border-color:#1E40AF}
+  .amsearch button{flex:0 0 auto; width:42px; height:42px; border-radius:12px; border:1px solid #E2E8F0; background:#fff; font-size:14px; font-weight:900; color:#64748B}
+  .amcnt{flex:0 0 auto; padding:7px 16px 2px; font-size:12.5px; font-weight:800; color:#475569}
+  .amlist{flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:6px 12px 16px; display:flex; flex-direction:column; gap:8px}
+  .amempty{background:#fff; border:1px dashed #CBD5E1; border-radius:14px; padding:22px 14px; text-align:center; font-size:14px; font-weight:700; color:#64748B}
+  .amcard{background:#fff; border:1px solid #E2E8F0; border-radius:14px; padding:10px 12px 11px; min-width:0}
+  .amc-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0}
+  .amc-name{font-size:16px; font-weight:900; color:#0F172A; letter-spacing:-.02em}
+  .amc-badge{font-size:11.5px; font-weight:800; padding:2px 7px; border-radius:999px; background:#E2E8F0; color:#334155; white-space:nowrap}
+  .amc-badge.car-SK{background:#E0F2FE; color:#075985}
+  .amc-badge.car-KT{background:#FEE2E2; color:#991B1B}
+  .amc-badge.car-LG{background:#FCE7F3; color:#9D174D}
+  .amc-badge.src{background:#F1F5F9; color:#64748B}
+  .amc-code{font-size:12px; font-weight:700; color:#64748B; font-variant-numeric:tabular-nums}
+  .amc-stock{margin-left:auto; font-size:12px; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap; background:#ECFDF5; color:#047857}
+  .amc-stock.zero{background:#FEF2F2; color:#B91C1C}
+  .amc-stock.na{background:#F1F5F9; color:#64748B}
+  .amc-sub{font-size:12.5px; font-weight:700; color:#64748B; margin-top:3px; line-height:1.45}
+  .amc-best{font-size:13.5px; font-weight:800; color:#334155; margin-top:5px; line-height:1.45}
+  .amc-best b{font-size:19px; font-weight:900; color:#0F172A; font-variant-numeric:tabular-nums}
+  .amc-best em{font-style:normal; font-size:12.5px; font-weight:700; color:#1E40AF}
+  .amrows{margin-top:6px; display:flex; flex-direction:column; gap:4px}
+  .amr{display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:6px 8px; border-radius:10px; background:#F8FAFC; border:1px solid #E2E8F0; font-size:13px; cursor:pointer}
+  .amr:active{filter:brightness(.96)}
+  .amr-j{flex:0 0 auto; font-size:11.5px; font-weight:900; padding:1px 6px; border-radius:6px; background:#E0E7FF; color:#3730A3}
+  .amr-j.gib{background:#FEF3C7; color:#92400E}
+  .amr-t{flex:0 0 auto; font-weight:900; color:#0F172A; white-space:nowrap}
+  .amr-c{flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:800; white-space:nowrap; color:#334155}
+  .amr-c b{font-size:14px; font-weight:900; color:#0F172A; font-variant-numeric:tabular-nums}
+  .amr-c.gong b{color:#B91C1C}
+  .amr-c.seon b{color:#1D4ED8}
+  .amr-c b.na{font-size:12px; color:#94A3B8; font-weight:800}
+  .amc-more{width:100%; height:36px; margin-top:6px; border:1px solid #CBD5E1; border-radius:10px; background:#fff; font-size:13px; font-weight:800; color:#334155}
+  .amc-act{display:flex; gap:6px; margin-top:7px}
+  .amc-pick{flex:1 1 auto; height:40px; border:0; border-radius:11px; background:#1E40AF; color:#fff; font-size:14.5px; font-weight:900}
+  .amc-pick:active{filter:brightness(.92)}
+  .amnote{flex:0 0 auto; padding:7px 16px 10px; background:#fff; border-top:1px solid #E2E8F0; font-size:11.5px; font-weight:600; color:#64748B; line-height:1.45; max-height:82px; overflow-y:auto}
+  #s27AllBtn{font-weight:800; color:#1E40AF}
+  .s27-advrow2{display:flex; align-items:center; gap:8px}
+  .s27-advrow2 .s27-advtg{flex:1 1 0; padding:11px 0}
+
 </style>
 </head>
 <body class="mode-simple">
@@ -1235,7 +1294,7 @@
     <div class="s27-brand">
       <span class="s27-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 7.5v9M19 7.5v9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
       <span class="s27-bn">상담네비</span>
-      <span class="s27-bv">v27.1</span>
+      <span class="s27-bv">v27.2</span>
     </div>
     <button type="button" class="s27-sig" id="s27Sig" data-state="idle" title="녹음 신호등 — 잘 들려요 / 작아요 / 끊김 (마이크 입력 레벨 실시간)">
       <span class="s27-sigdot" aria-hidden="true"></span><span id="s27SigTx">대기</span>
@@ -1275,12 +1334,16 @@
   </main>
 
   <section class="s27-adv" aria-label="고급 도구">
-    <button type="button" class="s27-advtg" id="s27AdvTg" aria-expanded="false" aria-controls="s27AdvBody">
-      <span id="s27AdvTgTx">고급 도구 보기</span><span class="chev" aria-hidden="true">▾</span>
-    </button>
+    <div class="s27-advrow2">
+      <button type="button" class="s27-advtg" id="s27AllBtn" title="정책지 전 단말기 — 전체 기종(무선 전 기종 · 유선 인터넷·IPTV) 검색">📱 전체 기종</button>
+      <button type="button" class="s27-advtg" id="s27AdvTg" aria-expanded="false" aria-controls="s27AdvBody">
+        <span id="s27AdvTgTx">고급 도구 보기</span><span class="chev" aria-hidden="true">▾</span>
+      </button>
+    </div>
     <div class="s27-advbody" id="s27AdvBody">
       <p class="s27-advnote" id="s27AdvNote">기존 상담네비의 모든 도구는 디테일 모드에 그대로 있습니다. 아래 항목을 누르면 디테일 모드로 전환해 그 도구를 바로 펼칩니다.</p>
       <div class="s27-advgrid" id="s27AdvList">
+        <button type="button" class="s27-advbtn" data-amopen="1"><b>📱 전체 기종</b><em>정책지 전 단말기 · 유선</em></button>
         <button type="button" class="s27-advbtn" data-goto="wirelessPolicy" data-prod="wireless"><b>무선 정책 현황표</b><em>정책 전체 표</em></button>
         <button type="button" class="s27-advbtn" data-goto="prodSkill" data-prod="internet"><b>인터넷·유선 세팅표</b><em>3사 × 속도 × TV</em></button>
         <button type="button" class="s27-advbtn" data-goto="rentalCatalog178" data-prod="rental"><b>렌탈 178종 카드</b><em>17개 브랜드</em></button>
@@ -1315,9 +1378,28 @@
   <div class="s27-toast" id="s27Toast" role="status" aria-live="polite"></div>
 </div>
 
+<!-- ══════════ v27.2: 전체 기종 — 정책지 전 단말기(무선 전 기종 + 유선 인터넷·IPTV) 검색·필터 시트 ══════════ -->
+<div class="amsheet" id="amSheet" aria-hidden="true">
+  <div class="amwrap" role="dialog" aria-modal="true" aria-label="전체 기종 — 정책지 전 단말기">
+    <div class="amhead">
+      <b>📱 전체 기종</b><span class="amsub" id="amSub">정책지 전 단말기</span>
+      <button type="button" class="amx" id="amClose" aria-label="전체 기종 닫기">✕</button>
+    </div>
+    <div class="amfilters">
+      <div class="amrow" id="amCats" role="tablist" aria-label="기종 분류"></div>
+      <div class="amrow" id="amCars" aria-label="통신사 필터"></div>
+      <div class="amrow" id="amJoins" aria-label="가입유형 필터"></div>
+      <div class="amsearch"><input type="text" id="amQ" placeholder="검색: 942 · 971 · 948 · 폴드 · 아이폰 · 유선 · 500M" aria-label="전체 기종 검색" autocomplete="off"><button type="button" id="amQClear" aria-label="검색 지우기">✕</button></div>
+    </div>
+    <div class="amcnt" id="amCnt"></div>
+    <div class="amlist" id="amList"></div>
+    <div class="amnote" id="amNote"></div>
+  </div>
+</div>
+
 <div class="wrap">
   <div class="top">
-    <h1><img class="emblem" src="assets/dapalja-icon-64.png" alt="" width="26" height="26"> 실시간 녹음(베타) <span class="ver">v27.1</span></h1>
+    <h1><img class="emblem" src="assets/dapalja-icon-64.png" alt="" width="26" height="26"> 실시간 녹음(베타) <span class="ver">v27.2</span></h1>
     <span class="reaction-meta" id="reactionMeta" title="반응 처리 시간 · 반영 출처">
       <span class="livebadge">⚡ <b id="liveLat">즉시 매칭</b></span>
       <span class="rm-ms" id="perfMs">⚡ -- ms</span>
@@ -1329,6 +1411,7 @@
   <!-- v26.27: 단일 창 허브형 상단 바 (실시간 상담 활성 · 본 앱 이동/복귀 · 오정보 규칙 미리보기) -->
   <div class="hub" id="hubNav" role="navigation" aria-label="허브 내비게이션">
     <button type="button" class="hub-item hub-home" id="hubHomeBtn" title="홈(처음 화면)으로 — 뒤로가기 없이 통합 자동 모드 · 화면 맨 위로">🏠 홈</button>
+    <button type="button" class="hub-item hub-am" id="hubAllBtn" title="정책지 전 단말기 — 전체 기종(무선 전 기종 · 유선) 검색·필터">📱 전체 기종</button>
     <a class="hub-item on" id="hubNow" href="#dashGrid" aria-current="page" title="지금 보고 있는 화면 — 실시간 상담">🎙 실시간 상담</a>
     <a class="hub-item" id="hubMainLink" href="https://script.google.com/a/macros/ajd.co.kr/s/AKfycbwIQuwIUOWQk66DFXKgn3lPvS40dnImfOn5W4jmVMGLwG2XYrIVMnbfMBHKv4BSWaQ/exec" target="_top" rel="noopener" title="사관학교 본 앱(업로드·리포트) — 열려 있으면 그 창으로 복귀, 없으면 본 앱으로 이동">🖥 본 앱(업로드·리포트) <span class="hub-sub" id="hubMainState">이동</span></a>
     <div class="hub-menu">
@@ -2638,7 +2721,7 @@
     return m ? (Number(m[1]) || 0) : 0;
   }
   function normModelKey(s){
-    return String(s || '').toLowerCase().replace(/갤럭시|galaxy/g, '').replace(/\s+/g, '').replace(/256g|512g/g, '').replace(/_new$/g, '').replace(/new$/g, '');
+    return String(s || '').toLowerCase().replace(/갤럭시|galaxy/g, '').replace(/\s+/g, '').replace(/256gb|512gb|256g|512g/g, '').replace(/_new$/g, '').replace(/new$/g, '');
   }
   var DEVICE_CATALOG = [
     { key:'S26 NEW', name:'갤럭시 S26 NEW', tier:'플래그십', tags:['최신','대화면','가벼움','카메라'], aliases:['S26 NEW','S26 뉴','갤럭시 S26 NEW','S26NEW'], order:1 },
@@ -2804,6 +2887,16 @@
       push(/버디\s*5|버디/, '버디5');
       push(/와이드\s*9|와이드9/, '와이드9');
       push(/와이드\s*(\d+)/, null);
+      /* v27.2: 모델코드 핵심 숫자(942·971·948·937 …) — '942 보시면' → 해당 기종 */
+      (function(){
+        var mm = String(t).match(/(?:^|[^0-9])(\d{3})(?![0-9만원개월일%])/g);
+        if(!mm || !pcCatalog()) return;
+        for(var mi = 0; mi < mm.length; mi++){
+          var dg = mm[mi].replace(/[^0-9]/g, '');
+          var mdl = pcModelFromCode(dg, upd.carrier || '');
+          if(mdl){ hits.push({ idx: t.indexOf(dg), end: t.indexOf(dg) + dg.length, val: mdl, txt: dg }); break; }
+        }
+      })();
       push(/갤럭시\s*A\s*37|A37/i, 'A37');
       push(/갤럭시\s*A\s*18|A18/i, 'A18');
       push(/갤럭시\s*A\s*17|A17/i, 'A17');
@@ -3278,6 +3371,7 @@
         if(sv > vBestSv){ vBest = v; vBestSv = sv; }
       }
       if(!vBest && boostVariantByKey[cat.key]) vBest = boostVariantByKey[cat.key];
+      if(!vBest){ var pcvList = pcVariantsForCat(cat.key, p); if(pcvList.length) vBest = pcvList[0]; }   /* v27.2: 정책지 전수 카탈로그 변형(폴드 등) */
       /* v26.36(P1-6): 요청 가입유형(번이/기변)과 다른 변형이 최고점이면 같은 유형의 부스트 변형을 우선 — 기변 요청 카드에 번이 할원이 섞이지 않게 */
       if(p.joinType && boostVariantByKey[cat.key] && joinKr(boostVariantByKey[cat.key].join) === p.joinType && (!vBest || joinKr(vBest.join) !== p.joinType)) vBest = boostVariantByKey[cat.key];
       if(rmOn && vBest && joinKr(vBest.join) !== '기변') vBest = null;
@@ -5376,7 +5470,7 @@
     var x = String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '');
     x = x.replace(/갤럭시|galaxy/g, '');
     x = x.replace(/ultra/g, '울트라').replace(/fold/g, '폴드').replace(/flip/g, '플립').replace(/edge/g, '엣지');
-    x = x.replace(/256g|512g|256|512/g, '');
+    x = x.replace(/256gb|512gb|256g|512g|256|512/g, '');   /* v27.2: '256GB'→'b' 잔여 제거(폴드8·플립8·S25 엣지 매칭) */
     x = x.replace(/_new/g, 'new');
     return x;
   }
@@ -6110,8 +6204,528 @@
       }
       if(!dup) out.push(row);
     }
+    var pcRows = pcOfferRows();   /* v27.2: 정책지 전수 카탈로그(658건) — 폴드·아이폰 등 tiers·TOP10 밖 기종도 계산 */
+    for(var pi = 0; pi < pcRows.length; pi++) out.push(pcRows[pi]);
     return out;
   }
+
+  /* ══════════ v27.2: 정책지 전수 카탈로그(policyCatalog · wiredCatalog) — '전체 기종' 시트 · 모델코드 숫자 검색 ══════════
+     policyCatalog  = 사내 인증 창(opener AJD_LIVE_HINT_CFG)으로만 내려오는 정책지 전수(무선 후보 658건 31모델 + 정책지에만 있는 기종)
+     wiredCatalog   = 인터넷·IPTV 전 상품(단독·인터넷·인터넷+TV·TV · 3사×속도 · 결합 조건)
+     미연결이면 공개 정본(PUBLIC_MAT 공식 출고가·공시 / INT_DATA 공식 요금)만 표시한다(정책·재고 숫자는 사내 인증 창 전용). */
+  var AM_CATS = [{key:'all',label:'전체'},{key:'galaxy',label:'갤럭시 S·폴더블'},{key:'iphone',label:'아이폰'},{key:'budget',label:'중저가·키즈'},{key:'wired',label:'유선'}];
+  var AM_CARS = [{key:'',label:'통신사 전체'},{key:'SK',label:'SKT'},{key:'KT',label:'KT'},{key:'LG',label:'LG U+'}];
+  var AM_JOINS = [{key:'',label:'가입유형 전체'},{key:'MNP',label:'번호이동'},{key:'기변',label:'기기변경'},{key:'신규010',label:'신규010'},{key:'신규',label:'신규'}];
+  var AM_JOIN_KEYS = ['MNP','기변','신규010','신규'];
+  var AM_JOIN_LABEL = {MNP:'번이','기변':'기변','신규010':'신규010','신규':'신규'};
+  var AM_TIER_KEYS = ['110이상','100이상','90이상','80이상','60이상','43이상','33이상'];
+  var AM_TIER_LABEL = {'110이상':'11만원','100이상':'10만원','90이상':'9만원','80이상':'8만원','60이상':'6만원','43이상':'4.3만원','33이상':'3.3만원'};
+  var AM_CAR_LABEL = {SK:'SKT', KT:'KT', LG:'LG U+'};
+  var AM_CAT_ORDER = {galaxy:0, iphone:1, budget:2};
+  var AM_CAR_ORDER = {SK:0, KT:1, LG:2};
+  function amState(){ if(!S.allModels) S.allModels = { cat:'all', carrier:'', join:'', q:'', open:{} }; return S.allModels; }
+  function pcCatalog(){ var c = S.chipCfg && S.chipCfg.policyCatalog; return (c && c.models && c.models.length) ? c : null; }
+  function pcSheetModels(){ var c = pcCatalog(), ex = c && c.sheetExtra; return (ex && ex.models) ? ex.models : []; }
+  function pcWiredCat(){ var w = S.chipCfg && S.chipCfg.wiredCatalog; return (w && w.products && w.products.length) ? w : null; }
+  function pcKeepShort(){ var c = pcCatalog(), d = (c && c.retention && c.retention.mobileDays) || 186; return '6개월(' + d + '일)'; }
+  function pcTierLabel(tier){ return AM_TIER_LABEL[String(tier || '')] || ''; }
+  function amTierText(tier){ var l = pcTierLabel(tier); if(!l) return String(tier || ''); var k = pcKeepShort().replace(/\(.*$/, ''); return l + ' · ' + k; }
+  function pcTierOrPlain(tier){ var l = pcTierLabel(tier); return l ? (String(tier) + '(' + l + ' · ' + pcKeepShort().replace(/\(.*$/, '') + ')') : String(tier || '확인 필요'); }
+  function amJoinOf(idx){ return AM_JOIN_LABEL[AM_JOIN_KEYS[idx]] || ''; }
+  function amJoinIdx(s){ var k = String(s || '').toUpperCase(); if(k === 'MNP' || k === '번이') return 0; if(k === '기변') return 1; if(k === '신규010') return 2; return 3; }
+  function amTierIdx(s){ var i = AM_TIER_KEYS.indexOf(String(s || '')); return i < 0 ? 9 : i; }
+  function amCatOfName(name){
+    var n = String(name || '');
+    if(n.indexOf('아이폰') >= 0) return 'iphone';
+    if(n.indexOf('스타일폴더') >= 0) return 'budget';
+    if(/Z\s*Fold|Z\s*Flip|Fold|Flip|폴드|플립/i.test(n)) return 'galaxy';
+    if(/S2[56]/.test(n)) return 'galaxy';
+    return 'budget';
+  }
+  function amNormQ(q){
+    var s = String(q == null ? '' : q).toLowerCase().replace(/\s+/g, '');
+    return s.replace(/galaxy/g, '갤럭시').replace(/iphone/g, '아이폰').replace(/fold/g, '폴드').replace(/flip/g, '플립')
+      .replace(/ultra/g, '울트라').replace(/edge/g, '엣지').replace(/promax/g, '프로맥스').replace(/pro/g, '프로').replace(/air/g, '에어');
+  }
+  function amHayOf(g){
+    if(g._hay !== undefined) return g._hay;
+    var p = [g.model || '', g.code || '', g.codeNorm || ''], al = g.aliases || [], dg = g.codeDigits || [], i;
+    for(i = 0; i < al.length; i++) p.push(al[i]);
+    for(i = 0; i < dg.length; i++) p.push(dg[i]);
+    if(!dg.length){ var dd = String(g.code || '').match(/\d{2,}/g) || []; for(i = 0; i < dd.length; i++) p.push(dd[i]); }
+    if(!al.length){ var nm = String(g.model || '').toLowerCase(); p.push(nm); p.push(nm.replace(/(?:256gb|512gb|256g|512g|256|512)/g, '')); }
+    g._hay = amNormQ(p.join(' '));
+    return g._hay;
+  }
+  function amMatchGroup(g, q){ var qn = amNormQ(q); if(!qn) return true; return amHayOf(g).indexOf(qn) >= 0; }
+  function amSortGroups(a, b){
+    var ca = AM_CAT_ORDER[a.cat], cb = AM_CAT_ORDER[b.cat];
+    if(ca === undefined) ca = 9; if(cb === undefined) cb = 9;
+    if(ca !== cb) return ca - cb;
+    var ra = AM_CAR_ORDER[a.carrier], rb = AM_CAR_ORDER[b.carrier];
+    if(ra === undefined) ra = 9; if(rb === undefined) rb = 9;
+    if(ra !== rb) return ra - rb;
+    return (Number(b.msrp) || 0) - (Number(a.msrp) || 0) || String(a.model || '').localeCompare(String(b.model || ''));
+  }
+
+  /* ── 공개 정본(PUBLIC_MAT 공식 출고가·공시)만 있을 때의 전체 기종(사내 인증 창 미연결) ── */
+  function amPublicGroups(){
+    var rows = (PUBLIC_MAT && PUBLIC_MAT.rows) || [];
+    if(S._amPubSrc === PUBLIC_MAT && S._amPubGroups) return S._amPubGroups;
+    var map = {}, out = [], i;
+    for(i = 0; i < rows.length; i++){
+      var r = rows[i] || {};
+      var k = String(r.model) + '|' + r.carrier;
+      var g = map[k];
+      if(!g){
+        g = map[k] = { model: r.model, code: r.code || '', carrier: r.carrier, msrp: Number(r.msrp) || 0, stock: null, src: 'pub', cat: amCatOfName(r.model), rows: [] };
+        out.push(g);
+      }
+      g.rows.push([-1, amJoinIdx(r.join), amTierIdx(r.planTier), (r.type === '공시' ? 0 : 1), null, (r.type === '공시' ? (Number(r.official) || 0) : 0), null, null, 0, 0]);
+    }
+    out.sort(amSortGroups);
+    S._amPubSrc = PUBLIC_MAT; S._amPubGroups = out;
+    return out;
+  }
+  function amWirelessGroups(){
+    var pcat = pcCatalog();
+    if(pcat){
+      if(S._amCatRef === pcat && S._amCatGroups) return S._amCatGroups;
+      var out = pcat.models.concat(pcSheetModels());
+      S._amCatRef = pcat; S._amCatGroups = out;
+      return out;
+    }
+    return amPublicGroups();
+  }
+  function amWired(){
+    var w = pcWiredCat();
+    if(w) return { internal: true, products: w.products, carriers: w.carriers || {}, retention: w.retention || {}, asOf: w.asOf || '', source: w.source || '', sourceNote: w.sourceNote || '', policyNote: w.policyNote || '' };
+    if(S._amWiredRef === INT_DATA && S._amWiredOut) return S._amWiredOut;
+    var T = INT_DATA && INT_DATA.tariffs; if(!T || !T.carriers) return null;
+    var out = [], list = ['SK','KT','LG'], spd = ['100M','200M','500M','1G'], cap = {SK:'SKT',KT:'KT',LG:'LG U+'};
+    var keep = '9개월(273일) · 모바일 동시 결합 시 12개월(365일)', bc = '3년 약정 · 부가세 포함';
+    function add(id, kind, car, sp, tv, monthly, cond){
+      out.push({ id:id, kind:kind, carrier:car, carrierName: car ? cap[car] : '3사 공통', speed:sp || '', tvTier:tv || '', monthly:Number(monthly) || 0,
+        tvAlone:null, tvCombo:null, parts:{}, condition:cond, keep:keep });
+    }
+    if(T.common){
+      if(T.common.m100) add('COMMON-MODEM-100M','단독','','100M','', T.common.m100, bc + ' · 모뎀(와이파이 없음) · 3사 같은 값');
+      if(T.common.m500) add('COMMON-MODEM-500M','단독','','500M','', T.common.m500, bc + ' · 모뎀(와이파이 없음) · 3사 같은 값');
+      if(T.common.m1g) add('COMMON-MODEM-1G','단독','','1G','', T.common.m1g, bc + ' · 모뎀(와이파이 없음) · 3사 같은 값');
+    }
+    for(var ci = 0; ci < list.length; ci++){
+      var car = list[ci], cd = T.carriers[car]; if(!cd) continue;
+      var wi = cd.internet || {}, tv = cd.tv || {}, st = Number(cd.settop) || 0;
+      for(var si = 0; si < spd.length; si++){ var sp = spd[si]; if(wi[sp]) add(car + '-NET-' + sp, '인터넷', car, sp, '', wi[sp], bc + ' · 와이파이 포함'); }
+      for(var tn in tv){
+        if(!Object.prototype.hasOwnProperty.call(tv, tn)) continue;
+        var tvv = tv[tn] || {}, alone = Number(tvv.alone) || 0, combo = Number(tvv.combo) || 0;
+        if(alone) add(car + '-TV-' + tn, 'TV', car, '', tn, alone, bc + ' · TV 단독(인터넷 결합 없음) · 셋톱 ' + fmtWon(st) + '원 별도');
+        for(var sj = 0; sj < spd.length; sj++){
+          var s2 = spd[sj];
+          if(wi[s2] && combo) add(car + '-NETTV-' + s2 + '-' + tn, '인터넷+TV', car, s2, tn, Number(wi[s2]) + combo + st, bc + ' · 인터넷 ' + fmtWon(wi[s2]) + ' + TV ' + tn + ' ' + fmtWon(combo) + '(결합가, 단독 ' + fmtWon(alone) + ') + 셋톱 ' + fmtWon(st) + ' · 결합할인 별도');
+        }
+      }
+    }
+    S._amWiredRef = INT_DATA;
+    S._amWiredOut = { internal:false, products: out, carriers: T.carriers || {}, retention: {wiredDays:273, comboDays:365}, asOf: (INT_DATA && INT_DATA.asOf) || '',
+      source: '3사 공식 요금·결합(' + ((INT_DATA && INT_DATA.asOf) || '') + ' 확인) · internet_live.json', sourceNote: (INT_DATA && INT_DATA.note) || '',
+      policyNote: '유선 리베이트·정책 단가는 공개 정본에 없음 — 당일 정책지 확인' };
+    return S._amWiredOut;
+  }
+
+  /* ── 조건 계산: rows[agency, join, tier, type, payout, official, extra, principal, agStockCh, agStockGn] ── */
+  function pcRowConds(g, M){
+    var rows = g.rows || [], by = {}, out = [], i;
+    for(i = 0; i < rows.length; i++){
+      var r = rows[i];
+      var j = r[1], t = r[2], ty = r[3];
+      var payout = (r[4] == null) ? null : Number(r[4]);
+      var official = (r[5] == null) ? null : Number(r[5]);
+      var extra = (payout === null) ? null : Math.max(0, payout - M);
+      var principal = null;
+      if(extra !== null){
+        if(ty === 0) principal = (official === null) ? null : Math.max(0, (Number(g.msrp) || 0) - official - extra);
+        else principal = Math.max(0, (Number(g.msrp) || 0) - extra);
+      }
+      var key = j + '|' + t + '|' + ty;
+      var cur = { j:j, t:t, ty:ty, payout:payout, official:official, extra:extra, principal:principal, agency:r[0], stockCh:r[8], stockGn:r[9] };
+      var b = by[key];
+      if(!b) by[key] = cur;
+      else {
+        var bp = (b.principal === null) ? Infinity : b.principal, cp = (principal === null) ? Infinity : principal;
+        if(cp < bp) by[key] = cur;
+      }
+    }
+    for(var k in by){ if(Object.prototype.hasOwnProperty.call(by, k)) out.push(by[k]); }
+    return out;
+  }
+  function pcTierLines(conds){
+    var map = {}, out = [], i;
+    for(i = 0; i < conds.length; i++){
+      var c = conds[i], key = c.j + '|' + c.t;
+      var e = map[key] || (map[key] = { j:c.j, t:c.t, gong:null, seon:null });
+      if(c.ty === 0) e.gong = c; else e.seon = c;
+    }
+    for(var k in map){ if(Object.prototype.hasOwnProperty.call(map, k)) out.push(map[k]); }
+    out.sort(function(a, b){ return (a.j - b.j) || (a.t - b.t); });
+    return out;
+  }
+  function pcBestCond(lines){
+    var best = null, i, ks = ['gong', 'seon'];
+    for(i = 0; i < lines.length; i++){
+      for(var q = 0; q < 2; q++){
+        var c = lines[i][ks[q]];
+        if(c && c.principal !== null && (!best || c.principal < best.principal)) best = c;
+      }
+    }
+    return best;
+  }
+  function pcAgencyName(cat, idx){ var a = (cat && cat.agencies) || []; return (idx >= 0 && a[idx]) ? a[idx] : ''; }
+
+  /* ── 고객제안가(무선) 계산용 — 정책지 전수 행을 collectInternalRows 뒤에 붙인다(폴드 등 tiers·TOP10 밖 기종도 숫자 계산) ── */
+  function pcOfferRows(){
+    var cat = pcCatalog(); if(!cat) return [];
+    if(S._pcOfferCat === cat && S._pcOfferRows) return S._pcOfferRows;
+    var out = [], ms = cat.models, i, k, r;
+    for(i = 0; i < ms.length; i++){
+      var g = ms[i], rows = (g.rows || []).slice();
+      rows.sort(function(a, b){ var pa = (a[7] == null) ? 9e15 : Number(a[7]), pb = (b[7] == null) ? 9e15 : Number(b[7]); return pa - pb || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]; });
+      var jo = (cat.joins || []), ti = (cat.tiers || []), su = (cat.subsidyTypes || []);
+      for(k = 0; k < rows.length; k++){
+        r = rows[k];
+        var jk = (jo[r[1]] && jo[r[1]].key) ? jo[r[1]].key : (AM_JOIN_KEYS[r[1]] || 'MNP');
+        var tk = (ti[r[2]] && ti[r[2]].key) ? ti[r[2]].key : (AM_TIER_KEYS[r[2]] || '');
+        var ty = (su[r[3]] !== undefined) ? su[r[3]] : (r[3] === 0 ? '공시' : '선약');
+        out.push({ src: '정책지 ' + (g.carrier || ''), srcShort: '정책지', rank: 0, tierLabel: '', model: g.model, carrier: g.carrier,
+          join: (jk === 'MNP' ? '번이' : (jk === '신규010' ? '신규' : joinKr(jk))), type: ty, tier: tk, msrp: Number(g.msrp) || 0,
+          payout: Number(r[4]) || 0, extra: Number(r[6]) || 0, principal: Number(r[7]) || 0, rate: 0,
+          stock: g.stock ? ('천호 ' + g.stock[0] + ' · 강남 ' + g.stock[1]) : '재고 확인 필요', guideMargin: 0, hasFull: true });
+      }
+    }
+    S._pcOfferCat = cat; S._pcOfferRows = out;
+    return out;
+  }
+  function pcModelsLine(list){
+    list = list || [];
+    if(list.length <= 8) return list.join(' · ');
+    return list.slice(0, 8).join(' · ') + ' 외 ' + (list.length - 8) + '개(전체 기종 보기)';
+  }
+  /* 발화 기종 ↔ 정책지 모델명 매칭 — 256GB 정규화(고침) + 별칭 부분일치(산리오 키즈폰→산리오캐릭터즈 키즈폰 · ZEM폰) */
+  function pcDevMatch(modelName, device){
+    if(ctxModelMatches(modelName, device, '')) return true;
+    var a = modelNorm2(device); if(!a) return false;
+    var b = modelNorm2(modelName);
+    if(a.length >= 4 && b.indexOf(a) >= 0) return true;
+    var toks = String(device || '').toLowerCase().split(/\s+/).filter(function(x){ return x.length >= 2; });
+    if(toks.length >= 2){
+      var nb = String(modelName || '').toLowerCase().replace(/\s+/g, ''), all = true;
+      for(var i = 0; i < toks.length; i++){ var t = toks[i].replace(/[^0-9a-z가-힣]/g, ''); if(!t || nb.indexOf(t) < 0){ all = false; break; } }
+      if(all) return true;
+    }
+    return false;
+  }
+  /* 모델코드 핵심 숫자(942·971·948·937 …) → 기종명. 정책지 후보(cand) 우선, 없으면 정책지 엑셀 기종(sheet).
+     저장용량 숫자(256·512)는 코드가 아니므로 제외 · 통신사가 감지됐으면 그 통신사 기종 우선 · 같은 코드면 저가(256G) 우선 */
+  function pcModelFromCode(digits, carrier){
+    var pcat = pcCatalog(); if(!pcat) return '';
+    var d = String(digits || ''), i, j;
+    if(!d || d === '256' || d === '512' || d === '512' || d.length < 3) return '';
+    var list = pcat.models.concat(pcSheetModels()), hits = [];
+    for(i = 0; i < list.length; i++){
+      var g = list[i], dg = g.codeDigits || [];
+      for(j = 0; j < dg.length; j++){ if(dg[j] === d){ hits.push(g); break; } }
+    }
+    if(!hits.length) return '';
+    var withCar = [];
+    for(i = 0; i < hits.length; i++){ if(carrier && hits[i].carrier === carrier) withCar.push(hits[i]); }
+    var pool = withCar.length ? withCar : hits;
+    pool.sort(function(a, b){ return (Number(a.msrp) || 0) - (Number(b.msrp) || 0); });
+    return pool[0].model;
+  }
+  /* 단말 추천 랭킹용 — 정책지 카탈로그의 모델·가입유형별 최저 할부원금 변형(캐시) */
+  function pcVariantsForCat(key, p){
+    var cat = pcCatalog(); if(!cat) return [];
+    if(S._pcVarCat !== cat || !S._pcVarMap){
+      var map = {}, ms = cat.models, i, k, r;
+      var M = Number(cat.marginBasis) || 270000;
+      var jo = cat.joins || [], ti = cat.tiers || [], su = cat.subsidyTypes || [];
+      for(i = 0; i < ms.length; i++){
+        var g = ms[i], ck = '';
+        var c0 = catalogForModelName(g.model); ck = c0 ? c0.key : g.model;
+        var arr = map[ck] || (map[ck] = []);
+        var rows = (g.rows || []), best = {};
+        for(k = 0; k < rows.length; k++){
+          r = rows[k];
+          var pr = (r[7] == null) ? null : Number(r[7]);
+          var kk = r[1] + '|' + r[3];
+          if(pr === null) continue;
+          if(!best[kk] || pr < best[kk].pr) best[kk] = { r: r, pr: pr };
+        }
+        for(var b in best){
+          if(!Object.prototype.hasOwnProperty.call(best, b)) continue;
+          var rr = best[b].r;
+          var jk = (jo[rr[1]] && jo[rr[1]].key) ? jo[rr[1]].key : (AM_JOIN_KEYS[rr[1]] || 'MNP');
+          var tk = (ti[rr[2]] && ti[rr[2]].key) ? ti[rr[2]].key : (AM_TIER_KEYS[rr[2]] || '');
+          var ty = (su[rr[3]] !== undefined) ? su[rr[3]] : (rr[3] === 0 ? '공시' : '선약');
+          arr.push({ model: g.model, key: ck, carrier: g.carrier, join: (jk === 'MNP' ? '번이' : (jk === '신규010' ? '신규' : joinKr(jk))), type: ty,
+            principal: Number(rr[7]) || 0, payout: Number(rr[4]) || 0, extra: Number(rr[6]) || 0, planTier: tk, tier: tk, rate: 0,
+            stockHint: g.stock ? ('천호 ' + g.stock[0] + ' · 강남 ' + g.stock[1]) : '',
+            stockCheonho: g.stock ? g.stock[0] : null, stockGangnam: g.stock ? g.stock[1] : null, cat: c0 || null, _fromCatalog: true });
+        }
+      }
+      S._pcVarCat = cat; S._pcVarMap = map;
+    }
+    var list = (S._pcVarMap[key] || []).slice();
+    if(!list.length) return list;
+    list.sort(function(a, b){ return (a.principal || 9e15) - (b.principal || 9e15); });
+    var p0 = p || {};
+    var wantCar = p0.carrier || (isRiskMax() ? riskMaxCarrier() : '');
+    var wantJoin = isRiskMax() ? '기변' : (p0.joinType || '');
+    if(wantCar || wantJoin){
+      list.sort(function(a, b){
+        var sa = ((wantCar && a.carrier === wantCar) ? 2 : 0) + ((wantJoin && a.join === wantJoin) ? 1 : 0);
+        var sb = ((wantCar && b.carrier === wantCar) ? 2 : 0) + ((wantJoin && b.join === wantJoin) ? 1 : 0);
+        return sb - sa || (a.principal || 9e15) - (b.principal || 9e15);
+      });
+    }
+    return list;
+  }
+
+  /* ── 시트 열기·닫기·그리기 ── */
+  function amIsOpen(){ var sh = $('amSheet'); return !!(sh && sh.classList.contains('on')); }
+  function amOpen(q){
+    var st = amState();
+    if(q !== undefined && q !== null) st.q = String(q);
+    var sh = $('amSheet'); if(!sh) return;
+    sh.classList.add('on'); sh.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('am-open');
+    amRender();
+  }
+  function amClose(){
+    var sh = $('amSheet'); if(!sh) return;
+    sh.classList.remove('on'); sh.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('am-open');
+  }
+  function amOnCfg(){
+    S._amCatRef = null; S._amCatGroups = null; S._amPubGroups = null; S._amPubSrc = null;
+    S._pcOfferCat = null; S._pcOfferRows = null; S._pcVarCat = null; S._pcVarMap = null;
+    if(amIsOpen()) amRender();
+  }
+  function amChipsHtml(attr, list, cur, cls){
+    var h = '';
+    for(var i = 0; i < list.length; i++){
+      var o = list[i];
+      h += '<button type="button" class="amfb' + (cls ? (' ' + cls) : '') + (String(cur) === String(o.key) ? ' on' : '') + '" ' + attr + '="' + esc(o.key) + '">' + esc(o.label) + '</button>';
+    }
+    return h;
+  }
+  function amCellHtml(c, lab){
+    if(!c) return '<span class="amr-c na">' + lab + ' <b class="na">—</b></span>';
+    if(c.payout === null || c.payout === undefined){
+      /* 공개 정본 — 공식 출고가·공시지원금만(정책·할부원금은 사내 인증 창 전용) */
+      if(c.ty === 0) return '<span class="amr-c gong" data-anty="0">공시지원금 <b>' + (c.official ? (fmtWon(c.official) + '원') : '—') + '</b></span>';
+      return '<span class="amr-c seon" data-anty="1">선약 <b class="na">요금 25% 할인</b></span>';
+    }
+    if(c.principal !== null) return '<span class="amr-c ' + (c.ty === 0 ? 'gong' : 'seon') + '" data-anty="' + c.ty + '">' + lab + ' <b>' + fmtWon(c.principal) + '원</b></span>';
+    if(c.ty === 0 && c.official === null) return '<span class="amr-c gong" data-anty="0">' + lab + ' <b class="na">공시지원금 확인 필요</b></span>';
+    return '<span class="amr-c ' + (c.ty === 0 ? 'gong' : 'seon') + '" data-anty="' + c.ty + '">' + lab + ' <b class="na">확인 필요</b></span>';
+  }
+  function amLineHtml(line){
+    return '<div class="amr" data-amj="' + line.j + '" data-amt="' + line.t + '">'
+      + '<span class="amr-j' + (line.j === 1 ? ' gib' : '') + '">' + esc(amJoinOf(line.j)) + '</span>'
+      + '<b class="amr-t">' + esc(amTierText(AM_TIER_KEYS[line.t] || '')) + '</b>'
+      + amCellHtml(line.gong, '공시') + amCellHtml(line.seon, '선약')
+      + '</div>';
+  }
+  function amCardHtml(g, idx, M, cat, joinFilter){
+    var lines = pcTierLines(pcRowConds(g, M));
+    if(joinFilter !== '' && joinFilter !== null && joinFilter !== undefined) lines = lines.filter(function(l){ return String(l.j) === String(joinFilter); });
+    if(!lines.length) return '';
+    var best = pcBestCond(lines);
+    var internal = (g.src === 'cand' || g.src === 'sheet');
+    var stockTxt = g.stock ? ('천호 ' + g.stock[0] + ' · 강남 ' + g.stock[1]) : '재고 확인 필요';
+    var stockCls = g.stock ? (((g.stock[0] + g.stock[1]) > 0) ? '' : ' zero') : ' na';
+    var offMax = 0, i;
+    var condsAll = pcRowConds(g, M);
+    for(i = 0; i < condsAll.length; i++){ if(condsAll[i].ty === 0 && condsAll[i].official && condsAll[i].official > offMax) offMax = condsAll[i].official; }
+    var h = '<article class="amcard" data-amidx="' + idx + '" data-amcat="' + esc(g.cat || '') + '" data-amcar="' + esc(g.carrier || '') + '" data-ammodel="' + esc(g.model || '') + '">';
+    h += '<div class="amc-top"><b class="amc-name">' + esc(g.model) + '</b>'
+      + '<span class="amc-badge car-' + esc(g.carrier || '') + '">' + esc(AM_CAR_LABEL[g.carrier] || g.carrier || '') + '</span>'
+      + (g.code ? ('<span class="amc-code">' + esc(g.code) + '</span>') : '')
+      + (g.src === 'sheet' ? '<span class="amc-badge src">정책지 기종</span>' : '')
+      + '<span class="amc-stock' + stockCls + '">' + esc(stockTxt) + '</span></div>';
+    h += '<div class="amc-sub">출고가 ' + fmtWon(g.msrp) + '원'
+      + (offMax ? (' · 공시지원금 ' + fmtWon(offMax) + '원') : (internal && g.src === 'cand' ? '' : (g.src === 'pub' ? '' : ' · 공시지원금 확인 필요')))
+      + ' · 유지 ' + esc(pcKeepShort()) + '</div>';
+    if(!best) h += '<div class="amc-sub" style="color:#1E40AF">정책·추가지원금·할부원금은 사내 인증 창 연결 시 표시 — 지금은 공식 출고가' + (offMax ? ('·공시지원금 ' + fmtWon(offMax) + '원') : '') + ' 기준입니다</div>';
+    if(best) h += '<div class="amc-best">최저 할부원금 <b>' + fmtWon(best.principal) + '원</b> <em>'
+      + esc(amJoinOf(best.j) + ' · ' + (best.ty === 0 ? '공시' : '선약') + ' · ' + amTierText(AM_TIER_KEYS[best.t] || '') + (internal ? (' · ' + pcAgencyName(cat, best.agency)) : '')) + '</em></div>';
+    var openKey = String(g.model) + '|' + g.carrier;
+    var open = !!amState().open[openKey];
+    var show = open ? lines : lines.slice(0, 3);
+    h += '<div class="amrows">';
+    for(i = 0; i < show.length; i++) h += amLineHtml(show[i]);
+    h += '</div>';
+    if(lines.length > 3) h += '<button type="button" class="amc-more" data-amx="' + esc(openKey) + '">' + (open ? '접기 ▴' : ('요금제 조건 ' + lines.length + '개 모두 보기 ▾')) + '</button>';
+    h += '<div class="amc-act"><button type="button" class="amc-pick" data-ampick="' + idx + '">이 기종으로 견적 보기 →</button></div>';
+    h += '</article>';
+    return h;
+  }
+  function amWiredTitle(p){
+    var nm = p.carrierName || '3사 공통';
+    if(p.kind === '단독') return nm + ' 인터넷 ' + p.speed + ' (모뎀)';
+    if(p.kind === '인터넷') return nm + ' 인터넷 ' + p.speed;
+    if(p.kind === 'TV') return nm + ' TV ' + p.tvTier;
+    return nm + ' 인터넷 ' + p.speed + ' + TV ' + p.tvTier;
+  }
+  function amWiredCardHtml(p, idx){
+    var parts = p.parts || {};
+    var h = '<article class="amcard amwired" data-amw="' + idx + '" data-amcar="' + esc(p.carrier || '') + '">';
+    h += '<div class="amc-top"><b class="amc-name">' + esc(amWiredTitle(p)) + '</b>'
+      + '<span class="amc-badge">' + esc(p.kind) + '</span>'
+      + '<span class="amc-badge car-' + esc(p.carrier || '') + '">' + esc(p.carrierName || '3사 공통') + '</span></div>';
+    h += '<div class="amc-best">월 <b>' + fmtWon(p.monthly) + '원</b></div>';
+    h += '<div class="amc-sub">' + esc(p.condition || '3년 약정 · 부가세 포함') + '</div>';
+    if(parts && (parts.internet || parts.tv))
+      h += '<div class="amc-sub">' + (parts.internet ? ('인터넷 ' + fmtWon(parts.internet)) : '') + (parts.tv ? ((parts.internet ? ' + ' : '') + 'TV ' + fmtWon(parts.tv)) : '') + (parts.settop ? (' + 셋톱 ' + fmtWon(parts.settop)) : '') + '</div>';
+    h += '<div class="amc-sub">유지기간 ' + esc(p.keep || '9개월(273일) · 모바일 동시 결합 시 12개월(365일)') + '</div>';
+    h += '<div class="amc-sub" style="color:#94A3B8">유선 리베이트·사은품은 당일 정책지 확인</div>';
+    h += '</article>';
+    return h;
+  }
+  function amRender(){
+    var listEl = $('amList'); if(!listEl) return;
+    var st = amState(), M = effectiveMargin();
+    var pcat = pcCatalog(), internal = !!pcat;
+    var catsEl = $('amCats'), carsEl = $('amCars'), joinsEl = $('amJoins');
+    if(catsEl) catsEl.innerHTML = amChipsHtml('data-amcat', AM_CATS, st.cat, '');
+    if(carsEl) carsEl.innerHTML = amChipsHtml('data-amcar', AM_CARS, st.carrier, 'soft');
+    if(joinsEl) joinsEl.innerHTML = amChipsHtml('data-amjoin', AM_JOINS, st.join, 'soft');
+    var qEl = $('amQ'); if(qEl && qEl.value !== String(st.q || '')) qEl.value = String(st.q || '');
+    var sub = $('amSub');
+    if(sub) sub.textContent = internal ? ('정책지 전 단말기 · ' + (pcat.policyRound || pcat.version || '') + ' · ' + (pcat.counts ? ((pcat.counts.modelNames + ((pcat.sheetExtra && pcat.sheetExtra.counts) ? pcat.sheetExtra.counts.modelNames : 0)) + '개 기종') : '')) : '공개 정본(공식 출고가·공시) — 사내 인증 창 연결 시 정책·재고';
+    var view = [], html = '', i, nWire = 0, nCond = 0, nWired = 0;
+    var groups = amWirelessGroups();
+    if(st.cat !== 'wired'){
+      var shown = [];
+      for(i = 0; i < groups.length; i++){
+        var g = groups[i];
+        if(st.cat !== 'all' && g.cat !== st.cat) continue;
+        if(st.carrier && g.carrier !== st.carrier) continue;
+        if(!amMatchGroup(g, st.q)) continue;
+        if(st.join){
+          var jIdx = amJoinIdx(st.join);
+          var hasJ = false, rs = g.rows || [];
+          for(var r = 0; r < rs.length; r++){ if(rs[r][1] === jIdx){ hasJ = true; break; } }
+          if(!hasJ) continue;
+        }
+        shown.push(g);
+      }
+      shown.sort(amSortGroups);
+      var jf = st.join ? amJoinIdx(st.join) : '';
+      for(i = 0; i < shown.length; i++){
+        var idx = view.length;
+        var g2 = shown[i];
+        var card = amCardHtml(g2, idx, M, pcat || {}, jf);
+        if(!card) continue;
+        view.push({ t: 'w', g: g2 });
+        html += card;
+        nWire++;
+        nCond += pcTierLines(pcRowConds(g2, M)).length;
+      }
+    }
+    if((st.cat === 'wired' || st.cat === 'all') && !st.join){
+      var w = amWired();
+      if(w){
+        var qn = amNormQ(st.q), wp = w.products, wshown = [];
+        for(i = 0; i < wp.length; i++){
+          var p = wp[i];
+          if(st.carrier && p.carrier !== st.carrier) continue;
+          if(qn){
+            var hay = amNormQ(['유선 인터넷 TV IPTV', p.carrierName || '', p.kind || '', p.speed || '', p.tvTier || '', p.id || '', (p.kind === '단독' ? '모뎀' : '')].join(' '));
+            if(hay.indexOf(qn) < 0) continue;
+          }
+          wshown.push(p);
+        }
+        wshown.sort(function(a, b){ var oa = AM_CAR_ORDER[a.carrier], ob = AM_CAR_ORDER[b.carrier]; if(oa === undefined) oa = -1; if(ob === undefined) ob = -1; var ka = { '단독':0, '인터넷':1, '인터넷+TV':2, 'TV':3 }[a.kind], kb = { '단독':0, '인터넷':1, '인터넷+TV':2, 'TV':3 }[b.kind]; if(ka === undefined) ka = 9; if(kb === undefined) kb = 9; return (oa - ob) || (ka - kb) || (Number(a.monthly) || 0) - (Number(b.monthly) || 0); });
+        for(i = 0; i < wshown.length; i++){
+          var wi = view.length;
+          view.push({ t: 'x', w: wshown[i] });
+          html += amWiredCardHtml(wshown[i], wi);
+          nWired++;
+        }
+      }
+    }
+    S._amView = view;
+    if(!html) html = '<div class="amempty">조건에 맞는 기종이 없습니다 — 검색어를 지우거나 필터를 넓혀 보세요.<br>(예: 942 · 971 · 948 · 폴드 · 플립 · 아이폰 · 아18 · duo · 유선 · 500M)</div>';
+    listEl.innerHTML = html;
+    var cnt = $('amCnt');
+    if(cnt){
+      var tot = '무선 ' + nWire + '개 기종(' + nCond + '개 요금제 조건)' + ((st.cat === 'wired' || st.cat === 'all') && !st.join ? (' · 유선 ' + nWired + '개 상품') : '');
+      cnt.textContent = (st.q ? ('“' + st.q + '” 검색 결과 · ') : '') + tot + (internal ? (' · 재고 ' + (pcat.stockAsOf || '—')) : ' · 공개 정본');
+    }
+    var nt = $('amNote');
+    if(nt){
+      if(internal){
+        var ex = pcat.sheetExtra || {};
+        nt.textContent = '기준 ' + (pcat.policyRound || '') + ' · 마진 ' + (M / 10000) + '만 기준 할부원금 · 유지기간 모바일 6개월(186일)/유선 9개월(273일)/유무선 12개월(365일) — 정책지에 유지기간 수치 없음(상담 기준선)'
+          + ' · 공시 할부원금 = 출고가 − 공시지원금 − 추가지원금 / 선약 = 출고가 − 추가지원금(요금 25% 별도)'
+          + (ex.counts ? (' · 정책지 기종 ' + ex.counts.modelNames + '종은 정책지에만 있어 공시지원금·재고 미확인') : '')
+          + ' · 유선은 3사 공식 요금(' + ((amWired() || {}).asOf || '') + ') 기준, 리베이트·사은품은 당일 정책지 확인';
+      } else {
+        nt.textContent = '공개 정본(' + ((PUBLIC_MAT && PUBLIC_MAT.asOf) || '') + ') — 공식 출고가·공시지원금만 표시합니다. 정책·추가지원금·재고는 사내 인증 창(사관학교) 연결 시 자동으로 채워집니다.'
+          + ' · 유선은 3사 공식 요금(' + ((INT_DATA && INT_DATA.asOf) || '') + ') 기준';
+      }
+    }
+  }
+  /* 조건 줄·기종 카드 탭 → 그 기종·가입유형(·공시/선약)으로 견적 계산 */
+  function amApplyPick(idx, joinIdx, typeIdx){
+    var view = S._amView || [], it = view[idx]; if(!it || it.t !== 'w') return;
+    var g = it.g;
+    var lines = pcTierLines(pcRowConds(g, effectiveMargin()));
+    var best = pcBestCond(lines);
+    var jk = (joinIdx !== undefined && joinIdx !== null && joinIdx !== '') ? Number(joinIdx) : (best ? best.j : null);
+    var jkr = (jk !== null && jk !== undefined && !isNaN(jk)) ? amJoinOf(jk) : '';
+    if(typeIdx === 0 || typeIdx === '0') S.subsidyPref = '공시';
+    else if(typeIdx === 1 || typeIdx === '1') S.subsidyPref = '선약';
+    var upd = { device: g.model, carrier: g.carrier };
+    if(jkr === '번이' || jkr === '기변') upd.joinType = jkr;
+    applyProfileFields(upd, 'manual');
+    if(currentActiveSkill() !== 'wireless'){ S.prodMode = 'auto'; S.autoSkill = 'wireless'; S.activeSkill = 'wireless'; renderProdBar(); renderProdSkill(); }
+    paintCustChips(true); renderTop3(); renderNextActions(); renderTracker(); navAfterEngine();
+    if(s27IsSimple()) s27Sync(true);
+    amClose();
+    logApply('전체 기종 선택: ' + g.model + ' · ' + g.carrier + (jkr ? (' · ' + jkr) : '') + (typeIdx === 0 || typeIdx === '0' ? ' · 공시' : (typeIdx === 1 || typeIdx === '1' ? ' · 선약' : '')), 'info', '수동');
+    s27Toast('견적 반영: ' + g.model + ' · ' + g.carrier + (jkr ? (' · ' + jkr) : ''), '');
+  }
+  function amBind(){
+    var sh = $('amSheet'); if(!sh || sh.getAttribute('data-bound') === '1') return;
+    sh.setAttribute('data-bound', '1');
+    sh.addEventListener('click', function(e){
+      var t = e.target; if(!t || !t.closest) return;
+      if(t === sh || t.closest('#amClose')){ amClose(); return; }
+      var b = t.closest('#amCats .amfb'); if(b){ amState().cat = b.getAttribute('data-amcat') || 'all'; amRender(); return; }
+      b = t.closest('#amCars .amfb'); if(b){ amState().carrier = b.getAttribute('data-amcar') || ''; amRender(); return; }
+      b = t.closest('#amJoins .amfb'); if(b){ amState().join = b.getAttribute('data-amjoin') || ''; amRender(); return; }
+      if(t.closest('#amQClear')){ amState().q = ''; var qi = $('amQ'); if(qi) qi.value = ''; amRender(); return; }
+      var xb = t.closest('[data-amx]'); if(xb){ var k = xb.getAttribute('data-amx'); var o = amState().open; o[k] = !o[k]; amRender(); return; }
+      var pb = t.closest('.amc-pick'); if(pb){ amApplyPick(Number(pb.getAttribute('data-ampick')), null, null); return; }
+      var cell = t.closest('.amr-c'); if(cell){ var row = t.closest('.amr'); var cardEl = t.closest('.amcard'); if(row && cardEl){ amApplyPick(Number(cardEl.getAttribute('data-amidx') || -1), row.getAttribute('data-amj'), cell.getAttribute('data-anty')); return; } }
+      var row2 = t.closest('.amr'); if(row2){ var card2 = t.closest('.amcard'); if(card2){ amApplyPick(Number(card2.getAttribute('data-amidx') || -1), row2.getAttribute('data-amj'), null); return; } }
+      var card = t.closest('.amcard'); if(card && card.getAttribute('data-amidx') !== null){ amApplyPick(Number(card.getAttribute('data-amidx')), null, null); return; }
+    });
+    var qi2 = $('amQ');
+    if(qi2){
+      var tmr = 0;
+      qi2.addEventListener('input', function(){ clearTimeout(tmr); tmr = setTimeout(function(){ amState().q = String(qi2.value || ''); amRender(); }, 90); });
+      qi2.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ if(String(qi2.value || '')){ qi2.value = ''; amState().q = ''; amRender(); } else amClose(); } });
+    }
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && amIsOpen()) amClose(); });
+    var sb = $('s27AllBtn'); if(sb) sb.addEventListener('click', function(){ amOpen(); });
+    var hb = $('hubAllBtn'); if(hb) hb.addEventListener('click', function(){ amOpen(); });
+  }
+
   function uniqModels(rows){
     var seen = {}, out = [];
     for(var i = 0; i < rows.length; i++){
@@ -6193,6 +6807,7 @@
     var carrier = p.carrier || '', join = p.joinType || '', device = p.device || '';
     var basis = basisLabel();
     var allModels = uniqModels(rows);
+    var allModelsLine = pcModelsLine(allModels);
     /* v26.35(P0-3): 위험도 MAX 잠금 — 번이/전환 차단, 같은 통신사 기변만 계산 */
     if(isRiskMax()){
       var rmC1 = riskMaxCarrier();
@@ -6209,20 +6824,25 @@
     if(!device){
       return mkOffer('wireless', { status: 'wait', heroLab1: '고객제안가 · 할부원금', heroVal1: '기종 감지 시 자동 계산', heroLab2: '추가지원금(매장지원금)', heroVal2: '—',
         cond: (isRiskMax() ? '위험도 MAX — ' : '') + '통신사·기종 감지 시 자동 계산' + ((carrier || join) ? (' — 감지: ' + [carrier, join].filter(Boolean).join(' · ')) : ''),
-        lines: [{ k: '정본 기종', v: '', x: allModels.join(' · ') }],
+        lines: [{ k: '정본 기종', v: '', x: allModelsLine }],
         note: '발화에서 기종·통신사·가입유형이 잡히면 출고가 → 공시/선약 → 추가지원금 → 할부원금 → 1~6개월/7~24개월 월 납부액 → 24개월 총액을 무클릭으로 자동 계산합니다. (4무 기준 · 할부 이자 별도)',
         basis: basis });
     }
-    var mRows = [];
-    for(var i = 0; i < rows.length; i++){ if(ctxModelMatches(rows[i].model, device, '')) mRows.push(rows[i]); }
+    var mRows = [], exactRows = [];   /* v27.2: ① 모델명 완전일치(전체 기종에서 고른 256/512 구분) ② 기본 매칭 ③ 별칭·부분일치 */
+    for(var ex0 = 0; ex0 < rows.length; ex0++){ if(String(rows[ex0].model) === String(device)) exactRows.push(rows[ex0]); }
+    if(exactRows.length) mRows = exactRows;
+    else {
+      for(var i = 0; i < rows.length; i++){ if(ctxModelMatches(rows[i].model, device, '')) mRows.push(rows[i]); }
+      if(!mRows.length){ for(var i2 = 0; i2 < rows.length; i2++){ if(pcDevMatch(rows[i2].model, device)) mRows.push(rows[i2]); } }
+    }
     if(!mRows.length){
       return mkOffer('wireless', { status: 'none', heroLab1: '고객제안가 · 할부원금', heroVal1: '당일 정책지/전산 확인 필요', heroLab2: '추가지원금(매장지원금)', heroVal2: '—',
-        cond: device + ' — 정본 데이터에 없는 기종', lines: [{ k: '정본 기종', v: '', x: allModels.join(' · ') }],
+        cond: device + ' — 정본 데이터에 없는 기종', lines: [{ k: '정본 기종', v: '', x: allModelsLine }],
         note: '정본에 없는 기종·금액은 지어내지 않습니다 — 당일 정책지/전산에서 출고가·공시·추가지원금을 확인하세요.', basis: basis });
     }
     if(join === '신규'){
       return mkOffer('wireless', { status: 'none', heroLab1: '고객제안가 · 할부원금', heroVal1: '당일 정책지/전산 확인 필요', heroLab2: '추가지원금(매장지원금)', heroVal2: '—',
-        cond: device + ' · 신규(010) — 정본은 번이·기변 기준', lines: [{ k: '정본 기종', v: '', x: allModels.join(' · ') }],
+        cond: device + ' · 신규(010) — 정본은 번이·기변 기준', lines: [{ k: '정본 기종', v: '', x: allModelsLine }],
         note: '신규(010) 공통지원금은 정본에 없음(미확인) — 당일 정책지/전산 확인 필요.', basis: basis });
     }
     var cRows = [];
@@ -6320,7 +6940,7 @@
       }
     }
     var ment = mainRow.carrier + ' ' + mainRow.join + ' ' + mainRow.model + ' ' + mainRow.type + ' — 출고가 ' + fmtWon(msrp) + '원' + (mainRow.type === '공시' ? (' · 공시 ' + fmtWon(ev.official || 0) + '원') : '') + ' · 추가지원금 ' + fmtWon(extra) + '원 → 할부원금 ' + fmtWon(ev.principal) + '원' + (deal.hasPlan ? ('. 1~6개월 ' + fmtWon(deal.w1 + deal.inst) + '원, 7~24개월 ' + fmtWon(deal.w2 + deal.inst) + '원, 24개월 총금액 ' + fmtWon(deal.total) + '원입니다.') : '.');
-    var note = '4무 기준 · 할부 이자 별도 · 요금제는 구간 시작 월정액(' + mainRow.tier + '=' + fmtWon(deal.fee) + ') 기준' + (deal.hasPlan ? (' · 7~24개월은 하한선 ' + mainRow.carrier + ' ' + fmtWon(deal.floor) + ' 요금제로 내린 가정') : '') + ' · 재고 ' + (mainRow.stock || '확인 필요') + ' (정본 ' + ((S.chipCfg.matdoriTiers && S.chipCfg.matdoriTiers.stockLabel) || '재고') + ') · ' + basis;
+    var note = '4무 기준 · 할부 이자 별도 · 요금제는 구간 시작 월정액(' + mainRow.tier + '=' + fmtWon(deal.fee) + ') 기준' + (deal.hasPlan ? (' · 7~24개월은 하한선 ' + mainRow.carrier + ' ' + fmtWon(deal.floor) + ' 요금제로 내린 가정') : '') + ' · 재고 ' + (mainRow.stock || '확인 필요') + ' (정본 ' + ((S.chipCfg.matdoriTiers && S.chipCfg.matdoriTiers.stockLabel) || '재고') + ') · 요금제 조건 ' + pcTierOrPlain(mainRow.tier) + ' · ' + basis;
     return mkOffer('wireless', { status: 'ok', heroLab1: '고객제안가 · 할부원금', heroVal1: won(ev.principal), heroLab2: '추가지원금(매장지원금)', heroVal2: won(extra),
       cond: mainRow.model + ' · ' + mainRow.carrier + ' · ' + mainRow.join + ' · ' + mainRow.type + ' · ' + mainRow.tier + ' (' + (mainRow.srcShort || '정본') + ')',
       lines: lines, ment: ment, note: note, alt: alt, basis: basis,
@@ -7613,6 +8233,7 @@
       if(RENTAL_CATALOG){ initRentalCatalogUi(); renderRentalCatalogList(); }
       renderWirelessPolicy(currentActiveSkill());   /* v26.32: 공개 정본 로드 후 무선 정책 현황표 갱신 */
       if(currentActiveSkill() === 'internet') renderInternetPolicy();
+      if(amIsOpen()) amRender();   /* v27.2: 공개 정본 로드 후 전체 기종 시트 갱신 */
       computeAndRenderOffer();
       pipSync();
       if(manual) msg('🔄 공개 정본을 다시 불러왔습니다 (' + new Date(LIVE.fetchedAt).toLocaleTimeString('ko-KR') + ')', 'info2');
@@ -8118,6 +8739,22 @@
     pipWrapClass: function(){ try{ if(!S.pip || !S.pip.doc) return null; var el = S.pip.doc.querySelector('.pipwrap'); return el ? String(el.className) : null; }catch(e){ return null; } },
     pipWinClose: function(){ try{ if(S.pip && S.pip.win) S.pip.win.close(); }catch(e){ } },
     live: function(){ return { ok: LIVE.ok, err: LIVE.err, warn: LIVE.warn, fetchedAt: LIVE.fetchedAt, internet: !!INT_DATA, rental: !!RENTAL_DATA, matdori: !!PUBLIC_MAT, coach: !!PUBLIC_COACH }; },
+    allModels: function(){
+      var st = amState(), pcat = pcCatalog(), w = amWired();
+      var txt = $('amList') ? ($('amList').innerText || '') : '';
+      var cards = document.querySelectorAll('#amList .amcard');
+      var names = []; for(var i = 0; i < cards.length; i++) names.push(cards[i].getAttribute('data-ammodel') || cards[i].querySelector('.amc-name').textContent);
+      return { open: amIsOpen(), state: { cat: st.cat, carrier: st.carrier, join: st.join, q: st.q }, internal: !!pcat,
+        groups: amWirelessGroups().length, wired: w ? w.products.length : 0, cards: cards.length, names: names,
+        cnt: $('amCnt') ? $('amCnt').textContent : '', note: $('amNote') ? $('amNote').textContent : '', text: txt.slice(0, 6000) };
+    },
+    openAllModels: function(q){ amOpen(q); return true; },
+    closeAllModels: function(){ amClose(); return true; },
+    searchModels: function(q){ amState().q = String(q == null ? '' : q); amRender(); return window.__AJD_NAV__.allModels(); },
+    setModelFilter: function(cat, carrier, join){ var st = amState(); if(cat !== undefined) st.cat = cat; if(carrier !== undefined) st.carrier = carrier; if(join !== undefined) st.join = join; amRender(); return window.__AJD_NAV__.allModels(); },
+    pickModel: function(idx, j, ty){ amApplyPick(idx, j === undefined ? null : j, ty === undefined ? null : ty); return S.offer; },
+    modelFromCode: function(d){ return pcModelFromCode(d); },
+    catalog: function(){ var pcat = pcCatalog(), w = pcWiredCat(); return { policy: pcat ? { version: pcat.version, round: pcat.policyRound, counts: pcat.counts, sheetExtra: pcat.sheetExtra ? { round: pcat.sheetExtra.round, counts: pcat.sheetExtra.counts, noPolicy: pcat.sheetExtra.noPolicy } : null } : null, wired: w ? { asOf: w.asOf, counts: w.counts } : null }; },
     data: function(){ return { int: INT_DATA, rental: RENTAL_DATA, mat: PUBLIC_MAT, coach: PUBLIC_COACH }; },
     con: function(){ return { internet: INT_MIS.length, rental: RENT_MIS.length }; },
     refreshLive: function(){ fetchLiveAll(false); },
@@ -8845,6 +9482,7 @@
     if(d.type === 'AJD_LIVE_HINT_RES'){ onHintRes(d); }
     else if(d.type === 'AJD_LIVE_HINT_CFG'){
       S.chipCfg = d;
+      amOnCfg();   /* v27.2: 정책지 전수 카탈로그 수신 → 전체 기종 시트 갱신 */
       if(d.logicTree && d.logicTree.nodes && d.logicTree.nodes.length){
         if(!S.currentNode || !nodeById(S.currentNode)) S.currentNode = String(d.logicTree.root || d.logicTree.nodes[0].id);
         renderLogicTree(); paintNodeTag();
@@ -9937,6 +10575,7 @@
         s27Toast('항상위 미니창 ' + (($('hubPipState') && $('hubPipState').textContent) || '—'), '');
         return;
       }
+      if(b.getAttribute('data-amopen')){ amOpen(); return; }
       var want = b.getAttribute('data-prod');
       if(want && currentActiveSkill() !== want){ var lb2 = document.querySelector('#prodTabs .prodmode[data-pmode="' + want + '"]'); if(lb2) lb2.click(); }
       s27GotoDetail(b.getAttribute('data-goto') || '');
@@ -10008,6 +10647,7 @@
   }
   function s27Boot(){
     s27Bind();
+    amBind();
     s27Observe();
     try{ if(!S.visBound){ S.visBound = true; document.addEventListener('visibilitychange', onVis); } }catch(eV){ }   /* v27.0: WakeLock 미지원·거부 환경에서도 탭 복귀 복구가 돌게 항상 바인딩 */
     var q = ''; try{ q = (location.search.match(/[?&]ui=(simple|detail)/) || [])[1] || ''; }catch(e){ }
