@@ -2556,15 +2556,30 @@
           <span class="cw-brandname">아정당 딸깍 힐러</span>
           <span class="cw-brandsub">아정당 딸깍 힐러 · 유·무선 문자견적</span>
         </span>
-        <span class="cw-version" id="cwVersion">v38.1 · 2026-12-30 00:30</span>
+        <span class="cw-version" id="cwVersion">v39 · 2027-01-03 02:00</span>
         <span class="cw-levelchip" id="cwLevelChip" title="권한 레벨 — Lv.1 무선·유선 / Lv.2 +렌탈 / Lv.3 +보유 재고 / Lv.4 +알뜰(MCC) / Lv.5 +온·오프 비딩(셀프가입 비딩)·전체 지점 재고">Lv.5</span>
       </div>
       <div class="cw-user">
         <span class="cw-chip" id="cwMyUsage" style="display:none">이번 달 0건</span>
         <span class="cw-chip" id="cwChip">확인 중…</span>
         <button type="button" class="cw-navbtn cw-homebtn" id="cwHomeBtn" onclick="cwGoHome()" title="홈 — 딸깍이 메인(견적 변환 첫 화면 · 스크롤 최상단)으로 즉시 복귀">🏠 홈</button>
+        <button type="button" class="cw-navbtn cw-addonbtn" id="cwAddonBtn" onclick="cwAddonOpen()" title="부가서비스 유지기간·해지일·유지총액·월 실청구 계산기">🧮 부가 유지·실청구</button>
         <button type="button" class="cw-navbtn cw-guidebtn" onclick="cwOpenGuide()">📖 사용설명서</button>
         <button type="button" class="cw-navbtn cw-teal" id="cwAdminBtn" style="display:none" onclick="cwOpenAdmin()">🔧 관리자</button>
+      </div>
+    </div>
+
+    <!-- ===== v39 (2027-01-03): 📢 정책 공지 패널 (부가·조건부·스팟·주의사항 · 만료 자동 숨김 · 모든 탭 공통) ===== -->
+    <div class="cw-pn cw-hidden" id="cwPolicyNotice" hidden></div>
+
+    <!-- ===== v39: 🧮 부가 유지·실청구 — 부가서비스 정리표 + 유지기간 계산기 모달 ===== -->
+    <div class="cw-ac-overlay cw-hidden" id="cwAddonOverlay" aria-hidden="true" onclick="if(event.target===this)cwAddonClose()">
+      <div class="cw-ac-modal" role="dialog" aria-modal="true" aria-label="부가 유지·실청구 계산기">
+        <div class="cw-ac-head">
+          <div class="cw-ac-title">🧮 부가 유지·실청구 <span class="cw-ac-sub" id="cwAcAsOf"></span></div>
+          <button type="button" class="cw-ac-close" onclick="cwAddonClose()" aria-label="닫기">✕</button>
+        </div>
+        <div class="cw-ac-body" id="cwAddonBody"></div>
       </div>
     </div>
 
@@ -2587,7 +2602,7 @@
       <div class="cw-strip-badges">
         <span class="cw-hero-badge" id="cwHeroTeam">1팀</span>
         <span class="cw-hero-badge ghost" id="cwHeroBranch">지점 확인 중</span>
-        <span class="cw-hero-badge ghost" id="cwHeroVer">v38 · 2026-12-25 13:40</span>
+        <span class="cw-hero-badge ghost" id="cwHeroVer">v39 · 2027-01-03 02:00</span>
       </div>
     </div>
 
@@ -8630,11 +8645,145 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     .cw-md-autohelp { flex: 1 1 100%; }
   }
 </style>
+
+<style id="cwAddonV2Style">
+  /* ===== v39 (2027-01-03): 📢 정책 공지 패널 · 🛡️ 민감 고객 · 🧮 부가 유지·실청구 ===== */
+  .cw-pn { margin: 0 0 8px; border-radius: 12px; border: 1px solid #c7d7f0; background: linear-gradient(100deg, #f4f8ff 0%, #f7f5ff 100%); overflow: hidden; }
+  .cw-pn[hidden], .cw-pn.cw-hidden { display: none !important; }
+  .cw-pn-head { width: 100%; display: flex; align-items: center; gap: 7px; padding: 8px 12px; border: 0; background: transparent; font-family: inherit; cursor: pointer; text-align: left; color: #1e3a8a; font-size: 12.2px; line-height: 1.45; }
+  .cw-pn-ic { font-size: 13px; flex: 0 0 auto; }
+  .cw-pn-title { flex: 0 0 auto; font-weight: 900; }
+  .cw-pn-title b { color: #1d4ed8; }
+  .cw-pn-tease { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: #3b4a66; font-size: 11.4px; }
+  .cw-pn-more { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: #1d4ed8; opacity: .9; }
+  .cw-pn-body { border-top: 1px dashed #c7d7f0; padding: 8px 11px 10px; }
+  .cw-pn-body[hidden] { display: none !important; }
+  .cw-pn-meta { font-size: 10.8px; color: #64748b; font-weight: 700; margin: 0 0 7px; line-height: 1.5; word-break: keep-all; }
+  .cw-pn-ags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+  .cw-pn-ag { border: 1.5px solid #c7d7f0; background: #ffffff; color: #33415c; font-family: inherit; font-size: 11.2px; font-weight: 800; border-radius: 999px; padding: 4px 9px; cursor: pointer; line-height: 1.2; }
+  .cw-pn-ag.is-on { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+  .cw-pn-sec { margin: 0 0 8px; padding: 7px 9px; border-radius: 10px; background: #ffffff; border: 1px solid #e2e8f2; }
+  .cw-pn-sect { font-size: 12px; font-weight: 900; color: #0f172a; margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .cw-pn-sect small { font-weight: 700; color: #64748b; font-size: 10.6px; }
+  .cw-pn-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-size: 11.6px; color: #1f2937; line-height: 1.5; padding: 2px 0; word-break: keep-all; }
+  .cw-pn-row + .cw-pn-row { border-top: 1px dotted #edf1f7; }
+  .cw-pn-row b.amt { color: #1d4ed8; font-weight: 900; }
+  .cw-pn-row i.note { font-style: normal; font-size: 10.4px; color: #64748b; font-weight: 700; }
+  .cw-pn-dday { flex: 0 0 auto; font-size: 10.2px; font-weight: 900; padding: 1px 6px; border-radius: 999px; background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; white-space: nowrap; }
+  .cw-pn-dday.is-today { background: #e11d48; border-color: #e11d48; color: #ffffff; }
+  .cw-pn-dday.is-soon { background: #fff1f2; border-color: #fda4af; color: #be123c; }
+  .cw-pn-tag { font-size: 9.8px; font-weight: 900; padding: 1px 6px; border-radius: 999px; background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3; white-space: nowrap; }
+  .cw-pn-tag.warn { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+  .cw-pn-tag.off { background: #f3f4f6; border-color: #d1d5db; color: #6b7280; }
+  .cw-pn-ul { margin: 0; padding: 0; list-style: none; }
+  .cw-pn-ul li { font-size: 11.4px; color: #1f2937; line-height: 1.5; padding: 2px 0 2px 10px; position: relative; word-break: keep-all; }
+  .cw-pn-ul li:before { content: '·'; position: absolute; left: 1px; color: #94a3b8; font-weight: 900; }
+  .cw-pn-ul li.cond { color: #9a3412; }
+  .cw-pn-ul li.ended { color: #94a3b8; text-decoration: line-through; }
+  .cw-pn-table { width: 100%; border-collapse: collapse; font-size: 11.2px; }
+  .cw-pn-table th, .cw-pn-table td { border-bottom: 1px solid #eef2f7; padding: 4px 5px; text-align: left; vertical-align: top; line-height: 1.4; word-break: keep-all; }
+  .cw-pn-table th { color: #64748b; font-size: 10.4px; font-weight: 800; white-space: nowrap; }
+  .cw-pn-btnrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .cw-pn-mbtn { border: 1.5px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; font-family: inherit; font-size: 11.6px; font-weight: 900; border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+
+  /* 🛡️ 민감 고객 모드 (맛돌이) */
+  .cw-md-sensrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin-top: 9px; padding: 9px 10px; border: 1.5px solid #f5d0a9; background: linear-gradient(180deg, #fffaf3 0%, #fff7ed 100%); border-radius: 12px; }
+  .cw-md-sens-btn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #ea8a2e; background: #ffffff; color: #9a4a05; font-family: inherit; font-size: 13px; font-weight: 900; border-radius: 999px; padding: 7px 12px; cursor: pointer; line-height: 1.2; }
+  .cw-md-sens-btn .cw-md-sens-state { font-size: 11px; font-weight: 900; border-radius: 999px; padding: 1px 7px; background: #ffedd5; color: #9a3412; }
+  .cw-md-sens-btn.is-on { background: linear-gradient(135deg, #c2410c 0%, #f97316 100%); border-color: #c2410c; color: #ffffff; box-shadow: 0 3px 9px rgba(194, 65, 12, .28); }
+  .cw-md-sens-btn.is-on .cw-md-sens-state { background: #ffffff; color: #c2410c; }
+  .cw-md-senshelp { flex: 1 1 260px; font-size: 11px; font-weight: 700; color: #8a5a2b; line-height: 1.45; word-break: keep-all; }
+  .cw-md-sensbox { margin: 7px 0 2px; padding: 8px 10px 9px; border-radius: 10px; border: 1.5px solid #fdba74; background: linear-gradient(180deg, #fff7ed 0%, #fffbeb 100%); }
+  .cw-md-sensbox.is-unknown { border-style: dashed; }
+  .cw-md-senshead { font-size: 11.6px; font-weight: 900; color: #9a3412; margin-bottom: 4px; }
+  .cw-md-senshead i { font-style: normal; font-weight: 800; font-size: 10.2px; color: #b45309; background: #ffffff; border: 1px solid #fdba74; border-radius: 999px; padding: 1px 6px; margin-left: 4px; }
+  .cw-md-sensmain { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; }
+  .cw-md-sensmain > span { font-size: 11px; font-weight: 800; color: #9a4a05; }
+  .cw-md-sensprincipal { font-size: 21px; font-weight: 900; color: #c2410c; letter-spacing: -.4px; line-height: 1.15; }
+  .cw-md-senspayout { font-size: 11.2px; color: #7c3a12; font-weight: 700; margin-top: 3px; line-height: 1.5; word-break: keep-all; }
+  .cw-md-senspayout b { color: #c2410c; }
+  .cw-md-sensitems { display: flex; flex-wrap: wrap; gap: 4px 5px; margin-top: 5px; }
+  .cw-md-sensitem { display: inline-flex; align-items: center; gap: 3px; font-size: 10.6px; font-weight: 800; color: #7c3a12; background: #ffffff; border: 1px solid #fdba74; border-radius: 999px; padding: 2px 7px; line-height: 1.3; }
+  .cw-md-sensitem b { color: #c2410c; font-weight: 900; }
+  .cw-md-sensitem.chuji { border-color: #a78bfa; color: #4c1d95; }
+  .cw-md-sensitem.chuji b { color: #6d28d9; }
+  .cw-md-sensnote { font-size: 10.2px; color: #9a6a3a; font-weight: 700; margin-top: 5px; line-height: 1.45; word-break: keep-all; }
+  .cw-md-headbtns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .cw-md-headbtn { border: 1.5px solid #c7d7ea; background: #ffffff; color: #1e3a8a; font-family: inherit; font-size: 11.4px; font-weight: 900; border-radius: 999px; padding: 5px 10px; cursor: pointer; }
+  .cw-md-headbtn:hover { border-color: #1d4ed8; }
+  .cw-md-sensbadge { color: #c2410c; }
+
+  /* 🧮 부가 유지·실청구 모달 */
+  .cw-ac-overlay { position: fixed; inset: 0; z-index: 2147483200; background: rgba(15, 23, 42, .55); display: flex; align-items: flex-start; justify-content: center; padding: 18px 10px; overflow: auto; }
+  .cw-ac-overlay.cw-hidden { display: none !important; }
+  .cw-ac-modal { width: 100%; max-width: 980px; background: #ffffff; border-radius: 16px; box-shadow: 0 20px 60px rgba(2, 6, 23, .35); overflow: hidden; }
+  .cw-ac-head { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #ffffff; }
+  .cw-ac-title { flex: 1 1 auto; font-size: 15px; font-weight: 900; }
+  .cw-ac-sub { font-size: 10.8px; font-weight: 700; opacity: .82; margin-left: 6px; }
+  .cw-ac-close { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .18); color: #ffffff; font-size: 15px; font-weight: 900; cursor: pointer; }
+  .cw-ac-body { padding: 11px 12px 16px; }
+  .cw-ac-ctrl { display: flex; flex-wrap: wrap; gap: 7px 10px; align-items: center; padding: 8px 9px; border: 1px solid #dbe4f0; background: #f8fafc; border-radius: 10px; margin-bottom: 9px; }
+  .cw-ac-ctrl label { font-size: 11.4px; font-weight: 800; color: #33415c; display: inline-flex; align-items: center; gap: 4px; }
+  .cw-ac-ctrl input[type="date"], .cw-ac-ctrl input[type="number"], .cw-ac-ctrl select { font-family: inherit; font-size: 12px; font-weight: 800; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 5px 7px; color: #0f172a; background: #ffffff; }
+  .cw-ac-ctrl input[type="number"] { width: 108px; }
+  .cw-ac-tabs { display: flex; gap: 6px; margin: 0 0 8px; flex-wrap: wrap; }
+  .cw-ac-tab { border: 1.5px solid #cbd5e1; background: #ffffff; color: #33415c; font-family: inherit; font-size: 12px; font-weight: 900; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .cw-ac-tab.is-on { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+  .cw-ac-h { font-size: 12.4px; font-weight: 900; color: #0f172a; margin: 9px 0 5px; }
+  .cw-ac-h small { font-weight: 700; color: #64748b; font-size: 10.6px; margin-left: 5px; }
+  .cw-ac-tblwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e2e8f0; border-radius: 10px; }
+  .cw-ac-tbl { width: 100%; border-collapse: collapse; font-size: 11.4px; min-width: 720px; }
+  .cw-ac-tbl th, .cw-ac-tbl td { border-bottom: 1px solid #eef2f7; padding: 5px 6px; text-align: left; vertical-align: middle; white-space: nowrap; }
+  .cw-ac-tbl th { background: #f1f5f9; color: #475569; font-weight: 800; font-size: 10.8px; }
+  .cw-ac-tbl td.wrap { white-space: normal; word-break: keep-all; min-width: 140px; }
+  .cw-ac-tbl td.num, .cw-ac-tbl th.num { text-align: right; }
+  .cw-ac-tbl tr.is-on { background: #eff6ff; }
+  .cw-ac-tbl input.cw-ac-fee { width: 84px; font-family: inherit; font-size: 11.4px; font-weight: 800; border: 1.5px solid #f59e0b; border-radius: 6px; padding: 3px 5px; text-align: right; }
+  .cw-ac-tbl input.cw-ac-fee.bad { border-color: #ef4444; background: #fef2f2; }
+  .cw-ac-chk { display: inline-flex; align-items: center; gap: 4px; font-size: 11.4px; font-weight: 800; color: #1f2937; }
+  .cw-ac-chks { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 7px 9px; border: 1px dashed #cbd5e1; border-radius: 10px; background: #fbfdff; margin-bottom: 8px; }
+  .cw-ac-chk { display: inline-flex; align-items: center; gap: 5px; font-size: 11.6px; font-weight: 800; color: #1f2937; background: #ffffff; border: 1px solid #dbe4f0; border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .cw-ac-chk.is-on { background: #eef2ff; border-color: #818cf8; }
+  .cw-ac-chk small { font-weight: 700; color: #64748b; font-size: 10.2px; }
+  .cw-ac-big { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .cw-ac-bigcard { flex: 1 1 150px; min-width: 140px; border-radius: 12px; border: 1px solid #dbe4f0; background: #f8fafc; padding: 8px 10px; }
+  .cw-ac-bigcard .k { font-size: 10.8px; font-weight: 800; color: #64748b; }
+  .cw-ac-bigcard .v { font-size: 18px; font-weight: 900; color: #0f172a; line-height: 1.25; letter-spacing: -.3px; }
+  .cw-ac-bigcard .s { font-size: 10.4px; font-weight: 700; color: #64748b; margin-top: 2px; line-height: 1.4; word-break: keep-all; }
+  .cw-ac-bigcard.good .v { color: #047857; }
+  .cw-ac-bigcard.bad .v { color: #b91c1c; }
+  .cw-ac-bigcard.on .v { color: #1d4ed8; }
+  .cw-ac-bigcard.after .v { color: #0e7490; }
+  .cw-ac-reslist { display: flex; flex-direction: column; gap: 5px; }
+  .cw-ac-resrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 8px; background: #ffffff; font-size: 11.4px; }
+  .cw-ac-resrow b.svc { color: #0f172a; font-weight: 900; }
+  .cw-ac-resrow .cxl { font-size: 11.2px; font-weight: 900; color: #1d4ed8; }
+  .cw-ac-resrow .dd { font-size: 10.2px; font-weight: 900; border-radius: 999px; padding: 1px 6px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; }
+  .cw-ac-resrow .dd.today { background: #e11d48; border-color: #e11d48; color: #ffffff; }
+  .cw-ac-resrow .m { margin-left: auto; font-size: 11px; color: #475569; font-weight: 800; }
+  .cw-ac-note { font-size: 10.6px; color: #64748b; font-weight: 700; line-height: 1.5; margin-top: 7px; word-break: keep-all; }
+  .cw-ac-warn { font-size: 11px; font-weight: 800; color: #9a3412; background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px; padding: 5px 8px; margin: 6px 0; }
+  @media (max-width: 640px) {
+    .cw-pn-tease { display: none; }
+    .cw-pn-head { padding: 7px 10px; font-size: 11.6px; }
+    .cw-md-sensprincipal { font-size: 19px; }
+    .cw-ac-overlay { padding: 0; }
+    .cw-ac-modal { border-radius: 0; min-height: 100%; }
+    .cw-ac-body { padding: 9px 9px 18px; }
+    .cw-ac-bigcard { flex: 1 1 44%; min-width: 0; }
+    .cw-ac-bigcard .v { font-size: 16px; }
+  }
+
+</style>
 <div class="cw-md-root" id="cwMatdoriRoot" aria-label="맛돌이">
   <div class="cw-md-head">
     <div class="cw-md-titlewrap">
       <h2 class="cw-md-title">🔥 맛돌이 <span class="cw-md-badge">지점장 전용 · Lv.5</span></h2>
       <p class="cw-md-sub">원단(출고가)에서 스팟·추지와 마진을 떼고, 고객이 실제로 보는 <b>최종 할부원금</b>을 한눈에 뽑아 봅니다. <b>현금=할부 동일</b> 기준입니다.</p>
+    </div>
+    <div class="cw-md-headbtns">
+      <button type="button" class="cw-md-headbtn" onclick="cwPolicyNoticeOpen(true)">📢 정책 공지 보기</button>
+      <button type="button" class="cw-md-headbtn" onclick="cwAddonOpen('table')">🧮 부가 유지·실청구</button>
     </div>
   </div>
 
@@ -8655,6 +8804,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <p>· <b>🏆 오늘의 TOP 5 맛돌이</b> = 할인율(%) + 실상담 인기 가중(S26·S26U +15 · 폴드8·아이폰17·아이폰18 프로 +10 · S25·S25 엣지 +10 · A17 +5) + 천호·강남 재고 가산(재고 있음 +3 · 담당 상부 재고 있음 +2). 공시 미확인·키즈폰·폴더폰·비현실 보급은 제외하고, 같은 모델·공시/선약 유형은 최고점 1건만 뽑습니다.</p>
       <p>· <b>마진 가이드(35만 상방선)</b> — 최종 정책단가(액면 + 부가칩 + 선약 추지 자동 + 수동 조정) <b>70만 이상</b>은 최대 <b>35만</b>까지 허용(<b>상방 35만 허용</b> 배지), <b>10만~69.9만</b>은 최대 <b>30만</b>(최소 사은품 5만 가이드), <b>10만 미만</b>은 가이드 미적용. <b>가이드 자동</b>을 켜면 카드별로 35만/30만을 자동 적용합니다.</p>
       <p>· <b>알뜰(MCC·고고)</b> 서브탭에서는 갤럭시 A17 자급제 조합과 유심 신규·MNP 대표 요금제를 보여 줍니다.</p>
+      <p>· <b>2027-01-02 4차 정책 반영</b> — 부가/조건 칩을 1/2 4차 기준으로 전면 교체했습니다(종료: 우주패스·110K 유튜브·폰케어·스퍼트·디즈니 기변 스팟). 공시/선약·가입유형(MNP/기변/신규010)·요금제 구간·모델 조건이 맞는 카드에만 적용됩니다.</p>
+      <p>· <b>한시 스팟·추가정책 자동 만료</b> — <code>expiresAt</code>(KST)을 오늘 날짜가 넘기면 그 칩·레버·공지가 자동으로 사라집니다(예: ~1/4 정책은 1/5 0시부터 미표시).</p>
+      <p>· <b>🛡️ 할부원금 민감 고객 모드</b> — 카드마다 <b>풀부가 + 초고가 요금제(KT 120K↑ · LG 130군 · SK 010 ZEM) + 선약 최저 추지</b>까지 더한 <b>예상 최대 정책단가·최소 할부원금(잡아두기)</b>을 보여 줍니다(직원 전용 · 상부 확인). 히든 시트 포함분(헌터·특별관리·스팟 등)은 중복 가산하지 않습니다.</p>
+      <p>· <b>🧮 부가 유지·실청구</b> — 상부별 부가서비스의 정책 추가액·월정액·유지조건(당월 유지 / M+3)·해지 가능일·유지기간 총 부가비·순이득·유지기간 월 실청구를 표와 계산기로 확인합니다(미확인 월정액은 직접 입력).</p>
     </div>
   </details>
 
@@ -8690,6 +8843,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <span>⚡ 선약 추지 추가정책 자동 계산</span> <b class="cw-md-auto-state">OFF</b>
       </button>
       <span class="cw-md-autohelp">켜면 카드별 기준 추가지원금(마진·수동조정 후)으로 상부별 추가정책을 자동 가산 — SK 선약 추지최저 +5만(최저금 조건 확인) · KT 선약 5만↑ +1만 / 10만↑ +3만 · LG 추지 20만↑ +3만 / 10만↓ −2·−1만(공시·선약 공통)</span>
+    </div>
+
+    <div class="cw-md-sensrow" id="cwMdSensRow">
+      <button type="button" class="cw-md-sens-btn" id="cwMdSensToggle" aria-pressed="false" onclick="cwMdToggleSens()">
+        <span>🛡️ 할부원금 민감 고객 모드</span> <b class="cw-md-sens-state">OFF</b>
+      </button>
+      <span class="cw-md-senshelp">켜면 카드마다 <b>풀부가 + 초고가 요금제(KT 120K↑ · LG 130군 · SK 010 ZEM)</b> + 선약 최저 추지 달성액까지 더한 <b>예상 최대 정책단가 · 최소 할부원금(잡아두기)</b>를 보여 줍니다 — 직원 전용 · 상부 확인 필요. 민감 상자는 수동 조정·칩·추지 자동과 별개로 풀부가·초고가 기준을 따로 계산합니다.</span>
     </div>
 
     <div class="cw-md-ctrlrow cw-md-adjrow">
@@ -8833,45 +8993,85 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
     return 'ag' + h.toString(36);
   }
+  /* v39: 만료 자동 숨김 — KST 오늘 날짜가 expiresAt(YYYY-MM-DD)를 넘기면(오늘 > expiresAt) 그 항목을 칩·레버·공지·합산에서 뺀다 */
+  function mdPad2(n) { return (n < 10 ? '0' : '') + n; }
+  function mdTodayKst() {
+    var o = (MD && MD.todayOverride) || (typeof window !== 'undefined' && window.CW_TODAY_OVERRIDE) || '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(o))) return String(o);
+    try {
+      var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    } catch (e) {}
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + mdPad2(d.getUTCMonth() + 1) + '-' + mdPad2(d.getUTCDate());
+  }
+  function mdExpired(it) {
+    if (!it || !it.expiresAt) return false;
+    return mdTodayKst() > String(it.expiresAt);
+  }
+  function mdTierRank(t) { return ({ '33이상': 1, '43이상': 2, '60이상': 3, '80이상': 4, '90이상': 5, '100이상': 6, '110이상': 7 })[String(t || '')] || 0; }
+  function mdTierAtLeast(t, min) { return mdTierRank(t) >= mdTierRank(min); }
+  window.cwMdToday = mdTodayKst;
+  window.cwMdSetToday = function (v) {
+    MD.todayOverride = (v && /^\d{4}-\d{2}-\d{2}$/.test(String(v))) ? String(v) : '';
+    try { window.CW_TODAY_OVERRIDE = MD.todayOverride; } catch (eOv) {}
+    try { if (window.cwPolicyNoticeRender) window.cwPolicyNoticeRender(); } catch (e0) {}
+    try { if (window.CW_ADDON && window.CW_ADDON.open && window.cwAddonRender) window.cwAddonRender(); } catch (e1) {}
+    if (MD.loaded) render();
+    return mdTodayKst();
+  };
+
   var MD_CHIP_GROUPS = [
     { key: 'ag1sidayd', carrier: 'SK', agency: '', chips: [
-      { id: 'skp_allcare6', label: 'T ALL케어6', man: 1, title: '모든 카드 +1만' },
-      { id: 'skp_mascall3', label: '마이스마트콜3', man: 2, title: '모든 카드 +2만' },
-      { id: 'skp_woozoo_plan', label: '우주패스/선약', man: 2, cond: 'plan', title: '선약 카드에만 +2만' },
-      { id: 'skp_plan_min', label: '선약 추지최저', man: 5, cond: 'plan', autoFamily: true, note: '최저금 조건 확인', title: '선약 카드에만 +5만 — 모델별 추지 최저금(10/15/20만원) 달성 조건 확인' }
+      { id: 'skp_allcare6', label: 'T ALL케어플러스6', man: 2, notRe: 'M140|M150', title: '유치 시(당월 유지) +2만 · M140/150 제외' },
+      { id: 'skp_mascall3', label: '마이스마트콜3', man: 2, title: '유치 시(당월 유지) +2만' },
+      { id: 'skp_plan_min', label: '선약 추지최저', man: 5, cond: 'plan', autoFamily: true, note: '최저금 조건 확인', title: '선약 카드에만 +5만 — 모델별 추지 최저금(10/15/20만원) 달성 조건 확인' },
+      { id: 'skp_zem', label: '010신규 ZEM(선약)', man: 15, cond: 'new010', subsidy: '선약', re: 'ZEM', note: '5G ZEM +25', title: '010신규 + 선약 + ZEM 요금제: ZEM플랜 스마트 +15만 · 5G ZEM 베스트/퍼펙트 +25만(칩은 스마트 기준 · 5G면 +10 더)' }
     ] },
     { key: 'ag3tx031', carrier: 'SK', agency: '', chips: [
-      { id: 'skd_allcare6', label: 'T 올케어6', man: 2, title: '모든 카드 +2만' },
-      { id: 'skd_mascall3', label: '마이스마트콜3', man: 2, title: '모든 카드 +2만' },
-      { id: 'skd_woozoo_plan', label: '우주패스/선약', man: 2, cond: 'plan', title: '선약 카드에만 +2만' },
-      { id: 'skd_woozoo_100k', label: '우주패스 100K↑', man: 4, cond: 'plan100', title: '선약 · 100K 이상 요금제 카드에만 +4만' },
-      { id: 'skd_plan_min', label: '선약 추지최저', man: 5, cond: 'plan', autoFamily: true, note: '최저금 조건 확인', title: '선약 카드에만 +5만 — 모델별 추지 최저금(10/15/20만원) 달성 조건 확인' }
+      { id: 'skd_allcare6', label: 'T올케어6', man: 2, notRe: 'M130|M140|M150', title: '유치 시(당월 유지) +2만 · M130/140/150 제외' },
+      { id: 'skd_allcare6_add', label: 'T올케어6 추가 100K↑', man: 4, cond: 'mnpGib100', notRe: 'LTE', title: '100K 이상 · MNP/기변 · LTE 제외 +4만 (T올케어6 유치 조건)' },
+      { id: 'skd_mascall3', label: '마이스마트콜3', man: 2, title: '유치 시(당월 유지) +2만 · 만14~69세' },
+      { id: 'skd_plan_min', label: '선약 추지최저', man: 5, cond: 'plan', autoFamily: true, note: '최저금 조건 확인', title: '선약 카드에만 +5만 — 모델별 추지 최저금(10/15/20만원) 달성 조건 확인' },
+      { id: 'skd_zem', label: '010신규 ZEM(선약)', man: 15, cond: 'new010', subsidy: '선약', re: 'ZEM', note: '5G ZEM +25', title: '010신규 + 선약 + ZEM 요금제: ZEM플랜 스마트 +15만 · 5G ZEM 베스트/퍼펙트 +25만(칩은 스마트 기준)' }
     ] },
     { key: 'ag1ewgwwy', carrier: 'KT', agency: '', chips: [
-      { id: 'ktm_yt110', label: '유튜브·폰케어 110K', man: 2, cond: 'tier110', title: '110이상 요금제 카드에만 +2만' },
-      { id: 'ktm_365', label: '365폰케어', man: 2, title: '모든 카드 +2만' },
-      { id: 'ktm_essentialL', label: '필수팩L', man: 7, title: '모든 카드 +7만' },
-      { id: 'ktm_ott', label: 'OTT', man: 3, title: '모든 카드 +3만' },
+      { id: 'ktm_365', label: '365폰케어', man: 2, title: 'M+3개월 유치 +2만 (LTE 기종 +1 · 중저가/LTE 010신규 제외)' },
+      { id: 'ktm_essentialL', label: '필수팩L', man: 7, title: 'M+3개월 +7만 (LTE 기종 +3)' },
+      { id: 'ktm_ott', label: 'OTT', man: 3, note: '상품별 3~4', title: 'OTT 구독연계 M+3개월 +3~4만 — 상품별 상이(칩은 +3 기준)' },
+      { id: 'ktm_120k_high', label: '120K↑ 아18·폴더블8·S26·S25E', man: 8, cond: 'mnp110', re: '아이폰 18|Z Fold8|Z Flip8|S26(?!\\s*FE)|S25\\s*엣지', title: '120K 이상 · MNP · 아18류·폴더블8·S26류·S25엣지 +8만' },
+      { id: 'ktm_120k_mid', label: '120K↑ 듀오·아17·S25', man: 3, cond: 'mnp110', re: '아이폰 DUO|아이폰 17|S25(?!\\s*엣지)', title: '120K 이상 · MNP · 듀오·에어·아17류·S25류(엣지 제외) +3만' },
+      { id: 'ktm_120k_gib', label: '120K↑ 기변', man: 3, cond: 'gib110', re: '아이폰 DUO|아이폰 17|아이폰 18|Z Fold8|Z Flip8|S25|S26', title: '120K 이상 · 기변 · 듀오·에어·아17/18류·폴더블8·S25/26류 +3만' },
+      { id: 'ktm_air10', label: '아이폰 에어 +10', man: 10, cond: 'tier90', re: '에어', title: '아이폰 에어 90K 이상 · 10만 설정 시 +10만 (공시·선약 공통)' },
       { id: 'ktm_plan_chuji5', label: '선약 추지5만↑', man: 1, cond: 'planChuji5', exclGroup: 'kt_chuji', priority: 1, autoFamily: true, title: '선약 · 기준 추가지원금 5만 이상 카드에만 +1만 (10만↑ 칩을 같이 켜면 10만↑ 우선)' },
       { id: 'ktm_plan_chuji10', label: '선약 추지10만↑', man: 3, cond: 'planChuji10', exclGroup: 'kt_chuji', priority: 3, autoFamily: true, title: '선약 · 기준 추가지원금 10만 이상 카드에만 +3만 (10만↑ 우선)' }
     ] },
     { key: 'ag3pe52m', carrier: 'KT', agency: '', chips: [
-      { id: 'ktj_365', label: '365폰케어', man: 2, title: '모든 카드 +2만' },
-      { id: 'ktj_essentialL', label: '필수팩L', man: 5, title: '모든 카드 +5만' },
-      { id: 'ktj_ott', label: 'OTT', man: 3, title: '모든 카드 +3만' },
+      { id: 'ktj_365', label: '365폰케어', man: 2, title: 'M+3개월 유치 +2만 (중저가·LTE 010신규 제외)' },
+      { id: 'ktj_essentialL', label: '필수팩L', man: 5, title: 'M+3개월 +5만 (필수팩M +4)' },
+      { id: 'ktj_ott', label: 'OTT', man: 3, note: '상품별 3~4', title: 'OTT 구독연계 M+3개월 +3~4만 — 상품별 상이(칩은 +3 기준)' },
+      { id: 'ktj_120k_10', label: '120K↑ 폴더블8·S26 NEW·아18', man: 10, cond: 'mnp110', re: 'Z Fold8|Z Flip8|갤럭시\\s*S26 NEW|아이폰 18', title: '120K 이상 · MNP · 폴더블8·S26(NEW)·아18류 +10만' },
+      { id: 'ktj_120k_8', label: '120K↑ S26U·S25E', man: 8, cond: 'mnp110', re: 'S26\\s*Ultra|S26\\+|S25\\s*엣지', title: '120K 이상 · MNP · S26+·S26울트라·S25엣지 +8만' },
+      { id: 'ktj_120k_5', label: '120K↑ 아17', man: 5, cond: 'mnp110', re: '아이폰 17', title: '120K 이상 · MNP · 아17류 +5만' },
+      { id: 'ktj_120k_3', label: '120K↑ 듀오·S25', man: 3, cond: 'mnp110', re: '아이폰 DUO|S25(?!\\s*엣지)', title: '120K 이상 · MNP · 듀오·에어·폴드7·S25 +3만' },
+      { id: 'ktj_120k_gib', label: '120K↑ 기변', man: 3, cond: 'gib110', title: '120K 이상 · 기변 +3만' },
+      { id: 'ktj_extra_0104', label: '추가(~1/4) 120K↑', man: 3, cond: 'tier110', expiresAt: '2027-01-04', note: '~1/4', title: '추가 정책(~1/4): 120K 이상 전모델 전유형 +3만 — 1/4 지나면 자동 제외' },
       { id: 'ktj_plan_chuji5', label: '선약 추지5만↑', man: 1, cond: 'planChuji5', exclGroup: 'kt_chuji', priority: 1, autoFamily: true, title: '선약 · 기준 추가지원금 5만 이상 카드에만 +1만 (10만↑ 칩을 같이 켜면 10만↑ 우선)' },
       { id: 'ktj_plan_chuji10', label: '선약 추지10만↑', man: 3, cond: 'planChuji10', exclGroup: 'kt_chuji', priority: 3, autoFamily: true, title: '선약 · 기준 추가지원금 10만 이상 카드에만 +3만 (10만↑ 우선)' }
     ] },
     { key: 'ag3l3cz2', carrier: 'LG', agency: '', chips: [
-      { id: 'lga_phonepass', label: '폰교체패스', man: 3, title: '모든 카드 +3만' },
-      { id: 'lga_vcoloring', label: 'V컬러링팩', man: 3, title: '모든 카드 +3만' },
-      { id: 'lga_kyobo', label: '교보문고+원', man: 3, title: '모든 카드 +3만' },
-      { id: 'lga_chuji20', label: '추지20만↑', man: 3, cond: 'extra20', autoFamily: true, title: '추가 지원금 20만 원 이상 카드에만 +3만' },
-      { id: 'lga_chuji10', label: '추지10만↓', man: -2, cond: 'extraBelow10', autoFamily: true, title: '추가 지원금 10만 원 미만 카드에만 −2만' }
+      { id: 'lga_chuji20', label: '추지20만↑', man: 3, cond: 'extra20', tierMin: '80이상', autoFamily: true, title: '추가 지원금 20만 원 이상(85군 이상) 카드에만 +3만 — 대상: S25류(엣지·FE 제외)·아16/17/18류(E 제외) 선약 / 폴더블8류 공시 / S26류(FE 제외) 선약·기변 공시' },
+      { id: 'lga_chuji10', label: '추지10만↓', man: -2, cond: 'extraBelow10', autoFamily: true, title: '추가 지원금 10만 원 미만 카드에만 −2만 (A176/185·M140·주니어·시니어 제외)' },
+      { id: 'lga_130k_gib', label: '130군 기변', man: 7, cond: 'gib110', title: '130군 요금제 개통 · 기변 전모델 +7만' },
+      { id: 'lga_130k_high', label: '130군 추가 아6', man: 6, cond: 'tier110', re: '^아이폰|Z Fold8|Z Flip8|S25|S26(?!\\s*FE)', title: '130군 추가 정책 · 아이폰 전모델·폴더블8·S25/26류 전유형 +6만 (기본 +7 기변과 중복 적용)' },
+      { id: 'lga_130k_budget', label: '130군 추가 아4', man: 4, cond: 'tier110', re: '버디|갤럭시\\s*A18|무너|M140', title: '130군 추가 정책 · 버디5·A18·무너2·M140 전유형 +4만' }
     ] },
     { key: 'ag3l23e3', carrier: 'LG', agency: '', chips: [
-      { id: 'lgs_chuji20', label: '추지20만↑', man: 3, cond: 'extra20', autoFamily: true, title: '추가 지원금 20만 원 이상 카드에만 +3만' },
-      { id: 'lgs_chuji10', label: '추지10만↓', man: -1, cond: 'extraBelow10', autoFamily: true, title: '추가 지원금 10만 원 미만 카드에만 −1만' }
+      { id: 'lgs_chuji20', label: '추지20만↑', man: 3, cond: 'extra20', tierMin: '80이상', autoFamily: true, title: '추가 지원금 20만 원 이상(85군 이상) 카드에만 +3만 — 대상: S25류(엣지 제외·FE 포함)·폴더블7류·아16/17/18류(E 제외) MNP·기변 선약 / 폴더블8류 MNP·기변 공시 / S26류(FE 제외) 기변 공시·선약' },
+      { id: 'lgs_chuji10', label: '추지10만↓', man: -1, cond: 'extraBelow10', autoFamily: true, title: '추가 지원금 10만 원 미만 카드에만 −1만 (M140·버디류·A185·주니어·시니어 제외)' },
+      { id: 'lgs_130k', label: '130군', man: 5, cond: 'tier110', title: '130군 요금제 개통 · 전유형 +5만' },
+      { id: 'lgs_tvbing', label: '기변 100↑ 티빙·데일리', man: 1, cond: 'gib100', title: '기변 · 100이상 · 티빙 or 데일리팩 요금제 +1만 (미성년자는 디바이스 요금제)' },
+      { id: 'lgs_phonepass', label: '버디 폰교체패스', man: 1, cond: 'mnp', re: '버디', title: '버디류·LTE MNP 폰교체패스(슬림 제외) 유치 시 액면 대비 +1만 필요' }
     ] }
   ];
 
@@ -8899,7 +9099,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     data: null, loaded: false, loading: false, error: '',
     marginMan: 27, marginTouched: false, marginMode: 'fixed',
     adjMan: 0, adjTouched: false,
-    chips: {}, autoChuji: false, autoApplied: 0,
+    chips: {}, autoChuji: false, autoApplied: 0, sensitive: false, sensApplied: 0, todayOverride: '',
     q: '', sub: 'all', car: 'all', tier: 'all', sort: 'rate',
     stockMode: 'local', bestOnly: false, kind: 'three',
     stockLive: false, stockVersion: '', top5: []
@@ -8948,14 +9148,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   /* ---------- v31: 부가/조건 칩 계산 ---------- */
+  /* v39 (1/2 4차): 칩 조건 확장 — 선약/구간/가입유형/모델 정규식 + expiresAt 만료 자동 제외 */
   function chipMatches(chip, c, baseR) {
-    if (chip.cond === 'plan') return c.subsidyType === '선약';
-    if (chip.cond === 'tier110') return c.planTier === '110이상';
-    if (chip.cond === 'plan100') return c.subsidyType === '선약' && (c.planTier === '110이상' || c.planTier === '100이상');
-    if (chip.cond === 'planChuji5') return c.subsidyType === '선약' && num(baseR.extraDiscount) >= 50000;
-    if (chip.cond === 'planChuji10') return c.subsidyType === '선약' && num(baseR.extraDiscount) >= 100000;
-    if (chip.cond === 'extra20') return num(baseR.extraDiscount) >= 200000;
-    if (chip.cond === 'extraBelow10') return num(baseR.extraDiscount) < 100000;
+    if (mdExpired(chip)) return false;
+    if (chip.cond === 'plan') { if (c.subsidyType !== '선약') return false; }
+    else if (chip.cond === 'tier110') { if (c.planTier !== '110이상') return false; }
+    else if (chip.cond === 'tier100') { if (!mdTierAtLeast(c.planTier, '100이상')) return false; }
+    else if (chip.cond === 'tier90') { if (!mdTierAtLeast(c.planTier, '90이상')) return false; }
+    else if (chip.cond === 'plan100') { if (!(c.subsidyType === '선약' && (c.planTier === '110이상' || c.planTier === '100이상'))) return false; }
+    else if (chip.cond === 'planChuji5') { if (!(c.subsidyType === '선약' && num(baseR.extraDiscount) >= 50000)) return false; }
+    else if (chip.cond === 'planChuji10') { if (!(c.subsidyType === '선약' && num(baseR.extraDiscount) >= 100000)) return false; }
+    else if (chip.cond === 'extra20') { if (!(num(baseR.extraDiscount) >= 200000)) return false; }
+    else if (chip.cond === 'extraBelow10') { if (!(num(baseR.extraDiscount) < 100000)) return false; }
+    else if (chip.cond === 'new010') { if (c.joinType !== '신규010') return false; }
+    else if (chip.cond === 'mnp110') { if (!(c.joinType === 'MNP' && mdTierAtLeast(c.planTier, '110이상'))) return false; }
+    else if (chip.cond === 'gib110') { if (!(c.joinType === '기변' && mdTierAtLeast(c.planTier, '110이상'))) return false; }
+    else if (chip.cond === 'gib100') { if (!(c.joinType === '기변' && mdTierAtLeast(c.planTier, '100이상'))) return false; }
+    else if (chip.cond === 'mnpGib100') { if (!((c.joinType === 'MNP' || c.joinType === '기변') && mdTierAtLeast(c.planTier, '100이상'))) return false; }
+    else if (chip.cond === 'mnp') { if (c.joinType !== 'MNP') return false; }
+    if (chip.subsidy && c.subsidyType !== chip.subsidy) return false;
+    if (chip.tierMin && !mdTierAtLeast(c.planTier, chip.tierMin)) return false;
+    if (chip.join && chip.join.indexOf(c.joinType) === -1) return false;
+    if (chip.re) { try { if (!(new RegExp(chip.re).test(String(c.model || '')))) return false; } catch (eRe) { return false; } }
+    if (chip.notRe) { try { if ((new RegExp(chip.notRe).test(String(c.model || '')))) return false; } catch (eRe2) {} }
     return true;
   }
   function chipsForAgency(agency) {
@@ -8976,6 +9191,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!chips) return out;
     for (var i = 0; i < chips.length; i++) {
       var ch = chips[i];
+      if (mdExpired(ch)) continue;
       if (!MD.chips || !MD.chips[ch.id]) continue;
       if (MD.autoChuji && ch.autoFamily) continue; // v32: 자동 계산 ON 이면 추지 관련 칩은 자동이 대신 적용(이중 가산 방지)
       if (!chipMatches(ch, c, baseR)) continue;
@@ -9022,6 +9238,120 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     return null;
   }
+  /* ---------- v39: 🛡️ 할부원금 민감 고객 — 풀부가 + 초고가 요금제(KT 120K↑·LG 130군·SK 010 ZEM) ---------- */
+  function mdAC() { return (MD.data && MD.data.meta && MD.data.meta.policy && MD.data.meta.policy.addonConditions) || null; }
+  function mdCondMatch(cond, c) {
+    cond = cond || {};
+    if (cond.join && cond.join.indexOf(c.joinType) === -1) return false;
+    if (cond.subsidy && cond.subsidy.indexOf(c.subsidyType) === -1) return false;
+    if (cond.tierMin && !mdTierAtLeast(c.planTier, cond.tierMin)) return false;
+    if (cond.modelRe) { try { if (!(new RegExp(cond.modelRe).test(String(c.model || '')))) return false; } catch (e1) { return false; } }
+    if (cond.notModelRe) { try { if ((new RegExp(cond.notModelRe).test(String(c.model || '')))) return false; } catch (e2) {} }
+    return true;
+  }
+  function mdSensChuji(ac, c, extraWon) {
+    var ch = (ac && ac.sensitive && ac.sensitive.chuji) || {};
+    var car = c.carrier, agency = String(c.agency || ''), m = String(c.model || '');
+    if (car === 'SK') {
+      if (c.subsidyType !== '선약') return { won: 0, label: '' };
+      var mm = (ch.SK && ch.SK.minByModel) || [], minTxt = '';
+      for (var i = 0; i < mm.length; i++) { try { if (new RegExp(mm[i].re).test(m)) { minTxt = mm[i].min; break; } } catch (e) {} }
+      return { won: 50000, label: 'SK 선약 추지최저 +5만', note: minTxt ? ('최저 추지 ' + minTxt + ' 달성 세팅') : '최저금 조건 확인' };
+    }
+    if (car === 'KT') {
+      if (c.subsidyType !== '선약') return { won: 0, label: '' };
+      if (extraWon >= 100000) return { won: 30000, label: 'KT 선약 추지10만↑ +3만', note: '' };
+      if (extraWon >= 50000) return { won: 10000, label: 'KT 선약 추지5만↑ +1만', note: '' };
+      return { won: 0, label: '' };
+    }
+    if (car === 'LG') {
+      var lg = ch.LG || {};
+      if (!mdTierAtLeast(c.planTier, lg.tierMin || '80이상')) return { won: 0, label: '' };
+      var tg = (lg.targets && lg.targets[agency]) || [];
+      var hit = false;
+      for (var j = 0; j < tg.length; j++) { if (mdCondMatch(tg[j], c)) { hit = true; break; } }
+      if (!hit) return { won: 0, label: '' };
+      if (extraWon >= 200000) return { won: 30000, label: 'LG 추지20만↑ +3만', note: '85군 이상 · 대상 모델 조건 충족' };
+      if (extraWon < 100000) { var mn = (lg.minusBelow10 && lg.minusBelow10[agency]) || 0; return { won: mn * 10000, label: ('LG 추지10만↓ ' + (mn < 0 ? ('−' + Math.abs(mn) + '만') : '')), note: '' }; }
+      return { won: 0, label: '' };
+    }
+    return { won: 0, label: '' };
+  }
+  function mdSensCalc(c, margin) {
+    var ac = mdAC();
+    var out = { won: 0, items: [], leverWon: 0, addonWon: 0, chujiWon: 0, chuji: '', payout: num(c.policyPayout), extra: 0, principal: 0, payback: 0 };
+    if (!ac || !ac.sensitive) return out;
+    var key = mdAgencyKey(c.agency);
+    var levers = ac.sensitive.levers || [], i, it;
+    for (i = 0; i < levers.length; i++) {
+      it = levers[i];
+      if (it.agencyKey !== key) continue;
+      if (mdExpired(it)) continue;
+      if (!mdCondMatch(it.cond, c)) continue;
+      var w = Math.round(num(it.amount) * 10000);
+      out.leverWon += w;
+      out.items.push({ kind: 'lever', label: it.label, won: w, note: it.note || '', expiresAt: it.expiresAt || '' });
+    }
+    var adds = ac.addonServices || [];
+    for (i = 0; i < adds.length; i++) {
+      it = adds[i];
+      if (it.agencyKey !== key) continue;
+      if (mdExpired(it)) continue;
+      if (!mdCondMatch(it.cond, c)) continue;
+      var aw = Math.round(num(it.policyAmount) * 10000);
+      out.addonWon += aw;
+      out.items.push({ kind: 'addon', label: it.service + ' ' + (it.policyText || ''), won: aw, note: it.condition || '', expiresAt: it.expiresAt || '' });
+    }
+    var pre = num(c.policyPayout) + out.leverWon + out.addonWon;
+    var ch = mdSensChuji(ac, c, Math.max(0, pre - margin));
+    out.chujiWon = ch.won; out.chuji = ch.label;
+    out.payout = pre + out.chujiWon;
+    out.extra = Math.max(0, out.payout - margin);
+    var ch2 = mdSensChuji(ac, c, out.extra);
+    if (ch2.won !== out.chujiWon) {
+      out.chujiWon = ch2.won; out.chuji = ch2.label;
+      out.payout = pre + out.chujiWon;
+      out.extra = Math.max(0, out.payout - margin);
+    }
+    if (out.chujiWon) out.items.push({ kind: 'chuji', label: ch.label, won: out.chujiWon, note: ch.note || '', expiresAt: '' });
+    out.won = out.leverWon + out.addonWon + out.chujiWon;
+    var raw = (c.subsidyType === '선약') ? (num(c.msrp) - out.extra) : (num(c.msrp) - num(c.officialSubsidy) - out.extra);
+    out.principal = Math.max(0, raw); out.payback = raw < 0 ? -raw : 0;
+    return out;
+  }
+  function syncSens() {
+    var b = $('cwMdSensToggle');
+    if (!b) return;
+    b.className = 'cw-md-sens-btn' + (MD.sensitive ? ' is-on' : '');
+    b.setAttribute('aria-pressed', MD.sensitive ? 'true' : 'false');
+    var st = b.querySelector('.cw-md-sens-state');
+    if (st) st.textContent = MD.sensitive ? 'ON' : 'OFF';
+  }
+  window.cwMdToggleSens = function () {
+    MD.sensitive = !MD.sensitive;
+    syncSens();
+    if (MD.loaded) render();
+  };
+  function mdSensBoxHtml(c, r, unknownPub) {
+    if (!MD.sensitive || !r.sens) return '';
+    var s = r.sens;
+    var sItems = '';
+    for (var si = 0; si < s.items.length; si++) {
+      var itm = s.items[si];
+      sItems += '<span class="cw-md-sensitem ' + itm.kind + '" title="' + esc((itm.note || '') + (itm.expiresAt ? (' · ~' + itm.expiresAt) : '')) + '">' + esc(itm.label) + ' <b>' + esc(chipManShort(itm.won / 10000)) + '</b></span>';
+    }
+    var sPrincipal = unknownPub
+      ? '<strong class="cw-md-sensprincipal cw-md-unknownbadge">공시 미확인 (추지 ' + esc(fmtManNum(s.extra / 10000)) + ')</strong>'
+      : '<strong class="cw-md-sensprincipal">' + esc(fmtWon(s.principal)) + '</strong>' + (s.payback > 0 ? '<span class="cw-md-payback">초과(페이백) ' + esc(fmtWon(s.payback)) + '</span>' : '');
+    return '<div class="cw-md-sensbox' + (unknownPub ? ' is-unknown' : '') + '">' +
+      '<div class="cw-md-senshead">🛡️ 민감 고객 잡아두기 <i>풀부가 + 초고가 요금제 · 직원 전용</i></div>' +
+      '<div class="cw-md-sensmain"><span>최소 할부원금</span>' + sPrincipal + '</div>' +
+      '<div class="cw-md-senspayout">최대 정책단가 <b>' + esc(fmtMan(s.payout / 10000)) + '</b> = 기본 ' + esc(fmtMan(num(c.policyPayout) / 10000)) + ' + 민감 세팅 <b>' + esc(fmtSignedMan(s.won / 10000)) + '</b> · 최대 추가지원금 ' + esc(fmtWon(s.extra)) + ' · 예상 마진 ' + esc(fmtWon(r.marginApplied)) + '</div>' +
+      (sItems ? '<div class="cw-md-sensitems">' + sItems + '</div>' : '<div class="cw-md-sensitems"><span class="cw-md-sensitem">추가 민감 세팅 없음(기본 단가)</span></div>') +
+      '<div class="cw-md-sensnote">※ 기본 표 단가(히든 포함)에 조건부 추가금(풀부가·초고가·추지 최저)만 더했습니다 — 히든 포함분·종료 항목 중복 가산 금지 · 상부 확인 필요</div>' +
+      '</div>';
+  }
+
   function activeChipCount() {
     var n = 0;
     if (!MD.chips) return 0;
@@ -9144,6 +9474,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     r.autoMinHint = !!(au && au.minHint);
     r.marginApplied = margin;
     r.guide = guideFor(r.effectivePayout);
+    r.sens = mdSensCalc(c, margin);
     return { c: c, r: r };
   }
   function selectRows() {
@@ -9293,6 +9624,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           : '<span>총혜택 <b>' + esc(fmtWon(r.totalBenefit)) + '</b></span>' +
             '<span>' + (isPub ? '할인율' : '실질할인율') + ' <b>' + esc(fmtRate(r.discountRate)) + '</b></span>') +
       '</div>';
+    var sensBox = mdSensBoxHtml(c, r, unknownPub);
     return '<article class="cw-md-card ' + (isPub ? 'is-pub' : 'is-plan') + '" data-sub="' + esc(r.subsidyType) + '">' +
       '<div class="cw-md-cardhead">' +
         '<span class="cw-md-car ' + carrierCls(c.carrier) + '">' + esc(c.carrier) + '</span>' +
@@ -9303,7 +9635,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '</div>' +
         '<span class="cw-md-subtype ' + (isPub ? 'is-pub' : 'is-plan') + '">' + esc(r.subsidyType) + '</span>' +
       '</div>' +
-      priceBox + receipt + benefit +
+      priceBox + sensBox + receipt + benefit +
       '<div class="cw-md-cardfoot"><span class="cw-md-stock">천호 <b>' + sCh + '</b>대 · 강남 <b>' + sGn + '</b>대' + ag + nationTxt + '</span>' + transBadge + '</div>' +
       (note ? '<div class="cw-md-note">* ' + esc(note) + '</div>' : '') +
       '</article>';
@@ -9392,6 +9724,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var chipHtml = '';
       for (var k = 0; k < grp.chips.length; k++) {
         var ch = grp.chips[k];
+        if (mdExpired(ch)) continue;
         var on = !!(MD.chips && MD.chips[ch.id]);
         var autoReplaced = autoOn && ch.autoFamily; // v32: 자동 계산 ON 이면 추지 칩은 자동이 대신 적용(눌러진 상태는 유지)
         chipHtml += '<button type="button" class="cw-md-chip' + (on ? ' is-on' : '') + (autoReplaced ? ' is-auto' : '') + '" data-chip="' + esc(ch.id) + '" data-dir="' + (num(ch.man) < 0 ? 'minus' : 'plus') + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc((ch.title || '') + (autoReplaced ? ' · 자동 계산 ON — 추지 칩은 자동 적용 중' : '')) + '" onclick="cwMdToggleChip(\'' + esc(ch.id) + '\')">' +
@@ -9550,6 +9883,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var autoN = 0;
     for (var ai = 0; ai < rows.length; ai++) if (rows[ai].r.autoApplied) autoN++;
     MD.autoApplied = autoN;
+    var sensN = 0;
+    for (var sn = 0; sn < rows.length; sn++) if (rows[sn].r && rows[sn].r.sens && rows[sn].r.sens.won) sensN++;
+    MD.sensApplied = sensN;
     renderChips(rows);
 
     var marginTxt = (MD.marginMode === 'guide') ? '가이드 자동 · 70만↑ 35만 / 기본 30만' : fmtMan(MD.marginMan);
@@ -9562,6 +9898,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ' <span class="cw-md-dot">·</span> 부가/조건 조정 <b>' + esc(adjWon() !== 0 ? fmtSignedMan(MD.adjMan) : '0만 원(미적용)') + '</b>' +
         (chipN ? ' <span class="cw-md-dot">·</span> 부가/조건 칩 <b>' + chipN + '개 켜짐</b>' : '') +
         (MD.autoChuji ? ' <span class="cw-md-dot">·</span> 선약 추지 자동 <b>ON(' + autoN + '건)</b>' : '') +
+        (MD.sensitive ? ' <span class="cw-md-dot">·</span> <b class="cw-md-sensbadge">🛡️ 민감 고객 모드 ON(풀부가+초고가 ' + sensN + '건)</b>' : '') +
         (MD.stockMode === 'nation' ? ' <span class="cw-md-dot">·</span> 재고 범위 <b>전국 재고 포함(이관용)</b>' : '') +
         ' <span class="cw-md-dot">·</span> <b>현금=할부 동일</b>';
     }
@@ -9577,7 +9914,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var html = '';
       for (var i = 0; i < rows.length; i++) html += cardHtml(rows[i]);
       if (host) host.innerHTML = html;
-      setStatus('🔥 후보 ' + rows.length + '건 · 목표 마진 ' + marginTxt + (adjWon() !== 0 ? (' · 부가/조건 조정 ' + fmtSignedMan(MD.adjMan)) : '') + (chipN ? (' · 부가/조건 칩 ' + chipN + '개 켜짐') : '') + (MD.autoChuji ? (' · 선약 추지 자동 ON(' + autoN + '건)') : '') + ' 기준 — 마진·조정을 바꾸면 바로 다시 계산합니다.', 'is-ok');
+      setStatus('🔥 후보 ' + rows.length + '건 · 목표 마진 ' + marginTxt + (adjWon() !== 0 ? (' · 부가/조건 조정 ' + fmtSignedMan(MD.adjMan)) : '') + (chipN ? (' · 부가/조건 칩 ' + chipN + '개 켜짐') : '') + (MD.autoChuji ? (' · 선약 추지 자동 ON(' + autoN + '건)') : '') + (MD.sensitive ? (' · 🛡️ 민감 고객 모드 ON(' + sensN + '건 · 풀부가+초고가)') : '') + ' 기준 — 마진·조정을 바꾸면 바로 다시 계산합니다.', 'is-ok');
     }
 
     var t5 = $('cwMdTop5');
@@ -9718,7 +10055,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (dm) MD.marginMan = Math.round(dm / 10000) || 27;
         }
         var inp = $('cwMdMargin'); if (inp && String(inp.value) !== String(MD.marginMan)) inp.value = MD.marginMan;
-        syncPresets(); syncSegs(); syncAuto(); syncKind();
+        syncPresets(); syncSegs(); syncAuto(); syncSens(); syncKind();
+        try { if (typeof window.cwPolicyNoticeFromMatdori === 'function') window.cwPolicyNoticeFromMatdori(data); } catch (ePn) {}
         render();
       });
     }).catch(function (err) {
@@ -9737,9 +10075,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   window.cwMatdoriReset = function () {
     MD.data = null; MD.loaded = false; MD.loading = false; MD.error = '';
-    MD.chips = {}; MD.autoChuji = false; MD.autoApplied = 0;
+    MD.chips = {}; MD.autoChuji = false; MD.autoApplied = 0; MD.sensitive = false; MD.sensApplied = 0;
     MD.stockLive = false; MD.stockVersion = ''; MD.top5 = [];
-    syncAuto(); syncKind();
+    syncAuto(); syncSens(); syncKind();
     var c = $('cwMdCards'); if (c) c.innerHTML = '';
     var cg = $('cwMdChipGroups'); if (cg) cg.innerHTML = '';
     var t5 = $('cwMdTop5'); if (t5) { t5.style.display = 'none'; t5.innerHTML = ''; }
@@ -9858,7 +10196,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return {
       loaded: MD.loaded, loading: MD.loading, error: MD.error,
       marginMan: MD.marginMan, marginMode: MD.marginMode, adjMan: MD.adjMan, chips: act, chipCount: act.length,
-      autoChuji: !!MD.autoChuji, autoApplied: num(MD.autoApplied), q: MD.q, sub: MD.sub, car: MD.car, tier: MD.tier, sort: MD.sort,
+      autoChuji: !!MD.autoChuji, autoApplied: num(MD.autoApplied), sensitive: !!MD.sensitive, sensApplied: num(MD.sensApplied), today: mdTodayKst(), todayOverride: MD.todayOverride || '', q: MD.q, sub: MD.sub, car: MD.car, tier: MD.tier, sort: MD.sort,
       stockMode: MD.stockMode, stockOnly: MD.stockMode === 'local', bestOnly: MD.bestOnly, kind: MD.kind,
       stockLive: !!MD.stockLive, stockVersion: MD.stockVersion || '',
       stockAsOf: (MD.data && MD.data.meta && MD.data.meta.stock && MD.data.meta.stock.asOf) || '',
@@ -9871,6 +10209,509 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 })();
 </script>
   </div>
+
+<script>
+/* ============================================================
+   v39 (2027-01-03 01:50 KST): 📢 정책 공지 패널 · 🧮 부가 유지·실청구
+   · 데이터: 서버 getPolicyNotice() → Drive JSON meta.policy.addonConditions (없으면 맛돌이 로드분 폴백)
+   · 상부점명·정책 숫자는 하드코딩하지 않는다(런타임 데이터만 사용).
+   · expiresAt(YYYY-MM-DD, KST)를 오늘 날짜가 넘기면(오늘 > expiresAt) 그 항목은 자동으로 빼고 그린다.
+   · 테스트용 가상 날짜: window.CW_TODAY_OVERRIDE = '2027-01-05' (또는 cwMdSetToday('2027-01-05'))
+   ============================================================ */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function won(v) { return Math.round(num(v)).toLocaleString('ko-KR') + '원'; }
+  function manWon(v) { var n = Math.round(num(v) / 1000) / 10; return n + '만'; }
+
+  function todayKst() {
+    var o = (typeof window !== 'undefined' && window.CW_TODAY_OVERRIDE) || '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(o))) return String(o);
+    try {
+      var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    } catch (e) {}
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+  }
+  function expired(it) { return !!(it && it.expiresAt) && todayKst() > String(it.expiresAt); }
+  function ymd(s) { var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; }
+  function ymdStr(d) { function p(n) { return (n < 10 ? '0' : '') + n; } return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate()); }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setUTCDate(x.getUTCDate() + n); return x; }
+  function dayDiff(a, b) { return Math.round((a.getTime() - b.getTime()) / 86400000); }
+  function daysInMonth(y, m0) { return new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate(); }
+  function agKey(name) { var s = String(name || ''), h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return 'ag' + h.toString(36); }
+  function ddayTxt(dateStr) {
+    var d = ymd(dateStr), t = ymd(todayKst());
+    if (!d || !t) return '';
+    var n = dayDiff(d, t);
+    return n === 0 ? 'D-DAY' : (n > 0 ? ('D-' + n) : ('D+' + Math.abs(n)));
+  }
+  function ddayCls(dateStr) {
+    var d = ymd(dateStr), t = ymd(todayKst());
+    if (!d || !t) return '';
+    var n = dayDiff(d, t);
+    if (n <= 0) return ' is-today';
+    if (n <= 1) return ' is-soon';
+    return '';
+  }
+
+  /* ============================================================
+     📢 정책 공지 패널
+     ============================================================ */
+  var PN = window.CW_PNOTICE = { data: null, loaded: false, open: false, agencyKey: 'all', loading: false, from: '' };
+  try { PN.open = (localStorage.getItem('cw_pnotice_open') === '1'); } catch (e) {}
+
+  function pnAgencies(ac) {
+    var out = [], keys = Object.keys((ac && ac.agencies) || {});
+    for (var i = 0; i < keys.length; i++) out.push({ name: keys[i], key: agKey(keys[i]) });
+    return out;
+  }
+  function pnObjTxt(x) {
+    if (x === null || x === undefined) return '';
+    if (typeof x === 'string') return x;
+    var t = (x.item || '') + (x.amount ? (' ' + x.amount) : '');
+    if (x.condition) t += ' · ' + x.condition;
+    if (x.note) t += ' · ' + x.note;
+    if (x.target) t += ' · ' + (Object.prototype.toString.call(x.target) === '[object Array]' ? x.target.join(' / ') : x.target);
+    if (x.minByModel) t += ' · ' + x.minByModel.join(' / ');
+    return t;
+  }
+  function pnList(arr, cls) {
+    if (!arr || !arr.length) return '';
+    var h = '<ul class="cw-pn-ul">';
+    for (var i = 0; i < arr.length; i++) {
+      var t = pnObjTxt(arr[i]);
+      if (!t) continue;
+      h += '<li' + (cls ? (' class="' + cls + '"') : '') + '>' + esc(t) + '</li>';
+    }
+    return h + '</ul>';
+  }
+  function pnExpiring(ac, key) {
+    var out = [], arr = (ac && ac.expiring) || [];
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (expired(it)) continue;
+      if (key && key !== 'all' && it.agencyKey !== key) continue;
+      out.push(it);
+    }
+    out.sort(function (a, b) { return String(a.expiresAt || '').localeCompare(String(b.expiresAt || '')); });
+    return out;
+  }
+  function pnAddons(ac, key) {
+    var out = [], arr = (ac && ac.addonServices) || [];
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (expired(it)) continue;
+      if (key && key !== 'all' && it.agencyKey !== key) continue;
+      out.push(it);
+    }
+    return out;
+  }
+  function pnTildeExpired(s) {
+    var m = String(s || '').match(/~\s*(\d{1,2})[\/\.](\d{1,2})/);
+    if (!m) return false;
+    var t = todayKst(), y = Number(t.slice(0, 4));
+    var cand = y + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2);
+    if (cand < (y + '-01-01')) cand = (y + 1) + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2);
+    return t > cand;
+  }
+  function pnRetTxt(it) {
+    if (it.retentionKind === 'm_plus_3') return 'M+3개월';
+    if (it.retentionKind === 'month_end') return '당월 유지';
+    return it.retention || '-';
+  }
+  function pnFeeTxt(it) {
+    if (num(it.monthlyFee) > 0) return won(it.monthlyFee) + (it.feeHint ? (' <i>(' + esc(it.feeHint) + ')</i>') : '');
+    return '<i>' + esc(it.feeHint || '월정액 미확인') + '</i>';
+  }
+
+  window.cwPolicyNoticeFromMatdori = function (data) {
+    if (PN.data) return;
+    try {
+      var ac = data && data.meta && data.meta.policy && data.meta.policy.addonConditions;
+      if (ac) { PN.data = ac; PN.loaded = true; PN.from = 'matdori'; window.cwPolicyNoticeRender(); }
+    } catch (e) {}
+  };
+
+  window.cwPolicyNoticeLoad = function () {
+    if (PN.loading) return;
+    if (PN.data) { window.cwPolicyNoticeRender(); return; }
+    if (typeof CWAPI === 'undefined' || !CWAPI.policyNotice) {
+      try { if (window.CW_MATDORI && window.CW_MATDORI.data) window.cwPolicyNoticeFromMatdori(window.CW_MATDORI.data); } catch (e0) {}
+      return;
+    }
+    PN.loading = true;
+    CWAPI.policyNotice().then(function (res) {
+      PN.loading = false;
+      var payload = (res && res.result) ? res.result : res;
+      if (!payload || payload.ok === false) return;
+      var ac = payload.addonConditions || payload.data || null;
+      if (ac) { PN.data = ac; PN.loaded = true; PN.from = 'server'; window.cwPolicyNoticeRender(); }
+    }).catch(function () { PN.loading = false; });
+  };
+
+  window.cwPolicyNoticeToggle = function (forceOpen) {
+    PN.open = (forceOpen === true) ? true : !PN.open;
+    try { localStorage.setItem('cw_pnotice_open', PN.open ? '1' : '0'); } catch (e) {}
+    window.cwPolicyNoticeRender();
+  };
+  window.cwPolicyNoticeOpen = function (scroll) {
+    if (!PN.open) PN.open = true;
+    try { localStorage.setItem('cw_pnotice_open', '1'); } catch (e) {}
+    window.cwPolicyNoticeRender();
+    if (scroll) { try { var el = $('cwPolicyNotice'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) {} }
+  };
+  window.cwPolicyNoticeAgency = function (k) { PN.agencyKey = k || 'all'; window.cwPolicyNoticeRender(); };
+
+  function pnNoticeRound(ac) {
+    var r = (ac && ac.version) ? String(ac.version) : '';
+    return r;
+  }
+
+  window.cwPolicyNoticeRender = function () {
+    var host = $('cwPolicyNotice');
+    if (!host) return;
+    var ac = PN.data;
+    if (!ac) { host.hidden = true; host.classList.add('cw-hidden'); host.innerHTML = ''; return; }
+    host.hidden = false; host.classList.remove('cw-hidden');
+    var ags = pnAgencies(ac);
+    if (PN.agencyKey !== 'all') {
+      var ok = false;
+      for (var ai = 0; ai < ags.length; ai++) if (ags[ai].key === PN.agencyKey) ok = true;
+      if (!ok) PN.agencyKey = 'all';
+    }
+    var sel = PN.agencyKey;
+    var expAll = pnExpiring(ac, 'all');
+    var expSel = pnExpiring(ac, sel);
+    var nearest = '';
+    if (expAll.length) nearest = expAll[0].expiresAt;
+    var addsSel = pnAddons(ac, sel);
+    var sens = ac.sensitive || {};
+    var senses = [];
+    var lv = sens.levers || [];
+    for (var li = 0; li < lv.length; li++) { if (expired(lv[li])) continue; if (sel !== 'all' && lv[li].agencyKey !== sel) continue; senses.push(lv[li]); }
+
+    var teaser = [];
+    if (expAll.length) teaser.push('한시 ' + expAll.length + '건(~' + String(nearest).slice(5) + ')');
+    teaser.push('부가 ' + (ac.addonServices || []).filter(function (x) { return !expired(x); }).length + '건');
+    teaser.push('1/3 예고');
+    if ((ac.unconfirmed || []).length) teaser.push('미확인 ' + ac.unconfirmed.length);
+    var head = '<button type="button" class="cw-pn-head" id="cwPnoticeHead" onclick="cwPolicyNoticeToggle()" aria-expanded="' + (PN.open ? 'true' : 'false') + '">' +
+      '<span class="cw-pn-ic">📢</span>' +
+      '<span class="cw-pn-title">1월 정책 공지 <b>1/2 4차</b></span>' +
+      '<span class="cw-pn-tease">' + esc(teaser.join(' · ')) + '</span>' +
+      '<span class="cw-pn-more">' + (PN.open ? '접기 ▴' : '펼쳐보기 ▾') + '</span></button>';
+
+    var body = '';
+    if (PN.open) {
+      var html = '';
+      html += '<div class="cw-pn-meta">기준 ' + esc(ac.asOf || '') + ' · ' + esc(ac.expiryRule || '') + '</div>';
+      html += '<div class="cw-pn-ags">';
+      html += '<button type="button" class="cw-pn-ag' + (sel === 'all' ? ' is-on' : '') + '" onclick="cwPolicyNoticeAgency(\'all\')">전체</button>';
+      for (var a = 0; a < ags.length; a++) html += '<button type="button" class="cw-pn-ag' + (sel === ags[a].key ? ' is-on' : '') + '" onclick="cwPolicyNoticeAgency(\'' + esc(ags[a].key) + '\')">' + esc(ags[a].name) + '</button>';
+      html += '</div>';
+
+      // 1) 한시 스팟·추가정책 (만료 자동 제외)
+      if (expSel.length) {
+        html += '<div class="cw-pn-sec"><div class="cw-pn-sect">⏰ 한시 스팟·추가정책 <small>~만료일 당일까지 · 지나면 자동 삭제</small></div>';
+        for (var e = 0; e < expSel.length; e++) {
+          var ex = expSel[e];
+          html += '<div class="cw-pn-row"><span class="cw-pn-dday' + ddayCls(ex.expiresAt) + '">' + esc(ddayTxt(ex.expiresAt)) + '</span>' +
+            '<span><b>' + esc(ex.agency || '') + '</b> ' + esc(ex.item) + '</span>' +
+            (ex.amount ? '<b class="amt">' + esc(ex.amount) + '</b>' : '') +
+            '<i class="note">~' + esc(ex.expiresAt) + '</i>' +
+            (ex.hiddenIncluded ? ' <span class="cw-pn-tag warn">표 단가 포함 · 중복 가산 금지</span>' : ' <span class="cw-pn-tag">조건부 추가</span>') +
+            '</div>';
+        }
+        html += '</div>';
+      }
+
+      // 2) 부가서비스 정독표
+      if (addsSel.length) {
+        html += '<div class="cw-pn-sec"><div class="cw-pn-sect">🧾 부가서비스 <small>유치 시 정책 추가액 · 유지조건 · 월정액(확인분만)</small></div>';
+        html += '<div class="cw-ac-tblwrap" style="border:0"><table class="cw-pn-table"><thead><tr><th>상부</th><th>부가서비스</th><th>추가액</th><th>조건</th><th>유지</th><th>월정액</th></tr></thead><tbody>';
+        for (var i = 0; i < addsSel.length; i++) {
+          var ad = addsSel[i];
+          html += '<tr><td>' + esc(ad.agency) + '</td><td><b>' + esc(ad.service) + '</b></td><td><b class="amt">' + esc(ad.policyText || '') + '</b></td>' +
+            '<td class="wrap">' + esc(ad.condition || '-') + '</td><td>' + esc(pnRetTxt(ad)) + '</td><td class="wrap">' + pnFeeTxt(ad) + '</td></tr>';
+        }
+        html += '</tbody></table></div>';
+        html += '<div class="cw-pn-btnrow"><button type="button" class="cw-pn-mbtn" onclick="cwAddonOpen(\'calc\')">🧮 유지기간·해지일·월 실청구 계산기 →</button></div></div>';
+      }
+
+      // 3) 상부별 조건부 추가금·요금제·추지
+      var agNames = (sel === 'all') ? ags.map(function (x) { return x.name; }) : ags.filter(function (x) { return x.key === sel; }).map(function (x) { return x.name; });
+      for (var g = 0; g < agNames.length; g++) {
+        var an = agNames[g], ao = (ac.agencies || {})[an] || {};
+        var blocks = '';
+        if (ao.note) blocks += '<div class="cw-pn-row"><i class="note">' + esc(ao.note) + '</i></div>';
+        if (ao.chujiSettings && ao.chujiSettings.length) blocks += pnList(ao.chujiSettings);
+        if (ao.chuji && ao.chuji.length) blocks += pnList(ao.chuji);
+        if (ao.plan && ao.plan.length) blocks += pnList(ao.plan);
+        if (ao.plan130 && ao.plan130.length) blocks += pnList(ao.plan130);
+        if (ao.plan120 && ao.plan120.length) blocks += pnList(ao.plan120);
+        if (ao.extra && ao.extra.length) blocks += pnList(ao.extra);
+        if (ao.spot && ao.spot.length) blocks += pnList(ao.spot);
+        if (blocks) html += '<div class="cw-pn-sec"><div class="cw-pn-sect">⚡ ' + esc(an) + ' 조건부 추가금·요금제·추지</div>' + blocks + '</div>';
+      }
+
+      // 4) 민감 고객(풀부가 + 초고가)
+      if (senses.length) {
+        html += '<div class="cw-pn-sec"><div class="cw-pn-sect">🛡️ 할부원금 민감 고객 — 풀부가 + 초고가 요금제 레버 <small>직원 전용 · 예상 최대 잡아두기</small></div>';
+        for (var s2 = 0; s2 < senses.length; s2++) {
+          var lv2 = senses[s2];
+          html += '<div class="cw-pn-row"><b>' + esc(lv2.label || '') + '</b> <b class="amt">+' + esc(String(lv2.amount)) + '만</b>' +
+            (lv2.expiresAt ? ' <span class="cw-pn-dday' + ddayCls(lv2.expiresAt) + '">' + esc(ddayTxt(lv2.expiresAt)) + '</span>' : '') +
+            (lv2.confirm ? ' <span class="cw-pn-tag warn">상부 확인</span>' : '') +
+            (lv2.note ? ' <i class="note">' + esc(lv2.note) + '</i>' : '') + '</div>';
+        }
+        var cj = sens.chuji || {};
+        if (cj.SK) html += '<div class="cw-pn-row"><i class="note">SK: ' + esc(cj.SK.label || '') + ' — 최저금 ' + esc((cj.SK.minByModel || []).map(function (x) { return x.re + ' → ' + x.min; }).join(' / ')) + '</i></div>';
+        if (cj.KT) html += '<div class="cw-pn-row"><i class="note">KT: ' + esc(cj.KT.label || '') + '</i></div>';
+        if (cj.LG) html += '<div class="cw-pn-row"><i class="note">LG: 추지 20만↑ +3만(85군↑ 대상 모델) · 추지 10만↓ −2/−1만</i></div>';
+        html += '<div class="cw-pn-row"><i class="note">민감 모드에서는 부가서비스 전부(풀부가) + 초고가 레버 + 선약 최저 추지까지 더해 최소 할부원금을 잡습니다 — 히든 시트 포함분(헌터·특별관리·스팟 등)은 중복 가산하지 않습니다.</i></div>';
+        html += '<div class="cw-pn-btnrow"><button type="button" class="cw-pn-mbtn" onclick="cwV13ShowTab(\'matdori\')">🔥 맛돌이에서 민감 고객 모드 열기 →</button></div></div>';
+      }
+
+      // 5) 주의사항·종료
+      var warnBlocks = '';
+      for (var g2 = 0; g2 < agNames.length; g2++) {
+        var an2 = agNames[g2], ao2 = (ac.agencies || {})[an2] || {};
+        if (ao2.condition && ao2.condition.length) warnBlocks += '<div class="cw-pn-sect" style="margin-top:4px"><small>' + esc(an2) + ' 주의사항</small></div>' + pnList(ao2.condition, 'cond');
+        if (ao2.notInPolicySheet && ao2.notInPolicySheet.length) warnBlocks += pnList(ao2.notInPolicySheet, 'cond');
+        if (ao2.hiddenIncluded && ao2.hiddenIncluded.length) {
+          var hi = [];
+          for (var h1 = 0; h1 < ao2.hiddenIncluded.length; h1++) { var z = ao2.hiddenIncluded[h1]; var zt = (typeof z === 'string') ? z : (z && z.item ? z.item : String(z || '')); if (expired(z) || pnTildeExpired(zt)) continue; hi.push(zt); }
+          warnBlocks += '<div class="cw-pn-row"><i class="note">' + esc(an2) + ' 표 단가 기포함(중복 가산 금지): ' + esc(hi.join(' · ')) + '</i></div>';
+        }
+        if (ao2.ended && ao2.ended.length) {
+          var en = [];
+          for (var h2 = 0; h2 < ao2.ended.length; h2++) { var z2 = ao2.ended[h2]; if (z2 && z2.item) { if (!expired(z2) && !pnTildeExpired(z2.item)) en.push(z2.item); } else if (typeof z2 === 'string') { if (!pnTildeExpired(z2)) en.push(z2); } }
+          if (en.length) warnBlocks += '<div class="cw-pn-sect" style="margin-top:4px"><small>' + esc(an2) + ' 종료(안내 금지)</small></div>' + pnList(en, 'ended');
+        }
+      }
+      if (warnBlocks) html += '<div class="cw-pn-sec"><div class="cw-pn-sect">⚠️ 주의사항 · 종료 항목</div>' + warnBlocks + '</div>';
+      if ((ac.notInPolicySheet || []).length) html += '<div class="cw-pn-sec"><div class="cw-pn-sect">📌 시트·게시판 미게시 <small>지어내지 않음 — 별도 확인</small></div>' + pnList(ac.notInPolicySheet, 'cond') + '</div>';
+
+      // 6) 1/3 예고 · 유선 공지
+      var pre = (ac.preannounceItems || []).filter(function (x) { return !expired(x); });
+      var ext = (ac.externalNoticeItems || []).filter(function (x) { return !expired(x); });
+      if (pre.length || ext.length) {
+        html += '<div class="cw-pn-sec"><div class="cw-pn-sect">📅 1/3 예고 · 유선 공지</div>';
+        for (var p1 = 0; p1 < pre.length; p1++) html += '<div class="cw-pn-row"><span class="cw-pn-tag">' + esc(pre[p1].startsAt || '') + '~</span><span>' + esc(pre[p1].text || '') + '</span><i class="note">' + esc(pre[p1].status || '') + '</i></div>';
+        for (var p2 = 0; p2 < ext.length; p2++) html += '<div class="cw-pn-row"><span class="cw-pn-tag">' + esc(ext[p2].agency || '') + '</span><span>' + esc(ext[p2].text || '') + '</span><i class="note">' + esc((ext[p2].since || '') + '~ · ' + (ext[p2].source || '')) + '</i></div>';
+        html += '</div>';
+      }
+
+      // 7) 미확인
+      if ((ac.unconfirmed || []).length) html += '<div class="cw-pn-sec"><div class="cw-pn-sect">❓ 미확인 · 별도 시트/페이지 없음 <small>숫자를 지어내지 않습니다</small></div>' + pnList(ac.unconfirmed, 'cond') + '</div>';
+
+      html += '<div class="cw-pn-meta">※ 종료(expiresAt 경과) 항목은 칩·민감 레버·공지·합산에서 자동으로 빠집니다. · 데이터 버전 ' + esc(pnNoticeRound(ac)) + '</div>';
+      body = '<div class="cw-pn-body" id="cwPnoticeBody">' + html + '</div>';
+    }
+    host.innerHTML = head + body;
+  };
+
+  /* ============================================================
+     🧮 부가 유지·실청구 — 정리표 + 유지기간 계산기
+     ============================================================ */
+  var AC = window.CW_ADDON = {
+    open: false, tab: 'table', openDate: '', agencyKey: 'all',
+    fee: {}, sel: {}, planFee: 110000, principal: 0
+  };
+  function acData() {
+    if (PN.data) return PN.data;
+    try { if (window.CW_MATDORI && window.CW_MATDORI.data) return window.CW_MATDORI.data.meta.policy.addonConditions; } catch (e) {}
+    return null;
+  }
+  function acOpenDate() { return ymd(AC.openDate) ? AC.openDate : todayKst(); }
+  function acCancelDate(openStr, kind) {
+    var d = ymd(openStr); if (!d) return '';
+    var y = d.getUTCFullYear(), m = d.getUTCMonth();
+    if (kind === 'm_plus_3') return ymdStr(new Date(Date.UTC(y, m + 4, 1)));
+    var mm = String(kind || '').match(/^d_plus_(\d+)$/);
+    if (mm) return ymdStr(addDays(d, Number(mm[1]) + 1));
+    return ymdStr(new Date(Date.UTC(y, m + 1, 1))); /* 당월 유지 = 익월 1일 */
+  }
+  function acProrata(openStr, cancelStr, fee) {
+    var a = ymd(openStr), b = ymd(cancelStr);
+    if (!a || !b || b <= a || !(fee > 0)) return 0;
+    var total = 0, cur = a, guard = 0;
+    while (cur < b && guard < 60) {
+      guard++;
+      var y = cur.getUTCFullYear(), m = cur.getUTCMonth();
+      var dim = daysInMonth(y, m);
+      var monthEnd = new Date(Date.UTC(y, m + 1, 1));
+      var segEnd = b < monthEnd ? b : monthEnd;
+      var days = Math.round((segEnd.getTime() - cur.getTime()) / 86400000);
+      total += fee * days / dim;
+      cur = segEnd;
+    }
+    return Math.round(total);
+  }
+  function acFirstMonth(openStr, fee) {
+    var d = ymd(openStr); if (!d || !(fee > 0)) return 0;
+    var y = d.getUTCFullYear(), m = d.getUTCMonth();
+    var dim = daysInMonth(y, m);
+    var remain = dim - d.getUTCDate() + 1;
+    return Math.round(fee * remain / dim);
+  }
+  function acFeeOf(it) {
+    if (AC.fee[it.id] !== undefined && AC.fee[it.id] !== '') { var v = Number(String(AC.fee[it.id]).replace(/[^0-9]/g, '')); if (isFinite(v) && v > 0) return v; }
+    return num(it.monthlyFee);
+  }
+  function acRows(ac) {
+    var arr = (ac && ac.addonServices) || [], out = [];
+    for (var i = 0; i < arr.length; i++) { if (expired(arr[i])) continue; if (AC.agencyKey !== 'all' && arr[i].agencyKey !== AC.agencyKey) continue; out.push(arr[i]); }
+    return out;
+  }
+
+  window.cwAddonOpen = function (tab) {
+    AC.open = true;
+    if (tab === 'calc' || tab === 'table') AC.tab = tab;
+    var ov = $('cwAddonOverlay');
+    if (ov) { ov.classList.remove('cw-hidden'); ov.setAttribute('aria-hidden', 'false'); }
+    if (!acData()) window.cwPolicyNoticeLoad();
+    window.cwAddonRender();
+    try { if (window.cwAddonRefresh) window.cwAddonRefresh(); } catch (e) {}
+  };
+  window.cwAddonClose = function () {
+    AC.open = false;
+    var ov = $('cwAddonOverlay');
+    if (ov) { ov.classList.add('cw-hidden'); ov.setAttribute('aria-hidden', 'true'); }
+  };
+  window.cwAddonTab = function (t) { AC.tab = (t === 'calc') ? 'calc' : 'table'; window.cwAddonRender(); };
+  window.cwAddonSet = function (k, v) {
+    if (k === 'openDate') AC.openDate = String(v || '');
+    else if (k === 'agencyKey') AC.agencyKey = String(v || 'all');
+    else if (k === 'planFee') AC.planFee = Number(String(v || '').replace(/[^0-9]/g, '')) || 0;
+    else if (k === 'principal') AC.principal = Number(String(v || '').replace(/[^0-9]/g, '')) || 0;
+    window.cwAddonRender();
+  };
+  window.cwAddonFee = function (id, v) { AC.fee[id] = v; window.cwAddonRender(); };
+  window.cwAddonSel = function (id) { if (AC.sel[id]) delete AC.sel[id]; else AC.sel[id] = true; window.cwAddonRender(); };
+
+  window.cwAddonRender = function () {
+    var body = $('cwAddonBody');
+    if (!body) return;
+    var ac = acData();
+    var asof = $('cwAcAsOf');
+    if (!ac) {
+      if (asof) asof.textContent = '';
+      body.innerHTML = '<div class="cw-ac-warn">부가서비스 데이터를 아직 불러오지 못했습니다 — 잠시 후 다시 열어 주세요.</div>';
+      return;
+    }
+    if (asof) asof.textContent = '기준 ' + (ac.asOf || '') + ' · 오늘(KST) ' + todayKst();
+    var rows = acRows(ac);
+    var openStr = acOpenDate();
+    var html = '';
+
+    html += '<div class="cw-ac-ctrl">' +
+      '<label>개통일 <input type="date" value="' + esc(openStr) + '" onchange="cwAddonSet(\'openDate\', this.value)" /></label>' +
+      '<label>상부 <select onchange="cwAddonSet(\'agencyKey\', this.value)">' +
+        '<option value="all"' + (AC.agencyKey === 'all' ? ' selected' : '') + '>전체</option>';
+    var ags = pnAgencies(ac);
+    for (var a = 0; a < ags.length; a++) html += '<option value="' + esc(ags[a].key) + '"' + (AC.agencyKey === ags[a].key ? ' selected' : '') + '>' + esc(ags[a].name) + '</option>';
+    html += '</select></label>' +
+      '<label>기준 요금제 월정액 <input type="number" step="1000" value="' + num(AC.planFee) + '" onchange="cwAddonSet(\'planFee\', this.value)" />원</label>' +
+      '<label>할부원금(선택) <input type="number" step="10000" value="' + num(AC.principal) + '" onchange="cwAddonSet(\'principal\', this.value)" />원</label>' +
+      '</div>';
+
+    html += '<div class="cw-ac-tabs">' +
+      '<button type="button" class="cw-ac-tab' + (AC.tab === 'table' ? ' is-on' : '') + '" onclick="cwAddonTab(\'table\')">📋 부가서비스 정리표</button>' +
+      '<button type="button" class="cw-ac-tab' + (AC.tab === 'calc' ? ' is-on' : '') + '" onclick="cwAddonTab(\'calc\')">🧮 부가 유지기간 계산기</button>' +
+      '</div>';
+
+    if (AC.tab === 'table') {
+      html += '<div class="cw-ac-h">📋 부가서비스 정리표 <small>개통일 ' + esc(openStr) + ' 기준 · 만료 항목 자동 제외 · 월정액은 확인된 것만(주황칸에 입력 가능)</small></div>';
+      html += '<div class="cw-ac-tblwrap"><table class="cw-ac-tbl"><thead><tr>' +
+        '<th>상부</th><th>부가서비스</th><th class="num">정책 추가액</th><th class="num">월 요금</th><th>유지 조건</th><th>해지 가능일</th><th class="num">유지기간 총 부가비</th><th class="num">순이득</th><th class="num">유지기간 월 실청구 추가분</th>' +
+        '</tr></thead><tbody>';
+      for (var i = 0; i < rows.length; i++) {
+        var it = rows[i];
+        var cancel = acCancelDate(openStr, it.retentionKind);
+        var fee = acFeeOf(it);
+        var cost = acProrata(openStr, cancel, fee);
+        var gain = Math.round(num(it.policyAmount) * 10000) - cost;
+        var feeCell;
+        if (it.feeConfirmed && num(it.monthlyFee) > 0) feeCell = '<b>' + esc(won(it.monthlyFee)) + '</b>';
+        else if (it.sameServiceAs) feeCell = '<i style="color:#64748b">0원(동일 부가)</i>';
+        else feeCell = '<input class="cw-ac-fee' + (fee ? '' : ' bad') + '" type="number" step="100" placeholder="입력" value="' + (AC.fee[it.id] !== undefined ? esc(AC.fee[it.id]) : (num(it.monthlyFee) > 0 ? num(it.monthlyFee) : '')) + '" onchange="cwAddonFee(\'' + esc(it.id) + '\', this.value)" title="' + esc(it.feeHint || '월정액 미확인') + '" />';
+        var feeNote = it.feeHint ? (' <i style="color:#94a3b8;font-size:10px">' + esc(it.feeHint) + '</i>') : '';
+        var monthAdd = fee ? ('월 ' + esc(won(fee)) + '<br><i style="color:#64748b;font-size:10px">첫 달 일할 ' + esc(won(acFirstMonth(openStr, fee))) + '</i>') : '<i style="color:#b45309">월정액 입력 필요</i>';
+        html += '<tr><td>' + esc(it.agency) + '</td><td><b>' + esc(it.service) + '</b></td>' +
+          '<td class="num"><b style="color:#1d4ed8">' + esc(it.policyText || ('+' + it.policyAmount + '만')) + '</b></td>' +
+          '<td class="num">' + feeCell + feeNote + '</td>' +
+          '<td>' + esc(pnRetTxt(it)) + '<br><i style="color:#64748b;font-size:10px">' + esc(it.billing || '') + '</i></td>' +
+          '<td><b style="color:#1d4ed8">' + esc(cancel) + '</b> <span class="cw-pn-dday' + ddayCls(cancel) + '">' + esc(ddayTxt(cancel)) + '</span></td>' +
+          '<td class="num">' + esc(won(cost)) + '</td>' +
+          '<td class="num" style="color:' + (gain >= 0 ? '#047857' : '#b91c1c') + '"><b>' + (gain >= 0 ? '+' : '−') + esc(won(Math.abs(gain))) + '</b></td>' +
+          '<td class="num">' + monthAdd + '</td></tr>';
+      }
+      html += '</tbody></table></div>';
+      if (AC.agencyKey === 'all') html += '<div class="cw-ac-note">※ 상부별 부가서비스 — 좁혀 보려면 위 [상부]를 고르세요. 미확인 월정액(주황칸)은 직접 입력하면 아래 계산기·표에 바로 반영됩니다.</div>';
+    } else {
+      /* 계산기 */
+      html += '<div class="cw-ac-h">🧮 부가 유지기간 계산기 <small>개통일 ' + esc(openStr) + ' · checkbox 로 부가 선택</small></div>';
+      html += '<div class="cw-ac-chks">';
+      for (var k = 0; k < rows.length; k++) {
+        var c2 = rows[k], on = !!AC.sel[c2.id], cfee = acFeeOf(c2);
+        html += '<label class="cw-ac-chk' + (on ? ' is-on' : '') + '"><input type="checkbox"' + (on ? ' checked' : '') + ' onchange="cwAddonSel(\'' + esc(c2.id) + '\')" /> ' +
+          esc(c2.agency) + ' <b>' + esc(c2.service) + '</b> <small>' + esc(c2.policyText || '') + ' · ' + esc(pnRetTxt(c2)) + ' · ' + (cfee ? esc(won(cfee)) : '월정액 미입력') + '</small></label>';
+      }
+      html += '</div>';
+
+      var sumPolicy = 0, sumCost = 0, sumFee = 0, listHtml = '', selAny = false, selCount = 0;
+      for (var m = 0; m < rows.length; m++) {
+        var it2 = rows[m];
+        if (!AC.sel[it2.id]) continue;
+        selAny = true; selCount++;
+        var cancel2 = acCancelDate(openStr, it2.retentionKind);
+        var fee2 = acFeeOf(it2);
+        var cost2 = acProrata(openStr, cancel2, fee2);
+        var gain2 = Math.round(num(it2.policyAmount) * 10000) - cost2;
+        sumPolicy += Math.round(num(it2.policyAmount) * 10000);
+        sumCost += cost2; sumFee += fee2;
+        listHtml += '<div class="cw-ac-resrow"><b class="svc">' + esc(it2.agency) + ' ' + esc(it2.service) + '</b>' +
+          '<span class="cxl">해지 가능일 ' + esc(cancel2) + '</span><span class="dd' + (dayDiff(ymd(cancel2) || new Date(), ymd(todayKst()) || new Date()) <= 0 ? ' today' : '') + '">' + esc(ddayTxt(cancel2)) + '</span>' +
+          '<span class="m">월 ' + (fee2 ? esc(won(fee2)) : '미입력') + ' · 유지기간 ' + esc(pnRetTxt(it2)) + ' · 총 부가비 ' + esc(won(cost2)) + ' · 정책 ' + esc(won(Math.round(num(it2.policyAmount) * 10000))) + ' · 순이득 <b style="color:' + (gain2 >= 0 ? '#047857' : '#b91c1c') + '">' + (gain2 >= 0 ? '+' : '−') + esc(won(Math.abs(gain2))) + '</b></span></div>';
+      }
+      if (!selAny) listHtml = '<div class="cw-ac-note">위에서 부가서비스를 체크하면 — 각 부가별 해지 가능일·총 부가비·순이득과 월 실청구가 아래에 계산됩니다.</div>';
+
+      var gainSum = sumPolicy - sumCost;
+      var instMonthly = Math.round(num(AC.principal) * 0.044227);
+      var payDuring = num(AC.planFee) + sumFee + instMonthly;
+      var payAfter = num(AC.planFee) + instMonthly;
+      html += '<div class="cw-ac-big">' +
+        '<div class="cw-ac-bigcard on"><div class="k">정책 추가액 합계</div><div class="v">+' + esc(manWon(sumPolicy)) + '원</div><div class="s">선택 부가 ' + selCount + '건 · 유치 시 받는 추가 정책</div></div>' +
+        '<div class="cw-ac-bigcard bad"><div class="k">총 부가 부담액</div><div class="v">' + esc(won(sumCost)) + '</div><div class="s">개통일~해지 가능일 전날까지 일할계산 합</div></div>' +
+        '<div class="cw-ac-bigcard ' + (gainSum >= 0 ? 'good' : 'bad') + '"><div class="k">순이득 (정책 − 부가비)</div><div class="v">' + (gainSum >= 0 ? '+' : '−') + esc(won(Math.abs(gainSum))) + '</div><div class="s">' + (gainSum >= 0 ? '부가 유치가 이득' : '부가비가 더 큼 — 조건 재확인') + '</div></div>' +
+        '<div class="cw-ac-bigcard on"><div class="k">유지기간 중 월 실청구</div><div class="v">' + esc(won(payDuring)) + '</div><div class="s">요금제 ' + esc(won(AC.planFee)) + ' + 부가 ' + esc(won(sumFee)) + (instMonthly ? (' + 할부 ' + esc(won(instMonthly))) : '') + '</div></div>' +
+        '<div class="cw-ac-bigcard after"><div class="k">부가 해지 후 월 실청구</div><div class="v">' + esc(won(payAfter)) + '</div><div class="s">요금제 ' + esc(won(AC.planFee)) + (instMonthly ? (' + 할부 ' + esc(won(instMonthly))) : '') + ' · 월 ' + esc(won(sumFee)) + ' 절감</div></div>' +
+        '</div>';
+      html += '<div class="cw-ac-reslist">' + listHtml + '</div>';
+      if (instMonthly) html += '<div class="cw-ac-note">※ 월 할부금은 원금균등+잔액 단리 연 5.9% / 24개월 기준 월 평균(할부원금 × 0.044227)으로 계산한 참고값입니다. 실제 청구는 통신사·상부점 청구서 기준.</div>';
+    }
+
+    html += '<div class="cw-ac-note">※ 유지조건 기준: <b>당월 유지</b> = 개통월 말일까지(해지 가능일 = 익월 1일) · <b>M+3개월</b> = 개통월+3개월 말일까지(해지 가능일 = 개통월+4개월 1일) · D+N일 = 개통일 익일부터 세어 N일째 다음 날. 상부/통신사 기준이므로 개통 전 재확인. 월정액은 3사 공식몰 2026-12-29 표기(확인분)이며 상품·옵션에 따라 달라질 수 있습니다.</div>';
+
+    body.innerHTML = html;
+  };
+
+  /* 가상 날짜 테스트용 — 정책 공지·계산기 모두 다시 그린다 */
+  window.cwSetToday = function (v) {
+    window.CW_TODAY_OVERRIDE = (v && /^\d{4}-\d{2}-\d{2}$/.test(String(v))) ? String(v) : '';
+    try { if (window.CW_MATDORI) window.CW_MATDORI.todayOverride = window.CW_TODAY_OVERRIDE; } catch (eM) {}
+    try { window.cwPolicyNoticeRender(); } catch (e1) {}
+    try { if (AC.open) window.cwAddonRender(); } catch (e2) {}
+    try { if (window.cwMdSetToday) window.cwMdSetToday(window.CW_TODAY_OVERRIDE); } catch (e3) {}
+    return todayKst();
+  };
+})();
+</script>
 
   <!-- 🔑 ImgBB API 키 풀 설정 모달 (여러 키 입력 시 요청마다 자동 분산 · 실패 시 스페어 즉시 전환) -->
   <div class="key-modal" id="imgbbKeyModal" onclick="if(event.target===this)closeImgbbKeyModal()">
@@ -12214,7 +13055,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     monkeyFetch: function (idx, branch) { return cwCallFn('fetchMonkeyPrint', [idx, branch]); },
     monkeyLoginAndList: function (id, pw, branch) { return cwCallFn('loginAndListMonkeyPrints', [id, pw, branch]); },
     monkeyLoginAndFetch: function (id, pw, idx, branch) { return cwCallFn('loginAndFetchMonkeyPrint', [id, pw, idx, branch]); },
-    matdori: function () { return cwCallFn('getMatdoriData', []); }
+    matdori: function () { return cwCallFn('getMatdoriData', []); },
+    policyNotice: function () { return cwCallFn('getPolicyNotice', []); } // v39: 1/2 4차 정책 공지(부가·조건부·스팟) — 승인 직원 전체
   };
 
   function cwBridgeLogin() {
@@ -12280,7 +13122,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function cwApplyConfig() {
     var c = CW_CFG || {};
     // v35.1: 서버가 옛 버전(v35 등)을 보내도 화면엔 최신 배지를 유지 — 서버가 v35.1보다 높을 때만 덮어쓴다
-    var v = 'v38 · 2026-12-25 13:40';
+    var v = 'v39 · 2027-01-03 02:00';
     var sv = c.appVersion || '';
     var svm = /^v(\d+(?:\.\d+)?)/.exec(sv);
     if (svm && parseFloat(svm[1]) > 38) v = sv;
@@ -12653,6 +13495,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try { if (typeof window.cwV13Apply === 'function') window.cwV13Apply(); } catch (e3) {}
     // v29: ⏰ 스팟 마감 임박 띠배너 (없으면 숨김)
     try { if (typeof window.cwSpotLoad === 'function') window.cwSpotLoad(); } catch (e4) {}
+    // v39: 📢 정책 공지 패널 (부가·조건부·스팟·주의 · 만료 자동 숨김)
+    try { if (typeof window.cwPolicyNoticeLoad === 'function') window.cwPolicyNoticeLoad(); } catch (eP) {}
   }
 
   function cwShowGate(s, errMsg) {
